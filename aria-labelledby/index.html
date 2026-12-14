@@ -11,6 +11,15 @@
   <h1>aria-labelledby</h1>
   <p class="about">The <code>aria-labelledby</code> attribute establishes a relationship between an element and one or more other elements that serve as its label. Unlike <code>aria-label</code>, it references existing visible text, creating accessible names from content already present on the page. It can also combine multiple elements into a single label.</p>
 
+  <p>Test case 1: the button points only at the heading.</p>
+  <div class="test-case">
+    <h3 id="popular-heading">Most Popular</h3>
+    <button id="popular-btn" aria-labelledby="popular-heading">
+      Play
+    </button>
+  </div>
+
+  <p>Test case 2: the button points at itself and the heading.</p>
   <div class="test-case">
     <h3 id="section-heading">New and Trending</h3>
     <button id="play-btn" aria-labelledby="play-btn section-heading">
@@ -22,12 +31,14 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;button&gt;</code> element</li>
-    <li>Screen reader: The screen reader should announce the text from the referenced element(s) as the label</li>
-    <li>Screen reader: Multiple IDs can be referenced to create composite labels</li>
-    <li>Screen reader: The <code>aria-labelledby</code> value overrides other labeling methods (including <code>aria-label</code> and text content)</li>
+    <li>Screen reader, test case 1: you hear "Most Popular" as the button's name, and you do not hear "Play"</li>
+    <li>Screen reader, test case 2: you hear "Play" and "New and Trending" together as the button's name</li>
   </ul>
 
-  <p><strong>Example announcement:</strong></p>
+  <p><strong>Example announcements:</strong> where "button" is said varies between screen readers.</p>
+  <p>Test case 1:</p>
+  <blockquote>Most Popular, button</blockquote>
+  <p>Test case 2:</p>
   <blockquote>Play New and Trending, button</blockquote>
 
   <button class="back" onclick="window.location.href='../'">Back to test index</button>
