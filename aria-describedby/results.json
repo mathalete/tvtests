@@ -1,0 +1,39 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "case": 1,
+   "result": "n",
+   "date": "2026-12-14",
+   "heard": "Watch now the listener's paragraph. The listener's audio described, subtitles available, can you hear it? Is a mysterious hum a gift for the chosen few, or a living nightmare?",
+   "source": "Heard in the example app, on the Watch now button of its home page. Not yet run on this test page.",
+   "note": "Heard after a notable pause.",
+   "software": "Not recorded",
+   "browser": "Chrome 120",
+   "verbosity": ""
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "n",
+   "date": "2026-12-14",
+   "heard": "Watch now for listeners button. The listener's audio described, subtitles available, can you hear it? Is a mysterious hum a gift for the chosen few or a living nightmare?",
+   "source": "Heard in the example app, on the Watch now button of its home page. Not yet run on this test page.",
+   "note": "Heard after a small pause.",
+   "software": "Not recorded",
+   "browser": "Chromium 138",
+   "verbosity": ""
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-14",
+   "heard": "Active list. Watch now, the listeners. Button. The listener's audio described, subtitles available. Can you hear it? Is a mysterious hum a gift for the chosen few, or a living nightmare? Press select to activate.",
+   "source": "Heard in the example app, on the Watch now button of its home page. Not yet run on this test page.",
+   "software": "TalkBack 14.2",
+   "browser": "Chrome 83",
+   "verbosity": "High"
+  }
+ ]
+}

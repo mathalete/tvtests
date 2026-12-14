@@ -1,0 +1,644 @@
+{
+ "devices": [
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "reader": "Voice Guide"
+  },
+  {
+   "id": "firetv",
+   "name": "Fire TV",
+   "reader": "VoiceView"
+  },
+  {
+   "id": "googletv",
+   "name": "Google TV",
+   "reader": "TalkBack"
+  }
+ ],
+ "cats": [
+  "Adaptability",
+  "Forms",
+  "Hiding",
+  "Images",
+  "Interaction",
+  "Media",
+  "Navigation",
+  "Notifications",
+  "Platform",
+  "Semantics",
+  "Structure"
+ ],
+ "needs": [
+  {
+   "id": 1,
+   "title": "1. I can get to what I want quickly"
+  },
+  {
+   "id": 2,
+   "title": "2. I know where I am"
+  },
+  {
+   "id": 3,
+   "title": "3. I know what I can do"
+  },
+  {
+   "id": 4,
+   "title": "4. I can find and control audio description, and know when it is on"
+  },
+  {
+   "id": 5,
+   "title": "5. I know what this programme is about"
+  },
+  {
+   "id": 6,
+   "title": "6. I know how many options I have"
+  },
+  {
+   "id": 7,
+   "title": "7. I can trust what I hear"
+  },
+  {
+   "id": 8,
+   "title": "8. I do not have to remember everything"
+  },
+  {
+   "id": 9,
+   "title": "9. I can see what’s on the screen"
+  },
+  {
+   "id": 10,
+   "title": "10. I can watch television the way I want to, alone or with others"
+  },
+  {
+   "id": 0,
+   "title": "Getting around"
+  }
+ ],
+ "tests": [
+  {
+   "slug": "input-type-search",
+   "name": "Search field",
+   "line": "A field for typing a search",
+   "need": 1,
+   "also": [
+    3
+   ],
+   "cat": "Forms"
+  },
+  {
+   "slug": "spatial-nav",
+   "name": "Arrow keys with JavaScript",
+   "line": "Whether the page has to move focus itself",
+   "need": 0,
+   "also": [
+    1
+   ],
+   "cat": "Navigation"
+  },
+  {
+   "slug": "page-title",
+   "name": "Page title",
+   "line": "The page's name, said when it opens or changes",
+   "need": 2,
+   "also": [],
+   "cat": "Navigation"
+  },
+  {
+   "slug": "headings",
+   "name": "Headings",
+   "line": "Headings said as headings, with their level",
+   "need": 2,
+   "also": [],
+   "cat": "Structure"
+  },
+  {
+   "slug": "landmarks",
+   "name": "Landmarks",
+   "line": "The main areas of a page, said by name",
+   "need": 2,
+   "also": [],
+   "cat": "Structure"
+  },
+  {
+   "slug": "aria-current",
+   "name": "aria-current",
+   "line": "Which item in a menu is the page you are on",
+   "need": 2,
+   "also": [],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "dialog",
+   "name": "Dialog",
+   "line": "A box that opens over the page and takes focus",
+   "need": 2,
+   "also": [
+    3
+   ],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "role-tab",
+   "name": "Tabs",
+   "line": "A row of tabs, and which one is chosen",
+   "need": 2,
+   "also": [
+    6
+   ],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "fieldset-legend",
+   "name": "Group of fields",
+   "line": "A shared name for a group of fields",
+   "need": 2,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "progressbar",
+   "name": "Progress bar",
+   "line": "How far through a programme you are",
+   "need": 2,
+   "also": [
+    3
+   ],
+   "cat": "Media"
+  },
+  {
+   "slug": "aria-owns",
+   "name": "aria-owns",
+   "line": "Items said as part of a group they are not inside",
+   "need": 2,
+   "also": [],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "button",
+   "name": "Button",
+   "line": "A button, said with its name",
+   "need": 3,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "label",
+   "name": "Label",
+   "line": "A field named by its label",
+   "need": 3,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "checkbox",
+   "name": "Checkbox",
+   "line": "A checkbox, and whether it is ticked",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Forms"
+  },
+  {
+   "slug": "radio",
+   "name": "Radio buttons",
+   "line": "One choice from a set",
+   "need": 3,
+   "also": [
+    6
+   ],
+   "cat": "Forms"
+  },
+  {
+   "slug": "select",
+   "name": "Dropdown",
+   "line": "A list to choose one option from",
+   "need": 3,
+   "also": [
+    6
+   ],
+   "cat": "Forms"
+  },
+  {
+   "slug": "range",
+   "name": "Slider",
+   "line": "A slider, and its value",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Forms",
+   "own": true
+  },
+  {
+   "slug": "textarea",
+   "name": "Text area",
+   "line": "A field for several lines of text",
+   "need": 3,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "input-type-text",
+   "name": "Text field",
+   "line": "A field for typing text",
+   "need": 3,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "input-type-password",
+   "name": "Password field",
+   "line": "A field that hides what is typed",
+   "need": 3,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "disabled-state",
+   "name": "Disabled",
+   "line": "A control that cannot be used, said as such",
+   "need": 3,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "aria-expanded",
+   "name": "aria-expanded",
+   "line": "Whether a menu or section is open",
+   "need": 3,
+   "also": [],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "long-press",
+   "name": "Long press",
+   "line": "Pressing and holding a button on the remote",
+   "need": 3,
+   "also": [],
+   "cat": "Interaction",
+   "own": true
+  },
+  {
+   "slug": "video",
+   "name": "Video",
+   "line": "The video player's own controls",
+   "need": 3,
+   "also": [
+    10
+   ],
+   "cat": "Media"
+  },
+  {
+   "slug": "aria-pressed",
+   "name": "aria-pressed",
+   "line": "Whether a button is switched on",
+   "need": 4,
+   "also": [
+    7
+   ],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "hbbtv",
+   "name": "HbbTV settings",
+   "line": "The television's subtitles and audio description settings",
+   "need": 4,
+   "also": [
+    10
+   ],
+   "cat": "Platform",
+   "own": true
+  },
+  {
+   "slug": "aria-label",
+   "name": "aria-label",
+   "line": "A name given to a button",
+   "need": 5,
+   "also": [
+    3
+   ],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "aria-labelledby",
+   "name": "aria-labelledby",
+   "line": "A name taken from other text on the page",
+   "need": 5,
+   "also": [
+    2
+   ],
+   "cat": "Semantics",
+   "hear": [
+    "Move to Play under Most Popular. You should hear “Most Popular” as the button’s name, and no “Play”.",
+    "Move to Play under New and Trending. You should hear “Play” and “New and Trending” together as one name."
+   ],
+   "results": true
+  },
+  {
+   "slug": "aria-describedby",
+   "name": "aria-describedby",
+   "line": "A description read after the name",
+   "need": 5,
+   "also": [
+    3
+   ],
+   "cat": "Semantics",
+   "hear": [
+    "Move to Doctor Who. You should hear “Doctor Who”, then “New and Trending” after it, without moving again."
+   ],
+   "results": true
+  },
+  {
+   "slug": "aria-label-on-focus",
+   "name": "Name changed when focus arrives",
+   "line": "A name that is set as you land on the button",
+   "need": 5,
+   "also": [
+    2
+   ],
+   "cat": "Semantics",
+   "hear": [
+    "Move to Trailer, then back to Watch now. You should hear “On Featured programme”, “Watch now, The Listeners” and “1 of 2”."
+   ],
+   "results": true
+  },
+  {
+   "slug": "alt-text-focusable",
+   "name": "Alt text on a link",
+   "line": "A picture's description, where the picture can take focus",
+   "need": 5,
+   "also": [],
+   "cat": "Images"
+  },
+  {
+   "slug": "alt-text-standalone",
+   "name": "Alt text on a picture",
+   "line": "A picture's description, where the picture cannot take focus",
+   "need": 5,
+   "also": [],
+   "cat": "Images"
+  },
+  {
+   "slug": "visually-hidden",
+   "name": "Visually hidden text",
+   "line": "Words for the screen reader that are not shown",
+   "need": 5,
+   "also": [
+    3
+   ],
+   "cat": "Hiding"
+  },
+  {
+   "slug": "svg",
+   "name": "Inline SVG",
+   "line": "A drawing with a name",
+   "need": 5,
+   "also": [],
+   "cat": "Images"
+  },
+  {
+   "slug": "role-img",
+   "name": "role=img",
+   "line": "Something marked as a picture, with a name",
+   "need": 5,
+   "also": [],
+   "cat": "Semantics"
+  },
+  {
+   "slug": "lists",
+   "name": "Lists",
+   "line": "How many items are in a list",
+   "need": 6,
+   "also": [],
+   "cat": "Structure"
+  },
+  {
+   "slug": "assertive",
+   "name": "Assertive message",
+   "line": "A message spoken straight away",
+   "need": 7,
+   "also": [
+    4
+   ],
+   "cat": "Notifications"
+  },
+  {
+   "slug": "polite",
+   "name": "Polite message",
+   "line": "A message spoken when the screen reader is free",
+   "need": 7,
+   "also": [
+    4
+   ],
+   "cat": "Notifications",
+   "hear": [
+    "Press Load Content and stay on the button. You should hear “Loading complete. 12 items loaded.” without moving."
+   ]
+  },
+  {
+   "slug": "role-alert",
+   "name": "role=alert",
+   "line": "An alert spoken straight away",
+   "need": 7,
+   "also": [],
+   "cat": "Notifications"
+  },
+  {
+   "slug": "role-status",
+   "name": "role=status",
+   "line": "A status message spoken when free",
+   "need": 7,
+   "also": [],
+   "cat": "Notifications"
+  },
+  {
+   "slug": "aria-hidden",
+   "name": "aria-hidden",
+   "line": "Content kept from the screen reader",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding"
+  },
+  {
+   "slug": "hidden-attribute",
+   "name": "hidden",
+   "line": "Content hidden from everyone",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding"
+  },
+  {
+   "slug": "display-none",
+   "name": "display: none",
+   "line": "Content hidden with CSS, not read",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding"
+  },
+  {
+   "slug": "visibility-hidden",
+   "name": "visibility: hidden",
+   "line": "Content hidden with CSS, keeping its space, not read",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding"
+  },
+  {
+   "slug": "inert",
+   "name": "inert",
+   "line": "A part of the page that cannot be reached",
+   "need": 7,
+   "also": [
+    2
+   ],
+   "cat": "Hiding"
+  },
+  {
+   "slug": "decorative-images",
+   "name": "Decorative pictures",
+   "line": "Pictures that should not be read",
+   "need": 7,
+   "also": [],
+   "cat": "Images"
+  },
+  {
+   "slug": "aria-invalid",
+   "name": "aria-invalid",
+   "line": "A field marked as having an error",
+   "need": 7,
+   "also": [],
+   "cat": "Forms"
+  },
+  {
+   "slug": "autoplay",
+   "name": "Autoplay",
+   "line": "Video that starts by itself, over the screen reader",
+   "need": 7,
+   "also": [
+    10
+   ],
+   "cat": "Media"
+  },
+  {
+   "slug": "dark-mode",
+   "name": "Dark mode",
+   "line": "Whether the television's light or dark setting reaches the page",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "own": true
+  },
+  {
+   "slug": "forced-colors",
+   "name": "Forced colours",
+   "line": "Whether a high contrast mode reaches the page",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "own": true
+  },
+  {
+   "slug": "prefers-contrast",
+   "name": "More contrast",
+   "line": "Whether a request for more contrast reaches the page",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "own": true
+  },
+  {
+   "slug": "reduce-motion",
+   "name": "Reduce motion",
+   "line": "Whether a request for less motion reaches the page",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "own": true
+  },
+  {
+   "slug": "focus-visible",
+   "name": "Focus visible",
+   "line": "Whether focus styling shows",
+   "need": 9,
+   "also": [
+    2
+   ],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "captions",
+   "name": "Captions",
+   "line": "Subtitles on a video",
+   "need": 10,
+   "also": [],
+   "cat": "Media"
+  },
+  {
+   "slug": "focus",
+   "name": "Focus event",
+   "line": "Whether the page is told when an item takes focus",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "blur",
+   "name": "Blur event",
+   "line": "Whether the page is told when an item loses focus",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "focusin",
+   "name": "Focusin event",
+   "line": "Focus arriving, told to the whole page",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "focusout",
+   "name": "Focusout event",
+   "line": "Focus leaving, told to the whole page",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "click",
+   "name": "Click event",
+   "line": "Whether Select presses a button",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "keydown",
+   "name": "Keydown event",
+   "line": "Whether the page is told when a button on the remote goes down",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "keyup",
+   "name": "Keyup event",
+   "line": "Whether the page is told when a button on the remote comes up",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction"
+  },
+  {
+   "slug": "remote-keys",
+   "name": "Remote buttons",
+   "line": "Which buttons on the remote reach the page",
+   "need": 0,
+   "also": [],
+   "cat": "Interaction",
+   "own": true
+  }
+ ]
+}

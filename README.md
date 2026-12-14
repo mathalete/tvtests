@@ -51,9 +51,22 @@ The **Code** section is generated directly from the live test markup, so it alwa
 
 5. There is no build process. Files are served exactly as they are committed. The `.nojekyll` file prevents GitHub Pages from modifying the output.
 
-6. Do not store research data, test results or findings about specific platforms in this repository. Those belong in the internal knowledge base (`bbc/tva11y`).
+6. Results are kept beside the test they belong to, in a `results.json` file in the test's folder. Each record holds what was heard, word for word, and the conditions: the device, the screen reader and its verbosity, the browser version and the date. Analysis and findings that go beyond a single test do not belong in this repository.
 
 7. Documentation should be complete on its own. Do not assume readers know the project's history or refer to previous discussions or versions.
+
+## The app
+
+`app/` is one page that runs the tests like a television app, for use with a remote: a menu on the left, the tests grouped by user need, and the results so far. It is at `/tvtests/app/`.
+
+- It reads the list of tests, their user needs and their technique groups from `app/tests.json`.
+- It reads each test from the test's own page when the test is opened, and copies the test case as it is. A test is written once, in its own folder, and keeps its own address.
+- The address never changes while the app is in use. Loading a new address from inside BBC iPlayer has closed iPlayer on a Samsung television.
+- The app adds no spoken messages and changes nothing inside a test case.
+- "Load latest version" fetches the page again and, if the build label is newer, puts the new page in place of the one that is open. Change the build label in `app/index.html`, and the `?v=` numbers beside it, with every change that is published.
+- Scripts are ES5, for older television browsers. Check with `npx -y acorn --ecma5 --silent app/app.js`.
+
+A result is one of: supported; supported, with a note; partly supported; not supported; not tested. A test judges the television, not the page.
 
 ## Spatial navigation
 
