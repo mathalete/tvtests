@@ -6,9 +6,12 @@
  * Written in older CSS so it works in older television browsers: no custom
  * properties, no grid, no gap on flex, no :focus-visible on its own.
  *
- * Nothing here styles what is inside .test-case. The browser's own
- * rendering of the test markup is part of what is tested. Every rule for
- * the app's own parts uses an app- class or sits under #app-menu.
+ * Every rule for the app's own parts uses an app- class or sits under
+ * #app-menu. The rules under "A test" make the markup inside a test case
+ * look like the rest of the app. They only change how it looks: colour,
+ * font, spacing and borders. None changes what a screen reader is given,
+ * so nothing sets display, visibility, content or list-style there. The
+ * test's own page, at its own address, stays unstyled.
  */
 
 html {
@@ -313,12 +316,133 @@ body {
 	min-width: 0;
 }
 
-/* The box around a test case. The same border as on the test's own page.
-   Nothing inside it is styled. */
+/* The box around a test case. */
 .test-case {
-	border: 1px solid #b0b0b0;
-	border-radius: 0.25rem;
-	padding: 1rem;
+	border: 1px solid #5a5a66;
+	border-radius: 0.3rem;
+	padding: 1rem 1rem 0.4rem;
+	background-color: #1c1c26;
+	/* Controls the browser draws itself, such as a checkbox, a slider and a
+	   dropdown, are drawn for a dark page where the browser can. */
+	color-scheme: dark;
+}
+
+/* How the test markup looks, and nothing else. See the note at the top. */
+.test-case h1,
+.test-case h2,
+.test-case h3,
+.test-case h4,
+.test-case h5,
+.test-case h6 {
+	margin: 0 0 0.6rem;
+	font-size: 1.05rem;
+	line-height: 1.3;
+}
+
+.test-case h1 { font-size: 1.3rem; }
+.test-case h2 { font-size: 1.15rem; }
+
+.test-case p,
+.test-case ul,
+.test-case ol,
+.test-case fieldset,
+.test-case nav,
+.test-case label {
+	margin-top: 0;
+	margin-bottom: 0.6rem;
+}
+
+.test-case button,
+.test-case input[type="button"],
+.test-case input[type="submit"] {
+	font: inherit;
+	margin: 0 0.6rem 0.6rem 0;
+	padding: 0.4rem 0.9rem;
+	border: 0.1rem solid #f2f2f2;
+	border-radius: 0.2rem;
+	background-color: transparent;
+	color: #f2f2f2;
+	cursor: pointer;
+}
+
+.test-case button:focus,
+.test-case input[type="button"]:focus,
+.test-case input[type="submit"]:focus,
+.test-case a:focus {
+	background-color: #f2f2f2;
+	color: #0f0f14;
+}
+
+.test-case button:disabled {
+	border-color: #8a8a96;
+	border-style: dashed;
+	color: #b0b0b0;
+	cursor: default;
+}
+
+.test-case a {
+	color: #9db8ff;
+	border-radius: 0.2rem;
+}
+
+.test-case input[type="text"],
+.test-case input[type="search"],
+.test-case input[type="password"],
+.test-case input:not([type]),
+.test-case textarea,
+.test-case select {
+	font: inherit;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0 0.6rem 0.6rem 0;
+	padding: 0.35rem 0.6rem;
+	border: 0.1rem solid #b0b0b0;
+	border-radius: 0.2rem;
+	background-color: #0f0f14;
+	color: #f2f2f2;
+}
+
+.test-case input[type="checkbox"],
+.test-case input[type="radio"] {
+	width: 1.2rem;
+	height: 1.2rem;
+	margin: 0 0.4rem 0 0;
+	vertical-align: -0.2rem;
+	accent-color: #9db8ff;
+}
+
+.test-case input[type="range"] {
+	width: 16rem;
+	max-width: 100%;
+	accent-color: #9db8ff;
+}
+
+.test-case label {
+	margin-right: 0.5rem;
+}
+
+.test-case fieldset {
+	padding: 0.6rem 0.8rem;
+	border: 1px solid #5a5a66;
+	border-radius: 0.3rem;
+}
+
+.test-case legend {
+	padding: 0 0.3rem;
+	font-weight: bold;
+}
+
+.test-case img,
+.test-case video {
+	max-width: 100%;
+}
+
+.test-case [role="dialog"] {
+	margin-bottom: 0.6rem;
+	padding: 0.8rem 0.8rem 0.2rem;
+	border: 0.1rem solid #f2f2f2;
+	border-radius: 0.3rem;
+	background-color: #0f0f14;
 }
 
 /* ---------- The menu ---------- */

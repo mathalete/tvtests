@@ -719,7 +719,8 @@
       var found = /id="build-label">([^<]*)</.exec(text || ""), id;
       if (!found) { setWords(pressed, "Could not check. Load latest version"); return; }
       if (found[1] === buildLabel) { setWords(pressed, "This is the latest: " + buildLabel); return; }
-      remember();
+      // On a test, focus goes back to the test case after the new build is in.
+      if (top().view === "test") { top().focus = null; } else { remember(); }
       id = window.setTimeout(function () {}, 0);
       while (id > 0) { window.clearTimeout(id); window.clearInterval(id); id -= 1; }
       window.SpatialNavigation.uninit();

@@ -62,7 +62,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
 - It reads the list of tests, their user needs and their technique groups from `app/tests.json`.
 - It reads each test from the test's own page when the test is opened, and copies the test case as it is. A test is written once, in its own folder, and keeps its own address.
 - The address never changes while the app is in use. Loading a new address from inside BBC iPlayer has closed iPlayer on a Samsung television.
-- The app adds no spoken messages and changes nothing inside a test case.
+- The app adds no spoken messages and does not change the markup of a test case. It does style the test case to match the rest of the app. Those rules, in `app/app.css`, only change how the test looks (colour, font, spacing, borders) and never what a screen reader is given, so they do not set `display`, `visibility`, `content` or `list-style`. The test's own page stays unstyled, as rule 3 says.
 - "Load latest version" fetches the page again and, if the build label is newer, puts the new page in place of the one that is open. Change the build label in `app/index.html`, and the `?v=` numbers beside it, with every change that is published.
 - Scripts are ES5, for older television browsers. Check with `npx -y acorn --ecma5 --silent app/app.js`.
 
