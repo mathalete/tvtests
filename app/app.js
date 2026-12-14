@@ -26,7 +26,7 @@
   var records = {};       // slug -> array of result records
   var stack = [];         // where the viewer has been: {view, param, focus}
   var lastInPage = null;  // the item focus was on before it went to the menu
-  var lastKey = "none yet";
+  var lastKey = "None yet";
   var device = recognise(navigator.userAgent);
 
   var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
@@ -387,10 +387,10 @@
     add(main,
       pageTop("BBC television accessibility", false),
       el("h1", "app-h1", "Television tests"),
-      el("p", "app-p", "Small tests of what this television and its screen reader support, grouped by what viewers with sight loss need."),
-      el("h2", "app-h2", device ? "This television: " + tv.name + " with " + tv.reader : "Results for " + tv.name + " with " + tv.reader));
+      el("p", "app-p", "Check what this television and its screen reader support. Tests are grouped by what viewers with sight loss need."),
+      el("h2", "app-h2", device ? tv.name + " with " + tv.reader : "Results for " + tv.name + " with " + tv.reader));
     if (!device) {
-      main.appendChild(el("p", "app-small", "This device is not one of the three televisions tested, so the Samsung’s results are shown."));
+      main.appendChild(el("p", "app-small", "Results for this device are unavailable. Showing Samsung results."));
     }
     for (i = 0; i < kinds.length; i += 1) {
       item = el("li", "app-count " + kinds[i][1]);
@@ -400,7 +400,7 @@
     main.appendChild(list);
 
     if (next) {
-      carry = button("app-btn", "Carry on: " + testBySlug(next.slug).name, "carry", function () {
+      carry = button("app-btn", "Resume " + testBySlug(next.slug).name, "carry", function () {
         remember();
         stack.push({ view: next.kind, param: next.id, focus: "test-" + next.slug });
         stack.push({ view: "test", param: { kind: next.kind, id: next.id, slug: next.slug }, focus: null });
@@ -421,7 +421,7 @@
   function drawNeeds() {
     var list = el("ul", "app-tiles"), i;
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "User needs"),
-      el("p", "app-p", "Choose a need to see the tests it depends on."));
+      el("p", "app-p", "Choose a need to see the tests for it."));
     for (i = 0; i < data.needs.length; i += 1) { list.appendChild(tile("need", data.needs[i].id, data.needs[i].title)); }
     main.appendChild(list);
     markFirst(list);
@@ -430,7 +430,7 @@
   function drawCats() {
     var list = el("ul", "app-tiles"), i;
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "Techniques"),
-      el("p", "app-p", "The same tests, grouped by the kind of technique."));
+      el("p", "app-p", "Choose a technique to see its tests."));
     for (i = 0; i < data.cats.length; i += 1) { list.appendChild(tile("cat", data.cats[i], data.cats[i])); }
     main.appendChild(list);
     markFirst(list);
@@ -455,7 +455,7 @@
 
     add(main, pageTop(kind === "need" ? "User needs" : "Techniques", true), el("h1", "app-h1", title));
     if (!tests.length) {
-      main.appendChild(el("p", "app-p", "No tests depend on this need yet. In the example app it is met by design: the search is read back, and codes are repeated."));
+      main.appendChild(el("p", "app-p", "There are no tests for this need yet. The example app reads back searches and repeats codes."));
       return;
     }
     main.appendChild(columns(tests.length + (tests.length === 1 ? " test" : " tests")));
@@ -578,7 +578,7 @@
     }));
 
     if (test.own) {
-      after.appendChild(el("p", "app-p", "This test runs a script of its own and is not in the app yet. Open it at its own address: tvtests/" + test.slug + "/"));
+      after.appendChild(el("p", "app-p", "Open this test separately at tvtests/" + test.slug + "/."));
       focusTest(holder, actions);
       return;
     }
@@ -588,7 +588,7 @@
       // The viewer may have moved on while the test was loading.
       if (top().view !== "test" || top().param.slug !== param.slug) { return; }
       if (!text) {
-        after.appendChild(el("p", "app-p", "This test could not be loaded."));
+        after.appendChild(el("p", "app-p", "Could not load this test."));
         focusTest(holder, actions);
         return;
       }
@@ -682,7 +682,7 @@
   function drawHeard(slug) {
     var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
     add(main, pageTop(test.name, true), el("h1", "app-h1", "What was heard"),
-      el("p", "app-p", "The words are a recording of the television, turned into text. Spelling and full stops come from that, not from the screen reader."));
+      el("p", "app-p", "This is a transcript of what the television said. Spelling and punctuation come from the transcription."));
     for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i)); }
     parts(shown);
   }
@@ -715,12 +715,12 @@
       ["Recognised as", device ? deviceById(device).name : "Not one of the three televisions tested"],
       ["Platform string", agent],
       ["Screen", window.screen.width + " by " + window.screen.height + ", page " + window.innerWidth + " by " + window.innerHeight],
-      ["HbbTV", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "Not named in the platform string"],
-      ["Last button pressed on the remote", lastKey],
+      ["HbbTV", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "No version in the platform string"],
+      ["Last remote button pressed", lastKey],
       ["Build", buildLabel]
     ], i;
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "Device details"),
-      el("p", "app-p", "Note these down with every result. A result depends on the television, its software, the screen reader and its verbosity setting."));
+      el("p", "app-p", "Record these details with each result. The television, its software and the screen reader’s verbosity setting can affect what you hear."));
     for (i = 0; i < facts.length; i += 1) {
       add(list, el("dt", "", facts[i][0]), el("dd", "", facts[i][1]));
     }
@@ -744,51 +744,51 @@
     parts([
       { label: "What this is", build: function (box) {
         text(box, "What this is", [
-          "These tests record how televisions support the web technologies that television apps are built from. Apps such as BBC iPlayer are HTML pages shown inside an app, often as an HbbTV application, and read aloud by the television\u2019s own screen reader.",
-          "Each test isolates one feature, so a result describes one thing and can be compared between televisions. A result describes what the television supports. It does not describe iPlayer.",
-          "A test tells you whether a television supports one technique. It does not tell you whether a user need has been met. The example app, \u201cWhat good looks like\u201d, shows the user needs met on realistic pages, and these tests show which techniques it can rely on."
+          "These tests check the web features that television apps use. Apps such as BBC iPlayer use HTML pages, often delivered through HbbTV. The television’s screen reader reads those pages aloud.",
+          "Each test checks one feature. Use the results to compare what different televisions support.",
+          "A result shows whether a television supports one technique. To see how those techniques can help meet user needs, try the example app “What good looks like”."
         ]);
       } },
       { label: "What is tested", build: function (box) {
-        text(box, "What is tested", ["The features that television apps commonly use:"]);
+        text(box, "What is tested", ["The tests cover common features of television apps."]);
         box.appendChild(listOf("ul", [
           "HTML semantics, such as headings, lists and landmarks",
           "WAI-ARIA roles, properties and states",
           "Focus and moving around a page",
           "The buttons on the remote",
           "Forms and controls",
-          "Video, captions and sound that starts by itself",
-          "Settings such as reduced motion, contrast and dark mode",
-          "What an HbbTV television shares with an app, such as its subtitles and audio description settings"
+          "Video, captions and sound that plays automatically",
+          "Reduced motion, contrast and dark mode",
+          "Settings a television shares with an HbbTV app, such as subtitles and audio description"
         ]));
       } },
       { label: "How a test is run", build: function (box) {
         box.appendChild(el("h2", "app-h2", "How a test is run"));
         box.appendChild(listOf("ol", [
-          "Open this app on the television. Results so far were recorded inside BBC iPlayer. The television\u2019s own web browser can behave differently, so note which was used.",
-          "Turn on the television\u2019s screen reader and note its verbosity setting.",
+          "Open the app on the television. The current results were recorded in BBC iPlayer. The television’s browser can behave differently. Record where you ran the test.",
+          "Turn on the screen reader. Record its verbosity setting.",
           "Choose a test. Focus starts in the test case.",
-          "Move to the item the test names, and listen.",
-          "Compare what is said with \u201cWhat you should hear\u201d.",
-          "Record what was said, word for word, with the facts on the Device details page."
+          "Move to the item named in the test. Listen to what the screen reader says.",
+          "Compare what you hear with “What you should hear”.",
+          "Record exactly what you hear. Include the information from Device details."
         ]));
       } },
       { label: "How screen readers move", build: function (box) {
         text(box, "How screen readers move", [
-          "The largest difference between televisions is how the screen reader moves through a page.",
-          "Some follow the order of the page, so they can reach everything, including headings, lists and landmarks. Google TV with TalkBack and Fire TV with VoiceView work this way.",
-          "Others move between the items that can take focus, using the arrows on the remote. Anything that cannot take focus is never reached. Samsung with Voice Guide and LG with Audio Guidance work this way.",
-          "So a feature that relies on content that cannot take focus, such as a heading, may not be heard on those televisions however correctly it is written."
+          "How you move through a page depends on the television and screen reader.",
+          "TalkBack on Google TV and VoiceView on Fire TV can follow the page order. This lets you reach headings, lists and landmarks.",
+          "Voice Guide on Samsung and Audio Guidance on LG can move between items that take focus when you use the arrow buttons on the remote. This can leave other content out.",
+          "A heading that cannot take focus may go unheard even when the page marks it up correctly."
         ]);
       } },
       { label: "What the results mean", build: function (box) {
         var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
         var meanings = {
-          s: ": all of it was heard on landing on the item, with no extra presses.",
-          n: ": heard, with something that harms the experience, such as a long pause.",
-          p: ": heard only in some conditions, such as at one verbosity setting.",
-          x: ": not heard, or something wrong was heard.",
-          u: ": no record yet."
+          s: ". You hear everything expected as soon as you reach the item.",
+          n: ". You hear what’s expected, with a problem such as a long pause.",
+          p: ". You hear what’s expected in some conditions, such as at one verbosity setting.",
+          x: ". You hear something incorrect, or the expected speech is missing.",
+          u: ". There’s no result yet."
         };
         box.appendChild(el("h2", "app-h2", "What the results mean"));
         for (i = 0; i < order.length; i += 1) {
@@ -797,7 +797,7 @@
           list.appendChild(item);
         }
         box.appendChild(list);
-        box.appendChild(el("p", "app-p", "A test judges the television, not the page. Results are observations of how a television behaves. They are not endorsements or criticisms of any manufacturer or product."));
+        box.appendChild(el("p", "app-p", "The results describe what happened on each television during these tests."));
       } }
     ]);
   }
@@ -810,11 +810,11 @@
   // BBC iPlayer on a Samsung television. Where the viewer was is kept.
   function loadLatest() {
     var pressed = this;
-    setWords(pressed, "Checking");
+    setWords(pressed, "Checking for updates");
     get(window.location.pathname + "?t=" + new Date().getTime(), function (text) {
       var found = /id="build-label">([^<]*)</.exec(text || ""), id;
-      if (!found) { setWords(pressed, "Could not check. Load latest version"); return; }
-      if (found[1] === buildLabel) { setWords(pressed, "This is the latest: " + buildLabel); return; }
+      if (!found) { setWords(pressed, "Update check failed. Try again."); return; }
+      if (found[1] === buildLabel) { setWords(pressed, "You have the latest build, " + buildLabel); return; }
       // On a test, focus goes back to the test case after the new build is in.
       if (top().view === "test") { top().focus = null; } else { remember(); }
       id = window.setTimeout(function () {}, 0);
@@ -923,7 +923,7 @@
   // Read the list of tests, then the results of each test that has some.
   get("tests.json" + stamp, function (text) {
     var waiting = 0, i;
-    if (!text) { main.appendChild(el("p", "app-p", "The list of tests could not be loaded.")); return; }
+    if (!text) { main.appendChild(el("p", "app-p", "Could not load the tests.")); return; }
     data = JSON.parse(text);
     function one(slug) {
       waiting += 1;

@@ -88,8 +88,8 @@
   },
   {
    "slug": "spatial-nav",
-   "name": "Arrow keys with JavaScript",
-   "line": "Whether the page has to move focus itself",
+   "name": "Arrow buttons with JavaScript",
+   "line": "Whether JavaScript must move focus between items",
    "need": 0,
    "also": [
     1
@@ -99,7 +99,7 @@
   {
    "slug": "page-title",
    "name": "Page title",
-   "line": "The page's name, said when it opens or changes",
+   "line": "Whether you hear the page name when it opens or changes",
    "need": 2,
    "also": [],
    "cat": "Navigation"
@@ -107,7 +107,7 @@
   {
    "slug": "headings",
    "name": "Headings",
-   "line": "Headings said as headings, with their level",
+   "line": "Whether you hear that it’s a heading and its level",
    "need": 2,
    "also": [],
    "cat": "Structure"
@@ -115,7 +115,7 @@
   {
    "slug": "landmarks",
    "name": "Landmarks",
-   "line": "The main areas of a page, said by name",
+   "line": "Whether you hear the names of the main page areas",
    "need": 2,
    "also": [],
    "cat": "Structure"
@@ -123,7 +123,7 @@
   {
    "slug": "aria-current",
    "name": "aria-current",
-   "line": "Which item in a menu is the page you are on",
+   "line": "Whether you hear which menu item is the current page",
    "need": 2,
    "also": [],
    "cat": "Semantics"
@@ -131,7 +131,7 @@
   {
    "slug": "dialog",
    "name": "Dialog",
-   "line": "A box that opens over the page and takes focus",
+   "line": "Whether a box opens over the page and takes focus",
    "need": 2,
    "also": [
     3
@@ -141,7 +141,7 @@
   {
    "slug": "role-tab",
    "name": "Tabs",
-   "line": "A row of tabs, and which one is chosen",
+   "line": "Whether you hear which tab is selected",
    "need": 2,
    "also": [
     6
@@ -151,7 +151,7 @@
   {
    "slug": "fieldset-legend",
    "name": "Group of fields",
-   "line": "A shared name for a group of fields",
+   "line": "Whether you hear a shared name for a group of fields",
    "need": 2,
    "also": [],
    "cat": "Forms"
@@ -159,7 +159,7 @@
   {
    "slug": "progressbar",
    "name": "Progress bar",
-   "line": "How far through a programme you are",
+   "line": "Whether you hear how far through a programme you are",
    "need": 2,
    "also": [
     3
@@ -169,7 +169,7 @@
   {
    "slug": "aria-owns",
    "name": "aria-owns",
-   "line": "Items said as part of a group they are not inside",
+   "line": "Whether separate items are read as part of a group",
    "need": 2,
    "also": [],
    "cat": "Semantics"
@@ -177,7 +177,7 @@
   {
    "slug": "button",
    "name": "Button",
-   "line": "A button, said with its name",
+   "line": "Whether you hear the button’s name and role",
    "need": 3,
    "also": [],
    "cat": "Forms"
@@ -185,7 +185,7 @@
   {
    "slug": "label",
    "name": "Label",
-   "line": "A field named by its label",
+   "line": "Whether you hear a field’s label",
    "need": 3,
    "also": [],
    "cat": "Forms"
@@ -193,7 +193,7 @@
   {
    "slug": "checkbox",
    "name": "Checkbox",
-   "line": "A checkbox, and whether it is ticked",
+   "line": "Whether you hear that a checkbox is ticked or unticked",
    "need": 3,
    "also": [
     7
@@ -203,7 +203,7 @@
   {
    "slug": "radio",
    "name": "Radio buttons",
-   "line": "One choice from a set",
+   "line": "Whether you hear which option is selected",
    "need": 3,
    "also": [
     6
@@ -213,7 +213,7 @@
   {
    "slug": "select",
    "name": "Dropdown",
-   "line": "A list to choose one option from",
+   "line": "Whether you can choose an option from a dropdown",
    "need": 3,
    "also": [
     6
@@ -223,7 +223,7 @@
   {
    "slug": "range",
    "name": "Slider",
-   "line": "A slider, and its value",
+   "line": "Whether you hear the slider’s value",
    "need": 3,
    "also": [
     7
@@ -234,7 +234,7 @@
   {
    "slug": "textarea",
    "name": "Text area",
-   "line": "A field for several lines of text",
+   "line": "A field for typing more than one line",
    "need": 3,
    "also": [],
    "cat": "Forms"
@@ -250,15 +250,15 @@
   {
    "slug": "input-type-password",
    "name": "Password field",
-   "line": "A field that hides what is typed",
+   "line": "A field that hides what you type",
    "need": 3,
    "also": [],
    "cat": "Forms"
   },
   {
    "slug": "disabled-state",
-   "name": "Disabled",
-   "line": "A control that cannot be used, said as such",
+   "name": "Disabled control",
+   "line": "Whether you hear that a control is unavailable",
    "need": 3,
    "also": [],
    "cat": "Forms"
@@ -266,7 +266,7 @@
   {
    "slug": "aria-expanded",
    "name": "aria-expanded",
-   "line": "Whether a menu or section is open",
+   "line": "Whether you hear if a menu or section is open or closed",
    "need": 3,
    "also": [],
    "cat": "Semantics"
@@ -274,7 +274,7 @@
   {
    "slug": "long-press",
    "name": "Long press",
-   "line": "Pressing and holding a button on the remote",
+   "line": "What happens when you hold down a remote button",
    "need": 3,
    "also": [],
    "cat": "Interaction",
@@ -283,7 +283,7 @@
   {
    "slug": "video",
    "name": "Video",
-   "line": "The video player's own controls",
+   "line": "Whether you can use the video player’s own controls",
    "need": 3,
    "also": [
     10
@@ -293,7 +293,7 @@
   {
    "slug": "aria-pressed",
    "name": "aria-pressed",
-   "line": "Whether a button is switched on",
+   "line": "Whether you hear that a toggle button is on or off",
    "need": 4,
    "also": [
     7
@@ -303,7 +303,7 @@
   {
    "slug": "hbbtv",
    "name": "HbbTV settings",
-   "line": "The television's subtitles and audio description settings",
+   "line": "Whether the app gets subtitle and audio description settings",
    "need": 4,
    "also": [
     10
@@ -314,7 +314,7 @@
   {
    "slug": "aria-label",
    "name": "aria-label",
-   "line": "A name given to a button",
+   "line": "Whether you hear the name the developer gives a button",
    "need": 5,
    "also": [
     3
@@ -324,36 +324,36 @@
   {
    "slug": "aria-labelledby",
    "name": "aria-labelledby",
-   "line": "A name taken from other text on the page",
+   "line": "Whether other text on the page supplies the name",
    "need": 5,
    "also": [
     2
    ],
    "cat": "Semantics",
    "hear": [
-    "Move to Play under Most Popular. You should hear “Most Popular” as the button’s name, and no “Play”.",
-    "Move to Play under New and Trending. You should hear “Play” and “New and Trending” together as one name."
+    "Move to Play under Most Popular. The button’s full name should be “Most Popular”. You should hear no “Play”.",
+    "Move to Play under New and Trending. You should hear “Play” and “New and Trending” as one name."
    ],
    "results": true
   },
   {
    "slug": "aria-describedby",
    "name": "aria-describedby",
-   "line": "A description read after the name",
+   "line": "Whether you hear a description after the name",
    "need": 5,
    "also": [
     3
    ],
    "cat": "Semantics",
    "hear": [
-    "Move to Doctor Who. You should hear “Doctor Who”, then “New and Trending” after it, without moving again."
+    "Move to Doctor Who and stay there. You should hear “Doctor Who”, then “New and Trending”."
    ],
    "results": true
   },
   {
    "slug": "aria-label-on-focus",
-   "name": "Name changed when focus arrives",
-   "line": "A name that is set as you land on the button",
+   "name": "Name changes on focus",
+   "line": "Whether you hear the new name when focus arrives",
    "need": 5,
    "also": [
     2
@@ -367,7 +367,7 @@
   {
    "slug": "alt-text-focusable",
    "name": "Alt text on a link",
-   "line": "A picture's description, where the picture can take focus",
+   "line": "Whether you hear the picture description on the link",
    "need": 5,
    "also": [],
    "cat": "Images"
@@ -375,7 +375,7 @@
   {
    "slug": "alt-text-standalone",
    "name": "Alt text on a picture",
-   "line": "A picture's description, where the picture cannot take focus",
+   "line": "Whether you hear the description of a picture on its own",
    "need": 5,
    "also": [],
    "cat": "Images"
@@ -383,7 +383,7 @@
   {
    "slug": "visually-hidden",
    "name": "Visually hidden text",
-   "line": "Words for the screen reader that are not shown",
+   "line": "Whether you hear text that’s hidden on screen",
    "need": 5,
    "also": [
     3
@@ -393,7 +393,7 @@
   {
    "slug": "svg",
    "name": "Inline SVG",
-   "line": "A drawing with a name",
+   "line": "Whether you hear the name of an SVG drawing",
    "need": 5,
    "also": [],
    "cat": "Images"
@@ -401,7 +401,7 @@
   {
    "slug": "role-img",
    "name": "role=img",
-   "line": "Something marked as a picture, with a name",
+   "line": "Whether you hear the name of something marked as a picture",
    "need": 5,
    "also": [],
    "cat": "Semantics"
@@ -409,7 +409,7 @@
   {
    "slug": "lists",
    "name": "Lists",
-   "line": "How many items are in a list",
+   "line": "Whether you hear how many items are in a list",
    "need": 6,
    "also": [],
    "cat": "Structure"
@@ -417,7 +417,7 @@
   {
    "slug": "assertive",
    "name": "Assertive message",
-   "line": "A message spoken straight away",
+   "line": "Whether you hear the message straight away",
    "need": 7,
    "also": [
     4
@@ -427,20 +427,20 @@
   {
    "slug": "polite",
    "name": "Polite message",
-   "line": "A message spoken when the screen reader is free",
+   "line": "Whether the message waits for other speech to finish",
    "need": 7,
    "also": [
     4
    ],
    "cat": "Notifications",
    "hear": [
-    "Press Load Content and stay on the button. You should hear “Loading complete. 12 items loaded.” without moving."
+    "Press Load Content. Stay on the button. You should hear “Loading complete. 12 items loaded.”"
    ]
   },
   {
    "slug": "role-alert",
    "name": "role=alert",
-   "line": "An alert spoken straight away",
+   "line": "Whether an alert speaks straight away",
    "need": 7,
    "also": [],
    "cat": "Notifications"
@@ -448,7 +448,7 @@
   {
    "slug": "role-status",
    "name": "role=status",
-   "line": "A status message spoken when free",
+   "line": "Whether a status update waits until speech has finished",
    "need": 7,
    "also": [],
    "cat": "Notifications"
@@ -456,7 +456,7 @@
   {
    "slug": "aria-hidden",
    "name": "aria-hidden",
-   "line": "Content kept from the screen reader",
+   "line": "Whether the screen reader skips marked content",
    "need": 7,
    "also": [],
    "cat": "Hiding"
@@ -464,7 +464,7 @@
   {
    "slug": "hidden-attribute",
    "name": "hidden",
-   "line": "Content hidden from everyone",
+   "line": "Whether hidden content is skipped by the screen reader",
    "need": 7,
    "also": [],
    "cat": "Hiding"
@@ -472,7 +472,7 @@
   {
    "slug": "display-none",
    "name": "display: none",
-   "line": "Content hidden with CSS, not read",
+   "line": "Whether hidden content is skipped and takes up no space",
    "need": 7,
    "also": [],
    "cat": "Hiding"
@@ -480,7 +480,7 @@
   {
    "slug": "visibility-hidden",
    "name": "visibility: hidden",
-   "line": "Content hidden with CSS, keeping its space, not read",
+   "line": "Whether hidden content is skipped but keeps its space",
    "need": 7,
    "also": [],
    "cat": "Hiding"
@@ -488,7 +488,7 @@
   {
    "slug": "inert",
    "name": "inert",
-   "line": "A part of the page that cannot be reached",
+   "line": "Whether a section of the page can be reached",
    "need": 7,
    "also": [
     2
@@ -498,7 +498,7 @@
   {
    "slug": "decorative-images",
    "name": "Decorative pictures",
-   "line": "Pictures that should not be read",
+   "line": "Whether the screen reader skips decorative pictures",
    "need": 7,
    "also": [],
    "cat": "Images"
@@ -506,7 +506,7 @@
   {
    "slug": "aria-invalid",
    "name": "aria-invalid",
-   "line": "A field marked as having an error",
+   "line": "Whether you hear that a field has an error",
    "need": 7,
    "also": [],
    "cat": "Forms"
@@ -514,7 +514,7 @@
   {
    "slug": "autoplay",
    "name": "Autoplay",
-   "line": "Video that starts by itself, over the screen reader",
+   "line": "Whether video starts over the screen reader’s speech",
    "need": 7,
    "also": [
     10
@@ -524,7 +524,7 @@
   {
    "slug": "dark-mode",
    "name": "Dark mode",
-   "line": "Whether the television's light or dark setting reaches the page",
+   "line": "Whether the page gets the light or dark setting",
    "need": 9,
    "also": [],
    "cat": "Adaptability",
@@ -533,7 +533,7 @@
   {
    "slug": "forced-colors",
    "name": "Forced colours",
-   "line": "Whether a high contrast mode reaches the page",
+   "line": "Whether the page gets the high contrast setting",
    "need": 9,
    "also": [],
    "cat": "Adaptability",
@@ -542,7 +542,7 @@
   {
    "slug": "prefers-contrast",
    "name": "More contrast",
-   "line": "Whether a request for more contrast reaches the page",
+   "line": "Whether the page gets the request for more contrast",
    "need": 9,
    "also": [],
    "cat": "Adaptability",
@@ -551,7 +551,7 @@
   {
    "slug": "reduce-motion",
    "name": "Reduce motion",
-   "line": "Whether a request for less motion reaches the page",
+   "line": "Whether the page gets the request for less motion",
    "need": 9,
    "also": [],
    "cat": "Adaptability",
@@ -559,8 +559,8 @@
   },
   {
    "slug": "focus-visible",
-   "name": "Focus visible",
-   "line": "Whether focus styling shows",
+   "name": "Visible focus",
+   "line": "Whether the focus highlight appears",
    "need": 9,
    "also": [
     2
@@ -570,7 +570,7 @@
   {
    "slug": "captions",
    "name": "Captions",
-   "line": "Subtitles on a video",
+   "line": "Whether the video can display subtitles",
    "need": 10,
    "also": [],
    "cat": "Media"
@@ -578,7 +578,7 @@
   {
    "slug": "focus",
    "name": "Focus event",
-   "line": "Whether the page is told when an item takes focus",
+   "line": "Whether the page gets a signal when an item takes focus",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -586,7 +586,7 @@
   {
    "slug": "blur",
    "name": "Blur event",
-   "line": "Whether the page is told when an item loses focus",
+   "line": "Whether the page gets a signal when an item loses focus",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -594,7 +594,7 @@
   {
    "slug": "focusin",
    "name": "Focusin event",
-   "line": "Focus arriving, told to the whole page",
+   "line": "Whether the focus arrival signal reaches the whole page",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -602,7 +602,7 @@
   {
    "slug": "focusout",
    "name": "Focusout event",
-   "line": "Focus leaving, told to the whole page",
+   "line": "Whether the focus departure signal reaches the whole page",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -610,7 +610,7 @@
   {
    "slug": "click",
    "name": "Click event",
-   "line": "Whether Select presses a button",
+   "line": "Whether activating a button sends a click to the page",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -618,7 +618,7 @@
   {
    "slug": "keydown",
    "name": "Keydown event",
-   "line": "Whether the page is told when a button on the remote goes down",
+   "line": "Whether pressing a remote button sends a signal",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -626,7 +626,7 @@
   {
    "slug": "keyup",
    "name": "Keyup event",
-   "line": "Whether the page is told when a button on the remote comes up",
+   "line": "Whether releasing a remote button sends a signal",
    "need": 0,
    "also": [],
    "cat": "Interaction"
@@ -634,7 +634,7 @@
   {
    "slug": "remote-keys",
    "name": "Remote buttons",
-   "line": "Which buttons on the remote reach the page",
+   "line": "Which remote button presses the page receives",
    "need": 0,
    "also": [],
    "cat": "Interaction",
