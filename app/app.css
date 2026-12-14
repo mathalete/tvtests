@@ -30,7 +30,7 @@
  *   0.2  between a name and the line under it
  *   0.4  between rows in a list, and under a section heading
  *   0.8  between blocks of text, between buttons, inside a panel
- *   1.2  under the title
+ *   1.2  under the title, and between the top row and the title
  *   1.6  above a section heading, and at the top of the page
  *   2.4  at the right edge and above the build line
  *
@@ -84,7 +84,7 @@ body {
 	display: flex;
 	align-items: center;
 	min-height: 2.4rem;
-	margin-bottom: 0.4rem;
+	margin-bottom: 1.2rem;
 }
 
 .app-top .app-btn {
@@ -198,6 +198,28 @@ body {
 	margin-top: 1.6rem;
 }
 
+/* A page in parts: the buttons that choose the part. The part on show has
+   a line under its name, and says "selected" to a screen reader. */
+.app-parts .is-selected {
+	box-shadow: inset 0 -0.25rem 0 #9db8ff;
+}
+
+.app-parts + div .app-h2 {
+	margin-top: 0.8rem;
+}
+
+.app-steps,
+.app-bullets {
+	max-width: 36rem;
+	margin: 0 0 0.8rem;
+	padding-left: 1.6rem;
+}
+
+.app-steps li,
+.app-bullets li {
+	margin-bottom: 0.4rem;
+}
+
 /* ---------- Rows and tiles ---------- */
 
 /* One panel, used for a tile in a list of needs, a row in a list of tests
@@ -233,6 +255,11 @@ button.app-tile {
 
 .app-list li {
 	margin-bottom: 0.4rem;
+}
+
+/* Rows of the same height, whether a name takes one line or two. */
+.app-even .app-row {
+	min-height: 3.4rem;
 }
 
 .app-row-main {
@@ -277,13 +304,27 @@ button.app-tile {
 	color: #b0b0b0;
 }
 
+/* The names of the columns: body size and bold, with a line under them,
+   so it is clear which television each result belongs to. */
 .app-cols {
 	display: flex;
-	padding: 0 0.8rem;
-	margin-bottom: 0.4rem;
+	align-items: flex-end;
+	padding: 0 0.8rem 0.4rem;
+	margin-bottom: 0.8rem;
+	border-bottom: 0.1rem solid #5a5a66;
+	font-weight: bold;
+	line-height: 1.3;
+}
+
+.app-cols .app-cell {
+	font-size: 1rem;
+	line-height: 1.3;
+}
+
+.app-cols .app-cell-line {
 	font-size: 0.8rem;
+	font-weight: normal;
 	line-height: 1.4;
-	color: #b0b0b0;
 }
 
 .app-cols span:first-child {

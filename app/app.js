@@ -316,6 +316,50 @@
     return node;
   }
 
+  // A page in parts: a row of buttons and one part shown at a time. With a
+  // remote, text below the foot of the screen cannot be reached unless
+  // something there takes focus, so a long page is split into parts that
+  // each fit on the screen. "list" holds {label, build}; build is given
+  // the element to fill.
+  function parts(list) {
+    var row = el("div", "app-parts"), box = el("div"), buttons = [], i;
+    function show(index) {
+      var j;
+      top().part = index;
+      while (box.firstChild) { box.removeChild(box.firstChild); }
+      list[index].build(box);
+      for (j = 0; j < buttons.length; j += 1) {
+        buttons[j].className = j === index ? "app-btn is-selected" : "app-btn";
+        buttons[j].lastChild.textContent = j === index ? ", selected" : "";
+      }
+    }
+    function presser(index) { return function () { show(index); }; }
+    for (i = 0; i < list.length; i += 1) {
+      buttons[i] = button("app-btn", list[i].label, "part-" + i, presser(i));
+      buttons[i].appendChild(el("span", "app-hidden", ""));
+      row.appendChild(buttons[i]);
+    }
+    if (buttons.length) {
+      buttons[0].setAttribute("data-first", "");
+      show(top().part && top().part < list.length ? top().part : 0);
+    }
+    add(main, row, box);
+  }
+
+  // The names above the columns of results: each television and its
+  // screen reader. Hidden from a screen reader, as every row says them.
+  function columns(first) {
+    var node = el("div", "app-cols"), j, cell;
+    node.setAttribute("aria-hidden", "true");
+    node.appendChild(el("span", "", first));
+    for (j = 0; j < data.devices.length; j += 1) {
+      cell = el("span", "app-cell", data.devices[j].name);
+      cell.appendChild(el("span", "app-cell-line", data.devices[j].reader));
+      node.appendChild(cell);
+    }
+    return node;
+  }
+
   /* ---------- Home ---------- */
 
   function nextUntested() {
@@ -407,17 +451,14 @@
     var kind = top().view;
     var tests = testsIn(kind, id);
     var title = kind === "need" ? needById(id).title : id;
-    var cols = el("div", "app-cols"), list = el("ul", "app-list"), i, j, item, row, cell;
+    var list = el("ul", "app-list"), i, j, item, row, cell;
 
     add(main, pageTop(kind === "need" ? "User needs" : "Techniques", true), el("h1", "app-h1", title));
     if (!tests.length) {
       main.appendChild(el("p", "app-p", "No tests depend on this need yet. In the example app it is met by design: the search is read back, and codes are repeated."));
       return;
     }
-    cols.setAttribute("aria-hidden", "true");
-    cols.appendChild(el("span", "", tests.length + (tests.length === 1 ? " test" : " tests")));
-    for (j = 0; j < data.devices.length; j += 1) { cols.appendChild(el("span", "app-cell", data.devices[j].name)); }
-    main.appendChild(cols);
+    main.appendChild(columns(tests.length + (tests.length === 1 ? " test" : " tests")));
 
     for (i = 0; i < tests.length; i += 1) {
       item = el("li");
@@ -451,7 +492,7 @@
   /* ---------- Results for every need ---------- */
 
   function drawResults() {
-    var legend = el("p", "app-small"), cols = el("div", "app-cols"), list = el("ul", "app-list");
+    var legend = el("p", "app-small"), list = el("ul", "app-list app-even");
     var order = ["s", "p", "x", "u"], i, j, item, row, cell, tests, counts;
 
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "Results"));
@@ -459,10 +500,7 @@
     for (i = 0; i < order.length; i += 1) { legend.appendChild(chip(order[i])); }
     main.appendChild(legend);
 
-    cols.setAttribute("aria-hidden", "true");
-    cols.appendChild(el("span", "", "User need"));
-    for (j = 0; j < data.devices.length; j += 1) { cols.appendChild(el("span", "app-cell", data.devices[j].name)); }
-    main.appendChild(cols);
+    main.appendChild(columns("User need"));
 
     for (i = 0; i < data.needs.length; i += 1) {
       tests = testsIn("need", data.needs[i].id);
@@ -612,11 +650,7 @@
 
     // The same columns as a list of tests: one for each television.
     after.appendChild(el("h2", "app-h2", "Results"));
-    line = el("div", "app-cols");
-    line.setAttribute("aria-hidden", "true");
-    line.appendChild(el("span", "", caseCount > 1 ? "Test case" : ""));
-    for (j = 0; j < devices.length; j += 1) { line.appendChild(el("span", "app-cell", devices[j].name)); }
-    after.appendChild(line);
+    after.appendChild(columns(caseCount > 1 ? "Test case" : ""));
     list = el("ul", "app-list");
     for (i = 1; i <= Math.max(caseCount, 1); i += 1) {
       line = el("li", "app-row");
@@ -646,22 +680,29 @@
   /* ---------- What was heard ---------- */
 
   function drawHeard(slug) {
-    var test = testBySlug(slug), list = records[slug] || [], i, record, tv, facts;
+    var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
     add(main, pageTop(test.name, true), el("h1", "app-h1", "What was heard"),
       el("p", "app-p", "The words are a recording of the television, turned into text. Spelling and full stops come from that, not from the screen reader."));
-    for (i = 0; i < list.length; i += 1) {
-      record = list[i];
-      tv = deviceById(record.device);
-      facts = [formatDate(record.date), record.browser];
-      if (record.verbosity) { facts.push("verbosity " + record.verbosity); }
-      if (record.software && record.software !== "Not recorded") { facts.push(record.software); }
-      add(main,
-        el("h2", "app-h2", "Test case " + record.case + ", " + tv.name + " with " + tv.reader),
-        add(el("p", "app-small"), chip(record.result), document.createTextNode(facts.join(", ") + ".")),
-        el("blockquote", "app-quote", record.heard),
-        record.note ? el("p", "app-p", "Note: " + record.note) : null,
-        el("p", "app-small", record.source));
-    }
+    for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i)); }
+    parts(shown);
+  }
+
+  function heardPart(record, index) {
+    var tv = deviceById(record.device);
+    return {
+      label: (index + 1) + ". " + tv.name + ", case " + record.case,
+      build: function (box) {
+        var facts = [formatDate(record.date), record.browser];
+        if (record.verbosity) { facts.push("verbosity " + record.verbosity); }
+        if (record.software && record.software !== "Not recorded") { facts.push(record.software); }
+        add(box,
+          el("h2", "app-h2", "Test case " + record.case + ", " + tv.name + " with " + tv.reader),
+          add(el("p", "app-small"), chip(record.result), document.createTextNode(facts.join(", ") + ".")),
+          el("blockquote", "app-quote", record.heard),
+          record.note ? el("p", "app-p", "Note: " + record.note) : null,
+          el("p", "app-small", record.source));
+      }
+    };
   }
 
   /* ---------- Device details ---------- */
@@ -689,30 +730,76 @@
   /* ---------- About ---------- */
 
   function drawAbout() {
-    var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
-    var meanings = {
-      s: ": all of it was heard on landing on the item, with no extra presses.",
-      n: ": heard, with something that harms the experience, such as a long pause.",
-      p: ": heard only in some conditions, such as at one verbosity setting.",
-      x: ": not heard, or something wrong was heard.",
-      u: ": no record yet."
-    };
-    add(main, pageTop("Television tests", true), el("h1", "app-h1", "About these tests"),
-      el("h2", "app-h2", "What this is"),
-      el("p", "app-p", "Small test pages. Each one checks a single thing that a television app relies on, such as a button’s name or a spoken message."),
-      el("h2", "app-h2", "What it is for"),
-      el("p", "app-p", "To find out what each television and screen reader supports, so that apps can meet the ten user needs of viewers with sight loss. A test judges the television, not the page."),
-      el("h2", "app-h2", "How to run a test"),
-      el("p", "app-p", "Turn the screen reader on. Choose a test. Focus starts in the test case. Listen, and compare what is said with “What you should hear”."),
-      el("h2", "app-h2", "What the results mean"));
-    for (i = 0; i < order.length; i += 1) {
-      item = el("li");
-      add(item, symbol(order[i]), el("strong", "", WORDS[order[i]]), document.createTextNode(meanings[order[i]]));
-      list.appendChild(item);
+    function text(box, heading, paragraphs) {
+      var i;
+      box.appendChild(el("h2", "app-h2", heading));
+      for (i = 0; i < paragraphs.length; i += 1) { box.appendChild(el("p", "app-p", paragraphs[i])); }
     }
-    add(main, list,
-      el("h2", "app-h2", "How it relates to the example app"),
-      el("p", "app-p", "The example app, “What good looks like”, shows the same user needs met on realistic pages. These tests show which techniques it can rely on."));
+    function listOf(tag, items) {
+      var list = el(tag, tag === "ol" ? "app-steps" : "app-bullets"), i;
+      for (i = 0; i < items.length; i += 1) { list.appendChild(el("li", "", items[i])); }
+      return list;
+    }
+    add(main, pageTop("Television tests", true), el("h1", "app-h1", "About these tests"));
+    parts([
+      { label: "What this is", build: function (box) {
+        text(box, "What this is", [
+          "These tests record how televisions support the web technologies that television apps are built from. Apps such as BBC iPlayer are HTML pages shown inside an app, often as an HbbTV application, and read aloud by the television\u2019s own screen reader.",
+          "Each test isolates one feature, so a result describes one thing and can be compared between televisions. A result describes what the television supports. It does not describe iPlayer.",
+          "A test tells you whether a television supports one technique. It does not tell you whether a user need has been met. The example app, \u201cWhat good looks like\u201d, shows the user needs met on realistic pages, and these tests show which techniques it can rely on."
+        ]);
+      } },
+      { label: "What is tested", build: function (box) {
+        text(box, "What is tested", ["The features that television apps commonly use:"]);
+        box.appendChild(listOf("ul", [
+          "HTML semantics, such as headings, lists and landmarks",
+          "WAI-ARIA roles, properties and states",
+          "Focus and moving around a page",
+          "The buttons on the remote",
+          "Forms and controls",
+          "Video, captions and sound that starts by itself",
+          "Settings such as reduced motion, contrast and dark mode",
+          "What an HbbTV television shares with an app, such as its subtitles and audio description settings"
+        ]));
+      } },
+      { label: "How a test is run", build: function (box) {
+        box.appendChild(el("h2", "app-h2", "How a test is run"));
+        box.appendChild(listOf("ol", [
+          "Open this app on the television. Results so far were recorded inside BBC iPlayer. The television\u2019s own web browser can behave differently, so note which was used.",
+          "Turn on the television\u2019s screen reader and note its verbosity setting.",
+          "Choose a test. Focus starts in the test case.",
+          "Move to the item the test names, and listen.",
+          "Compare what is said with \u201cWhat you should hear\u201d.",
+          "Record what was said, word for word, with the facts on the Device details page."
+        ]));
+      } },
+      { label: "How screen readers move", build: function (box) {
+        text(box, "How screen readers move", [
+          "The largest difference between televisions is how the screen reader moves through a page.",
+          "Some follow the order of the page, so they can reach everything, including headings, lists and landmarks. Google TV with TalkBack and Fire TV with VoiceView work this way.",
+          "Others move between the items that can take focus, using the arrows on the remote. Anything that cannot take focus is never reached. Samsung with Voice Guide and LG with Audio Guidance work this way.",
+          "So a feature that relies on content that cannot take focus, such as a heading, may not be heard on those televisions however correctly it is written."
+        ]);
+      } },
+      { label: "What the results mean", build: function (box) {
+        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
+        var meanings = {
+          s: ": all of it was heard on landing on the item, with no extra presses.",
+          n: ": heard, with something that harms the experience, such as a long pause.",
+          p: ": heard only in some conditions, such as at one verbosity setting.",
+          x: ": not heard, or something wrong was heard.",
+          u: ": no record yet."
+        };
+        box.appendChild(el("h2", "app-h2", "What the results mean"));
+        for (i = 0; i < order.length; i += 1) {
+          item = el("li");
+          add(item, symbol(order[i]), el("strong", "", WORDS[order[i]]), document.createTextNode(meanings[order[i]]));
+          list.appendChild(item);
+        }
+        box.appendChild(list);
+        box.appendChild(el("p", "app-p", "A test judges the television, not the page. Results are observations of how a television behaves. They are not endorsements or criticisms of any manufacturer or product."));
+      } }
+    ]);
   }
 
   /* ---------- Load latest version ---------- */
