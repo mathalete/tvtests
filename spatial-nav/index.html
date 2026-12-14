@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Spatial navigation with JavaScript</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Spatial navigation with JavaScript</h1>
+  <p class="about">This test evaluates whether spatial navigation must be implemented using JavaScript on the platform, or if the platform provides it natively. Platforms with native spatial navigation move focus based on visual element positioning automatically. Platforms without it require developers to implement custom focus management with JavaScript to achieve directional navigation.</p>
+
+  <div class="test-case">
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+      <button>Button 1</button>
+      <button>Button 2</button>
+      <button>Button 3</button>
+      <button>Button 4</button>
+      <button>Button 5</button>
+      <button>Button 6</button>
+      <button>Button 7</button>
+      <button>Button 8</button>
+      <button>Button 9</button>
+    </div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: Directional controls (up, down, left, right) move focus to the nearest element in that direction</li>
+    <li>Screen reader: No JavaScript required for spatial behaviour</li>
+    <li>Screen reader: Focus movement follows visual layout automatically</li>
+    <li>Screen reader: Without JavaScript, focus moves linearly through DOM order only</li>
+    <li>Screen reader: Developers must implement custom focus management to enable spatial navigation</li>
+    <li>Screen reader: JavaScript event handlers needed to intercept directional input and move focus appropriately</li>
+  </ul>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

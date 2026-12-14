@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>aria-invalid</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>aria-invalid</h1>
+  <p class="about">The <code>aria-invalid</code> attribute marks a field as failing validation, usually with an error message linked by <code>aria-describedby</code>.</p>
+
+  <div class="test-case">
+    <label for="email">Email address</label>
+    <input type="email" id="email" value="not-an-email" aria-invalid="true" aria-describedby="email-error">
+    <p id="email-error">Enter a valid email address.</p>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the <code>&lt;input&gt;</code> element</li>
+    <li>Screen reader: the field is announced as invalid</li>
+    <li>Screen reader: the error message is announced with the field</li>
+  </ul>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "element", "name": "input", "id": "auto-0"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

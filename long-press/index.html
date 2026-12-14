@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Long press</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Long press</h1>
+  <p class="about">A long press (press and hold) is a common interaction pattern on TV remotes for triggering secondary actions - such as opening context menus, accessing additional options, or entering edit mode. Unlike a standard click (which fires on a brief press and release), a long press requires the user to hold a key for a sustained duration before the action triggers.</p>
+
+  <div class="test-case">
+    <button id="lp-btn">Press and hold</button>
+    <p id="lp-output"></p>
+    <script>
+      (function () {
+        var btn = document.getElementById('lp-btn');
+        var out = document.getElementById('lp-output');
+        var timer = null;
+        var longPressed = false;
+        var HOLD_MS = 500;
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.repeat) return;
+          if (e.keyCode === 13 || e.keyCode === 32) {
+            longPressed = false;
+            timer = setTimeout(function () {
+              longPressed = true;
+              out.textContent = 'Long press detected (' + HOLD_MS + 'ms hold)';
+            }, HOLD_MS);
+          }
+        });
+
+        btn.addEventListener('keyup', function (e) {
+          if (e.keyCode === 13 || e.keyCode === 32) {
+            clearTimeout(timer);
+            if (!longPressed) {
+              out.textContent = 'Short press (click)';
+            }
+          }
+        });
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser exposes the <code>keydown</code> event</li>
+    <li id="auto-1">Browser exposes the <code>keyup</code> event</li>
+    <li>Screen reader: A <code>keydown</code> event should fire immediately when the key is pressed</li>
+    <li>Screen reader: After a defined hold duration, the long press action should trigger</li>
+    <li>Screen reader: A <code>keyup</code> event should fire when the key is released</li>
+    <li>Screen reader: A short press (press and release quickly) should not trigger the long press action</li>
+  </ul>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "event", "name": "keydown", "on": "button", "id": "auto-0"}, {"type": "event", "name": "keyup", "on": "button", "id": "auto-1"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

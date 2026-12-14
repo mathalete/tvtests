@@ -1,0 +1,144 @@
+/* Shared styling for TV test pages.
+   Styles the page frame, focus visibility, and the back button only.
+   Do not add rules that restyle elements inside .test-case: browser
+   defaults are part of what is being tested.
+   Colour tokens follow the BBC Product Accessibility Guidelines theme. */
+
+:root {
+  --surface: #fefefe;
+  --text: #111;
+  --link: #1F40ED;   /* BBC blue, 6.91:1 on light surface */
+  --focus: #1F40ED;
+  --border: #ccc;
+  --badge-success: #1a6934;  /* 5.6:1 on light surface */
+  --badge-failure: #b00020;  /* 6.3:1 on light surface */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161616;
+    --text: #f0f0f0;   /* 15.8:1 */
+    --link: #7ab8ff;   /* approx 9:1 on dark surface */
+    --focus: #7ab8ff;
+    --border: #777;
+    --badge-success: #6fd08c;  /* 8.5:1 on dark surface */
+    --badge-failure: #ff8a80;  /* 7.5:1 on dark surface */
+  }
+}
+
+html {
+  font-size: calc(1em + 0.33vw);
+  font-family: Arial, Helvetica Neue, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--surface);
+  max-width: 66ch;
+  margin: 0 auto;
+}
+
+body {
+  padding: 1.5rem;
+}
+
+/* vertical rhythm between top-level blocks only; never inside .test-case */
+body > * + * {
+  margin-top: 1.5rem;
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--link);
+}
+
+/* focus must be visible from across a room */
+:focus {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.test-case {
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 1.5rem;
+}
+
+.back {
+  font: inherit;
+  color: var(--text);
+  background-color: transparent;
+  border: 2px solid var(--text);
+  border-radius: 0.25rem;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+}
+
+/* criteria list badges (text carries the meaning; colour is reinforcement) */
+.badge-success,
+.badge-failure,
+.badge-manual {
+  font-size: 0.8em;
+  font-weight: bold;
+  border: 2px solid;
+  border-radius: 0.25rem;
+  padding: 0.1em 0.5em;
+  white-space: nowrap;
+}
+
+.badge-success {
+  border-color: var(--badge-success);
+  color: var(--badge-success);
+}
+
+.badge-failure {
+  border-color: var(--badge-failure);
+  color: var(--badge-failure);
+}
+
+.badge-manual {
+  border-color: var(--border);
+}
+
+#criteria-list li {
+  margin-top: 0.75rem;
+}
+
+/* inline code: element, attribute and API names in the criteria list */
+code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9em;
+  word-break: break-word;
+}
+
+/* generated code block (printed from the live test-case markup) */
+.code-wrap pre {
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+/* index page: BBC logo and footer */
+.site-logo {
+  display: block;
+}
+
+.site-logo svg {
+  display: block;
+  height: 4rem;
+  width: auto;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  font-size: 0.85em;
+}
+
+footer p + p {
+  margin-top: 0.25rem;
+}

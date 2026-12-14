@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>HbbTV accessibility framework</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>HbbTV accessibility framework</h1>
+  <p class="about">HbbTV terminals let applications read the TV's accessibility preferences: subtitle and audio description settings since before 2.0.4, and a wider framework of eight features from 2.0.4. This page reports what this terminal exposes. Outside an HbbTV application environment (for example in a TV's ordinary browser), everything below will honestly read Not supported.</p>
+
+  <div class="test-case">
+    <p>Results appear in the checks list below when the page loads.</p>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified against the TV's own settings menu. If a preference is readable here but does not match the TV menu, the terminal's integration is faulty.</p>
+  <ul id="criteria-list">
+    <li id="probe-factory">Terminal exposes <code>oipfObjectFactory</code></li>
+    <li id="probe-config">Terminal provides the OIPF Configuration object</li>
+    <li id="probe-subs">Subtitle preference is readable (<code>configuration.subtitlesEnabled</code>)</li>
+    <li id="probe-ad">Audio description preference is readable (<code>configuration.audioDescriptionEnabled</code>)</li>
+    <li id="probe-af">Terminal advertises the 2.0.4 accessibility framework (<code>json_rpc_server</code> in capabilities)</li>
+    <li>The subtitle and audio description values above match the TV's settings menu</li>
+    <li>Changing the setting in the TV menu and reloading this page changes the reported value</li>
+  </ul>
+
+  <p><strong>Reported values:</strong> <span id="values">none read yet</span></p>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    (function () {
+      var AUTO = { "probe-factory": null, "probe-config": null, "probe-subs": null, "probe-ad": null, "probe-af": null };
+      var values = [];
+
+      function badge(id, ok, detail) {
+        var li = document.getElementById(id);
+        if (!li) return;
+        var span = document.createElement("span");
+        span.className = ok ? "badge-success" : "badge-failure";
+        span.textContent = ok ? "Supported" : "Not supported";
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(span);
+        if (detail) values.push(detail);
+      }
+
+      // 1. object factory
+      var hasFactory = "oipfObjectFactory" in window;
+      badge("probe-factory", hasFactory);
+
+      // 2. configuration object (factory first, object element fallback)
+      var config = null;
+      try {
+        if (hasFactory && typeof window.oipfObjectFactory.createConfigurationObject === "function") {
+          config = window.oipfObjectFactory.createConfigurationObject();
+        }
+      } catch (e) {}
+      if (!config) {
+        try {
+          var el = document.createElement("object");
+          el.setAttribute("type", "application/oipfConfiguration");
+          // non-visual object; collapse so browsers without the plugin
+          // do not render a placeholder box
+          el.style.cssText = "position:absolute;width:0;height:0;border:0;overflow:hidden;";
+          document.body.appendChild(el);
+          if (el.configuration) config = el;
+        } catch (e) {}
+      }
+      var conf = config && (config.configuration || config);
+      badge("probe-config", !!(conf && typeof conf === "object" && ("subtitlesEnabled" in conf || "preferredSubtitleLanguage" in conf)));
+
+      // 3. + 4. preference reads
+      var subs = conf && "subtitlesEnabled" in conf ? conf.subtitlesEnabled : undefined;
+      badge("probe-subs", subs !== undefined, subs !== undefined ? "subtitles: " + subs : null);
+      var ad = conf && "audioDescriptionEnabled" in conf ? conf.audioDescriptionEnabled : undefined;
+      badge("probe-ad", ad !== undefined, ad !== undefined ? "audio description: " + ad : null);
+
+      // 5. accessibility framework advertised in capabilities XML
+      var afUrl = null, afVersion = null;
+      try {
+        var capEl = document.createElement("object");
+        capEl.setAttribute("type", "application/oipfCapabilities");
+        capEl.style.cssText = "position:absolute;width:0;height:0;border:0;overflow:hidden;";
+        document.body.appendChild(capEl);
+        var xml = capEl.xmlCapabilities;
+        if (xml && xml.getElementsByTagName) {
+          var nodes = xml.getElementsByTagName("json_rpc_server");
+          if (nodes.length > 0) {
+            afUrl = nodes[0].getAttribute("url");
+            afVersion = nodes[0].getAttribute("version");
+          }
+        }
+      } catch (e) {}
+      badge("probe-af", !!afUrl, afUrl ? "framework endpoint version: " + afVersion : null);
+
+      document.getElementById("values").textContent =
+        values.length ? values.join("; ") : "none readable in this environment";
+    })();
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

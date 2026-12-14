@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Prefers contrast</title>
+  <link rel="stylesheet" href="../tests.css">
+  <style>
+    /* test-specific styles; literal colours so the panel reflects only
+       this page's own media query, not the site theme */
+    .contrast-panel { border: 1px solid #999999; padding: 1rem; color: #444444; background-color: #f4f4f4; }
+    @media (prefers-contrast: more) {
+      .contrast-panel { border: 3px solid #000000; color: #000000; background-color: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Prefers contrast</h1>
+  <p class="about">The <code>prefers-contrast</code> media query lets pages respond to a system-level request for higher contrast.</p>
+
+  <div class="test-case">
+    <div class="contrast-panel">
+      <p>This panel uses default contrast, and stronger borders and text when the system asks for more contrast.</p>
+    </div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser supports the <code>prefers-contrast</code> media query</li>
+    <li id="auto-1">Browser implements <code>window.matchMedia</code></li>
+    <li>The panel changes when the system contrast setting changes</li>
+  </ul>
+
+  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "mediaQuery", "name": "prefers-contrast", "id": "auto-0"}, {"type": "api", "name": "matchMedia", "id": "auto-1"}]);
+  </script>
+  <script>
+    (function () {
+      var out = document.getElementById("pref-status");
+      if (!("matchMedia" in window)) { out.textContent = "cannot be read (no matchMedia)"; return; }
+      var mq = window.matchMedia("(prefers-contrast: more)");
+      function render() { out.textContent = mq.matches ? "More contrast" : "Default"; }
+      render();
+      if (typeof mq.addEventListener === "function") { mq.addEventListener("change", render); }
+      else if (typeof mq.addListener === "function") { mq.addListener(render); }
+    })();
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Range (slider)</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Range (slider)</h1>
+  <p class="about">The <code>&lt;input type="range"&gt;</code> element creates a slider control for selecting a numeric value within a range. This is critical for TV interfaces where sliders control volume, brightness, and video seeking.</p>
+
+  <div class="test-case">
+    <label for="volume">Volume</label>
+    <input type="range" id="volume" min="0" max="100" value="50" style="width: 100%; box-sizing: border-box;"
+      oninput="document.getElementById('range-output').textContent='Value: '+this.value">
+    <p id="range-output">Value: 50</p>
+    <script>
+      document.getElementById('volume').addEventListener('keydown', function(e) {
+        if (e.keyCode === 37 || e.keyCode === 39) {
+          e.stopPropagation();
+        }
+      });
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser recognises <code>input type="range"</code></li>
+    <li>Screen reader: The screen reader should announce the label</li>
+    <li>Screen reader: The screen reader should identify it as a "slider"</li>
+    <li>Screen reader: The screen reader should announce the current value</li>
+    <li>Screen reader: Value changes during adjustment should be announced</li>
+  </ul>
+
+  <p><strong>Example announcement:</strong></p>
+  <blockquote>Volume, slider, 50</blockquote>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "inputType", "name": "range", "id": "auto-0"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

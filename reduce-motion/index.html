@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Reduce motion</title>
+  <link rel="stylesheet" href="../tests.css">
+  <style>
+    /* test-specific styles */
+    .motion-box {
+      width: 3rem;
+      height: 3rem;
+      background-color: currentColor;
+      border-radius: 0.25rem;
+      animation: slide 2s ease-in-out infinite alternate;
+    }
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(10rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-box {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Reduce motion</h1>
+  <p class="about">The <code>prefers-reduced-motion</code> media query lets pages respect a system-level preference to minimise animation. This page checks whether the browser supports the media query, and shows an animated box that should stop when the preference is on.</p>
+
+  <div class="test-case">
+    <p>The box below animates continuously. If the system reduce-motion setting is on and the browser supports the media query, it should be still.</p>
+    <div class="motion-box" aria-hidden="true"></div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises the feature but the page does not respond to the system setting, the gap is likely in the platform's motion settings integration.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser supports the <code>prefers-reduced-motion</code> media query</li>
+    <li id="auto-1">Browser implements <code>window.matchMedia</code></li>
+    <li>The animated box stops when the system reduce-motion setting is on</li>
+  </ul>
+
+  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([
+      {"id": "auto-0", "type": "mediaQuery", "name": "prefers-reduced-motion"},
+      {"id": "auto-1", "type": "api", "name": "matchMedia"}
+    ]);
+
+    (function () {
+      var out = document.getElementById("pref-status");
+      if (!("matchMedia" in window)) {
+        out.textContent = "cannot be read (no matchMedia)";
+        return;
+      }
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function render() {
+        out.textContent = mq.matches ? "Reduce motion on" : "Reduce motion off";
+      }
+      render();
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", render);
+      } else if (typeof mq.addListener === "function") {
+        mq.addListener(render);
+      }
+    })();
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

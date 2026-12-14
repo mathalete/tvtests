@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Remote keys</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Remote keys</h1>
+  <p class="about">Logs every key event that reaches the page, so you can see which remote control buttons the platform forwards to web content.</p>
+
+  <div class="test-case">
+    <p>Press buttons on the remote. Each key event appears below, newest first. The back button (or Escape) is logged, then returns to the index.</p>
+    <ol id="key-log"></ol>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by pressing every button on the remote and reading the log. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Every remote button pressed appears in the log</li>
+    <li>Navigation, media and colour buttons reach the page or are swallowed by the platform (note which)</li>
+  </ul>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.run([]);
+  </script>
+  <script>
+    (function () {
+      var log = document.getElementById("key-log");
+      var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
+      function record(evt) {
+        var li = document.createElement("li");
+        li.textContent = evt.type + " \u2014 key: " + (evt.key || "n/a") +
+          ", keyCode: " + evt.keyCode + ", code: " + (evt.code || "n/a");
+        log.insertBefore(li, log.firstChild);
+        while (log.childNodes.length > 30) {
+          log.removeChild(log.lastChild);
+        }
+        if (evt.type === "keydown" && BACK_KEYS[evt.keyCode]) {
+          window.location.href = "../";
+        }
+      }
+      document.addEventListener("keydown", record);
+      document.addEventListener("keyup", record);
+    })();
+  </script>
+</body>
+</html>

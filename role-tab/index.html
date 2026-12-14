@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Tab and tablist</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Tab and tablist</h1>
+  <p class="about">The <code>role="tab"</code> attribute, along with <code>role="tablist"</code> and <code>role="tabpanel"</code>, implements the tabs pattern where users can switch between different views of content. Each tab controls its associated panel, and only one panel is visible at a time. This pattern is common in settings interfaces, content organization, and navigation menus.</p>
+
+  <div class="test-case">
+    <div role="tablist" aria-label="Settings">
+      <button role="tab" aria-selected="true" aria-controls="panel-general" id="tab-general">
+        General
+      </button>
+      <button role="tab" aria-selected="false" aria-controls="panel-privacy" id="tab-privacy">
+        Privacy
+      </button>
+      <button role="tab" aria-selected="false" aria-controls="panel-account" id="tab-account">
+        Account
+      </button>
+    </div>
+
+    <div style="padding-top: 1rem;">
+      <div role="tabpanel" id="panel-general" aria-labelledby="tab-general">
+        <h2>General settings</h2>
+        <p>Content for general settings panel.</p>
+      </div>
+
+      <div role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" hidden>
+        <h2>Privacy settings</h2>
+        <p>Content for privacy settings panel.</p>
+      </div>
+
+      <div role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden>
+        <h2>Account settings</h2>
+        <p>Content for account settings panel.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: The screen reader should announce the tablist and total number of tabs</li>
+    <li>Screen reader: Each tab should be announced with its label and position ("1 of 3")</li>
+    <li>Screen reader: The selected tab should be announced as "selected"</li>
+    <li>Screen reader: When activating a tab, focus should move to the tab (not the panel)</li>
+    <li>Screen reader: Associated tab panels should be properly identified</li>
+  </ul>
+
+  <p><strong>Example announcement:</strong></p>
+  <blockquote>Settings, tab list, 3 items</blockquote>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

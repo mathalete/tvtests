@@ -1,0 +1,163 @@
+# tvtests
+
+A collection of simple HTML pages for testing accessibility support in TV browsers, HbbTV applications and assistive technologies.
+
+Each test has its own folder and is available at a short URL, for example:
+
+    https://bbc.github.io/tvtests/headings/
+
+Open the page inside an HbbTV application running on a TV. The page is loaded in the application’s built-in web view. Use the relevant assistive technology or accessibility feature. Observe the behaviour and perform the listed checks. The home page lists all tests, grouped by category.
+
+## Page structure
+
+Every test page follows the same layout:
+
+- A level 1 heading with the test name.
+- A short description explaining what the feature is and why it matters.
+- The test inside a bordered container.
+- A generated **Code** section showing the HTML being tested.
+- A **Checks** section explaining what to verify.
+- An example announcement, where relevant.
+- A **Back to test index** button.
+
+Most pages also include the spatial navigation script (see below).
+
+The layout is based on Steve Faulkner's HTML5 Accessibility project (html5accessibility.com) and The Paciello Group's assistive technology browser tests.
+
+Each page includes a list of checks:
+
+- **Supported** or **Not supported** checks are detected automatically when the page loads. These show whether the browser supports the feature.
+- **Manually test** checks must be verified by listening to the screen reader.
+
+Comparing the automatic and manual results helps identify where support is missing. For example, if the browser supports a feature but the screen reader does not announce it, the issue is likely with the screen reader rather than the browser.
+
+The **Code** section is generated directly from the live test markup, so it always matches the code being tested.
+
+## Rules for test pages
+
+1. Keep each page as simple as possible. Every extra element can affect how a screen reader behaves. Apart from the back button, avoid additional navigation, analytics and external requests.
+
+2. Use plain HTML, CSS and JavaScript only. Do not use frameworks, libraries, build tools or package managers. Inline event handlers are acceptable where needed. Each test should work as a single HTML file using the shared assets in this repository.
+
+3. `tests.css` only styles the page layout, focus indicators and back button. Do not add CSS that changes the appearance of elements inside the test container. Default browser rendering is part of the test.
+
+4. Every page must include:
+
+   ```html
+   <meta name="robots" content="noindex">
+   ```
+
+   The site is publicly available so it can be opened on TVs without signing in, but it is not intended to appear in search results.
+
+5. There is no build process. Files are served exactly as they are committed. The `.nojekyll` file prevents GitHub Pages from modifying the output.
+
+6. Do not store research data, test results or findings about specific platforms in this repository. Those belong in the internal knowledge base (`bbc/tva11y`).
+
+7. Documentation should be complete on its own. Do not assume readers know the project's history or refer to previous discussions or versions.
+
+## Spatial navigation
+
+`js/spatial-nav.js` uses the **js-spatial-navigation** library (Luke Chang, MPL 2.0). It enables arrow key navigation between interactive elements on TV browsers that do not support spatial navigation themselves. It does not change the test content.
+
+Five tests deliberately do **not** include this script:
+
+- `spatial-nav`
+- `keydown`
+- `keyup`
+- `remote-keys`
+- `focus-visible`
+
+These tests measure native focus movement or raw key events, and the library would affect their behaviour.
+
+If a test is specifically checking arrow keys or native focus movement, do not include the spatial navigation script.
+
+## Remote back button
+
+`js/back-key.js` runs on every page except `remote-keys`, which provides the same behaviour itself.
+
+Pressing the remote's back button returns to the test index.
+
+Supported key codes are:
+
+- `10009` (Samsung Tizen)
+- `461` (LG webOS)
+- `Escape`
+- `Backspace`
+
+When a text field has focus, `Backspace` is ignored so users can edit text normally.
+
+This is needed because many TV browsers run without browser controls, so the page must provide a way to return to the index.
+
+## Adding a test
+
+Create a new folder using the feature name in lowercase with no spaces. Add a single `index.html` file:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Feature name</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Feature name</h1>
+  <p class="about">One or two sentences on what the feature does and why it matters to screen reader users.</p>
+
+  <div class="test-case">
+    <!-- test markup -->
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically in this browser and show whether it implements the feature. Items marked Manually test are verified by listening to the screen reader. If the browser implements the feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the &lt;feature&gt; element</li>
+    <li>Screen reader: what a correct announcement includes</li>
+  </ul>
+
+  <p><strong>Example announcement:</strong></p>
+  <blockquote>What a correct announcement sounds like</blockquote>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([
+      { "id": "auto-0", "type": "element", "name": "feature" }
+    ]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>
+```
+
+`SupportCheck.run()` adds badges to the **Checks** list.
+
+- Every automatic check must have an `id` that matches a list item.
+- List items without a matching check are automatically marked **Manually test**.
+
+Supported check types are:
+
+- `element` – checks whether `createElement()` recognises an HTML element.
+- `inputType` – checks whether an input type is supported.
+- `idl` – checks whether a property exists on an element. Use `on` to specify the element.
+- `attribute` – checks whether an attribute can be set and read back. Optionally provide a `value`.
+- `event` – checks whether an `on<event>` handler exists on an element, `document` or `window`.
+- `api` – checks whether a JavaScript API exists on `window`.
+
+`SupportCheck.printCode()` generates the code example directly from each `.test-case`.
+
+Finally, add a link to the new test in the appropriate section of the root `index.html`.
+
+Images used by tests should be stored in `images/` and referenced using relative paths, for example:
+
+```text
+../images/name.svg
+```
+
+## Deployment
+
+The site is hosted with GitHub Pages from the root of the `main` branch.
+
+Push to `main` to publish changes.

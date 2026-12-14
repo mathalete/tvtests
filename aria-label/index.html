@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>aria-label</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>aria-label</h1>
+  <p class="about">The <code>aria-label</code> attribute provides an accessible name for an element, overriding any text content or other labeling mechanisms. It's commonly used to label elements that have no visible text (like icon buttons) or to provide more descriptive labels than what's visually displayed.</p>
+
+  <div class="test-case">
+    <button aria-label="Close dialog">
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/shows">Shows</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the <code>&lt;button&gt;</code> element</li>
+    <li>Screen reader: The screen reader should announce the <code>aria-label</code> value as the element's name</li>
+    <li>Screen reader: The <code>aria-label</code> should override any text content within the element</li>
+    <li>Screen reader: The label should be clear and descriptive</li>
+  </ul>
+
+  <p><strong>Example announcement:</strong></p>
+  <blockquote>Close dialog, button</blockquote>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "element", "name": "button", "id": "auto-0"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

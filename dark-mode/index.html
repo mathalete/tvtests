@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Dark mode</title>
+  <link rel="stylesheet" href="../tests.css">
+  <style>
+    /* test-specific styles; literal colours so the panel reflects only
+       this page's own media query, not the site theme */
+    .scheme-panel {
+      border: 1px solid;
+      border-radius: 0.25rem;
+      padding: 1rem;
+      background-color: #ffffff;
+      color: #111111;
+    }
+    @media (prefers-color-scheme: dark) {
+      .scheme-panel {
+        background-color: #111111;
+        color: #f0f0f0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Dark mode</h1>
+  <p class="about">The <code>prefers-color-scheme</code> media query lets pages respect a system-level light or dark appearance preference. This page checks whether the browser supports the media query, and shows a panel that should switch between light and dark with the system setting.</p>
+
+  <div class="test-case">
+    <div class="scheme-panel">
+      <p>This panel is white with dark text in light mode, and dark with light text when the system prefers dark.</p>
+    </div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises the feature but the page does not respond to the system setting, the gap is likely in the platform's appearance settings integration.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser supports the <code>prefers-color-scheme</code> media query</li>
+    <li id="auto-1">Browser implements <code>window.matchMedia</code></li>
+    <li>The panel switches between light and dark when the system appearance setting changes</li>
+  </ul>
+
+  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([
+      {"id": "auto-0", "type": "mediaQuery", "name": "prefers-color-scheme"},
+      {"id": "auto-1", "type": "api", "name": "matchMedia"}
+    ]);
+
+    (function () {
+      var out = document.getElementById("pref-status");
+      if (!("matchMedia" in window)) {
+        out.textContent = "cannot be read (no matchMedia)";
+        return;
+      }
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      function render() {
+        out.textContent = mq.matches ? "Dark" : "Light";
+      }
+      render();
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", render);
+      } else if (typeof mq.addListener === "function") {
+        mq.addListener(render);
+      }
+    })();
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

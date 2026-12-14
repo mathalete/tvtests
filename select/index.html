@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Select (dropdown)</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Select (dropdown)</h1>
+  <p class="about">The <code>&lt;select&gt;</code> element creates a dropdown menu for choosing from a list of options. This is one of the most common controls in TV interfaces for selecting video quality, audio language, and subtitle language.</p>
+
+  <div class="test-case">
+    <label for="quality">Video quality</label>
+    <select id="quality">
+      <option>Auto</option>
+      <option selected>HD</option>
+      <option>SD</option>
+    </select>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the <code>&lt;select&gt;</code> element</li>
+    <li id="auto-1">Browser recognises the <code>&lt;option&gt;</code> element</li>
+    <li>Screen reader: The screen reader should announce the label</li>
+    <li>Screen reader: The screen reader should identify it as a "combo box" or "popup button"</li>
+    <li>Screen reader: The screen reader should announce the currently selected option</li>
+  </ul>
+
+  <p><strong>Example announcement:</strong></p>
+  <blockquote>Video quality, popup button, HD</blockquote>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "element", "name": "select", "id": "auto-0"}, {"type": "element", "name": "option", "id": "auto-1"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

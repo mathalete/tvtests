@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Forced colors</title>
+  <link rel="stylesheet" href="../tests.css">
+  <style>
+    /* test-specific styles; literal colours are the point of the test */
+    .forced-panel { border: 1px solid #1F40ED; padding: 1rem; color: #1F40ED; background-color: #fefefe; }
+  </style>
+</head>
+<body>
+  <h1>Forced colors</h1>
+  <p class="about">The <code>forced-colors</code> media query detects high contrast modes where the platform overrides page colours with a system palette.</p>
+
+  <div class="test-case">
+    <div class="forced-panel">
+      <p>In a forced-colors mode, this panel's own colours are replaced by the system palette.</p>
+      <button>Example button</button>
+    </div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser supports the <code>forced-colors</code> media query</li>
+    <li id="auto-1">Browser implements <code>window.matchMedia</code></li>
+    <li>In the platform's high contrast mode, page colours are replaced by the system palette</li>
+    <li>Text, borders and the button remain distinguishable in that mode</li>
+  </ul>
+
+  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "mediaQuery", "name": "forced-colors", "id": "auto-0"}, {"type": "api", "name": "matchMedia", "id": "auto-1"}]);
+  </script>
+  <script>
+    (function () {
+      var out = document.getElementById("pref-status");
+      if (!("matchMedia" in window)) { out.textContent = "cannot be read (no matchMedia)"; return; }
+      var mq = window.matchMedia("(forced-colors: active)");
+      function render() { out.textContent = mq.matches ? "Forced colors active" : "Not active"; }
+      render();
+      if (typeof mq.addEventListener === "function") { mq.addEventListener("change", render); }
+      else if (typeof mq.addListener === "function") { mq.addListener(render); }
+    })();
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>

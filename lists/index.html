@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Lists</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Lists</h1>
+  <p class="about">Lists (<code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code>) group related items and communicate their count and position to screen reader users. They are commonly used in TV interfaces for navigation menus, content carousels, and category grids.</p>
+
+  <div class="test-case">
+    <ul style="display: flex; gap: 1rem; list-style: none; padding: 0;">
+    	<li>
+    		<button>Drama and soaps</button>
+    	</li>
+    	<li>
+    		<button>Films</button>
+    	</li>
+    	<li>
+    		<button>Comedy</button>
+    	</li>
+    </ul>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the <code>&lt;ul&gt;</code> element</li>
+    <li id="auto-1">Browser recognises the <code>&lt;ol&gt;</code> element</li>
+    <li id="auto-2">Browser recognises the <code>&lt;li&gt;</code> element</li>
+    <li>Screen reader: The list role (e.g., "list")</li>
+    <li>Screen reader: The total number of items (e.g., "three items")</li>
+    <li>Screen reader: The position of the current item (e.g., "two of three")</li>
+  </ul>
+
+  <p><strong>Example announcement:</strong></p>
+  <blockquote>List, three items. Button, Films, two of three.</blockquote>
+
+  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "element", "name": "ul", "id": "auto-0"}, {"type": "element", "name": "ol", "id": "auto-1"}, {"type": "element", "name": "li", "id": "auto-2"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+  <script src="../js/back-key.js"></script>
+</body>
+</html>
