@@ -4,20 +4,49 @@
  * icons until it takes focus, and a strong focus highlight.
  *
  * Written in older CSS so it works in older television browsers: no custom
- * properties, no grid, no gap on flex, no :focus-visible on its own.
+ * properties, no grid, no gap on flex, no :focus-visible on its own. Newer
+ * things (clamp, text-wrap, color-scheme) are only used where an older
+ * browser can ignore them safely.
  *
  * Every rule for the app's own parts uses an app- class or sits under
- * #app-menu. The rules under "A test" make the markup inside a test case
- * look like the rest of the app. They only change how it looks: colour,
- * font, spacing and borders. None changes what a screen reader is given,
- * so nothing sets display, visibility, content or list-style there. The
- * test's own page, at its own address, stays unstyled.
+ * #app-menu. The rules under "A test case" make the markup inside a test
+ * case look like the rest of the app. They only change how it looks:
+ * colour, font, spacing and borders. None changes what a screen reader is
+ * given, so nothing sets display, visibility, content or list-style there.
+ * The test's own page, at its own address, stays unstyled.
+ *
+ * THE SCALES. Without custom properties these are kept by hand, so use
+ * only these values.
+ *
+ * Type, as size / line height:
+ *   title       1.8rem / 1.2  bold   one per page (h1)
+ *   section     1.2rem / 1.3  bold   headings inside a page (h2)
+ *   body        1rem   / 1.5         text, buttons, names in rows
+ *   supporting  0.8rem / 1.4         notes, column names, the build
+ *   number      2rem   / 1.1  bold   the counts on Home
+ * 0.8rem is the smallest size: 24px on a screen 1920 wide.
+ *
+ * Space: 0.2  0.4  0.8  1.2  1.6  2.4 rem
+ *   0.2  between a name and the line under it
+ *   0.4  between rows in a list, and under a section heading
+ *   0.8  between blocks of text, between buttons, inside a panel
+ *   1.2  under the title
+ *   1.6  above a section heading, and at the top of the page
+ *   2.4  at the right edge and above the build line
+ *
+ * Colour: page #0f0f14, panel #1c1c26, line #5a5a66, text #f2f2f2,
+ * supporting text #b0b0b0, focus #f2f2f2 with text #0f0f14.
+ * Results: supported #6fd08c, partly #ffc857, not supported #ff8a80,
+ * not tested #8a8a96.
  */
 
 html {
 	font-size: 20px; /* For browsers without vw units. */
 	font-size: 1.5625vw; /* 20px on a 1280px wide screen, 30px on 1920px. */
-	line-height: 1.4;
+	/* Never under 20px, so text grows when the page is zoomed, and never
+	   over 30px. In em, so it follows the browser's own text size. */
+	font-size: clamp(1.25em, 1.5625vw, 1.875em);
+	line-height: 1.5;
 	background-color: #0f0f14;
 	color: #f2f2f2;
 	font-family: Arial, "Helvetica Neue", sans-serif;
@@ -27,7 +56,7 @@ body {
 	margin: 0;
 	/* Space on the left for the closed menu, and at the edges, as
 	   televisions can crop the picture. */
-	padding: 1.6rem 2.4rem 3rem 5.2rem;
+	padding: 1.6rem 2.4rem 2.4rem 5.6rem;
 }
 
 /* Focus must be seen from across a room. :focus and not :focus-visible,
@@ -47,27 +76,59 @@ body {
 	white-space: nowrap;
 }
 
+/* ---------- The top of every page ---------- */
+
+/* Back, where there is one, and the name of the page above this one.
+   The same height on every page, so every title starts at the same place. */
+.app-top {
+	display: flex;
+	align-items: center;
+	min-height: 2.4rem;
+	margin-bottom: 0.4rem;
+}
+
+.app-top .app-btn {
+	margin-bottom: 0;
+}
+
+.app-kicker {
+	margin: 0;
+	font-size: 0.8rem;
+	line-height: 1.4;
+	color: #b0b0b0;
+}
+
 /* ---------- Text ---------- */
 
 .app-h1 {
-	margin: 0 0 0.8rem;
-	font-size: 1.6rem;
+	margin: 0 0 1.2rem;
+	font-size: 1.8rem;
 	line-height: 1.2;
+	text-wrap: balance;
 }
 
 .app-h2 {
-	margin: 1.2rem 0 0.4rem;
-	font-size: 1.05rem;
+	margin: 1.6rem 0 0.4rem;
+	font-size: 1.2rem;
+	line-height: 1.3;
+}
+
+/* Reading text is kept to a comfortable line, about 70 characters. */
+.app-p,
+.app-plain,
+.app-facts {
+	max-width: 36rem;
 }
 
 .app-p {
 	margin: 0 0 0.8rem;
-	max-width: 44rem;
+	text-wrap: pretty;
 }
 
 .app-small {
-	margin: 0 0 0.6rem;
+	margin: 0 0 0.8rem;
 	font-size: 0.8rem;
+	line-height: 1.4;
 	color: #b0b0b0;
 }
 
@@ -81,27 +142,44 @@ body {
 	margin: 0 0 0.8rem;
 	padding: 0;
 	list-style: none;
-	max-width: 50rem;
 }
 
 .app-plain li {
-	margin-bottom: 0.35rem;
+	margin-bottom: 0.4rem;
+}
+
+/* A name and its value, on Device details. */
+.app-facts {
+	margin: 0;
+}
+
+.app-facts dt {
+	font-size: 0.8rem;
+	line-height: 1.4;
+	color: #b0b0b0;
+}
+
+.app-facts dd {
+	margin: 0 0 0.8rem;
+	overflow-wrap: break-word;
 }
 
 .app-quote {
-	margin: 0 0 0.5rem;
-	padding: 0.5rem 0.8rem;
+	margin: 0 0 0.4rem;
+	padding: 0.8rem;
 	border-left: 0.2rem solid #b0b0b0;
+	border-radius: 0 0.3rem 0.3rem 0;
 	background-color: #1c1c26;
-	max-width: 48rem;
+	max-width: 36rem;
+	box-sizing: border-box;
 }
 
 /* ---------- Buttons ---------- */
 
 .app-btn {
 	font: inherit;
-	margin: 0 0.6rem 0.6rem 0;
-	padding: 0.4rem 0.9rem;
+	margin: 0 0.8rem 0.8rem 0;
+	padding: 0.4rem 0.8rem;
 	border: 0.1rem solid #f2f2f2;
 	border-radius: 0.2rem;
 	background-color: transparent;
@@ -114,28 +192,47 @@ body {
 .app-tile:focus {
 	background-color: #f2f2f2;
 	color: #0f0f14;
-	outline-color: #f2f2f2;
 }
 
 .app-actions {
-	margin-top: 1rem;
+	margin-top: 1.6rem;
 }
 
-/* A row in a list of needs or tests: a button as wide as the page. */
-.app-row {
+/* ---------- Rows and tiles ---------- */
+
+/* One panel, used for a tile in a list of needs, a row in a list of tests
+   and a row of results. The same padding, corner and colours each time. */
+.app-row,
+.app-tile {
 	font: inherit;
-	display: flex;
-	align-items: center;
 	width: 100%;
 	box-sizing: border-box;
-	margin: 0 0 0.4rem;
+	margin: 0;
 	padding: 0.4rem 0.8rem;
 	border: 0;
 	border-radius: 0.3rem;
 	background-color: #1c1c26;
 	color: #f2f2f2;
 	text-align: left;
+}
+
+button.app-row,
+button.app-tile {
 	cursor: pointer;
+}
+
+.app-row {
+	display: flex;
+	align-items: center;
+}
+
+.app-tile {
+	display: block;
+	height: 100%;
+}
+
+.app-list li {
+	margin-bottom: 0.4rem;
 }
 
 .app-row-main {
@@ -144,14 +241,19 @@ body {
 	padding-right: 0.8rem;
 }
 
-.app-row-name {
+.app-row-name,
+.app-tile-name {
 	display: block;
 	font-weight: bold;
+	line-height: 1.3;
 }
 
-.app-row-line {
+.app-row-line,
+.app-tile-line {
 	display: block;
+	margin-top: 0.2rem;
 	font-size: 0.8rem;
+	line-height: 1.4;
 	color: #b0b0b0;
 }
 
@@ -160,21 +262,27 @@ body {
 	color: #3a3a44;
 }
 
+/* A column of results, one for each television. The same width in the
+   names above a list, in the list and in a test's own results. */
 .app-cell {
-	flex: 0 0 9.5rem;
+	flex: 0 0 10.5rem;
+	box-sizing: border-box;
+	padding-right: 0.4rem;
 	font-size: 0.8rem;
+	line-height: 1.4;
 }
 
-.app-cell-wide {
-	flex: 0 0 13rem;
-	font-size: 0.8rem;
+.app-cell-line {
+	display: block;
+	color: #b0b0b0;
 }
 
 .app-cols {
 	display: flex;
 	padding: 0 0.8rem;
-	margin-bottom: 0.3rem;
+	margin-bottom: 0.4rem;
 	font-size: 0.8rem;
+	line-height: 1.4;
 	color: #b0b0b0;
 }
 
@@ -182,7 +290,7 @@ body {
 	flex: 1 1 auto;
 }
 
-/* Two columns of tiles, for the list of needs. */
+/* Two columns of tiles. */
 .app-tiles {
 	display: flex;
 	flex-wrap: wrap;
@@ -194,60 +302,32 @@ body {
 .app-tiles li {
 	box-sizing: border-box;
 	width: 50%;
-	padding: 0 0.8rem 0.5rem 0;
-}
-
-.app-tile {
-	font: inherit;
-	display: block;
-	width: 100%;
-	box-sizing: border-box;
-	padding: 0.5rem 0.8rem;
-	border: 0;
-	border-radius: 0.3rem;
-	background-color: #1c1c26;
-	color: #f2f2f2;
-	text-align: left;
-	cursor: pointer;
-}
-
-.app-tile-name {
-	display: block;
-	font-weight: bold;
-}
-
-.app-tile-line {
-	display: block;
-	font-size: 0.8rem;
-	color: #b0b0b0;
+	padding: 0 0.4rem 0.4rem 0;
 }
 
 /* ---------- Results ---------- */
 
 /* A result is a symbol, a colour and a word. The word carries the meaning;
    the symbol and the colour are hidden from the screen reader. */
-.app-chip {
-	display: inline-block;
-	white-space: nowrap;
-	margin-right: 1rem;
+.app-sym {
+	width: 0.95em;
+	height: 0.95em;
+	margin-right: 0.4em;
+	vertical-align: -0.12em;
 }
 
-.app-chip .app-chip,
+.app-chip {
+	display: inline-block;
+	margin-right: 1.2rem;
+}
+
 .app-cell .app-chip {
 	margin-right: 0;
 }
 
-.app-chip svg,
-.app-count svg {
-	width: 0.95rem;
-	height: 0.95rem;
-	margin-right: 0.3rem;
-	vertical-align: -0.15rem;
-}
-
-.app-row:focus .app-chip svg {
-	/* On the light focus background the symbols keep enough contrast
-	   with a dark ring around them. */
+.app-row:focus .app-sym {
+	/* On the light focus background the symbols keep their contrast with
+	   a dark ring around them. */
 	border-radius: 50%;
 	background-color: #0f0f14;
 	box-shadow: 0 0 0 0.12rem #0f0f14;
@@ -255,13 +335,12 @@ body {
 
 .app-bar {
 	display: inline-block;
-	width: 5.5rem;
-	height: 0.55rem;
-	margin-right: 0.5rem;
-	border-radius: 0.3rem;
+	width: 5rem;
+	height: 0.5rem;
+	margin-right: 0.4rem;
+	border-radius: 0.25rem;
 	overflow: hidden;
 	background-color: #3a3a46;
-	vertical-align: 0;
 	white-space: nowrap;
 	font-size: 0;
 }
@@ -275,19 +354,22 @@ body {
 	height: 100%;
 }
 
+/* The four counts on Home. */
 .app-counts {
 	display: flex;
-	margin: 0 0 0.4rem;
+	flex-wrap: wrap;
+	margin: 0 -0.8rem 0 0;
 	padding: 0;
 	list-style: none;
 }
 
 .app-count {
-	flex: 1 1 0;
-	margin-right: 0.8rem;
-	padding: 0.5rem 0.8rem;
-	border-radius: 0.4rem;
-	border-top: 0.3rem solid #8a8a96;
+	flex: 1 1 9rem;
+	box-sizing: border-box;
+	margin: 0 0.8rem 0.8rem 0;
+	padding: 0.4rem 0.8rem 0.8rem;
+	border-radius: 0.3rem;
+	border-top: 0.2rem solid #8a8a96;
 	background-color: #1c1c26;
 }
 
@@ -296,13 +378,14 @@ body {
 	font-size: 2rem;
 	font-weight: bold;
 	line-height: 1.1;
+	margin-bottom: 0.2rem;
 }
 
 .app-s { border-top-color: #6fd08c; }
 .app-p-res { border-top-color: #ffc857; }
 .app-x { border-top-color: #ff8a80; }
 
-/* ---------- A test ---------- */
+/* ---------- A test case ---------- */
 
 .app-cases {
 	display: flex;
@@ -316,48 +399,70 @@ body {
 	min-width: 0;
 }
 
-/* The box around a test case. */
+.app-case .app-small {
+	margin-bottom: 0.4rem;
+}
+
+/* What should be heard, under its test case. */
+.app-hear {
+	margin: 0.8rem 0 0;
+}
+
+/* The box around a test case: the same panel as a row. */
 .test-case {
 	border: 1px solid #5a5a66;
 	border-radius: 0.3rem;
-	padding: 1rem 1rem 0.4rem;
+	padding: 0.8rem 0.8rem 0;
 	background-color: #1c1c26;
 	/* Controls the browser draws itself, such as a checkbox, a slider and a
 	   dropdown, are drawn for a dark page where the browser can. */
 	color-scheme: dark;
 }
 
-/* How the test markup looks, and nothing else. See the note at the top. */
+/* How the test markup looks, and nothing else. See the note at the top.
+   Everything in a test case has the same space under it, 0.8rem, so the
+   box is even whatever it holds. */
 .test-case h1,
 .test-case h2,
 .test-case h3,
 .test-case h4,
 .test-case h5,
 .test-case h6 {
-	margin: 0 0 0.6rem;
-	font-size: 1.05rem;
+	margin: 0 0 0.8rem;
+	font-size: 1rem;
 	line-height: 1.3;
 }
 
-.test-case h1 { font-size: 1.3rem; }
-.test-case h2 { font-size: 1.15rem; }
+.test-case h1,
+.test-case h2 {
+	font-size: 1.2rem;
+}
 
 .test-case p,
 .test-case ul,
 .test-case ol,
 .test-case fieldset,
 .test-case nav,
-.test-case label {
+.test-case blockquote,
+.test-case img,
+.test-case svg,
+.test-case video {
 	margin-top: 0;
-	margin-bottom: 0.6rem;
+	margin-bottom: 0.8rem;
+}
+
+/* Only the last one in a group carries the space under the group. */
+.test-case nav ul,
+.test-case fieldset > :last-child {
+	margin-bottom: 0;
 }
 
 .test-case button,
 .test-case input[type="button"],
 .test-case input[type="submit"] {
 	font: inherit;
-	margin: 0 0.6rem 0.6rem 0;
-	padding: 0.4rem 0.9rem;
+	margin: 0 0.8rem 0.8rem 0;
+	padding: 0.4rem 0.8rem;
 	border: 0.1rem solid #f2f2f2;
 	border-radius: 0.2rem;
 	background-color: transparent;
@@ -394,41 +499,43 @@ body {
 	font: inherit;
 	box-sizing: border-box;
 	max-width: 100%;
-	margin: 0 0.6rem 0.6rem 0;
-	padding: 0.35rem 0.6rem;
+	margin: 0 0.8rem 0.8rem 0;
+	padding: 0.4rem 0.8rem;
 	border: 0.1rem solid #b0b0b0;
 	border-radius: 0.2rem;
 	background-color: #0f0f14;
 	color: #f2f2f2;
 }
 
+/* A label sits close to its control. */
+.test-case label {
+	margin-right: 0.4rem;
+}
+
 .test-case input[type="checkbox"],
 .test-case input[type="radio"] {
 	width: 1.2rem;
 	height: 1.2rem;
-	margin: 0 0.4rem 0 0;
-	vertical-align: -0.2rem;
+	margin: 0 0.4rem 0.8rem 0;
+	vertical-align: -0.25rem;
 	accent-color: #9db8ff;
 }
 
 .test-case input[type="range"] {
 	width: 16rem;
 	max-width: 100%;
+	margin: 0 0.8rem 0.8rem 0;
 	accent-color: #9db8ff;
 }
 
-.test-case label {
-	margin-right: 0.5rem;
-}
-
 .test-case fieldset {
-	padding: 0.6rem 0.8rem;
+	padding: 0.4rem 0.8rem 0;
 	border: 1px solid #5a5a66;
 	border-radius: 0.3rem;
 }
 
 .test-case legend {
-	padding: 0 0.3rem;
+	padding: 0 0.4rem;
 	font-weight: bold;
 }
 
@@ -438,8 +545,8 @@ body {
 }
 
 .test-case [role="dialog"] {
-	margin-bottom: 0.6rem;
-	padding: 0.8rem 0.8rem 0.2rem;
+	margin-bottom: 0.8rem;
+	padding: 0.8rem 0.8rem 0;
 	border: 0.1rem solid #f2f2f2;
 	border-radius: 0.3rem;
 	background-color: #0f0f14;
@@ -455,7 +562,7 @@ body {
 	z-index: 5;
 	box-sizing: border-box;
 	width: 4rem;
-	padding: 1.6rem 0.5rem 0;
+	padding: 1.6rem 0.4rem 0;
 	overflow: hidden;
 	background-color: #0f0f14;
 }
@@ -474,15 +581,16 @@ body {
 }
 
 #app-menu li {
-	margin-bottom: 0.3rem;
+	margin-bottom: 0.4rem;
 }
 
+/* As tall as Back at the top of the page, so the two line up. */
 #app-menu button {
 	font: inherit;
 	display: block;
 	width: 100%;
 	box-sizing: border-box;
-	padding: 0.45rem 0.6rem;
+	padding: 0.5rem 0.6rem;
 	border: 0;
 	border-left: 0.2rem solid transparent;
 	border-radius: 0.2rem;
@@ -501,16 +609,16 @@ body {
 /* The page the viewer is on: a line beside it, so it does not rely on
    colour alone. */
 #app-menu button[aria-current="page"] {
-	border-left-color: #6f9bff;
+	border-left-color: #9db8ff;
 }
 
 #app-menu svg {
-	width: 1.3rem;
-	height: 1.3rem;
+	width: 1.4rem;
+	height: 1.4rem;
 	fill: none;
 	stroke: currentColor;
 	stroke-width: 2;
-	vertical-align: -0.3rem;
+	vertical-align: -0.35rem;
 }
 
 /* Closed: the name is kept for the screen reader but not shown. */
@@ -528,17 +636,84 @@ body {
 	height: auto;
 	overflow: visible;
 	clip: auto;
-	margin-left: 0.7rem;
+	margin-left: 0.8rem;
 }
 
 #app-build {
-	margin: 1.5rem 0 0;
+	margin: 2.4rem 0 0;
 	font-size: 0.8rem;
+	line-height: 1.4;
 	color: #b0b0b0;
 }
 
-/* Less motion and forced colours: the app has no animation, and its
-   borders and outlines are real borders and outlines, so both hold. */
+/* ---------- Narrower screens ---------- */
+
+/* On a computer or a zoomed page. A television is always wider than this.
+   The results of a row go under its name, each with its television's name,
+   and the tiles become one column. */
+@media (max-width: 56em) {
+	.app-tiles li {
+		width: 100%;
+	}
+
+	.app-cols {
+		display: none;
+	}
+
+	.app-row {
+		flex-wrap: wrap;
+	}
+
+	.app-row-main {
+		flex: 1 1 100%;
+		padding: 0 0 0.4rem;
+	}
+
+	.app-cell {
+		flex: 1 1 100%;
+		padding: 0 0 0.2rem;
+	}
+
+	.app-cell .app-device {
+		position: static;
+		width: auto;
+		height: auto;
+		clip: auto;
+		white-space: normal;
+		font-weight: bold;
+		margin-right: 0.4rem;
+	}
+
+	.app-cell-line {
+		display: inline;
+	}
+}
+
+@media (max-width: 34em) {
+	body {
+		padding: 0.8rem 0.8rem 1.6rem 3.6rem;
+	}
+
+	#app-menu {
+		width: 2.8rem;
+		padding: 0.8rem 0.2rem 0;
+	}
+
+	#app-menu button {
+		padding: 0.4rem 0.3rem;
+	}
+
+	.app-h1 {
+		font-size: 1.4rem;
+	}
+
+	.app-case {
+		flex-basis: 100%;
+	}
+}
+
+/* Forced colours: the panels are only told apart by their background, so
+   they get a border. */
 @media (forced-colors: active) {
 	.app-row,
 	.app-tile,

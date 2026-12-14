@@ -169,6 +169,7 @@
     var mark;
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "app-sym");
     shape.setAttribute("cx", "12");
     shape.setAttribute("cy", "12");
     if (result === "u" || result === "p") {
@@ -202,7 +203,7 @@
   // "short" is for the narrow columns of a list.
   function chip(result, before, after, short) {
     var node = el("span", "app-chip");
-    if (before) { node.appendChild(el("span", "app-hidden", before + ": ")); }
+    if (before) { node.appendChild(el("span", "app-hidden app-device", before + ": ")); }
     node.appendChild(symbol(result));
     node.appendChild(document.createTextNode((short && result === "n" ? "Supported, note" : WORDS[result]) + (after || "")));
     // A full stop for the screen reader, so results in a row do not run on.
@@ -306,8 +307,13 @@
     if (state.view !== "test") { focusFirst(); }
   }
 
-  function backButton(label) {
-    return button("app-btn", label || "Back", "back", function () { back(); });
+  // The top of every page: Back, where the page has one, and the name of
+  // the page above this one. It is the same height on every page.
+  function pageTop(above, withBack) {
+    var node = el("div", "app-top");
+    if (withBack) { node.appendChild(button("app-btn", "Back", "back", function () { back(); })); }
+    node.appendChild(el("p", "app-kicker", above));
+    return node;
   }
 
   /* ---------- Home ---------- */
@@ -335,7 +341,7 @@
     var i, item, carry;
 
     add(main,
-      el("p", "app-small", "BBC television accessibility"),
+      pageTop("BBC television accessibility", false),
       el("h1", "app-h1", "Television tests"),
       el("p", "app-p", "Small tests of what this television and its screen reader support, grouped by what viewers with sight loss need."),
       el("h2", "app-h2", device ? "This television: " + tv.name + " with " + tv.reader : "Results for " + tv.name + " with " + tv.reader));
@@ -370,7 +376,7 @@
 
   function drawNeeds() {
     var list = el("ul", "app-tiles"), i;
-    add(main, backButton(), el("h1", "app-h1", "User needs"),
+    add(main, pageTop("Television tests", true), el("h1", "app-h1", "User needs"),
       el("p", "app-p", "Choose a need to see the tests it depends on."));
     for (i = 0; i < data.needs.length; i += 1) { list.appendChild(tile("need", data.needs[i].id, data.needs[i].title)); }
     main.appendChild(list);
@@ -379,7 +385,7 @@
 
   function drawCats() {
     var list = el("ul", "app-tiles"), i;
-    add(main, backButton(), el("h1", "app-h1", "Techniques"),
+    add(main, pageTop("Television tests", true), el("h1", "app-h1", "Techniques"),
       el("p", "app-p", "The same tests, grouped by the kind of technique."));
     for (i = 0; i < data.cats.length; i += 1) { list.appendChild(tile("cat", data.cats[i], data.cats[i])); }
     main.appendChild(list);
@@ -403,7 +409,7 @@
     var title = kind === "need" ? needById(id).title : id;
     var cols = el("div", "app-cols"), list = el("ul", "app-list"), i, j, item, row, cell;
 
-    add(main, backButton(), el("h1", "app-h1", title));
+    add(main, pageTop(kind === "need" ? "User needs" : "Techniques", true), el("h1", "app-h1", title));
     if (!tests.length) {
       main.appendChild(el("p", "app-p", "No tests depend on this need yet. In the example app it is met by design: the search is read back, and codes are repeated."));
       return;
@@ -448,14 +454,14 @@
     var legend = el("p", "app-small"), cols = el("div", "app-cols"), list = el("ul", "app-list");
     var order = ["s", "p", "x", "u"], i, j, item, row, cell, tests, counts;
 
-    add(main, backButton(), el("h1", "app-h1", "Results"));
+    add(main, pageTop("Television tests", true), el("h1", "app-h1", "Results"));
     legend.setAttribute("aria-hidden", "true");
     for (i = 0; i < order.length; i += 1) { legend.appendChild(chip(order[i])); }
     main.appendChild(legend);
 
     cols.setAttribute("aria-hidden", "true");
     cols.appendChild(el("span", "", "User need"));
-    for (j = 0; j < data.devices.length; j += 1) { cols.appendChild(el("span", "app-cell-wide", data.devices[j].name + ", " + data.devices[j].reader)); }
+    for (j = 0; j < data.devices.length; j += 1) { cols.appendChild(el("span", "app-cell", data.devices[j].name)); }
     main.appendChild(cols);
 
     for (i = 0; i < data.needs.length; i += 1) {
@@ -464,10 +470,10 @@
       row = button("app-row", null, "need-" + data.needs[i].id, needOpener(data.needs[i].id));
       row.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", data.needs[i].title), el("span", "app-hidden", "."))));
       for (j = 0; j < data.devices.length; j += 1) {
-        cell = el("span", "app-cell-wide");
+        cell = el("span", "app-cell");
         if (tests.length) {
           counts = tally(tests, data.devices[j].id);
-          add(cell, el("span", "app-hidden", data.devices[j].name + ": "), bar(counts),
+          add(cell, el("span", "app-hidden app-device", data.devices[j].name + ": "), bar(counts),
             document.createTextNode(counts.run + " of " + counts.all + " run"),
             el("span", "app-hidden", summary(counts)));
         } else if (j === 0) {
@@ -511,7 +517,7 @@
     var after = el("div");
     var actions = el("div", "app-actions");
 
-    add(main, el("p", "app-small", where), heading, holder, after, actions);
+    add(main, pageTop(where, false), heading, holder, after, actions);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -560,6 +566,8 @@
           wrap.appendChild(el("p", "app-small", label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1)));
         }
         wrap.appendChild(document.importNode(cases[i], true));
+        // What should be heard sits straight under the test case it is about.
+        if (test.hear && test.hear[i]) { wrap.appendChild(el("p", "app-p app-hear", test.hear[i])); }
         holder.appendChild(wrap);
         count += 1;
       }
@@ -581,18 +589,12 @@
     if (target) { target.focus(); }
   }
 
-  // Under the test case: what should be heard, and the results so far.
+  // Under the test cases: the checks from the test's own page, where the
+  // test has not been reworded yet, and the results so far.
   function describe(after, test, page, caseCount) {
     var list, items, i, j, text, line, devices = data.devices, tv, note;
 
-    if (test.hear) {
-      after.appendChild(el("h2", "app-h2", "What you should hear"));
-      list = el("ul", "app-plain");
-      for (i = 0; i < test.hear.length; i += 1) {
-        list.appendChild(el("li", "", (test.hear.length > 1 ? "Test case " + (i + 1) + ". " : "") + test.hear[i]));
-      }
-      after.appendChild(list);
-    } else {
+    if (!test.hear) {
       // Not yet reworded: the checks as they are on the test's own page.
       items = page.querySelectorAll("#criteria-list li");
       list = el("ul", "app-plain");
@@ -608,16 +610,25 @@
       }
     }
 
+    // The same columns as a list of tests: one for each television.
     after.appendChild(el("h2", "app-h2", "Results"));
-    list = el("ul", "app-plain");
+    line = el("div", "app-cols");
+    line.setAttribute("aria-hidden", "true");
+    line.appendChild(el("span", "", caseCount > 1 ? "Test case" : ""));
+    for (j = 0; j < devices.length; j += 1) { line.appendChild(el("span", "app-cell", devices[j].name)); }
+    after.appendChild(line);
+    list = el("ul", "app-list");
     for (i = 1; i <= Math.max(caseCount, 1); i += 1) {
-      line = el("li");
-      if (caseCount > 1) { line.appendChild(document.createTextNode("Test case " + i + ". ")); }
+      line = el("li", "app-row");
+      line.appendChild(add(el("span", "app-row-main"),
+        add(el("span", "app-row-name", caseCount > 1 ? "Test case " + i : "This test"), el("span", "app-hidden", "."))));
       for (j = 0; j < devices.length; j += 1) {
         tv = devices[j];
         note = latestDate(test.slug, tv.id, i);
-        line.appendChild(add(el("span", "app-chip"), document.createTextNode(tv.name + ": "),
-          chip(caseResult(test.slug, tv.id, i), null, note ? ", " + note : "")));
+        text = el("span", "app-cell");
+        text.appendChild(chip(caseResult(test.slug, tv.id, i), tv.name, null, true));
+        if (note) { text.appendChild(el("span", "app-cell-line", note)); }
+        line.appendChild(text);
       }
       list.appendChild(line);
     }
@@ -636,7 +647,7 @@
 
   function drawHeard(slug) {
     var test = testBySlug(slug), list = records[slug] || [], i, record, tv, facts;
-    add(main, backButton(), el("h1", "app-h1", "What was heard: " + test.name),
+    add(main, pageTop(test.name, true), el("h1", "app-h1", "What was heard"),
       el("p", "app-p", "The words are a recording of the television, turned into text. Spelling and full stops come from that, not from the screen reader."));
     for (i = 0; i < list.length; i += 1) {
       record = list[i];
@@ -658,7 +669,7 @@
   function drawDevice() {
     var agent = navigator.userAgent, hbbtv = /HbbTV\/([\d.]+)/.exec(agent);
     var versions = { "1.2.1": "HbbTV 1.5", "1.3.1": "HbbTV 2.0", "1.4.1": "HbbTV 2.0.1", "1.5.1": "HbbTV 2.0.2", "1.6.1": "HbbTV 2.0.3", "1.7.1": "HbbTV 2.0.4" };
-    var list = el("ul", "app-plain");
+    var list = el("dl", "app-facts");
     var facts = [
       ["Recognised as", device ? deviceById(device).name : "Not one of the three televisions tested"],
       ["Platform string", agent],
@@ -666,13 +677,11 @@
       ["HbbTV", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "Not named in the platform string"],
       ["Last button pressed on the remote", lastKey],
       ["Build", buildLabel]
-    ], i, item;
-    add(main, backButton(), el("h1", "app-h1", "Device details"),
+    ], i;
+    add(main, pageTop("Television tests", true), el("h1", "app-h1", "Device details"),
       el("p", "app-p", "Note these down with every result. A result depends on the television, its software, the screen reader and its verbosity setting."));
     for (i = 0; i < facts.length; i += 1) {
-      item = el("li");
-      add(item, el("strong", "", facts[i][0] + ": "), document.createTextNode(facts[i][1]));
-      list.appendChild(item);
+      add(list, el("dt", "", facts[i][0]), el("dd", "", facts[i][1]));
     }
     main.appendChild(list);
   }
@@ -688,7 +697,7 @@
       x: ": not heard, or something wrong was heard.",
       u: ": no record yet."
     };
-    add(main, backButton(), el("h1", "app-h1", "About these tests"),
+    add(main, pageTop("Television tests", true), el("h1", "app-h1", "About these tests"),
       el("h2", "app-h2", "What this is"),
       el("p", "app-p", "Small test pages. Each one checks a single thing that a television app relies on, such as a button’s name or a spoken message."),
       el("h2", "app-h2", "What it is for"),

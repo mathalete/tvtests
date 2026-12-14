@@ -64,6 +64,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
 - The address never changes while the app is in use. Loading a new address from inside BBC iPlayer has closed iPlayer on a Samsung television.
 - The app adds no spoken messages and does not change the markup of a test case. It does style the test case to match the rest of the app. Those rules, in `app/app.css`, only change how the test looks (colour, font, spacing, borders) and never what a screen reader is given, so they do not set `display`, `visibility`, `content` or `list-style`. The test's own page stays unstyled, as rule 3 says.
 - "Load latest version" fetches the page again and, if the build label is newer, puts the new page in place of the one that is open. Change the build label in `app/index.html`, and the `?v=` numbers beside it, with every change that is published.
+- The type sizes, the spacing steps and the colours are listed at the top of `app/app.css`. Use only those values, so the pages stay consistent.
 - Scripts are ES5, for older television browsers. Check with `npx -y acorn --ecma5 --silent app/app.js`.
 
 A result is one of: supported; supported, with a note; partly supported; not supported; not tested. A test judges the television, not the page.
