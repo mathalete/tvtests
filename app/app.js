@@ -1397,6 +1397,66 @@
 
   function menuButtons() { return menu.getElementsByTagName("button"); }
 
+  // The menu is open while focus is in it, or while a mouse pointer moves
+  // over it.
+  var menuFocus = false, menuPointer = false;
+  function menuClass() {
+    menu.className = (menuFocus ? "is-open" : "") + (menuPointer ? (menuFocus ? " " : "") + "is-pointer" : "");
+  }
+
+  /* A test case where the arrow script of the app is off. Inside it, the
+     television moves focus with the arrow buttons by itself: that is what
+     the test is about. Where there is nothing further that way inside the
+     test case, the television would send focus to whatever it found
+     nearest, and that was the menu or the last button on the page. So at
+     that edge the app stops the television's move and takes focus out
+     itself: Down goes to the first button under the test, Up to Back, and
+     Left opens the menu. It does this when the button is released, so the
+     keydown and the keyup of the press still go to the item in the test
+     case. */
+  var leaving = null, leavingTimer = null;
+
+  function arrowsOffCase(node) {
+    while (node && node !== main) {
+      if (node.getAttribute && node.getAttribute("data-arrows") === "off") { return node; }
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function somethingThatWay(wrap, from, code) {
+    var all = wrap.querySelectorAll("button, a[href], input, select, textarea"), here = from.getBoundingClientRect(), i, r;
+    for (i = 0; i < all.length; i += 1) {
+      if (all[i] === from || all[i].disabled || isInert(all[i])) { continue; }
+      r = all[i].getBoundingClientRect();
+      if (!r.width && !r.height) { continue; }
+      if (code === 40 && r.top >= here.bottom - 1) { return true; }
+      if (code === 38 && r.bottom <= here.top + 1) { return true; }
+      if (code === 39 && r.left >= here.right - 1 && r.bottom > here.top && r.top < here.bottom) { return true; }
+      if (code === 37 && r.right <= here.left + 1 && r.bottom > here.top && r.top < here.bottom) { return true; }
+    }
+    return false;
+  }
+
+  function leaveCase() {
+    var code = leaving, first;
+    leaving = null;
+    window.clearTimeout(leavingTimer);
+    if (code === 40) {
+      first = main.querySelector(".app-actions button");
+      if (first) { first.focus(); }
+    } else if (code === 38) {
+      first = main.querySelector("[data-key='back']");
+      if (first) { first.focus(); }
+    } else if (code === 37) {
+      openMenu();
+    }
+  }
+
+  function onKeyUp(event) {
+    if (leaving !== null && event.keyCode === leaving) { leaveCase(); }
+  }
+
   function openMenu() {
     var buttons = menuButtons(), i;
     for (i = 0; i < buttons.length; i += 1) {
@@ -1464,6 +1524,18 @@
       }
     }
 
+    // At the edge of a test case where the arrow script is off. The event
+    // still goes on to the item, so the test sees it.
+    if (code >= 37 && code <= 40 && arrowsOffCase(active) && !somethingThatWay(arrowsOffCase(active), active, code)) {
+      event.preventDefault();
+      if (code !== 39 && leaving === null) {
+        leaving = code;
+        // A television that sends no keyup for the button.
+        leavingTimer = window.setTimeout(leaveCase, 500);
+      }
+      return;
+    }
+
     // Back on the remote goes back a page. On Home it is left alone, so the
     // television can deal with it. Backspace is left alone in a field.
     if (BACK_KEYS[code] && !(code === 8 && isField(active))) {
@@ -1497,8 +1569,13 @@
     document.getElementById("app-latest").addEventListener("click", loadLatest);
 
     // The menu shows icons until focus is inside it.
-    menu.addEventListener("focusin", function () { menu.className = "is-open"; });
-    menu.addEventListener("focusout", function () { menu.className = ""; });
+    menu.addEventListener("focusin", function () { menuFocus = true; menuClass(); });
+    menu.addEventListener("focusout", function () { menuFocus = false; menuClass(); });
+    menu.addEventListener("mousemove", function () { if (!menuPointer) { menuPointer = true; menuClass(); } });
+    menu.addEventListener("mouseleave", function () { menuPointer = false; menuClass(); });
+    // A remote button ends the pointer's hold on the menu.
+    document.addEventListener("keydown", function () { if (menuPointer) { menuPointer = false; menuClass(); } }, true);
+    document.addEventListener("keyup", onKeyUp, true);
     main.addEventListener("focusin", function (event) { lastInPage = event.target; });
 
     // Arrow keys in the page use the same script as the tests' own pages,

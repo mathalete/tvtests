@@ -921,24 +921,24 @@ li.app-row-static {
 	margin-left: 0.8rem;
 }
 
-/* With a mouse, the menu also opens when the pointer is over it. Only
-   where there is a pointer that can hover, so it does not stay open after
-   a tap on a touch screen. */
-@media (hover: hover) {
-	#app-menu:hover {
-		width: 14rem;
-		background-color: #1c1c26;
-		border-right: 1px solid #5a5a66;
-	}
+/* With a mouse, the menu also opens when the pointer moves over it. The
+   script sets this class, and takes it off when the pointer leaves or a
+   remote button is pressed. A CSS :hover rule kept the menu open on a
+   Samsung television, where the pointer of the remote can rest over the
+   menu after the viewer goes back to the arrow buttons. */
+#app-menu.is-pointer {
+	width: 14rem;
+	background-color: #1c1c26;
+	border-right: 1px solid #5a5a66;
+}
 
-	#app-menu:hover span {
-		position: static;
-		width: auto;
-		height: auto;
-		overflow: visible;
-		clip: auto;
-		margin-left: 0.8rem;
-	}
+#app-menu.is-pointer span {
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip: auto;
+	margin-left: 0.8rem;
 }
 
 #app-build {

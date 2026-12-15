@@ -1,0 +1,25 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-15",
+   "heard": "Button 1, button. Button 2, button.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120"
+  },
+  {
+   "device": "samsung",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-15",
+   "heard": "Button 2, button. Button 5, button. Button 8, button. Load latest version. Button.",
+   "note": "Down was pressed from Button 2, not Button 1. Focus went to the item below each time, not to the next item in the page. Down from Button 8 went to Load latest version, past the other buttons under the test.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120"
+  }
+ ]
+}

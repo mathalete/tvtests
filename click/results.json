@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-15",
+   "heard": "Nothing. The screen reader was off.",
+   "note": "The page showed \"click event fired\" and the count went up by 1.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120"
+  },
+  {
+   "device": "samsung",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-15",
+   "heard": "Play, button.",
+   "note": "One press of Select. The page showed \"click event fired. Count: 1\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120"
+  }
+ ]
+}

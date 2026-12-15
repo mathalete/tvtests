@@ -539,7 +539,8 @@
     }
    ],
    "tested": "The arrow buttons on a grid of `<button>` elements, with no script",
-   "arrows": false
+   "arrows": false,
+   "results": true
   },
   {
    "slug": "audio-description",
@@ -718,7 +719,8 @@
      ]
     }
    ],
-   "tested": "The `click` event, with `onclick`"
+   "tested": "The `click` event, with `onclick`",
+   "results": true
   },
   {
    "slug": "dialog",
