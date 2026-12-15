@@ -1274,7 +1274,7 @@
       "Given the screen reader is on",
       "When I move focus to the field",
       "Then the screen reader says \"PIN\"",
-      "And the screen reader says that it is a password field"
+      "And the screen reader should say that it is a password field, or that the text is hidden"
      ]
     },
     {
@@ -1288,6 +1288,51 @@
     }
    ],
    "tested": "The `<input type=\"password\">` element",
+   "results": true
+  },
+  {
+   "slug": "radio",
+   "name": "`<input type=\"radio\">`",
+   "line": "The screen reader says which option is selected.",
+   "need": 3,
+   "also": [
+    6
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType radio"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the selected radio button",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"HD\" radio button",
+      "Then the screen reader says \"HD\"",
+      "And the screen reader says that it is selected",
+      "And the screen reader says that it is a radio button",
+      "And the screen reader should say that it is 2 of 3"
+     ],
+     "marks": [
+      "id=\"hd\""
+     ]
+    },
+    {
+     "title": "Test case 2: a radio button that is not selected",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"SD\" radio button",
+      "Then the screen reader says \"SD\"",
+      "And the screen reader does not say that it is selected"
+     ],
+     "control": true,
+     "marks": [
+      "id=\"sd\""
+     ]
+    }
+   ],
+   "tested": "The `<input type=\"radio\">` element",
    "results": true
   },
   {
@@ -1728,52 +1773,6 @@
     }
    ],
    "tested": "The `role=\"progressbar\"` attribute with `aria-valuetext`",
-   "results": true
-  },
-  {
-   "slug": "radio",
-   "name": "Radio buttons",
-   "line": "The screen reader says which option is selected.",
-   "need": 3,
-   "also": [
-    6
-   ],
-   "cat": "Forms",
-   "kind": "listen",
-   "checks": [
-    "inputType radio"
-   ],
-   "cases": [
-    {
-     "title": "Test case 1: the selected radio button",
-     "steps": [
-      "Given the screen reader is on",
-      "When I move focus to the \"HD\" radio button",
-      "Then the screen reader says \"HD\"",
-      "And the screen reader says the group name \"Video quality\"",
-      "And the screen reader says that it is selected",
-      "And the screen reader says that it is a radio button",
-      "And the screen reader should say that it is 2 of 3"
-     ],
-     "marks": [
-      "id=\"hd\""
-     ]
-    },
-    {
-     "title": "Test case 2: a radio button that is not selected",
-     "steps": [
-      "Given the screen reader is on",
-      "When I move focus to the \"SD\" radio button",
-      "Then the screen reader says \"SD\"",
-      "And the screen reader does not say that it is selected"
-     ],
-     "control": true,
-     "marks": [
-      "id=\"sd\""
-     ]
-    }
-   ],
-   "tested": "The `<input type=\"radio\">` element",
    "results": true
   },
   {

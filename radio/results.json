@@ -7,9 +7,9 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
-   "result": "x",
+   "result": "n",
    "heard": "Selected, HD, radio button.",
-   "note": "The name, the state and the role were said. The group name \"Video quality\" from the legend was not said, and the number of radio buttons was not said."
+   "note": "The name, the state and the role were said. The number of radio buttons, \"2 of 3\", was not said. When this was heard, the radio buttons were in a fieldset with a legend; the fieldset was taken out of the test afterwards, because the group of fields test covers it."
   },
   {
    "device": "samsung",

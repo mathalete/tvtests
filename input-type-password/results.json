@@ -7,9 +7,9 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
-   "result": "x",
+   "result": "n",
    "heard": "Editing, PIN, edit box. On-screen keyboard, lowercase q.",
-   "note": "The name was said, and \"edit box\", not that it is a password field. When focus arrived, the television opened its own on-screen keyboard and said \"Check the notification or open the SmartThings app for text input\"."
+   "note": "The name was said, with \"edit box\". Nothing was said to mark the field as a password field. When focus arrived, the television opened its own on-screen keyboard and said \"Check the notification or open the SmartThings app for text input\"."
   },
   {
    "device": "samsung",

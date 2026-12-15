@@ -1,5 +1,5 @@
 ---
-name: Radio buttons
+name: `<input type="radio">`
 line: The screen reader says which option is selected.
 tested: The `<input type="radio">` element
 needs: [3, 6]
@@ -15,7 +15,6 @@ Code: `id="hd"`
 - Given the screen reader is on
 - When I move focus to the "HD" radio button
 - Then the screen reader says "HD"
-- And the screen reader says the group name "Video quality"
 - And the screen reader says that it is selected
 - And the screen reader says that it is a radio button
 - And the screen reader should say that it is 2 of 3
