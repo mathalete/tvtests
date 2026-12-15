@@ -12,7 +12,7 @@
   <p class="about">The <code>status</code> role announces its content politely, waiting for current speech to finish, without the element needing focus.</p>
 
   <div class="test-case">
-    <button onclick="document.getElementById('status-out').textContent = 'Added to your watchlist.'">
+    <button onclick="var el = document.getElementById('status-out'); el.textContent = 'Added to your watchlist.'; setTimeout(function(){ el.textContent = ''; }, 5000);">
       Trigger status
     </button>
     <div role="status" id="status-out"></div>

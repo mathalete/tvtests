@@ -794,6 +794,9 @@
   // inert. Where the browser does not know the inert attribute, the
   // attribute changes nothing, so the app does not act on it either: to
   // skip the item there would make an inert test pass when it did not.
+  // The arrow script also leaves out an item that the browser does not
+  // show (visibility: hidden). It takes room on the page, so the script
+  // would send focus to it, and the browser would not put focus there.
   function isInert(node) {
     if (!("inert" in document.createElement("div"))) { return false; }
     while (node && node !== document) {
@@ -1490,7 +1493,7 @@
     // so moving around a test case is the same in both places. Left with
     // nothing further left opens the menu.
     window.SpatialNavigation.clear();
-    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea, #app-main .app-code", navigableFilter: function (node) { return !isInert(node); } });
+    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea, #app-main .app-code", navigableFilter: function (node) { return !isInert(node) && window.getComputedStyle(node).visibility !== "hidden"; } });
     // Some tests are about what the television does with the arrow buttons
     // when a page has no script for them. While focus is in the test case
     // of such a test, the arrow script of the app is off.

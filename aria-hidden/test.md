@@ -7,3 +7,10 @@ technique: Hiding
 kind: listen
 browser_check: none
 ---
+
+## Test case 1: text with `aria-hidden` in a button
+
+- Given the screen reader is on
+- When I move focus to the button
+- Then the screen reader says "Watch now"
+- And the screen reader says no other words from the button

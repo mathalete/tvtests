@@ -1,9 +1,15 @@
 ---
 name: `role="status"`
-line: The screen reader says the status after other speech stops.
-tested: The `role="status"` attribute
+line: The screen reader says a new status message.
+tested: The `role="status"` attribute, with no `aria-live`
 needs: [7]
 technique: Notifications
 kind: listen
 browser_check: none
 ---
+
+## Test case 1: a new message
+
+- Given the screen reader is on
+- When I select "Trigger status" and stay on the button
+- Then the screen reader says "Added to your watchlist."

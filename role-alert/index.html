@@ -12,7 +12,7 @@
   <p class="about">The <code>alert</code> role announces its content immediately and assertively, without the element needing focus or an aria-live attribute.</p>
 
   <div class="test-case">
-    <button onclick="document.getElementById('alert-out').textContent = 'Connection lost. Trying to reconnect.'">
+    <button onclick="var el = document.getElementById('alert-out'); el.textContent = 'Connection lost. Trying to reconnect.'; setTimeout(function(){ el.textContent = ''; }, 5000);">
       Trigger alert
     </button>
     <div role="alert" id="alert-out"></div>

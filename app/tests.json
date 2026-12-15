@@ -141,6 +141,45 @@
    "tested": "The `alt` attribute on an `<img>`"
   },
   {
+   "slug": "decorative-images",
+   "name": "`alt=\"\"` attribute",
+   "line": "The screen reader does not say a picture that has an empty alt attribute.",
+   "need": 7,
+   "also": [],
+   "cat": "Images",
+   "kind": "listen",
+   "checks": [
+    "element img",
+    "idl alt on img"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: a picture between text",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move from \"Settings\" to \"Account preferences\"",
+      "Then the screen reader does not say a picture, an image or a file name"
+     ],
+     "marks": [
+      "decorative-divider.svg"
+     ]
+    },
+    {
+     "title": "Test case 2: a picture in a button",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Favourite\" button",
+      "Then the screen reader says \"Favourite\"",
+      "And the screen reader does not say a picture, an image or a file name"
+     ],
+     "marks": [
+      "star-icon.svg"
+     ]
+    }
+   ],
+   "tested": "An `<img>` with an empty `alt=\"\"` attribute"
+  },
+  {
    "slug": "aria-current",
    "name": "`aria-current`",
    "line": "The screen reader says which menu item is the current page.",
@@ -250,7 +289,17 @@
    "cat": "Hiding",
    "kind": "listen",
    "checks": [],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: text with `aria-hidden` in a button",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the button",
+      "Then the screen reader says \"Watch now\"",
+      "And the screen reader says no other words from the button"
+     ]
+    }
+   ],
    "tested": "The `aria-hidden=\"true\"` attribute"
   },
   {
@@ -262,8 +311,19 @@
    "cat": "Forms",
    "kind": "listen",
    "checks": [],
-   "cases": [],
-   "tested": "The `aria-invalid=\"true\"` attribute on an `<input>`",
+   "cases": [
+    {
+     "title": "Test case 1: a field with an error",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the field",
+      "Then the screen reader says \"Email address\"",
+      "And the screen reader says that the field is invalid, or has an error",
+      "And the screen reader should say \"Enter a valid email address.\""
+     ]
+    }
+   ],
+   "tested": "The `aria-invalid=\"true\"` attribute on an `<input type=\"text\">`",
    "depends": [
     "input-type-text"
    ]
@@ -335,6 +395,52 @@
    ],
    "tested": "The `aria-labelledby` attribute",
    "results": true
+  },
+  {
+   "slug": "assertive",
+   "name": "`aria-live=\"assertive\"`",
+   "line": "The screen reader says a new message that the page marks as urgent.",
+   "need": 7,
+   "also": [
+    4
+   ],
+   "cat": "Notifications",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a new message",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select \"Trigger Error\" and stay on the button",
+      "Then the screen reader says \"Error: Connection lost.\""
+     ]
+    }
+   ],
+   "tested": "The `aria-live=\"assertive\"` attribute, with no `role`"
+  },
+  {
+   "slug": "polite",
+   "name": "`aria-live=\"polite\"`",
+   "line": "The screen reader says a new message that the page marks as not urgent.",
+   "need": 7,
+   "also": [
+    4
+   ],
+   "cat": "Notifications",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a new message",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select \"Load Content\" and stay on the button",
+      "Then the screen reader says \"Loading complete. 12 items loaded.\""
+     ]
+    }
+   ],
+   "tested": "The `aria-live=\"polite\"` attribute, with no `role`"
   },
   {
    "slug": "aria-owns",
@@ -420,34 +526,29 @@
    "arrows": false
   },
   {
-   "slug": "assertive",
-   "name": "Assertive message",
-   "line": "The screen reader says the message immediately.",
-   "need": 7,
-   "also": [
-    4
-   ],
-   "cat": "Notifications",
-   "kind": "listen",
-   "checks": [],
-   "cases": [],
-   "tested": "The `aria-live=\"assertive\"` attribute with `role=\"alert\"`"
-  },
-  {
    "slug": "autoplay",
-   "name": "Autoplay",
-   "line": "The page shows if a video starts automatically.",
+   "name": "`autoplay` attribute",
+   "line": "A muted video starts when the page opens.",
    "need": 7,
    "also": [
     10
    ],
    "cat": "Media",
-   "kind": "listen",
+   "kind": "look",
    "checks": [
     "idl autoplay on video"
    ],
-   "cases": [],
-   "tested": "The `autoplay` attribute on a `<video>`",
+   "cases": [
+    {
+     "title": "Test case 1: a muted video",
+     "steps": [
+      "Given the screen reader is off",
+      "When I open the test",
+      "Then the video plays, and I did not press a button"
+     ]
+    }
+   ],
+   "tested": "The `autoplay` attribute on a `<video>` that has `muted`",
    "depends": [
     "video"
    ]
@@ -572,21 +673,6 @@
    "tested": "The `prefers-color-scheme` media query"
   },
   {
-   "slug": "decorative-images",
-   "name": "Decorative pictures",
-   "line": "The screen reader does not say decorative pictures.",
-   "need": 7,
-   "also": [],
-   "cat": "Images",
-   "kind": "listen",
-   "checks": [
-    "element img",
-    "idl alt on img"
-   ],
-   "cases": [],
-   "tested": "An `<img>` with an empty `alt=\"\"` attribute"
-  },
-  {
    "slug": "dialog",
    "name": "Dialog",
    "line": "A dialog opens on top of the page and gets focus.",
@@ -680,7 +766,34 @@
    "cat": "Hiding",
    "kind": "listen",
    "checks": [],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: keyboard focus",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on \"Visible button\"",
+      "When I press the Right arrow button",
+      "Then focus moves to \"Another visible button\"",
+      "And the screen reader does not say \"Hidden button\""
+     ],
+     "marks": [
+      "<button style=\"display: none\">"
+     ]
+    },
+    {
+     "title": "Test case 2: the focus of the screen reader",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move through the test case",
+      "Then the screen reader says \"This paragraph is visible.\"",
+      "And the screen reader does not say \"Hidden button\"",
+      "And the screen reader does not say \"This paragraph is hidden with display: none.\""
+     ],
+     "marks": [
+      "<p style=\"display: none\">"
+     ]
+    }
+   ],
    "tested": "The CSS declaration `display: none`"
   },
   {
@@ -914,7 +1027,33 @@
    "checks": [
     "idl hidden on div"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: keyboard focus",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on \"Visible button\"",
+      "When I press the Down arrow button",
+      "Then focus moves to \"Another visible button\"",
+      "And the screen reader does not say \"Hidden button\""
+     ],
+     "marks": [
+      "<button hidden>"
+     ]
+    },
+    {
+     "title": "Test case 2: the focus of the screen reader",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move through the test case",
+      "Then the screen reader does not say \"Hidden button\"",
+      "And the screen reader does not say \"This paragraph should not be announced.\""
+     ],
+     "marks": [
+      "<p hidden>"
+     ]
+    }
+   ],
    "tested": "The `hidden` attribute"
   },
   {
@@ -1343,27 +1482,29 @@
    "tested": "The `aria-label` attribute, set by `onfocus` and removed by `onblur`"
   },
   {
-   "slug": "polite",
-   "name": "Polite message",
-   "line": "The screen reader says the message after other speech stops.",
+   "slug": "output",
+   "name": "`<output>` element",
+   "line": "The screen reader says new text in an output element.",
    "need": 7,
    "also": [
     4
    ],
    "cat": "Notifications",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element output"
+   ],
    "cases": [
     {
-     "title": "Test case 1",
+     "title": "Test case 1: a new message",
      "steps": [
       "Given the screen reader is on",
-      "When I select \"Load Content\" and stay on the button",
-      "Then the screen reader says \"Loading complete. 12 items loaded.\""
+      "When I select \"Add a programme\" and stay on the button",
+      "Then the screen reader says \"Total: 3 programmes.\""
      ]
     }
    ],
-   "tested": "The `aria-live=\"polite\"` attribute with `role=\"status\"`"
+   "tested": "The `<output>` element, with no `role` and no `aria-live`"
   },
   {
    "slug": "progressbar",
@@ -1489,14 +1630,23 @@
   {
    "slug": "role-alert",
    "name": "`role=\"alert\"`",
-   "line": "The screen reader says the alert immediately.",
+   "line": "The screen reader says a new alert.",
    "need": 7,
    "also": [],
    "cat": "Notifications",
    "kind": "listen",
    "checks": [],
-   "cases": [],
-   "tested": "The `role=\"alert\"` attribute"
+   "cases": [
+    {
+     "title": "Test case 1: a new message",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select \"Trigger alert\" and stay on the button",
+      "Then the screen reader says \"Connection lost. Trying to reconnect.\""
+     ]
+    }
+   ],
+   "tested": "The `role=\"alert\"` attribute, with no `aria-live`"
   },
   {
    "slug": "role-img",
@@ -1534,14 +1684,23 @@
   {
    "slug": "role-status",
    "name": "`role=\"status\"`",
-   "line": "The screen reader says the status after other speech stops.",
+   "line": "The screen reader says a new status message.",
    "need": 7,
    "also": [],
    "cat": "Notifications",
    "kind": "listen",
    "checks": [],
-   "cases": [],
-   "tested": "The `role=\"status\"` attribute"
+   "cases": [
+    {
+     "title": "Test case 1: a new message",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select \"Trigger status\" and stay on the button",
+      "Then the screen reader says \"Added to your watchlist.\""
+     ]
+    }
+   ],
+   "tested": "The `role=\"status\"` attribute, with no `aria-live`"
   },
   {
    "slug": "input-type-search",
@@ -1743,7 +1902,34 @@
    "cat": "Hiding",
    "kind": "listen",
    "checks": [],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: keyboard focus",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on \"Visible button\"",
+      "When I press the Right arrow button",
+      "Then focus moves to \"Another visible button\"",
+      "And the screen reader does not say \"Hidden button\""
+     ],
+     "marks": [
+      "<button style=\"visibility: hidden\">"
+     ]
+    },
+    {
+     "title": "Test case 2: the focus of the screen reader",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move through the test case",
+      "Then the screen reader says \"This paragraph is visible.\"",
+      "And the screen reader does not say \"Hidden button\"",
+      "And the screen reader does not say \"This paragraph is hidden with visibility: hidden.\""
+     ],
+     "marks": [
+      "<p style=\"visibility: hidden\">"
+     ]
+    }
+   ],
    "tested": "The CSS declaration `visibility: hidden`"
   },
   {
