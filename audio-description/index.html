@@ -122,18 +122,27 @@
           socket.onopen = function () {
             socket.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "org.hbbtv.negotiateMethods", params: {
               terminalToApp: [],
-              appToTerminal: ["org.hbbtv.af.featureSettingsQuery"]
+              appToTerminal: ["org.hbbtv.af.featureSupportInfo", "org.hbbtv.af.featureSettingsQuery"]
             } }));
-            socket.send(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "org.hbbtv.af.featureSettingsQuery", params: { feature: "audioDescription" } }));
+            // First: does the television have audio description in the framework?
+            socket.send(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "org.hbbtv.af.featureSupportInfo", params: { feature: "audioDescription" } }));
           };
           socket.onerror = function () { finish("the page could not connect to the accessibility framework"); };
           socket.onmessage = function (event) {
             var message, value;
             try { message = JSON.parse(event.data); } catch (e) { return; }
-            if (!message || message.id !== 2) { return; }
+            if (!message || (message.id !== 2 && message.id !== 3)) { return; }
             value = message.result ? message.result.value : null;
-            if (message.error) {
-              finish("the television gave error " + message.error.code + (message.error.message ? ", " + message.error.message : ""));
+            if (message.id === 2 && !message.error && typeof value === "string" && value !== "notSupported" && value !== "supportedNoSetting") {
+              // It has the feature. Then: is it on?
+              socket.send(JSON.stringify({ jsonrpc: "2.0", id: 3, method: "org.hbbtv.af.featureSettingsQuery", params: { feature: "audioDescription" } }));
+            } else if (message.id === 2 && !message.error) {
+              finish("the television does not give this setting here");
+            } else if (message.error && message.error.code === -23) {
+              // Error -23: the television does not have the feature.
+              finish("the television does not give this setting here");
+            } else if (message.error) {
+              finish("the television gave an error (number " + message.error.code + ")");
             } else if (value && typeof value.enabled === "boolean") {
               finish(value.enabled ? "on" : "off", value.enabled);
             } else {

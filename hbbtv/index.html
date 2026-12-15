@@ -213,7 +213,7 @@
             if (!FEATURES[index]) { return; }
             feature = FEATURES[index][0];
             value = message.result ? message.result.value : null;
-            problem = message.error ? "The television gave error " + message.error.code + (message.error.message ? ", " + message.error.message : "") + "." : "";
+            problem = !message.error ? "" : (message.error.code === -23 ? "The television does not give this setting." : "The television gave an error (number " + message.error.code + ").");
             if (message.id < 200) {
               // Whether the television has the feature.
               if (problem || typeof value !== "string") {

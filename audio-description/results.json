@@ -9,7 +9,7 @@
    "case": 1,
    "result": "p",
    "heard": "Ask the television again, button.",
-   "note": "Audio description was on in the menu of the television. The basic setting showed \"on\". The accessibility framework gave error -23, \"Invalid accessibility settings query\"; in the HbbTV settings test the framework says the television does not have audio description (notSupported). So one of the two ways gives the setting."
+   "note": "Audio description was on in the menu of the television. The basic setting showed \"on\". The accessibility framework gave error -23, \"Invalid accessibility settings query\"; in the HbbTV settings test the framework says the television does not have audio description (notSupported). So one of the two ways gives the setting. The page has since been changed to show \"the television does not give this setting here\" for that answer."
   },
   {
    "device": "samsung",
@@ -31,7 +31,7 @@
    "case": 2,
    "result": "p",
    "heard": "Nothing. The screen reader was off.",
-   "note": "Audio description was turned off in the menu of the television. That was possible only while a live channel was on the screen; inside the app the setting was disabled. After the app was loaded again, the switch of the page started at Off, so the basic setting gave \"off\". The \"Television setting\" line was not read out. The accessibility framework does not give this setting on this television (see test case 1)."
+   "note": "Audio description was turned off in the menu of the television. That was possible only while a live channel was on the screen; inside the app the setting was disabled. After the app was loaded again, the switch of the page started at Off, and the page showed \"Basic: off\". The accessibility framework line showed error -23 again. The accessibility framework does not give this setting on this television (see test case 1)."
   },
   {
    "device": "samsung",
