@@ -1,46 +1,12 @@
 {
  "records": [
   {
-   "device": "samsung",
-   "case": 2,
-   "result": "s",
-   "date": "2026-12-14",
-   "heard": "The listener's audio described, subtitles available, can you hear it? Is a mysterious hum a gift for the chosen few, or a living nightmare? Watch now, the listeners button.",
-   "source": "Heard in the example app, on the Watch now button of its home page. Not yet run on this test page.",
-   "software": "Not recorded",
-   "browser": "Chrome 120",
-   "verbosity": ""
-  },
-  {
-   "device": "firetv",
-   "case": 2,
-   "result": "s",
-   "date": "2026-12-14",
-   "heard": "The listener's audio described. Subtitles available. Can you hear it? Is a mysterious hum a gift for the chosen few or a living nightmare? Watch now. The listener's button.",
-   "source": "Heard in the example app, on the Watch now button of its home page. Not yet run on this test page.",
-   "software": "Not recorded",
-   "browser": "Chromium 138",
-   "verbosity": ""
-  },
-  {
    "device": "googletv",
    "case": 2,
    "result": "x",
    "date": "2026-12-14",
    "heard": "New and trending, heading 3. Play. Button. Press select to activate.",
-   "source": "Run on this test page, before test case 1 was added.",
-   "software": "TalkBack 14.2",
-   "browser": "Chrome 83",
-   "verbosity": "High"
-  },
-  {
-   "device": "googletv",
-   "case": 2,
-   "result": "x",
-   "date": "2026-12-14",
-   "heard": "Watch now the Listeners. Button. Press select to activate.",
-   "source": "Heard in the example app, on the Watch now button of its home page. Not yet run on this test page.",
-   "note": "Long gaps between each part.",
+   "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2",
    "browser": "Chrome 83",
    "verbosity": "High"

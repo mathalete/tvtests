@@ -853,7 +853,7 @@
   function drawHeard(slug) {
     var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
     add(main, pageTop(test.name, true), el("h1", "app-h1", "What was heard"),
-      el("p", "app-p", "This text is a record of the words that the television said. Software made the text from the sound, and can make errors in the words and punctuation."));
+      el("p", "app-p", "These are the words that the screen reader said in this test."));
     for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i)); }
     parts(shown);
   }

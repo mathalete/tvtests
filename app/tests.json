@@ -173,8 +173,7 @@
       "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
-   ],
-   "results": true
+   ]
   },
   {
    "slug": "aria-expanded",
@@ -782,8 +781,7 @@
       "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
-   ],
-   "results": true
+   ]
   },
   {
    "slug": "page-title",
