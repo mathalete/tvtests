@@ -1286,7 +1286,7 @@
       { label: "Overview", build: function (box) {
         text(box, "What this is", [
           "These tests show which web features a television supports. Television apps such as BBC iPlayer use HTML pages. An HbbTV app also uses HTML pages. The screen reader of the television says the content of those pages.",
-          "Each test is for one feature. You can compare the results for different televisions.",
+          "Each test is for one feature. You can compare the results for different televisions. A result shows what the television supports. It does not describe iPlayer.",
           "A result shows that a television supports one technique. It does not show that an app supplies a user need. The example app “What good looks like” shows how the techniques help with user needs.",
           "The method comes from the HTML5 accessibility tests by Steve Faulkner."
         ]);
@@ -1357,6 +1357,7 @@
         }
         box.appendChild(list);
         box.appendChild(el("p", "app-p", "A result is for the full television: the browser and the screen reader together."));
+        box.appendChild(el("p", "app-p", "A result is an observation of what a television does. It is not approval or criticism of a manufacturer or a product."));
       } }
     ]);
   }
