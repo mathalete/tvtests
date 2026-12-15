@@ -17,7 +17,7 @@ Code: `aria-selected="true"`
 - Then the screen reader says "General"
 - And the screen reader says that it is selected
 - And the screen reader should say that it is a tab, and that it is 1 of 3
-- And the screen reader should say the name "Settings"
+- And the screen reader says the name of the tab list, "Settings"
 
 ## Test case 2: a tab that is not selected
 

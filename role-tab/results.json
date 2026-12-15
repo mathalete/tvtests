@@ -7,9 +7,9 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
-   "result": "s",
-   "heard": "Selected, General, tab, 1 of 3.",
-   "note": "The name of the tab list, \"Settings\", was not heard."
+   "result": "x",
+   "heard": "Selected, General, tab, 1 of 3. Privacy, tab, 2 of 3. Account, tab, 3 of 3.",
+   "note": "The name of the tab list, \"Settings\", was not said, so the viewer is not told which set of tabs they are in. The name of each tab, its position and \"selected\" were said."
   },
   {
    "device": "samsung",
