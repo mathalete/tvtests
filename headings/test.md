@@ -14,4 +14,4 @@ browser_check: [element h3]
 - When I move to the heading
 - Then the screen reader says "Most popular"
 - And the screen reader says that it is a heading
-- And the screen reader should say that it is level 3
+- And the screen reader says that it is level 3

@@ -701,7 +701,7 @@
       "Given the screen reader is on",
       "When I move focus to the button",
       "Then the screen reader says \"Play episode\"",
-      "And the screen reader should say that it is a button, or say how to select it"
+      "And the screen reader says that it is a button, or says how to select it"
      ]
     }
    ],
@@ -762,7 +762,7 @@
       "Then focus moves to the \"Cancel\" button",
       "And the screen reader says \"Confirm deletion\"",
       "And the screen reader says \"Cancel\"",
-      "And the screen reader should say that it is a dialog"
+      "And the screen reader says that it is a dialog"
      ],
      "marks": [
       "showModal()",
@@ -1100,7 +1100,7 @@
       "When I move to the heading",
       "Then the screen reader says \"Most popular\"",
       "And the screen reader says that it is a heading",
-      "And the screen reader should say that it is level 3"
+      "And the screen reader says that it is level 3"
      ]
     }
    ],
@@ -1262,7 +1262,7 @@
       "Given the screen reader is on",
       "When I move focus to the field",
       "Then the screen reader says \"PIN\"",
-      "And the screen reader should say that it is a password field"
+      "And the screen reader says that it is a password field"
      ]
     },
     {
@@ -1298,7 +1298,7 @@
       "When I move focus to the slider",
       "Then the screen reader says \"Volume\"",
       "And the screen reader says \"50\"",
-      "And the screen reader should say that it is a slider"
+      "And the screen reader says that it is a slider"
      ]
     },
     {
@@ -1335,7 +1335,7 @@
       "Given the screen reader is on",
       "When I move focus to the field",
       "Then the screen reader says \"Programme name\"",
-      "And the screen reader should say that it is a text field, or say how to type in it"
+      "And the screen reader says that it is a text field, or says how to type in it"
      ]
     },
     {
@@ -1474,7 +1474,7 @@
       "When I move focus to the \"TV Guide\" button",
       "Then the screen reader says \"TV Guide\"",
       "And the screen reader says the name \"Main\"",
-      "And the screen reader should say that it is navigation"
+      "And the screen reader says that it is navigation"
      ]
     }
    ],
@@ -1735,7 +1735,8 @@
       "Then the screen reader says \"HD\"",
       "And the screen reader says the group name \"Video quality\"",
       "And the screen reader says that it is selected",
-      "And the screen reader should say that it is a radio button, and that it is 2 of 3"
+      "And the screen reader says that it is a radio button",
+      "And the screen reader should say that it is 2 of 3"
      ],
      "marks": [
       "id=\"hd\""
@@ -1875,7 +1876,7 @@
       "Given the screen reader is on",
       "When I move focus to the field",
       "Then the screen reader says \"Search\"",
-      "And the screen reader should say that it is a search field or a text field, or say how to type in it",
+      "And the screen reader says that it is a search field or a text field, or says how to type in it",
       "And the screen reader should say \"Find a show\""
      ]
     },
@@ -1914,7 +1915,7 @@
       "When I move focus to the select element",
       "Then the screen reader says \"Video quality\"",
       "And the screen reader says \"HD\"",
-      "And the screen reader should say that it is a list of options, a combo box or a pop-up button, or say how to open it"
+      "And the screen reader says that it is a list of options, a combo box or a pop-up button, or says how to open it"
      ]
     },
     {
@@ -1948,7 +1949,8 @@
       "When I move focus to the \"General\" tab",
       "Then the screen reader says \"General\"",
       "And the screen reader says that it is selected",
-      "And the screen reader should say that it is a tab, and that it is 1 of 3",
+      "And the screen reader says that it is a tab",
+      "And the screen reader should say that it is 1 of 3",
       "And the screen reader says the name of the tab list, \"Settings\""
      ],
      "marks": [
@@ -2036,7 +2038,7 @@
       "Given the screen reader is on",
       "When I move focus to the text area",
       "Then the screen reader says \"Your feedback\"",
-      "And the screen reader should say that it is a text area or a text field, or say how to type in it"
+      "And the screen reader says that it is a text area or a text field, or says how to type in it"
      ]
     },
     {
@@ -2152,7 +2154,7 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to the video",
-      "And the screen reader should say that it is a video, or say how to play it"
+      "And the screen reader says that it is a video, or says how to play it"
      ]
     },
     {

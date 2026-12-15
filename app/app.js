@@ -1358,7 +1358,7 @@
           "Forms and controls",
           "Video, captions and sound that starts automatically",
           "The settings for reduced motion, contrast and dark mode",
-          "The settings that an HbbTV television gives to an app, for example subtitles and audio description"
+          "The settings that an HbbTV television gives to an app"
         ]));
       } },
       { label: "Running a test", build: function (box) {
@@ -1386,7 +1386,7 @@
           "A television has two types of focus. Keyboard focus moves when you use the remote. Only controls can get keyboard focus, for example buttons, links and fields.",
           "Some screen readers also have their own focus. This focus can move to all the items on a page. TalkBack on Google TV and VoiceView on Fire TV work this way.",
           "Voice Guide on Samsung and Audio Guidance on LG say only the item that has keyboard focus.",
-          "Thus the screen reader on those televisions does not say a heading or a picture, although the markup is correct. To prevent this problem, put the information on an item that gets keyboard focus."
+          "Thus the screen reader on those televisions does not say a heading or a picture, although the markup is correct."
         ]);
       } },
       { label: "Settings", build: function (box) {
@@ -1400,11 +1400,11 @@
       { label: "Results", build: function (box) {
         var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
         var meanings = {
-          s: ". The screen reader tells the viewer all the expected information.",
-          n: ". The screen reader tells the viewer all the expected information, but there is a problem. An example is a long pause.",
-          p: ". The screen reader tells the viewer only some of the expected information, or only with some settings.",
-          x: ". The screen reader does not tell the viewer the expected information. One cause is an item that cannot get keyboard focus.",
-          u: ". No result is available. A test is not done on a television if a necessary feature is not supported there."
+          s: ". The viewer is told all the expected information.",
+          n: ". As above, with a problem, such as a long pause or a missing line with “should”.",
+          p: ". The technique gives some of its information, for example one of the two parts of a name.",
+          x: ". The viewer is not told what the user need depends on.",
+          u: ". No result yet, or not done because a test it depends on is not supported."
         };
         box.appendChild(el("h2", "app-h2", "What the results mean"));
         for (i = 0; i < order.length; i += 1) {
@@ -1413,15 +1413,14 @@
           list.appendChild(item);
         }
         box.appendChild(list);
-        box.appendChild(el("p", "app-p", "A result is for the full television: the browser and the screen reader together."));
-        box.appendChild(el("p", "app-p", "A result is an observation of what a television does. It is not approval or criticism of a manufacturer or a product."));
+        box.appendChild(el("p", "app-p", "A result is for the full television, the browser and the screen reader together. It is not approval or criticism of a manufacturer or a product."));
       } },
       { label: "Result of a test", build: function (box) {
         text(box, "The result of a test", [
-          "A test can have more than one test case. Each test case has its own result. The result of the test is the weakest result of its test cases: one “Not supported” makes the test “Not supported”.",
-          "A check is a test case that makes sure the screen reader does not say something. A check does not count in the result of the test.",
-          "If only some test cases have a result, the result shows the number, for example “Supported (1 of 2 run)”.",
-          "Each result is for one television, with the software it had on the date of the test. The page of the test shows that software."
+          "Each test case has its own result. The result of a test is the weakest result of its test cases: one “Not supported” makes the test “Not supported”.",
+          "A check makes sure that the screen reader does not say something. It does not count in the result of the test.",
+          "A line with “should” helps the viewer and is not the point of the test. If it is not said, the result is “Supported, with a note”. If the information that the user need depends on is not said, the result is “Not supported”.",
+          "“Supported (1 of 2 run)” means that only some test cases have a result. Each result is for one television with the software it had on the day. The page of the test shows that software."
         ]);
       } }
     ]);

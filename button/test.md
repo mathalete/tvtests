@@ -13,4 +13,4 @@ browser_check: [element button]
 - Given the screen reader is on
 - When I move focus to the button
 - Then the screen reader says "Play episode"
-- And the screen reader should say that it is a button, or say how to select it
+- And the screen reader says that it is a button, or says how to select it

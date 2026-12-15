@@ -14,4 +14,4 @@ browser_check: [element nav]
 - When I move focus to the "TV Guide" button
 - Then the screen reader says "TV Guide"
 - And the screen reader says the name "Main"
-- And the screen reader should say that it is navigation
+- And the screen reader says that it is navigation

@@ -13,7 +13,7 @@ browser_check: [inputType text]
 - Given the screen reader is on
 - When I move focus to the field
 - Then the screen reader says "Programme name"
-- And the screen reader should say that it is a text field, or say how to type in it
+- And the screen reader says that it is a text field, or says how to type in it
 
 ## Test case 2: the keyboard opens
 

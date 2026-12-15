@@ -14,7 +14,7 @@ browser_check: [inputType range]
 - When I move focus to the slider
 - Then the screen reader says "Volume"
 - And the screen reader says "50"
-- And the screen reader should say that it is a slider
+- And the screen reader says that it is a slider
 
 ## Test case 2: the value changes
 

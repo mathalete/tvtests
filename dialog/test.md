@@ -17,7 +17,7 @@ Code: `showModal()` `autofocus`
 - Then focus moves to the "Cancel" button
 - And the screen reader says "Confirm deletion"
 - And the screen reader says "Cancel"
-- And the screen reader should say that it is a dialog
+- And the screen reader says that it is a dialog
 
 ## Test case 2: focus stays in the dialog
 

@@ -13,7 +13,7 @@ browser_check: [inputType search]
 - Given the screen reader is on
 - When I move focus to the field
 - Then the screen reader says "Search"
-- And the screen reader should say that it is a search field or a text field, or say how to type in it
+- And the screen reader says that it is a search field or a text field, or says how to type in it
 - And the screen reader should say "Find a show"
 
 ## Test case 2: text in the field

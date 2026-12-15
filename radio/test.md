@@ -17,7 +17,8 @@ Code: `id="hd"`
 - Then the screen reader says "HD"
 - And the screen reader says the group name "Video quality"
 - And the screen reader says that it is selected
-- And the screen reader should say that it is a radio button, and that it is 2 of 3
+- And the screen reader says that it is a radio button
+- And the screen reader should say that it is 2 of 3
 
 ## Test case 2: a radio button that is not selected
 

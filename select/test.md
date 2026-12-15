@@ -14,7 +14,7 @@ browser_check: [element select, element option]
 - When I move focus to the select element
 - Then the screen reader says "Video quality"
 - And the screen reader says "HD"
-- And the screen reader should say that it is a list of options, a combo box or a pop-up button, or say how to open it
+- And the screen reader says that it is a list of options, a combo box or a pop-up button, or says how to open it
 
 ## Test case 2: a different option
 
