@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "p",
+   "heard": "Ask the television again, button.",
+   "note": "Audio description was on in the menu of the television. The basic setting showed \"on\". The accessibility framework gave error -23, \"Invalid accessibility settings query\"; in the HbbTV settings test the framework says the television does not have audio description (notSupported). So one of the two ways gives the setting."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 3,
+   "result": "s",
+   "heard": "Audio description in this page: On, button. Sound with audio description.",
+   "note": "The switch started at On, from the basic setting. The video played, and the described sound was heard."
+  }
+ ]
+}

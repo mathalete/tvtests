@@ -624,7 +624,8 @@
      ]
     }
    ],
-   "tested": "The audio description setting, from the HbbTV configuration object and `org.hbbtv.af.featureSettingsQuery`, and a switch in the page that changes the `src` of a `<video>`"
+   "tested": "The audio description setting, from the HbbTV configuration object and `org.hbbtv.af.featureSettingsQuery`, and a switch in the page that changes the `src` of a `<video>`",
+   "results": true
   },
   {
    "slug": "autoplay",
