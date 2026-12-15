@@ -1,6 +1,7 @@
 ---
 name: Dialog
 line: A dialog opens on top of the page and gets focus.
+tested: The `<dialog>` element, opened with `showModal()`
 needs: [2, 3]
 technique: Semantics
 kind: listen

@@ -1,6 +1,7 @@
 ---
 name: Focus event
 line: The page gets a signal when an item gets focus.
+tested: The `focus` event, with `onfocus`
 needs: [2]
 technique: Interaction
 kind: report

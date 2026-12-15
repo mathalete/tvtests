@@ -90,6 +90,7 @@ function build() {
       checks: front.browser_check && front.browser_check !== "none" ? [].concat(front.browser_check) : [],
       cases: readCases(read.body)
     };
+    if (front.tested) { test.tested = front.tested; }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
     if (front.runs_own_script === "true") { test.own = true; }
     if (fs.existsSync(path.join(root, folder, "results.json"))) { test.results = true; }

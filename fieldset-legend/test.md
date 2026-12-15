@@ -1,6 +1,7 @@
 ---
 name: Group of fields
 line: The screen reader says the name of a group of fields.
+tested: The `<fieldset>` and `<legend>` elements
 needs: [2]
 technique: Forms
 kind: listen

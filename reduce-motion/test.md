@@ -1,6 +1,7 @@
 ---
 name: Reduce motion
 line: The page gets the setting for less motion.
+tested: The `prefers-reduced-motion` media query
 needs: [9]
 technique: Adaptability
 kind: setting

@@ -1,6 +1,7 @@
 ---
 name: Focusout event
 line: The full page gets the signal when focus goes.
+tested: The `focusout` event, with `onfocusout`
 needs: [2]
 technique: Interaction
 kind: report

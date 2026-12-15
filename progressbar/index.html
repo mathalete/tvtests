@@ -6,6 +6,19 @@
   <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
   <title>Progress bar</title>
   <link rel="stylesheet" href="../tests.css">
+  <style>
+    /* test-specific styles: draw the progress bar. The length of the line
+       under the text shows the position. */
+    #pb {
+      margin-bottom: 1rem;
+      padding: 0.25rem 0 0.75rem;
+      border-bottom: 2px solid;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 21% 0.5rem;
+    }
+  </style>
 </head>
 <body>
   <h1>Progress bar</h1>
@@ -13,7 +26,7 @@
 
   <div class="test-case">
     <div role="progressbar" aria-label="Playback position" aria-valuemin="0" aria-valuemax="58" aria-valuenow="12" aria-valuetext="12 minutes of 58 minutes" id="pb">12 minutes of 58 minutes</div>
-    <button onclick="var pb = document.getElementById('pb'); var v = Math.min(58, Number(pb.getAttribute('aria-valuenow')) + 5); pb.setAttribute('aria-valuenow', v); pb.setAttribute('aria-valuetext', v + ' minutes of 58 minutes'); pb.textContent = v + ' minutes of 58 minutes';">
+    <button onclick="var pb = document.getElementById('pb'); var v = Math.min(58, Number(pb.getAttribute('aria-valuenow')) + 5); pb.setAttribute('aria-valuenow', v); pb.setAttribute('aria-valuetext', v + ' minutes of 58 minutes'); pb.textContent = v + ' minutes of 58 minutes'; pb.style.backgroundSize = Math.round(v / 58 * 100) + '% 0.5rem';">
       Skip forward 5 minutes
     </button>
   </div>

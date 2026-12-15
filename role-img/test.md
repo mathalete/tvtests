@@ -1,6 +1,7 @@
 ---
 name: role=img
 line: The screen reader says the name of an item with role=img.
+tested: The `role="img"` attribute with `aria-label`
 needs: [5]
 technique: Semantics
 kind: listen

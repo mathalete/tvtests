@@ -1,6 +1,7 @@
 ---
 name: Alt text on a picture
 line: The screen reader says the alt text of a picture.
+tested: The `alt` attribute on an `<img>`
 needs: [5]
 technique: Images
 kind: listen

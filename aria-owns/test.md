@@ -1,6 +1,7 @@
 ---
 name: aria-owns
 line: The screen reader says separate items as one list.
+tested: The `aria-owns` attribute on a `<ul>`
 needs: [2]
 technique: Semantics
 kind: listen

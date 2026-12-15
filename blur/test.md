@@ -1,6 +1,7 @@
 ---
 name: Blur event
 line: The page gets a signal when an item loses focus.
+tested: The `blur` event, with `onblur`
 needs: [2]
 technique: Interaction
 kind: report

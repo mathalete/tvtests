@@ -1,6 +1,7 @@
 ---
 name: Alt text on a link
 line: The screen reader says the alt text of a picture in a control.
+tested: The `alt` attribute on an `<img>` in a `<button>` or a link
 needs: [5]
 technique: Images
 kind: listen

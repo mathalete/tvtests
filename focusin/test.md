@@ -1,6 +1,7 @@
 ---
 name: Focusin event
 line: The full page gets the signal when focus arrives.
+tested: The `focusin` event, with `onfocusin`
 needs: [2]
 technique: Interaction
 kind: report

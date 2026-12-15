@@ -1,6 +1,7 @@
 ---
 name: Name changes on focus
 line: The screen reader says a name that changes when focus arrives.
+tested: The `aria-label` attribute, set by `onfocus` and removed by `onblur`
 needs: [5, 2]
 technique: Semantics
 kind: listen

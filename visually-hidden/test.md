@@ -1,6 +1,7 @@
 ---
 name: Visually hidden text
 line: The screen reader says text that the screen does not show.
+tested: The CSS class `.sr-only`
 needs: [5, 3]
 technique: Hiding
 kind: listen

@@ -1,6 +1,7 @@
 ---
 name: aria-current
 line: The screen reader says which menu item is the current page.
+tested: The `aria-current="page"` attribute on a link
 needs: [2]
 technique: Semantics
 kind: listen

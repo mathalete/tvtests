@@ -112,7 +112,8 @@
       "And the screen reader should say that it is a link, or say how to select it"
      ]
     }
-   ]
+   ],
+   "tested": "The `alt` attribute on an `<img>` in a `<button>` or a link"
   },
   {
    "slug": "alt-text-standalone",
@@ -136,7 +137,8 @@
       "And the screen reader should say that it is a picture"
      ]
     }
-   ]
+   ],
+   "tested": "The `alt` attribute on an `<img>`"
   },
   {
    "slug": "aria-current",
@@ -169,7 +171,8 @@
       "And the screen reader does not say that it is the current page"
      ]
     }
-   ]
+   ],
+   "tested": "The `aria-current=\"page\"` attribute on a link"
   },
   {
    "slug": "aria-describedby",
@@ -193,7 +196,8 @@
       "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
-   ]
+   ],
+   "tested": "The `aria-describedby` attribute"
   },
   {
    "slug": "aria-expanded",
@@ -206,7 +210,8 @@
    "checks": [
     "element button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `aria-expanded` attribute on a `<button>`"
   },
   {
    "slug": "aria-hidden",
@@ -217,7 +222,8 @@
    "cat": "Hiding",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [],
+   "tested": "The `aria-hidden=\"true\"` attribute"
   },
   {
    "slug": "aria-invalid",
@@ -231,6 +237,7 @@
     "element input"
    ],
    "cases": [],
+   "tested": "The `aria-invalid=\"true\"` attribute on an `<input>`",
    "depends": [
     "input-type-text"
    ]
@@ -265,7 +272,8 @@
       "Then the screen reader says \"Primary navigation\""
      ]
     }
-   ]
+   ],
+   "tested": "The `aria-label` attribute"
   },
   {
    "slug": "aria-labelledby",
@@ -299,6 +307,7 @@
      ]
     }
    ],
+   "tested": "The `aria-labelledby` attribute",
    "results": true
   },
   {
@@ -329,7 +338,8 @@
       "And the screen reader says that it is in the list, or that it is item 2 of 2"
      ]
     }
-   ]
+   ],
+   "tested": "The `aria-owns` attribute on a `<ul>`"
   },
   {
    "slug": "aria-pressed",
@@ -344,7 +354,8 @@
    "checks": [
     "element button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `aria-pressed` attribute on a `<button>`"
   },
   {
    "slug": "spatial-nav",
@@ -368,7 +379,8 @@
    "cat": "Notifications",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [],
+   "tested": "The `aria-live=\"assertive\"` attribute with `role=\"alert\"`"
   },
   {
    "slug": "autoplay",
@@ -384,6 +396,7 @@
     "idl autoplay on video"
    ],
    "cases": [],
+   "tested": "The `autoplay` attribute on a `<video>`",
    "depends": [
     "video"
    ]
@@ -416,7 +429,8 @@
       "Then the page shows \"blur event fired\""
      ]
     }
-   ]
+   ],
+   "tested": "The `blur` event, with `onblur`"
   },
   {
    "slug": "button",
@@ -429,7 +443,8 @@
    "checks": [
     "element button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<button>` element"
   },
   {
    "slug": "captions",
@@ -444,6 +459,7 @@
     "idl textTracks on video"
    ],
    "cases": [],
+   "tested": "The `<track>` element with `kind=\"captions\"`",
    "depends": [
     "video"
    ]
@@ -461,7 +477,8 @@
    "checks": [
     "inputType checkbox"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<input type=\"checkbox\">` element"
   },
   {
    "slug": "click",
@@ -474,7 +491,8 @@
    "checks": [
     "event click on button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `click` event, with `onclick`"
   },
   {
    "slug": "dark-mode",
@@ -489,6 +507,7 @@
     "api matchMedia"
    ],
    "cases": [],
+   "tested": "The `prefers-color-scheme` media query",
    "own": true
   },
   {
@@ -503,7 +522,8 @@
     "element img",
     "idl alt on img"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "An `<img>` with an empty `alt=\"\"` attribute"
   },
   {
    "slug": "dialog",
@@ -552,7 +572,8 @@
       "And the screen reader says \"Open dialog\""
      ]
     }
-   ]
+   ],
+   "tested": "The `<dialog>` element, opened with `showModal()`"
   },
   {
    "slug": "disabled-state",
@@ -566,7 +587,8 @@
     "element button",
     "idl disabled on input"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `disabled` attribute on a `<button>`"
   },
   {
    "slug": "display-none",
@@ -577,7 +599,8 @@
    "cat": "Hiding",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [],
+   "tested": "The CSS declaration `display: none`"
   },
   {
    "slug": "select",
@@ -593,7 +616,8 @@
     "element select",
     "element option"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<select>` element"
   },
   {
    "slug": "focus",
@@ -623,7 +647,8 @@
       "Then the page shows \"focus event fired\""
      ]
     }
-   ]
+   ],
+   "tested": "The `focus` event, with `onfocus`"
   },
   {
    "slug": "focusin",
@@ -653,7 +678,8 @@
       "Then the page shows \"focusin event fired on: Home\""
      ]
     }
-   ]
+   ],
+   "tested": "The `focusin` event, with `onfocusin`"
   },
   {
    "slug": "focusout",
@@ -683,7 +709,8 @@
       "Then the page shows \"focusout event fired on: Home\""
      ]
     }
-   ]
+   ],
+   "tested": "The `focusout` event, with `onfocusout`"
   },
   {
    "slug": "forced-colors",
@@ -698,6 +725,7 @@
     "api matchMedia"
    ],
    "cases": [],
+   "tested": "The `forced-colors` media query",
    "own": true
   },
   {
@@ -724,7 +752,8 @@
       "And the screen reader should say that it is a group"
      ]
     }
-   ]
+   ],
+   "tested": "The `<fieldset>` and `<legend>` elements"
   },
   {
    "slug": "hbbtv",
@@ -764,7 +793,8 @@
       "And the screen reader should say that it is level 3"
      ]
     }
-   ]
+   ],
+   "tested": "The `<h3>` element"
   },
   {
    "slug": "hidden-attribute",
@@ -777,7 +807,8 @@
    "checks": [
     "idl hidden on div"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `hidden` attribute"
   },
   {
    "slug": "inert",
@@ -792,7 +823,8 @@
    "checks": [
     "idl inert on div"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `inert` attribute"
   },
   {
    "slug": "svg",
@@ -815,7 +847,8 @@
       "And the screen reader should say that it is a picture"
      ]
     }
-   ]
+   ],
+   "tested": "An `<svg>` with `role=\"img\"` and a `<title>`"
   },
   {
    "slug": "keydown",
@@ -828,7 +861,8 @@
    "checks": [
     "event keydown on button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `keydown` event, with `onkeydown`"
   },
   {
    "slug": "keyup",
@@ -841,7 +875,8 @@
    "checks": [
     "event keyup on button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `keyup` event, with `onkeyup`"
   },
   {
    "slug": "label",
@@ -856,6 +891,7 @@
     "idl htmlFor on label"
    ],
    "cases": [],
+   "tested": "The `<label>` element with the `for` attribute",
    "depends": [
     "input-type-text"
    ]
@@ -882,7 +918,8 @@
       "And the screen reader should say that it is navigation"
      ]
     }
-   ]
+   ],
+   "tested": "The `<nav>` element with `aria-label`"
   },
   {
    "slug": "lists",
@@ -897,7 +934,8 @@
     "element ol",
     "element li"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<ul>` and `<li>` elements"
   },
   {
    "slug": "long-press",
@@ -927,6 +965,7 @@
     "api matchMedia"
    ],
    "cases": [],
+   "tested": "The `prefers-contrast` media query",
    "own": true
   },
   {
@@ -951,7 +990,8 @@
       "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
-   ]
+   ],
+   "tested": "The `aria-label` attribute, set by `onfocus` and removed by `onblur`"
   },
   {
    "slug": "page-title",
@@ -971,7 +1011,8 @@
       "Then the screen reader says the new title, which starts with \"Changed\""
      ]
     }
-   ]
+   ],
+   "tested": "The `document.title` property, set by `onclick`"
   },
   {
    "slug": "input-type-password",
@@ -984,7 +1025,8 @@
    "checks": [
     "inputType password"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<input type=\"password\">` element"
   },
   {
    "slug": "polite",
@@ -1006,7 +1048,8 @@
       "Then the screen reader says \"Loading complete. 12 items loaded.\""
      ]
     }
-   ]
+   ],
+   "tested": "The `aria-live=\"polite\"` attribute with `role=\"status\"`"
   },
   {
    "slug": "progressbar",
@@ -1040,7 +1083,8 @@
       "Then the screen reader says \"17 minutes of 58 minutes\""
      ]
     }
-   ]
+   ],
+   "tested": "The `role=\"progressbar\"` attribute with `aria-valuetext`"
   },
   {
    "slug": "radio",
@@ -1055,7 +1099,8 @@
    "checks": [
     "inputType radio"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<input type=\"radio\">` element"
   },
   {
    "slug": "reduce-motion",
@@ -1070,6 +1115,7 @@
     "api matchMedia"
    ],
    "cases": [],
+   "tested": "The `prefers-reduced-motion` media query",
    "own": true
   },
   {
@@ -1095,7 +1141,8 @@
    "checks": [
     "element button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `role=\"alert\"` attribute"
   },
   {
    "slug": "role-img",
@@ -1127,7 +1174,8 @@
       "And the screen reader should say that it is a link, or say how to select it"
      ]
     }
-   ]
+   ],
+   "tested": "The `role=\"img\"` attribute with `aria-label`"
   },
   {
    "slug": "role-status",
@@ -1140,7 +1188,8 @@
    "checks": [
     "element button"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `role=\"status\"` attribute"
   },
   {
    "slug": "input-type-search",
@@ -1155,7 +1204,8 @@
    "checks": [
     "inputType search"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<input type=\"search\">` element"
   },
   {
    "slug": "range",
@@ -1171,6 +1221,7 @@
     "inputType range"
    ],
    "cases": [],
+   "tested": "The `<input type=\"range\">` element",
    "own": true
   },
   {
@@ -1205,7 +1256,8 @@
       "And the screen reader does not say that it is selected"
      ]
     }
-   ]
+   ],
+   "tested": "The `role=\"tab\"` and `aria-selected` attributes"
   },
   {
    "slug": "textarea",
@@ -1218,7 +1270,8 @@
    "checks": [
     "element textarea"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<textarea>` element"
   },
   {
    "slug": "input-type-text",
@@ -1231,7 +1284,8 @@
    "checks": [
     "inputType text"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<input type=\"text\">` element"
   },
   {
    "slug": "video",
@@ -1247,7 +1301,8 @@
     "element video",
     "idl canPlayType on video"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `<video>` element with `controls`"
   },
   {
    "slug": "visibility-hidden",
@@ -1258,7 +1313,8 @@
    "cat": "Hiding",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [],
+   "tested": "The CSS declaration `visibility: hidden`"
   },
   {
    "slug": "focus-visible",
@@ -1273,7 +1329,8 @@
    "checks": [
     "selector :focus-visible"
    ],
-   "cases": []
+   "cases": [],
+   "tested": "The `:focus` and `:focus-visible` selectors"
   },
   {
    "slug": "visually-hidden",
@@ -1297,7 +1354,8 @@
       "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
-   ]
+   ],
+   "tested": "The CSS class `.sr-only`"
   }
  ]
 }

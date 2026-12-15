@@ -1,6 +1,7 @@
 ---
 name: Tabs
 line: The screen reader says which tab is selected.
+tested: The `role="tab"` and `aria-selected` attributes
 needs: [2, 6]
 technique: Semantics
 kind: listen

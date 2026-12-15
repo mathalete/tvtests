@@ -355,6 +355,27 @@ li.app-row-static {
 	margin-top: -0.8rem;
 }
 
+/* What the test is about, straight under the title. Names from the code
+   are in a code font on a panel. */
+.app-tested {
+	margin-top: -0.8rem;
+	margin-bottom: 0.4rem;
+	max-width: none;
+}
+
+.app-tested + .app-browser {
+	margin-top: 0;
+}
+
+.app-name {
+	padding: 0.1rem 0.3rem;
+	border-radius: 0.2rem;
+	background-color: #1c1c26;
+	font-family: Menlo, Consolas, "Courier New", monospace;
+	font-size: 0.9em;
+	color: #9db8ff;
+}
+
 .app-browser .app-chip {
 	margin-right: 0.8rem;
 }
@@ -383,6 +404,12 @@ li.app-row-static {
 	border-bottom: 0.1rem solid #5a5a66;
 	font-weight: bold;
 	line-height: 1.3;
+}
+
+/* Above rows that only show information: their own padding is the space,
+   so the first row is the same as the others. */
+.app-cols-static {
+	margin-bottom: 0;
 }
 
 /* Above rows that end in an arrow, so the columns still line up. */

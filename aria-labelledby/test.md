@@ -1,6 +1,7 @@
 ---
 name: aria-labelledby
 line: The screen reader gets the name from other text on the page.
+tested: The `aria-labelledby` attribute
 needs: [5, 2]
 technique: Semantics
 kind: listen

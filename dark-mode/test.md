@@ -1,6 +1,7 @@
 ---
 name: Dark mode
 line: The page gets the light or dark setting of the television.
+tested: The `prefers-color-scheme` media query
 needs: [9]
 technique: Adaptability
 kind: setting

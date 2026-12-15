@@ -24,6 +24,7 @@
 
   var data = null;        // tests.json
   var records = {};       // slug -> array of result records
+  var css = {};           // slug -> the CSS that the page of the test sets, as text
   var sources = {};       // slug -> the markup of each test case, as text
   var stack = [];         // where the viewer has been: {view, param, focus}
   var lastInPage = null;  // the item focus was on before it went to the menu
@@ -373,7 +374,7 @@
   // The names above the columns of results: each television and its
   // screen reader. Hidden from a screen reader, as every row says them.
   function columns(first, opens) {
-    var node = el("div", opens ? "app-cols app-cols-go" : "app-cols"), j, cell;
+    var node = el("div", opens ? "app-cols app-cols-go" : "app-cols app-cols-static"), j, cell;
     node.setAttribute("aria-hidden", "true");
     node.appendChild(el("span", "", first));
     for (j = 0; j < data.devices.length; j += 1) {
@@ -601,7 +602,7 @@
     var after = el("div");
     var actions = el("div", "app-actions");
 
-    add(main, pageTop(where, true), heading, browserLine(test), holder, after, actions);
+    add(main, pageTop(where, true), heading, testedLine(test), browserLine(test), holder, after, actions);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -639,7 +640,11 @@
       page = new DOMParser().parseFromString(text, "text/html");
       // Styles the test's own page sets for its test case.
       styles = page.getElementsByTagName("style");
-      for (i = 0; i < styles.length; i += 1) { holder.appendChild(document.importNode(styles[i], true)); }
+      css[test.slug] = [];
+      for (i = 0; i < styles.length; i += 1) {
+        css[test.slug].push(tidy(styles[i].textContent));
+        holder.appendChild(document.importNode(styles[i], true));
+      }
       cases = page.querySelectorAll(".test-case");
       sources[test.slug] = [];
       for (i = 0; i < cases.length; i += 1) {
@@ -665,7 +670,7 @@
         count += 1;
       }
       count = Math.max(count, test.cases.length);
-      if (test.cases.length) {
+      if (test.cases.length && test.kind === "listen") {
         after.appendChild(el("p", "app-small app-outcome", "The sequence of the words, and the words used, change between screen readers. The result shows what the screen reader tells the viewer."));
       }
       describe(after, test, page, count);
@@ -716,6 +721,19 @@
       mediaQuery: "the " + parts[2] + " media query",
       selector: "the " + parts[2] + " selector"
     }[parts[1]] || check;
+  }
+
+  // What the test is about, with the names from the code in a code font.
+  // In test.md the names are between backticks.
+  function testedLine(test) {
+    var line = el("p", "app-p app-tested"), pieces, i;
+    if (!test.tested) { return document.createTextNode(""); }
+    line.appendChild(el("strong", "", "Tested: "));
+    pieces = test.tested.split("`");
+    for (i = 0; i < pieces.length; i += 1) {
+      if (pieces[i]) { line.appendChild(i % 2 ? el("code", "app-name", pieces[i]) : document.createTextNode(pieces[i])); }
+    }
+    return line;
   }
 
   function browserLine(test) {
@@ -845,16 +863,22 @@
   }
 
   function drawCode(slug) {
-    var test = testBySlug(slug), list = sources[slug] || [], shown = [], i;
+    var test = testBySlug(slug), list = sources[slug] || [], shown = [], i, styles;
     function part(source, index) {
       return {
-        label: "Test case " + (index + 1),
+        label: list.length > 1 ? "Test case " + (index + 1) : "Markup",
         build: function (box) { box.appendChild(el("pre", "app-code", source)); }
       };
     }
+    styles = css[slug] || [];
     add(main, pageTop(test.name, true), el("h1", "app-h1", "Code"),
-      el("p", "app-p", "This is the markup in the test case. It is the same as the markup on the page of the test."));
+      el("p", "app-p", styles.length ?
+        "This is the markup in the test case, and the CSS that the page of the test sets for it. They are the same as on the page of the test." :
+        "This is the markup in the test case. It is the same as the markup on the page of the test."));
     for (i = 0; i < list.length; i += 1) { shown.push(part(list[i], i)); }
+    if (styles.length) {
+      shown.push({ label: "CSS", build: function (box) { box.appendChild(el("pre", "app-code", styles.join("\n\n"))); } });
+    }
     parts(shown);
   }
 

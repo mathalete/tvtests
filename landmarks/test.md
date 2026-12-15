@@ -1,6 +1,7 @@
 ---
 name: Landmarks
 line: The screen reader says the name of a navigation area.
+tested: The `<nav>` element with `aria-label`
 needs: [2]
 technique: Structure
 kind: listen

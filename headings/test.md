@@ -1,6 +1,7 @@
 ---
 name: Headings
 line: The screen reader says each heading and its level.
+tested: The `<h3>` element
 needs: [2]
 technique: Structure
 kind: listen

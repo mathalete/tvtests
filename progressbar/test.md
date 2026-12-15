@@ -1,6 +1,7 @@
 ---
 name: Progress bar
 line: The screen reader says the progress through a programme.
+tested: The `role="progressbar"` attribute with `aria-valuetext`
 needs: [2, 3]
 technique: Media
 kind: listen

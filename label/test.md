@@ -1,6 +1,7 @@
 ---
 name: Label
 line: The screen reader says the label of a field.
+tested: The `<label>` element with the `for` attribute
 needs: [3]
 technique: Forms
 kind: listen
