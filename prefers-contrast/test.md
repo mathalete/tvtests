@@ -1,5 +1,5 @@
 ---
-name: More contrast
+name: `prefers-contrast` media query
 line: The page gets the setting for more contrast.
 tested: The `prefers-contrast` media query
 needs: [9]
@@ -7,3 +7,17 @@ technique: Adaptability
 kind: setting
 browser_check: [mediaQuery prefers-contrast, api matchMedia]
 ---
+
+## Test case 1: the setting is off
+
+- Given the setting for more contrast is off
+- When I open the test
+- Then the page shows "Current preference: Default"
+- And the panel has a thin grey border
+
+## Test case 2: the setting is on
+
+- Given the setting for more contrast is on
+- When I open the test
+- Then the page shows "Current preference: More contrast"
+- And the panel has a thick black border

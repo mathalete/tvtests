@@ -7,3 +7,21 @@ technique: Semantics
 kind: listen
 browser_check: none
 ---
+
+## Test case 1: the button is not pressed
+
+Code: `aria-pressed="false"`
+
+- Given the screen reader is on
+- When I move focus to the "Mute" button
+- Then the screen reader says "Mute"
+- And the screen reader says that it is not pressed, or off
+- And the screen reader should say that it is a button or a switch, or say how to select it
+
+## Test case 2: the button is pressed
+
+Code: `this.setAttribute('aria-pressed', !pressed);`
+
+- Given the screen reader is on
+- When I select the "Mute" button
+- Then the screen reader says that it is pressed, or on

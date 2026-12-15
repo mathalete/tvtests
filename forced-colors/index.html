@@ -26,7 +26,7 @@
         var out = document.getElementById("pref-status");
         if (!("matchMedia" in window)) { out.textContent = "cannot be read (no matchMedia)"; return; }
         var mq = window.matchMedia("(forced-colors: active)");
-        function render() { out.textContent = mq.matches ? "Forced colors active" : "Not active"; }
+        function render() { out.textContent = mq.matches ? "Forced colours active" : "Not active"; }
         render();
         if (typeof mq.addEventListener === "function") { mq.addEventListener("change", render); }
         else if (typeof mq.addListener === "function") { mq.addListener(render); }

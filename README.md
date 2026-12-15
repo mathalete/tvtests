@@ -217,3 +217,7 @@ Images used by tests should be stored in `images/` and referenced using relative
 The site is hosted with GitHub Pages from the root of the `main` branch.
 
 Push to `main` to publish changes.
+
+## The sound in the audio description test
+
+`media/ad-main.mp4` and `media/ad-described.mp4` are two versions of one six-second video, for the "Audio description, read and switch" test. The first says "Main sound. There is no audio description." The second says "Sound with audio description." The speech is computer speech from eSpeak, made with the meSpeak package, and the video was made with ffmpeg. To replace them, keep the two file names and the same length.

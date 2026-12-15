@@ -491,7 +491,32 @@
    "cat": "Semantics",
    "kind": "listen",
    "checks": [],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the button is not pressed",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Mute\" button",
+      "Then the screen reader says \"Mute\"",
+      "And the screen reader says that it is not pressed, or off",
+      "And the screen reader should say that it is a button or a switch, or say how to select it"
+     ],
+     "marks": [
+      "aria-pressed=\"false\""
+     ]
+    },
+    {
+     "title": "Test case 2: the button is pressed",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the \"Mute\" button",
+      "Then the screen reader says that it is pressed, or on"
+     ],
+     "marks": [
+      "this.setAttribute('aria-pressed', !pressed);"
+     ]
+    }
+   ],
    "tested": "The `aria-pressed` attribute on a `<button>`"
   },
   {
@@ -524,6 +549,73 @@
    ],
    "tested": "The arrow buttons on a grid of `<button>` elements, with no script",
    "arrows": false
+  },
+  {
+   "slug": "audio-description",
+   "name": "Audio description, read and switch",
+   "line": "The app reads the audio description setting of the television, and its own switch changes the sound.",
+   "need": 4,
+   "also": [
+    10
+   ],
+   "cat": "Platform",
+   "kind": "setting",
+   "checks": [
+    "api WebSocket"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the page reads the setting when it is on",
+     "steps": [
+      "Given audio description is on in the menu of the television",
+      "When I select \"Ask the television again\"",
+      "Then the \"Television setting\" line shows \"on\""
+     ],
+     "marks": [
+      "audioDescriptionEnabled",
+      "\"audioDescription\""
+     ]
+    },
+    {
+     "title": "Test case 2: the page reads the setting when it is off",
+     "steps": [
+      "Given audio description is off in the menu of the television",
+      "When I select \"Ask the television again\"",
+      "Then the \"Television setting\" line shows \"off\""
+     ],
+     "marks": [
+      "audioDescriptionEnabled",
+      "\"audioDescription\""
+     ]
+    },
+    {
+     "title": "Test case 3: the switch of the page starts with the setting of the television",
+     "steps": [
+      "Given audio description is on in the menu of the television",
+      "When I open the test and select \"Play the video\"",
+      "Then the switch shows \"Audio description in this page: On\"",
+      "And I hear \"Sound with audio description\""
+     ],
+     "marks": [
+      "follow(value, \"accessibility framework\");",
+      "follow(basic, \"basic setting\");"
+     ]
+    },
+    {
+     "title": "Test case 4: the switch changes the sound in the page only",
+     "steps": [
+      "Given the video plays",
+      "When I select the \"Audio description in this page\" switch",
+      "Then the switch changes between \"On\" and \"Off\"",
+      "And the sound changes between \"Main sound. There is no audio description.\" and \"Sound with audio description.\"",
+      "And the \"Television setting\" line does not change"
+     ],
+     "marks": [
+      "setSound(!on, \"The viewer changed it in this page.\");"
+     ]
+    }
+   ],
+   "tested": "The audio description setting, from the HbbTV configuration object and `org.hbbtv.af.featureSettingsQuery`, and a switch in the page that changes the `src` of a `<video>`"
   },
   {
    "slug": "autoplay",
@@ -609,24 +701,6 @@
    "tested": "The `<button>` element"
   },
   {
-   "slug": "captions",
-   "name": "Captions",
-   "line": "The video can show subtitles.",
-   "need": 10,
-   "also": [],
-   "cat": "Media",
-   "kind": "look",
-   "checks": [
-    "element track",
-    "idl textTracks on video"
-   ],
-   "cases": [],
-   "tested": "The `<track>` element with `kind=\"captions\"`",
-   "depends": [
-    "video"
-   ]
-  },
-  {
    "slug": "click",
    "name": "`click` event",
    "line": "The page gets a click when the viewer selects a button.",
@@ -656,21 +730,6 @@
     }
    ],
    "tested": "The `click` event, with `onclick`"
-  },
-  {
-   "slug": "dark-mode",
-   "name": "Dark mode",
-   "line": "The page gets the light or dark setting of the television.",
-   "need": 9,
-   "also": [],
-   "cat": "Adaptability",
-   "kind": "setting",
-   "checks": [
-    "mediaQuery prefers-color-scheme",
-    "api matchMedia"
-   ],
-   "cases": [],
-   "tested": "The `prefers-color-scheme` media query"
   },
   {
    "slug": "dialog",
@@ -891,7 +950,7 @@
   },
   {
    "slug": "forced-colors",
-   "name": "Forced colours",
+   "name": "`forced-colors` media query",
    "line": "The page gets the high contrast setting of the television.",
    "need": 9,
    "also": [],
@@ -901,7 +960,26 @@
     "mediaQuery forced-colors",
     "api matchMedia"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the setting is off",
+     "steps": [
+      "Given high contrast is off on the television",
+      "When I open the test",
+      "Then the page shows \"Current preference: Not active\"",
+      "And the panel is blue on white"
+     ]
+    },
+    {
+     "title": "Test case 2: the setting is on",
+     "steps": [
+      "Given high contrast is on",
+      "When I open the test",
+      "Then the page shows \"Current preference: Forced colours active\"",
+      "And the panel and the button have the colours of the television, not blue on white"
+     ]
+    }
+   ],
    "tested": "The `forced-colors` media query"
   },
   {
@@ -1387,21 +1465,6 @@
    "tested": "The `<nav>` element with `aria-label`"
   },
   {
-   "slug": "lists",
-   "name": "Lists",
-   "line": "The screen reader says the number of items in a list.",
-   "need": 6,
-   "also": [],
-   "cat": "Structure",
-   "kind": "listen",
-   "checks": [
-    "element ul",
-    "element li"
-   ],
-   "cases": [],
-   "tested": "The `<ul>` and `<li>` elements"
-  },
-  {
    "slug": "long-press",
    "name": "Long press",
    "line": "The page gets a signal when the viewer holds a remote button.",
@@ -1440,21 +1503,6 @@
     }
    ],
    "tested": "A long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds"
-  },
-  {
-   "slug": "prefers-contrast",
-   "name": "More contrast",
-   "line": "The page gets the setting for more contrast.",
-   "need": 9,
-   "also": [],
-   "cat": "Adaptability",
-   "kind": "setting",
-   "checks": [
-    "mediaQuery prefers-contrast",
-    "api matchMedia"
-   ],
-   "cases": [],
-   "tested": "The `prefers-contrast` media query"
   },
   {
    "slug": "aria-label-on-focus",
@@ -1505,6 +1553,108 @@
     }
    ],
    "tested": "The `<output>` element, with no `role` and no `aria-live`"
+  },
+  {
+   "slug": "dark-mode",
+   "name": "`prefers-color-scheme` media query",
+   "line": "The page gets the light or dark setting of the television.",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery prefers-color-scheme",
+    "api matchMedia"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the setting is off",
+     "steps": [
+      "Given the television is set to a light appearance, or has no setting for it",
+      "When I open the test",
+      "Then the page shows \"Current preference: Light\"",
+      "And the panel is white with dark text"
+     ]
+    },
+    {
+     "title": "Test case 2: the setting is on",
+     "steps": [
+      "Given the television is set to a dark appearance",
+      "When I open the test",
+      "Then the page shows \"Current preference: Dark\"",
+      "And the panel is dark with light text"
+     ]
+    }
+   ],
+   "tested": "The `prefers-color-scheme` media query"
+  },
+  {
+   "slug": "prefers-contrast",
+   "name": "`prefers-contrast` media query",
+   "line": "The page gets the setting for more contrast.",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery prefers-contrast",
+    "api matchMedia"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the setting is off",
+     "steps": [
+      "Given the setting for more contrast is off",
+      "When I open the test",
+      "Then the page shows \"Current preference: Default\"",
+      "And the panel has a thin grey border"
+     ]
+    },
+    {
+     "title": "Test case 2: the setting is on",
+     "steps": [
+      "Given the setting for more contrast is on",
+      "When I open the test",
+      "Then the page shows \"Current preference: More contrast\"",
+      "And the panel has a thick black border"
+     ]
+    }
+   ],
+   "tested": "The `prefers-contrast` media query"
+  },
+  {
+   "slug": "reduce-motion",
+   "name": "`prefers-reduced-motion` media query",
+   "line": "The page gets the setting for less motion.",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery prefers-reduced-motion",
+    "api matchMedia"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the setting is off",
+     "steps": [
+      "Given the setting for less motion is off",
+      "When I open the test",
+      "Then the page shows \"Current preference: Reduce motion off\"",
+      "And the box moves from side to side"
+     ]
+    },
+    {
+     "title": "Test case 2: the setting is on",
+     "steps": [
+      "Given the setting for less motion is on",
+      "When I open the test",
+      "Then the page shows \"Current preference: Reduce motion on\"",
+      "And the box does not move"
+     ]
+    }
+   ],
+   "tested": "The `prefers-reduced-motion` media query"
   },
   {
    "slug": "progressbar",
@@ -1589,21 +1739,6 @@
     }
    ],
    "tested": "The `<input type=\"radio\">` element"
-  },
-  {
-   "slug": "reduce-motion",
-   "name": "Reduce motion",
-   "line": "The page gets the setting for less motion.",
-   "need": 9,
-   "also": [],
-   "cat": "Adaptability",
-   "kind": "setting",
-   "checks": [
-    "mediaQuery prefers-reduced-motion",
-    "api matchMedia"
-   ],
-   "cases": [],
-   "tested": "The `prefers-reduced-motion` media query"
   },
   {
    "slug": "remote-keys",
@@ -1848,6 +1983,86 @@
     }
    ],
    "tested": "The `<textarea>` element"
+  },
+  {
+   "slug": "captions",
+   "name": "`<track>` element",
+   "line": "The video shows captions, and the page can turn them off.",
+   "need": 10,
+   "also": [],
+   "cat": "Media",
+   "kind": "look",
+   "checks": [
+    "element track",
+    "idl textTracks on video"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: captions show",
+     "steps": [
+      "Given the screen reader is off",
+      "When I play the video",
+      "Then the video shows \"This is the first caption.\"",
+      "And then the video shows \"This is the second caption.\""
+     ],
+     "marks": [
+      "<track"
+     ]
+    },
+    {
+     "title": "Test case 2: a button in the page turns captions off",
+     "steps": [
+      "Given the screen reader is off",
+      "And the video plays with captions",
+      "When I select \"Turn captions off\"",
+      "Then the video shows no captions",
+      "And the button reads \"Turn captions on\""
+     ],
+     "marks": [
+      "track.mode = showing ? 'hidden' : 'showing';"
+     ]
+    }
+   ],
+   "tested": "The `<track>` element with `kind=\"captions\"`",
+   "depends": [
+    "video"
+   ]
+  },
+  {
+   "slug": "lists",
+   "name": "`<ul>` and `<li>` elements",
+   "line": "The screen reader says the number of items in a list.",
+   "need": 6,
+   "also": [],
+   "cat": "Structure",
+   "kind": "listen",
+   "checks": [
+    "element ul",
+    "element li"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: a plain list",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Sport\" button",
+      "Then the screen reader says \"Sport\"",
+      "And the screen reader says that the list has 3 items, or that it is 2 of 3",
+      "And the screen reader should say that it is a list"
+     ]
+    },
+    {
+     "title": "Test case 2: a list in a row, with no bullets",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Films\" button",
+      "Then the screen reader says \"Films\"",
+      "And the screen reader says that the list has 3 items, or that it is 2 of 3",
+      "And the screen reader should say that it is a list"
+     ]
+    }
+   ],
+   "tested": "The `<ul>` and `<li>` elements"
   },
   {
    "slug": "video",

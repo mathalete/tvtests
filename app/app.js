@@ -696,6 +696,9 @@
         count += 1;
       }
       count = Math.max(count, test.cases.length);
+      if (test.cases.length && test.kind === "setting") {
+        after.appendChild(el("p", "app-small app-outcome", "A browser can know a setting that the television does not have. If the television has no setting for a test case, the result of that test case is “Not tested”, with the note “no setting on the television”. An app can then give the viewer its own control."));
+      }
       if (test.cases.length && test.kind === "listen") {
         after.appendChild(el("p", "app-small app-outcome", "The sequence of the words, and the words used, change between screen readers. The result shows what the screen reader tells the viewer."));
       }

@@ -12,9 +12,12 @@
   <p class="about">The <code>&lt;track&gt;</code> element adds captions to a video from a WebVTT file.</p>
 
   <div class="test-case">
-    <video controls preload="metadata" src="../media/test.mp4">
+    <video id="cap-video" controls preload="metadata" src="../media/test.mp4">
       <track default kind="captions" src="../media/captions.vtt" srclang="en" label="English">
     </video>
+    <div style="padding-top: 1rem;">
+      <button onclick="var track = document.getElementById('cap-video').textTracks[0]; var showing = track.mode === 'showing'; track.mode = showing ? 'hidden' : 'showing'; this.textContent = showing ? 'Turn captions on' : 'Turn captions off';">Turn captions off</button>
+    </div>
   </div>
 
   <h2>Checks</h2>
