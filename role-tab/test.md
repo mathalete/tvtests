@@ -10,6 +10,8 @@ browser_check: none
 
 ## Test case 1: the selected tab
 
+Code: `aria-selected="true"`
+
 - Given the screen reader is on
 - When I move focus to the "General" tab
 - Then the screen reader says "General"
@@ -18,6 +20,8 @@ browser_check: none
 - And the screen reader should say the name "Settings"
 
 ## Test case 2: a tab that is not selected
+
+Code: `id="tab-privacy"`
 
 - Given the screen reader is on
 - When I move focus to the "Privacy" tab

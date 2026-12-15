@@ -357,6 +357,10 @@ li.app-row-static {
 
 /* What the test is about, straight under the title. Names from the code
    are in a code font on a panel. */
+.app-case-plainfocus :focus {
+	outline: none;
+}
+
 .app-tested {
 	margin-top: -0.8rem;
 	margin-bottom: 0.4rem;
@@ -383,16 +387,80 @@ li.app-row-static {
 /* The markup of a test case. */
 .app-code {
 	margin: 0 0 0.8rem;
-	padding: 0.8rem;
+	padding: 0.8rem 0.8rem 0.8rem 0;
 	border-radius: 0.3rem;
 	background-color: #1c1c26;
-	font-family: Menlo, Consolas, "Courier New", monospace;
-	font-size: 0.8rem;
+}
+
+.app-code pre {
+	margin: 0;
+	font-family: Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+	font-size: 0.9rem;
 	line-height: 1.5;
 	white-space: pre-wrap;
 	overflow-wrap: break-word;
-	tab-size: 2;
+	word-break: break-word;
 }
+
+.app-code code {
+	font: inherit;
+}
+
+/* One line of code: its number, the test case it is for, then the code.
+   The line break between two lines is in the text, for a copy of the code,
+   but takes no room. */
+.app-code code {
+	display: block;
+	font-size: 0;
+}
+
+.app-line {
+	display: flex;
+	align-items: flex-start;
+	font-size: 0.9rem;
+	border-left: 0.3rem solid transparent;
+}
+
+.app-line-number {
+	flex: 0 0 2.5rem;
+	padding-right: 0.5rem;
+	text-align: right;
+	color: #b0b0b0;
+}
+
+.app-line-case {
+	flex: 0 0 2rem;
+	font-weight: bold;
+	color: #f2f2f2;
+}
+
+.app-line-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* A line that a test case is about: a bar at the left, a tint, and the
+   number of the test case. The number says it without colour. */
+.app-line.is-marked {
+	border-left-color: #9db8ff;
+	background-color: #2a2a40;
+}
+
+.app-line-mark {
+	font-size: 0.7em;
+}
+
+/* Colours for code, each 6.8:1 or more on both backgrounds. Tags and
+   keywords are also bold and comments are also italic, so the kinds can be
+   told apart without colour. */
+.hl-tag { color: #7fd3ff; font-weight: bold; }
+.hl-attr { color: #ffd27a; }
+.hl-str { color: #b5e890; }
+.hl-key { color: #ff9ecb; font-weight: bold; }
+.hl-prop { color: #7fd3ff; }
+.hl-num { color: #ffb38a; }
+.hl-fn { color: #d7b8ff; }
+.hl-com { color: #c0c0cc; font-style: italic; }
 
 /* The names of the columns: body size and bold, with a line under them,
    so it is clear which television each result belongs to. */
@@ -649,10 +717,12 @@ li.app-row-static {
 	cursor: pointer;
 }
 
-.test-case button:focus,
-.test-case input[type="button"]:focus,
-.test-case input[type="submit"]:focus,
-.test-case a:focus {
+/* Not in a test case that is about focus styles: there, only the CSS of
+   the test may show focus. */
+.app-case:not(.app-case-plainfocus) .test-case button:focus,
+.app-case:not(.app-case-plainfocus) .test-case input[type="button"]:focus,
+.app-case:not(.app-case-plainfocus) .test-case input[type="submit"]:focus,
+.app-case:not(.app-case-plainfocus) .test-case a:focus {
 	background-color: #f2f2f2;
 	color: #0f0f14;
 }

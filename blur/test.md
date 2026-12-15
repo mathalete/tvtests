@@ -1,5 +1,5 @@
 ---
-name: Blur event
+name: `blur` event
 line: The page gets a signal when an item loses focus.
 tested: The `blur` event, with `onblur`
 needs: [2]
@@ -13,9 +13,11 @@ browser_check: [event blur on button]
 - Given the screen reader is off
 - When I move focus to "Focus me first" and then to "Then focus me"
 - Then the page shows "blur event fired"
+- And the count on the page goes up by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I move focus to "Focus me first" and then to "Then focus me"
 - Then the page shows "blur event fired"
+- And the count on the page goes up by 1

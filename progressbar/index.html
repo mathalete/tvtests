@@ -25,8 +25,8 @@
   <p class="about">The <code>progressbar</code> role with <code>aria-valuetext</code> reports playback position in a media player. Screen reader users depend on it to know where they are in a programme.</p>
 
   <div class="test-case">
-    <div role="progressbar" aria-label="Playback position" aria-valuemin="0" aria-valuemax="58" aria-valuenow="12" aria-valuetext="12 minutes of 58 minutes" id="pb">12 minutes of 58 minutes</div>
-    <button onclick="var pb = document.getElementById('pb'); var v = Math.min(58, Number(pb.getAttribute('aria-valuenow')) + 5); pb.setAttribute('aria-valuenow', v); pb.setAttribute('aria-valuetext', v + ' minutes of 58 minutes'); pb.textContent = v + ' minutes of 58 minutes'; pb.style.backgroundSize = Math.round(v / 58 * 100) + '% 0.5rem';">
+    <div role="progressbar" aria-label="Playback position" aria-valuemin="0" aria-valuemax="58" aria-valuenow="12" aria-valuetext="12 minutes of 58 minutes" id="pb">12 / 58</div>
+    <button onclick="var pb = document.getElementById('pb'); var v = Math.min(58, Number(pb.getAttribute('aria-valuenow')) + 5); pb.setAttribute('aria-valuenow', v); pb.setAttribute('aria-valuetext', v + ' minutes of 58 minutes'); pb.textContent = v + ' / 58'; pb.style.backgroundSize = Math.round(v / 58 * 100) + '% 0.5rem';">
       Skip forward 5 minutes
     </button>
   </div>

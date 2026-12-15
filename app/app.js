@@ -24,8 +24,7 @@
 
   var data = null;        // tests.json
   var records = {};       // slug -> array of result records
-  var css = {};           // slug -> the CSS that the page of the test sets, as text
-  var sources = {};       // slug -> the markup of each test case, as text
+  var codeOf = {};        // slug -> the code of the test, as it is in its file
   var stack = [];         // where the viewer has been: {view, param, focus}
   var lastInPage = null;  // the item focus was on before it went to the menu
   var lastKey = "None yet";
@@ -43,6 +42,21 @@
     if (text !== undefined && text !== null) { node.appendChild(document.createTextNode(text)); }
     return node;
   }
+
+  // Text with the names from the code between backticks, as in test.md.
+  // The names go in a code font; the words round them stay as they are.
+  function rich(node, text) {
+    var pieces = String(text).split("`"), i;
+    for (i = 0; i < pieces.length; i += 1) {
+      if (pieces[i]) { node.appendChild(i % 2 ? el("code", "app-name", pieces[i]) : document.createTextNode(pieces[i])); }
+    }
+    return node;
+  }
+
+  function elRich(tag, className, text) { return rich(el(tag, className), text); }
+
+  // The same text with no backticks, for where only plain text can go.
+  function plain(text) { return String(text).replace(/`/g, ""); }
 
   function add(parent) {
     var i;
@@ -123,7 +137,7 @@
     if (kind === "all") {
       first = data.tests.slice();
       first.sort(function (a, b) {
-        var x = a.name.toLowerCase(), y = b.name.toLowerCase();
+        var x = plain(a.name).toLowerCase(), y = plain(b.name).toLowerCase();
         return x < y ? -1 : (x > y ? 1 : 0);
       });
       return first;
@@ -337,7 +351,7 @@
   function pageTop(above, withBack) {
     var node = el("div", withBack ? "app-top" : "app-top app-top-plain");
     if (withBack) { node.appendChild(button("app-btn", "Back", "back", function () { back(); })); }
-    node.appendChild(el("p", "app-kicker", above));
+    node.appendChild(elRich("p", "app-kicker", above));
     return node;
   }
 
@@ -443,12 +457,13 @@
     }
 
     if (next) {
-      carry = button("app-btn", "Next test to run: " + testBySlug(next.slug).name, "carry", function () {
+      carry = button("app-btn", null, "carry", function () {
         remember();
         stack.push({ view: next.kind, param: next.id, focus: "test-" + next.slug });
         stack.push({ view: "test", param: { kind: next.kind, id: next.id, slug: next.slug }, focus: null });
         draw();
       });
+      rich(carry, "Next test to run: " + testBySlug(next.slug).name);
       carry.setAttribute("data-first", "");
       actions.appendChild(carry);
     }
@@ -509,7 +524,7 @@
       item = el("li");
       row = button("app-row", null, "test-" + tests[i].slug, opener(kind, id, tests[i].slug));
       add(row, add(el("span", "app-row-main"),
-        add(el("span", "app-row-name", tests[i].name), el("span", "app-hidden", ".")),
+        add(elRich("span", "app-row-name", tests[i].name), el("span", "app-hidden", ".")),
         add(el("span", "app-row-line", tests[i].line), el("span", "app-hidden", "."))));
       for (j = 0; j < data.devices.length; j += 1) {
         cell = el("span", "app-cell");
@@ -597,7 +612,7 @@
     for (i = 0; i < list.length; i += 1) { if (list[i].slug === param.slug) { place = i; } }
 
     var where = (param.kind === "need" ? needById(param.id).title : (param.kind === "all" ? "All tests" : param.id)) + ", test " + (place + 1) + " of " + list.length;
-    var heading = el("h1", "app-h1", test.name);
+    var heading = elRich("h1", "app-h1", test.name);
     var holder = el("div", "app-cases");
     var after = el("div");
     var actions = el("div", "app-actions");
@@ -617,9 +632,7 @@
     if ((records[test.slug] || []).length) {
       actions.appendChild(button("app-btn", "What was heard", "heard", function () { go("heard", param.slug); }));
     }
-    if (!test.own) {
-      actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
-    }
+    actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
     actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
 
     if (test.own) {
@@ -638,29 +651,28 @@
         return;
       }
       page = new DOMParser().parseFromString(text, "text/html");
+      codeOf[test.slug] = readCode(text, page, test);
       // Styles the test's own page sets for its test case.
       styles = page.getElementsByTagName("style");
-      css[test.slug] = [];
-      for (i = 0; i < styles.length; i += 1) {
-        css[test.slug].push(tidy(styles[i].textContent));
-        holder.appendChild(document.importNode(styles[i], true));
-      }
+      for (i = 0; i < styles.length; i += 1) { holder.appendChild(document.importNode(styles[i], true)); }
       cases = page.querySelectorAll(".test-case");
-      sources[test.slug] = [];
       for (i = 0; i < cases.length; i += 1) {
-        sources[test.slug].push(tidy(cases[i].innerHTML));
-        wrap = el("div", "app-case");
+        wrap = el("div", test.plainFocus ? "app-case app-case-plainfocus" : "app-case");
+        if (test.arrows === false) { wrap.setAttribute("data-arrows", "off"); }
         label = cases[i].previousElementSibling;
         if (cases.length > 1) {
-          wrap.appendChild(el("p", "app-small", label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1)));
+          wrap.appendChild(elRich("p", "app-small", test.cases[i] ? test.cases[i].title : (label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1))));
         }
         wrap.appendChild(document.importNode(cases[i], true));
+        if (test.arrows === false) {
+          wrap.appendChild(el("p", "app-small", "The arrow-button script of the app is off while focus is in this test case, as it is on the page of the test. Press Back to go out of the test case."));
+        }
         // Its Given, When, Then sits straight under the test case.
         if (cases.length === 1 && test.cases.length > 1) {
           // One piece of markup with more than one test case: each set of
           // criteria has its own label.
           for (j = 0; j < test.cases.length; j += 1) {
-            wrap.appendChild(el("p", "app-small app-case-name", test.cases[j].title));
+            wrap.appendChild(elRich("p", "app-small app-case-name", test.cases[j].title));
             wrap.appendChild(criteria(test.cases[j].steps));
           }
         } else if (test.cases[i]) {
@@ -726,14 +738,10 @@
   // What the test is about, with the names from the code in a code font.
   // In test.md the names are between backticks.
   function testedLine(test) {
-    var line = el("p", "app-p app-tested"), pieces, i;
+    var line = el("p", "app-p app-tested");
     if (!test.tested) { return document.createTextNode(""); }
     line.appendChild(el("strong", "", "Tested: "));
-    pieces = test.tested.split("`");
-    for (i = 0; i < pieces.length; i += 1) {
-      if (pieces[i]) { line.appendChild(i % 2 ? el("code", "app-name", pieces[i]) : document.createTextNode(pieces[i])); }
-    }
-    return line;
+    return rich(line, test.tested);
   }
 
   function browserLine(test) {
@@ -772,14 +780,30 @@
 
   // Focus goes straight to the test case, so there is nothing to press
   // past. A test with nothing that takes focus starts on the buttons.
+  // True for an item in a part of the page that the browser has made
+  // inert. Where the browser does not know the inert attribute, the
+  // attribute changes nothing, so the app does not act on it either: to
+  // skip the item there would make an inert test pass when it did not.
+  function isInert(node) {
+    if (!("inert" in document.createElement("div"))) { return false; }
+    while (node && node !== document) {
+      if (node.inert) { return true; }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
   function focusTest(holder, actions) {
     var wanted = top().focus, target = null, all, i;
     if (wanted) {
       all = actions.querySelectorAll("[data-key]");
       for (i = 0; i < all.length; i += 1) { if (all[i].getAttribute("data-key") === wanted) { target = all[i]; } }
     }
-    target = target || holder.querySelector(".test-case button, .test-case a[href], .test-case input, .test-case select, .test-case textarea, .test-case video[controls]") ||
-      actions.querySelector("[data-key='next']") || actions.querySelector("button");
+    if (!target) {
+      all = holder.querySelectorAll(".test-case button, .test-case a[href], .test-case input, .test-case select, .test-case textarea, .test-case video[controls]");
+      for (i = 0; i < all.length && !target; i += 1) { if (!isInert(all[i]) && !all[i].disabled && !all[i].hidden) { target = all[i]; } }
+    }
+    target = target || actions.querySelector("[data-key='next']") || actions.querySelector("button");
     if (target) { target.focus(); }
   }
 
@@ -836,7 +860,7 @@
         if (other && testResult(other.slug, data.devices[j].id) === "x") { blocked.push(data.devices[j].name); }
       }
       if (other) {
-        after.appendChild(el("p", "app-small", "Do the test “" + other.name + "” first." +
+        after.appendChild(rich(el("p", "app-small"), "Do the test “" + other.name + "” first." +
           (blocked.length ? " That test is not supported on " + blocked.join(", ") + ". Do not do this test on those televisions." : "")));
       }
     }
@@ -844,8 +868,8 @@
 
   /* ---------- The code of a test ---------- */
 
-  // The markup of a test case as it is written on the test's own page,
-  // with the shared indent taken off.
+  // Takes the shared indent off a piece of code and drops empty lines at
+  // its start and end. Nothing else is changed.
   function tidy(markup) {
     var lines = markup.replace(/\t/g, "  ").split("\n"), kept = [], indent = null, i, found;
     for (i = 0; i < lines.length; i += 1) {
@@ -862,23 +886,309 @@
     return kept.join("\n");
   }
 
+  // The text between the tags of each test case, cut from the file of the
+  // test as it is written. The browser's own copy of the markup is not
+  // used, because the browser writes some of it in a different way.
+  function rawCases(text) {
+    var open = /<div class="test-case">/g, tag = /<(\/?)div\b[^>]*>/g, found = [], start, depth, hit;
+    while (open.exec(text)) {
+      start = open.lastIndex;
+      tag.lastIndex = start;
+      depth = 1;
+      while ((hit = tag.exec(text))) {
+        depth += hit[1] ? -1 : 1;
+        if (!depth) { found.push(tidy(text.slice(start, hit.index))); open.lastIndex = tag.lastIndex; break; }
+      }
+      if (depth) { break; }
+    }
+    return found;
+  }
+
+  // The JavaScript of a handler such as onclick, one statement on each
+  // line. Text inside quotes or brackets is not split.
+  function statements(source) {
+    var out = "", quote = "", depth = 0, i, ch;
+    for (i = 0; i < source.length; i += 1) {
+      ch = source.charAt(i);
+      if (quote) {
+        out += ch;
+        if (ch === "\\") { i += 1; out += source.charAt(i); } else if (ch === quote) { quote = ""; }
+      } else if (ch === "'" || ch === "\"") {
+        quote = ch; out += ch;
+      } else if (ch === "(" || ch === "{" || ch === "[") {
+        depth += 1; out += ch;
+      } else if (ch === ")" || ch === "}" || ch === "]") {
+        depth -= 1; out += ch;
+      } else if (ch === ";" && !depth) {
+        out += ";\n";
+        while (/\s/.test(source.charAt(i + 1))) { i += 1; }
+      } else {
+        out += ch;
+      }
+    }
+    return out.replace(/^\s+|\s+$/g, "").replace(/[ \t]+\n/g, "\n");
+  }
+
+  // All the code of a test: the markup of each test case and the CSS as
+  // they are in the file, and the JavaScript that the test case runs.
+  function readCode(text, page, test) {
+    var found = { html: rawCases(text), css: [], js: [] }, styles, scripts, nodes, i, j, name, raw;
+    styles = page.getElementsByTagName("style");
+    for (i = 0; i < styles.length; i += 1) { found.css.push(tidy(styles[i].textContent)); }
+    // Handlers written in the markup.
+    nodes = page.querySelectorAll(".test-case *");
+    for (i = 0; i < nodes.length; i += 1) {
+      for (j = 0; j < nodes[i].attributes.length; j += 1) {
+        name = nodes[i].attributes[j].name;
+        if (/^on/.test(name)) {
+          found.js.push("// " + name + " on the <" + nodes[i].tagName.toLowerCase() + "> element" +
+            (nodes[i].tagName === "BUTTON" ? " “" + nodes[i].textContent.replace(/\s+/g, " ").replace(/^ | $/g, "") + "”" : "") +
+            "\n" + statements(nodes[i].attributes[j].value));
+        }
+      }
+    }
+    // Scripts written in the page. The script that does the browser check
+    // and the shared scripts are not part of the test case.
+    scripts = page.getElementsByTagName("script");
+    for (i = 0; i < scripts.length; i += 1) {
+      raw = scripts[i].textContent;
+      if (!scripts[i].src && /\S/.test(raw) && !/^\s*(SupportCheck\.[\s\S]*?;\s*)+$/.test(raw)) { found.js.push(tidy(raw)); }
+    }
+    return found;
+  }
+
+  /* Colours for code. Each piece of code is cut into tokens: a kind and
+     its text. The kinds are tag, attr, str, key, prop, num, com, fn and
+     "" for plain text. */
+
+  var JS_WORDS = /^(var|function|return|if|else|for|while|do|new|this|typeof|true|false|null|undefined|const|let|in|of|break|continue|switch|case|default|try|catch|finally|throw|delete|instanceof|void)$/;
+
+  function tokensJs(source, out) {
+    var find = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*")|(\d+(?:\.\d+)?)|([A-Za-z_$][\w$]*)|(\s+)|([\s\S])/g, hit, rest;
+    while ((hit = find.exec(source))) {
+      if (hit[1]) { out.push(["com", hit[1]]); }
+      else if (hit[2]) { out.push(["str", hit[2]]); }
+      else if (hit[3]) { out.push(["num", hit[3]]); }
+      else if (hit[4]) {
+        rest = source.slice(find.lastIndex);
+        out.push([JS_WORDS.test(hit[4]) ? "key" : (/^\s*\(/.test(rest) ? "fn" : ""), hit[4]]);
+      }
+      else { out.push(["", hit[0]]); }
+    }
+    return out;
+  }
+
+  // "property: value" pairs, as in a style attribute or inside { }.
+  function tokensCssPairs(source, out) {
+    var find = /(\/\*[\s\S]*?\*\/)|([^:;{}\/]+)(:)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(-?\d*\.?\d+(?:%|[a-z]+)?)|(#[0-9a-fA-F]{3,8}\b)|([\s\S])/g, hit, inValue = false, lead;
+    while ((hit = find.exec(source))) {
+      if (hit[1]) { out.push(["com", hit[1]]); }
+      else if (hit[3] && !inValue) {
+        lead = /^\s*/.exec(hit[2])[0];
+        if (lead) { out.push(["", lead]); }
+        out.push(["prop", hit[2].slice(lead.length)], ["", ":"]);
+        inValue = true;
+      }
+      else if (hit[3]) { find.lastIndex = hit.index + 1; out.push(["", source.charAt(hit.index)]); }
+      else if (hit[4]) { out.push(["str", hit[4]]); }
+      else if (hit[5] && inValue) { out.push(["num", hit[5]]); }
+      else if (hit[6] && inValue) { out.push(["num", hit[6]]); }
+      else {
+        if (hit[0] === ";") { inValue = false; }
+        out.push(["", hit[0]]);
+      }
+    }
+    return out;
+  }
+
+  function tokensCss(source, out) {
+    var find = /(\/\*[\s\S]*?\*\/)|([{}])|((?:[^{}\/]|\/(?!\*))+)/g, hit, next;
+    while ((hit = find.exec(source))) {
+      if (hit[1]) { out.push(["com", hit[1]]); }
+      else if (hit[2]) { out.push(["", hit[2]]); }
+      else {
+        // Text before "{" is a selector or an @ rule. Other text is pairs.
+        next = /^(?:\s|\/\*[\s\S]*?\*\/)*\{/.test(source.slice(find.lastIndex));
+        if (next) { out.push([/^\s*@/.test(hit[3]) ? "key" : "tag", hit[3]]); } else { tokensCssPairs(hit[3], out); }
+      }
+    }
+    return out;
+  }
+
+  function tokensHtml(source, out) {
+    var at = 0, end, hit, name, tagName, value, quote;
+    while (at < source.length) {
+      if (source.substr(at, 4) === "<!--") {
+        end = source.indexOf("-->", at);
+        end = end < 0 ? source.length : end + 3;
+        out.push(["com", source.slice(at, end)]);
+        at = end;
+      } else if ((hit = /^<\/?[A-Za-z][\w-]*/.exec(source.slice(at)))) {
+        tagName = hit[0].replace(/^<\/?/, "");
+        out.push(["", hit[0].slice(0, hit[0].length - tagName.length)], ["tag", tagName]);
+        at += hit[0].length;
+        // Inside the tag: attributes, to the closing ">".
+        while (at < source.length) {
+          if ((hit = /^\s+/.exec(source.slice(at)))) { out.push(["", hit[0]]); at += hit[0].length; }
+          else if ((hit = /^\/?>/.exec(source.slice(at)))) { out.push(["", hit[0]]); at += hit[0].length; break; }
+          else if ((hit = /^[^\s=>\/]+/.exec(source.slice(at)))) {
+            name = hit[0];
+            out.push(["attr", name]);
+            at += name.length;
+            if ((hit = /^\s*=\s*/.exec(source.slice(at)))) {
+              out.push(["", hit[0]]);
+              at += hit[0].length;
+              quote = source.charAt(at);
+              if (quote === "\"" || quote === "'") {
+                end = source.indexOf(quote, at + 1);
+                if (end < 0) { end = source.length - 1; }
+                value = source.slice(at + 1, end);
+                out.push(["str", quote]);
+                if (/^on/i.test(name)) { tokensJs(value, out); }
+                else if (name.toLowerCase() === "style") { tokensCssPairs(value, out); }
+                else { out.push(["str", value]); }
+                out.push(["str", quote]);
+                at = end + 1;
+              } else if ((hit = /^[^\s>]+/.exec(source.slice(at)))) {
+                out.push(["str", hit[0]]);
+                at += hit[0].length;
+              }
+            }
+          } else { out.push(["", source.charAt(at)]); at += 1; }
+        }
+        // The text of a script or a style element is not markup.
+        if (/^(script|style)$/i.test(tagName) && source.charAt(at - 2) !== "/") {
+          end = source.toLowerCase().indexOf("</" + tagName.toLowerCase(), at);
+          if (end > at) {
+            if (tagName.toLowerCase() === "script") { tokensJs(source.slice(at, end), out); } else { tokensCss(source.slice(at, end), out); }
+            at = end;
+          }
+        }
+      } else {
+        end = source.indexOf("<", at + 1);
+        if (end < 0) { end = source.length; }
+        out.push(["", source.slice(at, end)]);
+        at = end;
+      }
+    }
+    return out;
+  }
+
+  // A box of code that can take focus, with a number on each line. "marks"
+  // holds, for each test case, the pieces of code that the test case is
+  // about. A line that holds one starts with the number of the test case.
+  function codeBox(language, source, marks) {
+    var cut = { HTML: tokensHtml, CSS: tokensCss, JavaScript: tokensJs }[language];
+    var tokens = cut(source, []), plainLines = source.split("\n");
+    var box = el("div", "app-code"), pre = el("pre"), holder = el("code"), line, text, i, j, k, pieces, indent, owners, gutter, any = false;
+    var lines = [[]];
+
+    // The tokens, one list for each line.
+    for (i = 0; i < tokens.length; i += 1) {
+      pieces = tokens[i][1].split("\n");
+      for (j = 0; j < pieces.length; j += 1) {
+        if (j) { lines.push([]); }
+        if (pieces[j]) { lines[lines.length - 1].push([tokens[i][0], pieces[j]]); }
+      }
+    }
+
+    for (i = 0; i < lines.length; i += 1) {
+      owners = [];
+      for (j = 0; j < marks.length; j += 1) {
+        for (k = 0; k < (marks[j] || []).length; k += 1) {
+          if (plainLines[i].indexOf(marks[j][k]) > -1 && owners.indexOf(j + 1) === -1) { owners.push(j + 1); }
+        }
+      }
+      line = el("span", owners.length ? "app-line is-marked" : "app-line");
+      gutter = el("span", "app-line-number", String(i + 1));
+      gutter.setAttribute("aria-hidden", "true");
+      line.appendChild(gutter);
+      gutter = el("span", "app-line-case");
+      if (owners.length) {
+        any = true;
+        text = el("span", "app-line-mark", "\u25B6\u00A0");
+        text.setAttribute("aria-hidden", "true");
+        gutter.appendChild(text);
+        gutter.appendChild(el("span", "app-hidden", "Test case "));
+        gutter.appendChild(document.createTextNode(owners.join(" and ")));
+        gutter.appendChild(el("span", "app-hidden", ": "));
+      }
+      line.appendChild(gutter);
+      // The indent is set as space at the left, so a long line that goes
+      // on to the next row of the screen starts further in.
+      indent = /^ */.exec(plainLines[i])[0].length;
+      text = el("span", "app-line-text");
+      text.style.paddingLeft = (indent + 2) + "ch";
+      text.style.textIndent = "-2ch";
+      k = true;
+      for (j = 0; j < lines[i].length; j += 1) {
+        pieces = lines[i][j][1];
+        // The spaces at the start of the line are the indent, set above.
+        if (k) { pieces = pieces.replace(/^ +/, ""); }
+        if (pieces) { k = false; }
+        if (pieces) { text.appendChild(lines[i][j][0] ? el("span", "hl-" + lines[i][j][0], pieces) : document.createTextNode(pieces)); }
+      }
+      line.appendChild(text);
+      holder.appendChild(line);
+      holder.appendChild(document.createTextNode("\n"));
+    }
+    pre.appendChild(holder);
+    box.appendChild(pre);
+    box.tabIndex = 0;
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", language + ", " + lines.length + (lines.length === 1 ? " line" : " lines"));
+    box.setAttribute("data-key", "codebox");
+    box.marked = any;
+    return box;
+  }
+
   function drawCode(slug) {
-    var test = testBySlug(slug), list = sources[slug] || [], shown = [], i, styles;
-    function part(source, index) {
+    var test = testBySlug(slug);
+    add(main, pageTop(test.name, true), el("h1", "app-h1", "Code"));
+    if (codeOf[slug]) { codeParts(test, codeOf[slug]); return; }
+    // A test that is not run in the app: its page is read only for its code.
+    get("../" + slug + "/index.html" + stamp, function (text) {
+      if (top().view !== "code" || top().param !== slug) { return; }
+      if (text === null) { main.appendChild(el("p", "app-p", "The app cannot load the code of this test.")); focusFirst(); return; }
+      codeOf[slug] = readCode(text, new DOMParser().parseFromString(text, "text/html"), test);
+      codeParts(test, codeOf[slug]);
+      focusFirst();
+    });
+  }
+
+  function codeParts(test, found) {
+    var shown = [], marks = [], i, has = [], perCase = found.html.length > 1, anyMarks = false, note;
+    for (i = 0; i < test.cases.length; i += 1) {
+      marks.push(test.cases[i].marks || []);
+      if (marks[i].length) { anyMarks = true; }
+    }
+    function part(label, language, source, which) {
       return {
-        label: list.length > 1 ? "Test case " + (index + 1) : "Markup",
-        build: function (box) { box.appendChild(el("pre", "app-code", source)); }
+        label: label,
+        build: function (box) {
+          var block = codeBox(language, source, which);
+          if (block.marked) {
+            box.appendChild(el("p", "app-small", "A number at the start of a line shows the test case that the line is for."));
+          } else if (!perCase && test.cases.length > 1 && language === "HTML") {
+            box.appendChild(el("p", "app-small", "The code is the same for each test case."));
+          }
+          box.appendChild(block);
+        }
       };
     }
-    styles = css[slug] || [];
-    add(main, pageTop(test.name, true), el("h1", "app-h1", "Code"),
-      el("p", "app-p", styles.length ?
-        "This is the markup in the test case, and the CSS that the page of the test sets for it. They are the same as on the page of the test." :
-        "This is the markup in the test case. It is the same as the markup on the page of the test."));
-    for (i = 0; i < list.length; i += 1) { shown.push(part(list[i], i)); }
-    if (styles.length) {
-      shown.push({ label: "CSS", build: function (box) { box.appendChild(el("pre", "app-code", styles.join("\n\n"))); } });
+    // One part for each test case that has its own markup. Markup that
+    // more than one test case uses is shown one time, with the lines for
+    // each test case marked.
+    for (i = 0; i < found.html.length; i += 1) {
+      shown.push(part(perCase ? "Test case " + (i + 1) : "HTML", "HTML", found.html[i], perCase ? [] : marks));
     }
+    if (found.html.length) { has.push("HTML"); }
+    if (found.css.length) { shown.push(part("CSS", "CSS", found.css.join("\n\n"), marks)); has.push("CSS"); }
+    if (found.js.length) { shown.push(part("JavaScript", "JavaScript", found.js.join("\n\n"), marks)); has.push("JavaScript"); }
+    note = "This is the " + (has.length > 1 ? has.slice(0, -1).join(", ") + " and " + has[has.length - 1] : has[0] || "code") +
+      " of the test, as it is in the file of the test.";
+    if (found.js.length && found.html.length && !test.own) { note += " The JavaScript part shows the script from the HTML again, one statement on each line."; }
+    main.appendChild(el("p", "app-p", note + " To read more of a long piece of code, move focus to the code and press the Down arrow button."));
     parts(shown);
   }
 
@@ -1078,7 +1388,7 @@
   }
 
   function onKey(event) {
-    var code = event.keyCode, active = document.activeElement, buttons, i, at = -1, open;
+    var code = event.keyCode, active = document.activeElement, buttons, i, at = -1, open, box;
     lastKey = String(code);
 
     // In the menu: Up and Down stay inside it and stop at the ends, Right
@@ -1109,6 +1419,22 @@
       if ((code === 37 || code === 38) && at > 0) { buttons[at - 1].focus(); }
       if ((code === 39 || code === 40) && at > -1 && at < buttons.length - 1) { buttons[at + 1].focus(); }
       return;
+    }
+
+    // A box of code that is longer than the screen: Down and Up move the
+    // page until the end of the box is in view. Then they move focus on.
+    if (active && active.className === "app-code" && (code === 38 || code === 40)) {
+      box = active.getBoundingClientRect();
+      if (code === 40 && box.bottom > window.innerHeight - 8) {
+        event.preventDefault(); event.stopPropagation();
+        window.scrollBy(0, Math.round(window.innerHeight / 2));
+        return;
+      }
+      if (code === 38 && box.top < 0) {
+        event.preventDefault(); event.stopPropagation();
+        window.scrollBy(0, -Math.round(window.innerHeight / 2));
+        return;
+      }
     }
 
     // Back on the remote goes back a page. On Home it is left alone, so the
@@ -1152,7 +1478,18 @@
     // so moving around a test case is the same in both places. Left with
     // nothing further left opens the menu.
     window.SpatialNavigation.clear();
-    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea" });
+    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea, #app-main .app-code", navigableFilter: function (node) { return !isInert(node); } });
+    // Some tests are about what the television does with the arrow buttons
+    // when a page has no script for them. While focus is in the test case
+    // of such a test, the arrow script of the app is off.
+    document.addEventListener("focusin", function (event) {
+      var node = event.target, off = false;
+      while (node && node !== main) {
+        if (node.getAttribute && node.getAttribute("data-arrows") === "off") { off = true; }
+        node = node.parentNode;
+      }
+      if (off) { window.SpatialNavigation.pause(); } else { window.SpatialNavigation.resume(); }
+    });
     main.addEventListener("sn:navigatefailed", function (event) {
       if (event.detail && event.detail.direction === "left") { openMenu(); }
     });

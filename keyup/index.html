@@ -12,7 +12,7 @@
   <p class="about">The <code>keyup</code> event fires when a key is released after being pressed. While <code>keydown</code> detects the initial press, <code>keyup</code> detects the release. Some interaction patterns use <code>keyup</code> to trigger actions (to avoid repeated firing during key hold) or to detect when a user finishes a key press.</p>
 
   <div class="test-case">
-    <button onkeyup="document.getElementById('keyup-output').textContent = 'keyup fired: ' + event.key + ' (' + event.keyCode + ')'">
+    <button onkeyup="var out = document.getElementById('keyup-output'); out.count = (out.count || 0) + 1; out.textContent = 'keyup fired: ' + event.key + ' (' + event.keyCode + ')' + '. Count: ' + out.count">
       Press and release any key
     </button>
     <p id="keyup-output"></p>

@@ -1,5 +1,5 @@
 ---
-name: aria-describedby
+name: `aria-describedby`
 line: The screen reader says a description after the name.
 tested: The `aria-describedby` attribute
 needs: [5, 3]

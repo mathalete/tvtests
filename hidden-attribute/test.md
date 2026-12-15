@@ -1,5 +1,5 @@
 ---
-name: hidden
+name: `hidden` attribute
 line: The screen reader does not say hidden content.
 tested: The `hidden` attribute
 needs: [7]

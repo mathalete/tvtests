@@ -1,5 +1,5 @@
 ---
-name: aria-expanded
+name: `aria-expanded`
 line: The screen reader says if a menu is open or closed.
 tested: The `aria-expanded` attribute on a `<button>`
 needs: [3]

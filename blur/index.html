@@ -12,7 +12,7 @@
   <p class="about">The <code>blur</code> event fires when an element loses focus, typically because another element has received focus. This event is commonly used to trigger UI cleanup (hiding tooltips, closing menus) or to validate form input as users navigate away from fields.</p>
 
   <div class="test-case">
-    <button onblur="document.getElementById('blur-output').textContent = 'blur event fired'">Focus me first</button>
+    <button onblur="var out = document.getElementById('blur-output'); out.count = (out.count || 0) + 1; out.textContent = 'blur event fired. Count: ' + out.count">Focus me first</button>
     <button>Then focus me</button>
     <p id="blur-output"></p>
   </div>

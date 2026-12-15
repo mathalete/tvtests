@@ -12,7 +12,7 @@
   <p class="about">The <code>focusin</code> event fires when an element is about to receive focus. Unlike the <code>focus</code> event, <code>focusin</code> <strong>bubbles up the DOM</strong>, making it useful for event delegation patterns where a parent container listens for focus events on any descendant element. This is particularly valuable in interfaces with complex interactive widgets.</p>
 
   <div class="test-case">
-    <div id="menu" onfocusin="document.getElementById('focusin-output').textContent = 'focusin event fired on: ' + event.target.textContent">
+    <div id="menu" onfocusin="var out = document.getElementById('focusin-output'); out.count = (out.count || 0) + 1; out.textContent = 'focusin event fired on: ' + event.target.textContent + '. Count: ' + out.count">
       <button>Home</button>
       <button>Settings</button>
       <button>Exit</button>

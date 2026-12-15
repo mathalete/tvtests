@@ -7,10 +7,12 @@
   <title>Focus visible</title>
   <link rel="stylesheet" href="../tests.css">
   <style>
-    /* test-specific styles; these override the site focus outline */
-    #fv-focus:focus { outline: 4px solid #b00020; outline-offset: 2px; }
+    /* test-specific styles; these override the site focus outline. The
+       outline takes the colour of the text, so it shows on a light page
+       and on a dark page. */
+    #fv-focus:focus { outline: 4px solid; outline-offset: 2px; }
     #fv-visible:focus { outline: none; }
-    #fv-visible:focus-visible { outline: 4px solid #b00020; outline-offset: 2px; }
+    #fv-visible:focus-visible { outline: 4px solid; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -26,7 +28,7 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li id="auto-0">Browser supports the <code>:focus-visible</code> selector</li>
-    <li>Both buttons show a red outline when focused from the remote</li>
+    <li>Both buttons show a thick outline when focused from the remote</li>
     <li>If only the first button shows an outline, the platform does not support :focus-visible</li>
   </ul>
 

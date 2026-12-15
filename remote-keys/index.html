@@ -34,7 +34,7 @@
       var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
       function record(evt) {
         var li = document.createElement("li");
-        li.textContent = evt.type + " \u2014 key: " + (evt.key || "n/a") +
+        li.textContent = evt.type + ", key: " + (evt.key || "n/a") +
           ", keyCode: " + evt.keyCode + ", code: " + (evt.code || "n/a");
         log.insertBefore(li, log.firstChild);
         while (log.childNodes.length > 30) {

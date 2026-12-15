@@ -12,7 +12,7 @@
   <p class="about">The <code>focusout</code> event fires when an element is about to lose focus. Unlike the <code>blur</code> event, <code>focusout</code> <strong>bubbles up the DOM</strong>, making it useful for event delegation patterns where a parent container listens for blur events on any descendant element.</p>
 
   <div class="test-case">
-    <div id="menu" onfocusout="document.getElementById('focusout-output').textContent = 'focusout event fired on: ' + event.target.textContent">
+    <div id="menu" onfocusout="var out = document.getElementById('focusout-output'); out.count = (out.count || 0) + 1; out.textContent = 'focusout event fired on: ' + event.target.textContent + '. Count: ' + out.count">
       <button>Home</button>
       <button>Settings</button>
       <button>Exit</button>

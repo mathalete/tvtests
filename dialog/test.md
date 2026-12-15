@@ -10,6 +10,8 @@ browser_check: [element dialog, idl showModal on dialog]
 
 ## Test case 1: the dialog opens
 
+Code: `showModal()` `autofocus`
+
 - Given the screen reader is on
 - When I select "Open dialog"
 - Then focus moves to the "Cancel" button
@@ -19,6 +21,8 @@ browser_check: [element dialog, idl showModal on dialog]
 
 ## Test case 2: focus stays in the dialog
 
+Code: `<dialog`
+
 - Given the screen reader is on
 - And the dialog is open
 - When I press the arrow buttons
@@ -26,6 +30,8 @@ browser_check: [element dialog, idl showModal on dialog]
 - And the screen reader does not say "Open dialog"
 
 ## Test case 3: the dialog closes
+
+Code: `method="dialog"`
 
 - Given the screen reader is on
 - And the dialog is open

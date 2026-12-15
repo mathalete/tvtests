@@ -98,6 +98,10 @@ The **Code** section is generated directly from the live test markup, so it alwa
    - `technique` is the group it appears under on the Techniques page.
    - `kind` is how the test is judged: `listen` (with a screen reader), `look` (seen on screen), `setting` (a television setting that should reach the page) or `report` (the page says what it received).
    - `browser_check` is what the page checks automatically, or `none`.
+   - In `name` and in the heading of a test case, put a name from the code between backticks, as in `` `click` event ``. The app shows it in a code font. Spell it as it is in the code.
+   - `arrow_script: off` keeps the app's arrow-button script off while focus is in the test case. Use it where the test's own page does not load `js/spatial-nav.js`, so the test is the same in both places.
+   - `app_focus_style: off` stops the app adding its own focus style in the test case. Use it for a test about focus styles.
+   - A `Code:` line under the heading of a test case names, between backticks, the pieces of code that the test case is about. "Show code" marks each line that holds one with the number of the test case.
    - `runs_own_script: true` is added for a test that needs its own page.
    - Each `##` heading is a test case, in the order they are on the page, with its Given, When, Then.
 

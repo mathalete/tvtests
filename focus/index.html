@@ -12,7 +12,7 @@
   <p class="about">The <code>focus</code> event fires when an element receives focus, typically via remote control navigation or programmatic focus management. This event is fundamental to keyboard-based interaction patterns. Screen readers and browsers must support focus events reliably for custom focus management and interactive widget patterns.</p>
 
   <div class="test-case">
-    <button id="play" onfocus="document.getElementById('focus-output').textContent = 'focus event fired'">
+    <button id="play" onfocus="var out = document.getElementById('focus-output'); out.count = (out.count || 0) + 1; out.textContent = 'focus event fired. Count: ' + out.count">
       Play
     </button>
     <p id="focus-output"></p>

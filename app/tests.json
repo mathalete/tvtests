@@ -142,15 +142,13 @@
   },
   {
    "slug": "aria-current",
-   "name": "aria-current",
+   "name": "`aria-current`",
    "line": "The screen reader says which menu item is the current page.",
    "need": 2,
    "also": [],
    "cat": "Semantics",
    "kind": "listen",
-   "checks": [
-    "element a"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the link for the current page",
@@ -160,6 +158,9 @@
       "Then the screen reader says \"Home\"",
       "And the screen reader says that it is the current page",
       "And the screen reader should say that it is a link, or say how to select it"
+     ],
+     "marks": [
+      "aria-current=\"page\""
      ]
     },
     {
@@ -169,6 +170,9 @@
       "When I move focus to the \"About\" link",
       "Then the screen reader says \"About\"",
       "And the screen reader does not say that it is the current page"
+     ],
+     "marks": [
+      ">About<"
      ]
     }
    ],
@@ -176,7 +180,7 @@
   },
   {
    "slug": "aria-describedby",
-   "name": "aria-describedby",
+   "name": "`aria-describedby`",
    "line": "The screen reader says a description after the name.",
    "need": 5,
    "also": [
@@ -201,7 +205,7 @@
   },
   {
    "slug": "aria-expanded",
-   "name": "aria-expanded",
+   "name": "`aria-expanded`",
    "line": "The screen reader says if a menu is open or closed.",
    "need": 3,
    "also": [],
@@ -215,7 +219,7 @@
   },
   {
    "slug": "aria-hidden",
-   "name": "aria-hidden",
+   "name": "`aria-hidden`",
    "line": "The screen reader does not say content with aria-hidden.",
    "need": 7,
    "also": [],
@@ -227,7 +231,7 @@
   },
   {
    "slug": "aria-invalid",
-   "name": "aria-invalid",
+   "name": "`aria-invalid`",
    "line": "The screen reader says that a field has an error.",
    "need": 7,
    "also": [],
@@ -244,7 +248,7 @@
   },
   {
    "slug": "aria-label",
-   "name": "aria-label",
+   "name": "`aria-label`",
    "line": "The screen reader says the name that aria-label gives.",
    "need": 5,
    "also": [
@@ -277,7 +281,7 @@
   },
   {
    "slug": "aria-labelledby",
-   "name": "aria-labelledby",
+   "name": "`aria-labelledby`",
    "line": "The screen reader gets the name from other text on the page.",
    "need": 5,
    "also": [
@@ -312,7 +316,7 @@
   },
   {
    "slug": "aria-owns",
-   "name": "aria-owns",
+   "name": "`aria-owns`",
    "line": "The screen reader says separate items as one list.",
    "need": 2,
    "also": [],
@@ -327,6 +331,10 @@
       "When I move focus to the \"Sort\" button",
       "Then the screen reader says \"Sort\"",
       "And the screen reader says that the list has 2 items"
+     ],
+     "marks": [
+      "<li><button>Sort</button></li>",
+      "aria-owns=\"owned-item\""
      ]
     },
     {
@@ -336,6 +344,9 @@
       "When I move focus to the \"Filter\" button",
       "Then the screen reader says \"Filter\"",
       "And the screen reader says that it is in the list, or that it is item 2 of 2"
+     ],
+     "marks": [
+      "id=\"owned-item\""
      ]
     }
    ],
@@ -343,7 +354,7 @@
   },
   {
    "slug": "aria-pressed",
-   "name": "aria-pressed",
+   "name": "`aria-pressed`",
    "line": "The screen reader says if a button is on or off.",
    "need": 4,
    "also": [
@@ -359,14 +370,34 @@
   },
   {
    "slug": "spatial-nav",
-   "name": "Arrow buttons with JavaScript",
+   "name": "Arrow buttons without JavaScript",
    "line": "The television moves focus between items without JavaScript.",
    "need": 1,
    "also": [],
    "cat": "Navigation",
-   "kind": "report",
+   "kind": "look",
    "checks": [],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: focus moves along a row",
+     "steps": [
+      "Given focus is on \"Button 1\"",
+      "When I press the Right arrow button",
+      "Then focus moves to \"Button 2\""
+     ]
+    },
+    {
+     "title": "Test case 2: focus moves down a column",
+     "steps": [
+      "Given focus is on \"Button 1\"",
+      "When I press the Down arrow button",
+      "Then focus moves to \"Button 4\"",
+      "And focus does not move to \"Button 2\""
+     ]
+    }
+   ],
+   "tested": "The arrow buttons on a grid of `<button>` elements, with no script",
+   "arrows": false
   },
   {
    "slug": "assertive",
@@ -403,7 +434,7 @@
   },
   {
    "slug": "blur",
-   "name": "Blur event",
+   "name": "`blur` event",
    "line": "The page gets a signal when an item loses focus.",
    "need": 2,
    "also": [],
@@ -418,7 +449,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I move focus to \"Focus me first\" and then to \"Then focus me\"",
-      "Then the page shows \"blur event fired\""
+      "Then the page shows \"blur event fired\"",
+      "And the count on the page goes up by 1"
      ]
     },
     {
@@ -426,7 +458,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to \"Focus me first\" and then to \"Then focus me\"",
-      "Then the page shows \"blur event fired\""
+      "Then the page shows \"blur event fired\"",
+      "And the count on the page goes up by 1"
      ]
     }
    ],
@@ -482,7 +515,7 @@
   },
   {
    "slug": "click",
-   "name": "Click event",
+   "name": "`click` event",
    "line": "The page gets a click when the viewer selects a button.",
    "need": 1,
    "also": [],
@@ -491,7 +524,26 @@
    "checks": [
     "event click on button"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "When I select the \"Play\" button",
+      "Then the page shows \"click event fired\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the \"Play\" button",
+      "Then the page shows \"click event fired\"",
+      "And the count on the page goes up by 1"
+     ]
+    }
+   ],
    "tested": "The `click` event, with `onclick`"
   },
   {
@@ -549,6 +601,10 @@
       "And the screen reader says \"Confirm deletion\"",
       "And the screen reader says \"Cancel\"",
       "And the screen reader should say that it is a dialog"
+     ],
+     "marks": [
+      "showModal()",
+      "autofocus"
      ]
     },
     {
@@ -559,6 +615,9 @@
       "When I press the arrow buttons",
       "Then focus stays on the \"Cancel\" and \"Delete\" buttons",
       "And the screen reader does not say \"Open dialog\""
+     ],
+     "marks": [
+      "<dialog"
      ]
     },
     {
@@ -570,6 +629,9 @@
       "Then the dialog closes",
       "And focus moves to the \"Open dialog\" button",
       "And the screen reader says \"Open dialog\""
+     ],
+     "marks": [
+      "method=\"dialog\""
      ]
     }
    ],
@@ -592,7 +654,7 @@
   },
   {
    "slug": "display-none",
-   "name": "display: none",
+   "name": "`display: none`",
    "line": "The screen reader does not say content with display: none.",
    "need": 7,
    "also": [],
@@ -621,7 +683,7 @@
   },
   {
    "slug": "focus",
-   "name": "Focus event",
+   "name": "`focus` event",
    "line": "The page gets a signal when an item gets focus.",
    "need": 2,
    "also": [],
@@ -635,16 +697,18 @@
      "title": "Test case 1: the screen reader is off",
      "steps": [
       "Given the screen reader is off",
-      "When I move focus to the \"Play\" button",
-      "Then the page shows \"focus event fired\""
+      "When I move focus off the \"Play\" button and then back to it",
+      "Then the page shows \"focus event fired\"",
+      "And the count on the page goes up by 1"
      ]
     },
     {
      "title": "Test case 2: the screen reader is on",
      "steps": [
       "Given the screen reader is on",
-      "When I move focus to the \"Play\" button",
-      "Then the page shows \"focus event fired\""
+      "When I move focus off the \"Play\" button and then back to it",
+      "Then the page shows \"focus event fired\"",
+      "And the count on the page goes up by 1"
      ]
     }
    ],
@@ -652,7 +716,7 @@
   },
   {
    "slug": "focusin",
-   "name": "Focusin event",
+   "name": "`focusin` event",
    "line": "The full page gets the signal when focus arrives.",
    "need": 2,
    "also": [],
@@ -666,16 +730,18 @@
      "title": "Test case 1: the screen reader is off",
      "steps": [
       "Given the screen reader is off",
-      "When I move focus to the \"Home\" button",
-      "Then the page shows \"focusin event fired on: Home\""
+      "When I move focus to the \"Settings\" button",
+      "Then the page shows \"focusin event fired on: Settings\"",
+      "And the count on the page goes up by 1"
      ]
     },
     {
      "title": "Test case 2: the screen reader is on",
      "steps": [
       "Given the screen reader is on",
-      "When I move focus to the \"Home\" button",
-      "Then the page shows \"focusin event fired on: Home\""
+      "When I move focus to the \"Settings\" button",
+      "Then the page shows \"focusin event fired on: Settings\"",
+      "And the count on the page goes up by 1"
      ]
     }
    ],
@@ -683,7 +749,7 @@
   },
   {
    "slug": "focusout",
-   "name": "Focusout event",
+   "name": "`focusout` event",
    "line": "The full page gets the signal when focus goes.",
    "need": 2,
    "also": [],
@@ -697,16 +763,18 @@
      "title": "Test case 1: the screen reader is off",
      "steps": [
       "Given the screen reader is off",
-      "When I move focus to the \"Home\" button and then to the \"Settings\" button",
-      "Then the page shows \"focusout event fired on: Home\""
+      "When I move focus from the \"Home\" button to the \"Settings\" button",
+      "Then the page shows \"focusout event fired on: Home\"",
+      "And the count on the page goes up by 1"
      ]
     },
     {
      "title": "Test case 2: the screen reader is on",
      "steps": [
       "Given the screen reader is on",
-      "When I move focus to the \"Home\" button and then to the \"Settings\" button",
-      "Then the page shows \"focusout event fired on: Home\""
+      "When I move focus from the \"Home\" button to the \"Settings\" button",
+      "Then the page shows \"focusout event fired on: Home\"",
+      "And the count on the page goes up by 1"
      ]
     }
    ],
@@ -778,9 +846,7 @@
    "cat": "Structure",
    "kind": "listen",
    "checks": [
-    "element h1",
-    "element h3",
-    "element h6"
+    "element h3"
    ],
    "cases": [
     {
@@ -798,7 +864,7 @@
   },
   {
    "slug": "hidden-attribute",
-   "name": "hidden",
+   "name": "`hidden` attribute",
    "line": "The screen reader does not say hidden content.",
    "need": 7,
    "also": [],
@@ -812,8 +878,8 @@
   },
   {
    "slug": "inert",
-   "name": "inert",
-   "line": "The viewer cannot move to an inert part of the page.",
+   "name": "`inert` attribute",
+   "line": "The viewer cannot move to a part of the page that is inert.",
    "need": 7,
    "also": [
     2
@@ -823,7 +889,27 @@
    "checks": [
     "idl inert on div"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: keyboard focus",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on \"Dialog button (should be reachable)\"",
+      "When I press the Up arrow button",
+      "Then focus does not move to \"Background button (should be unreachable)\""
+     ]
+    },
+    {
+     "title": "Test case 2: the focus of the screen reader",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move through the test case",
+      "Then the screen reader does not say \"Background button (should be unreachable)\"",
+      "And the screen reader does not say \"Background content that should not be announced.\"",
+      "And the screen reader says \"Dialog button (should be reachable)\""
+     ]
+    }
+   ],
    "tested": "The `inert` attribute"
   },
   {
@@ -852,7 +938,7 @@
   },
   {
    "slug": "keydown",
-   "name": "Keydown event",
+   "name": "`keydown` event",
    "line": "The page gets a signal when the viewer presses a remote button.",
    "need": 1,
    "also": [],
@@ -861,12 +947,34 @@
    "checks": [
     "event keydown on button"
    ],
-   "cases": [],
-   "tested": "The `keydown` event, with `onkeydown`"
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "And focus is on the \"Press any key\" button",
+      "When I press and release the Down arrow button",
+      "Then the page shows \"keydown fired: ArrowDown (40)\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Press any key\" button",
+      "When I press and release the Down arrow button",
+      "Then the page shows \"keydown fired: ArrowDown (40)\"",
+      "And the count on the page goes up by 1"
+     ]
+    }
+   ],
+   "tested": "The `keydown` event, with `onkeydown`",
+   "arrows": false
   },
   {
    "slug": "keyup",
-   "name": "Keyup event",
+   "name": "`keyup` event",
    "line": "The page gets a signal when the viewer releases a remote button.",
    "need": 1,
    "also": [],
@@ -875,8 +983,30 @@
    "checks": [
     "event keyup on button"
    ],
-   "cases": [],
-   "tested": "The `keyup` event, with `onkeyup`"
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "And focus is on the \"Press and release any key\" button",
+      "When I press and release the Down arrow button",
+      "Then the page shows \"keyup fired: ArrowDown (40)\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Press and release any key\" button",
+      "When I press and release the Down arrow button",
+      "Then the page shows \"keyup fired: ArrowDown (40)\"",
+      "And the count on the page goes up by 1"
+     ]
+    }
+   ],
+   "tested": "The `keyup` event, with `onkeyup`",
+   "arrows": false
   },
   {
    "slug": "label",
@@ -1070,8 +1200,11 @@
       "When I move to the progress bar",
       "Then the screen reader says \"Playback position\"",
       "And the screen reader says \"12 minutes of 58 minutes\"",
-      "And the screen reader does not say a number or a percentage alone",
+      "And the screen reader does not say only \"12 / 58\", \"12\" or a percentage",
       "And the screen reader should say that it is a progress bar"
+     ],
+     "marks": [
+      "role=\"progressbar\""
      ]
     },
     {
@@ -1081,6 +1214,9 @@
       "When I select \"Skip forward 5 minutes\"",
       "And I move to the progress bar again",
       "Then the screen reader says \"17 minutes of 58 minutes\""
+     ],
+     "marks": [
+      "onclick="
      ]
     }
    ],
@@ -1127,12 +1263,23 @@
    "cat": "Interaction",
    "kind": "report",
    "checks": [],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: a button on the remote",
+     "steps": [
+      "Given the screen reader is off",
+      "When I press and release a button on the remote",
+      "Then the list on the page shows a \"keydown\" line and a \"keyup\" line for the button",
+      "And each line shows the key and the keyCode of the button"
+     ]
+    }
+   ],
+   "tested": "The `keydown` and `keyup` events on `document`",
    "own": true
   },
   {
    "slug": "role-alert",
-   "name": "role=alert",
+   "name": "`role=\"alert\"`",
    "line": "The screen reader says the alert immediately.",
    "need": 7,
    "also": [],
@@ -1146,7 +1293,7 @@
   },
   {
    "slug": "role-img",
-   "name": "role=img",
+   "name": "`role=\"img\"`",
    "line": "The screen reader says the name of an item with role=img.",
    "need": 5,
    "also": [],
@@ -1179,7 +1326,7 @@
   },
   {
    "slug": "role-status",
-   "name": "role=status",
+   "name": "`role=\"status\"`",
    "line": "The screen reader says the status after other speech stops.",
    "need": 7,
    "also": [],
@@ -1204,7 +1351,27 @@
    "checks": [
     "inputType search"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the name of the field",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the field",
+      "Then the screen reader says \"Search\"",
+      "And the screen reader should say that it is a search field or a text field, or say how to type in it",
+      "And the screen reader should say \"Find a show\""
+     ]
+    },
+    {
+     "title": "Test case 2: text in the field",
+     "steps": [
+      "Given the screen reader is on",
+      "When I type \"news\" in the field with the keyboard of the television",
+      "Then the field shows \"news\"",
+      "And the screen reader says the letters, or says \"news\""
+     ]
+    }
+   ],
    "tested": "The `<input type=\"search\">` element"
   },
   {
@@ -1245,6 +1412,9 @@
       "And the screen reader says that it is selected",
       "And the screen reader should say that it is a tab, and that it is 1 of 3",
       "And the screen reader should say the name \"Settings\""
+     ],
+     "marks": [
+      "aria-selected=\"true\""
      ]
     },
     {
@@ -1254,6 +1424,9 @@
       "When I move focus to the \"Privacy\" tab",
       "Then the screen reader says \"Privacy\"",
       "And the screen reader does not say that it is selected"
+     ],
+     "marks": [
+      "id=\"tab-privacy\""
      ]
     }
    ],
@@ -1306,7 +1479,7 @@
   },
   {
    "slug": "visibility-hidden",
-   "name": "visibility: hidden",
+   "name": "`visibility: hidden`",
    "line": "The screen reader does not say content with visibility: hidden.",
    "need": 7,
    "also": [],
@@ -1329,8 +1502,32 @@
    "checks": [
     "selector :focus-visible"
    ],
-   "cases": [],
-   "tested": "The `:focus` and `:focus-visible` selectors"
+   "cases": [
+    {
+     "title": "Test case 1: an outline set with `:focus`",
+     "steps": [
+      "Given the screen reader is off",
+      "When I move focus to the \"Styled with :focus\" button",
+      "Then the button shows a thick outline"
+     ],
+     "marks": [
+      "fv-focus"
+     ]
+    },
+    {
+     "title": "Test case 2: an outline set with `:focus-visible`",
+     "steps": [
+      "Given the screen reader is off",
+      "When I move focus to the \"Styled with :focus-visible\" button",
+      "Then the button shows a thick outline"
+     ],
+     "marks": [
+      "fv-visible"
+     ]
+    }
+   ],
+   "tested": "The `:focus` and `:focus-visible` selectors",
+   "plainFocus": true
   },
   {
    "slug": "visually-hidden",

@@ -12,7 +12,7 @@
   <p class="about">The <code>click</code> event fires when a user activates an interactive element. On keyboard-driven interfaces, the enter or space key should trigger click events on focused elements, making click the primary activation mechanism. Screen readers also trigger click events when users activate elements via screen reader commands.</p>
 
   <div class="test-case">
-    <button onclick="document.getElementById('click-output').textContent = 'click event fired'">
+    <button onclick="var out = document.getElementById('click-output'); out.count = (out.count || 0) + 1; out.textContent = 'click event fired. Count: ' + out.count">
       Play
     </button>
     <p id="click-output"></p>

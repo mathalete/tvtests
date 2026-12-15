@@ -43,14 +43,19 @@ function readFront(text, folder) {
 }
 
 // The rest of test.md: a "## " heading for each test case, then its
-// Given, When, Then lines as a list.
+// Given, When, Then lines as a list. A "Code:" line under the heading
+// names, between backticks, the pieces of the code that this test case is
+// about; "Show code" marks the lines that hold them.
 function readCases(body) {
   var cases = [], current = null;
   body.split(/\r?\n/).forEach(function (line) {
-    var heading = /^##\s+(.*)$/.exec(line), step = /^[-*]\s+(.*)$/.exec(line);
+    var heading = /^##\s+(.*)$/.exec(line), step = /^[-*]\s+(.*)$/.exec(line), code = /^Code:\s*(.*)$/.exec(line), found;
     if (heading) {
       current = { title: heading[1].trim(), steps: [] };
       cases.push(current);
+    } else if (code && current) {
+      found = code[1].match(/`[^`]+`/g) || [];
+      current.marks = (current.marks || []).concat(found.map(function (item) { return item.slice(1, -1); }));
     } else if (step && current) {
       current.steps.push(step[1].trim());
     }
@@ -93,6 +98,11 @@ function build() {
     if (front.tested) { test.tested = front.tested; }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
     if (front.runs_own_script === "true") { test.own = true; }
+    // The app's own arrow-button script stays off inside this test case,
+    // as it is on the test's own page.
+    if (front.arrow_script === "off") { test.arrows = false; }
+    // The app adds no focus style of its own inside this test case.
+    if (front.app_focus_style === "off") { test.plainFocus = true; }
     if (fs.existsSync(path.join(root, folder, "results.json"))) { test.results = true; }
     techniques[front.technique] = true;
     tests.push(test);
@@ -109,7 +119,11 @@ function build() {
     process.exit(1);
   }
 
-  tests.sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
+  // By name, without the backticks that mark code in a name.
+  tests.sort(function (a, b) {
+    var x = a.name.replace(/`/g, "").toLowerCase(), y = b.name.replace(/`/g, "").toLowerCase();
+    return x < y ? -1 : (x > y ? 1 : 0);
+  });
   fs.writeFileSync(path.join(root, "app", "tests.json"), JSON.stringify({
     devices: config.devices,
     cats: Object.keys(techniques).sort(),

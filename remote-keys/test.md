@@ -1,9 +1,17 @@
 ---
 name: Remote buttons
 line: The page shows which remote buttons it gets.
+tested: The `keydown` and `keyup` events on `document`
 needs: [1]
 technique: Interaction
 kind: report
 browser_check: none
 runs_own_script: true
 ---
+
+## Test case 1: a button on the remote
+
+- Given the screen reader is off
+- When I press and release a button on the remote
+- Then the list on the page shows a "keydown" line and a "keyup" line for the button
+- And each line shows the key and the keyCode of the button
