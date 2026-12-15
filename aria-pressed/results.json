@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "heard": "Off, Mute, switch.",
+   "note": "The state was said as \"off\" and the role as \"switch\"."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "x",
+   "heard": "Off, Mute, switch.",
+   "note": "After the Select button was pressed a few times, and after focus moved off the button and back, Voice Guide still said \"off\". The page does not show the state, so the tester could not see if the attribute changed."
+  }
+ ]
+}

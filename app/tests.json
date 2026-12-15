@@ -420,7 +420,8 @@
      ]
     }
    ],
-   "tested": "The `aria-live=\"assertive\"` attribute, with no `role`"
+   "tested": "The `aria-live=\"assertive\"` attribute, with no `role`",
+   "results": true
   },
   {
    "slug": "polite",
@@ -443,7 +444,8 @@
      ]
     }
    ],
-   "tested": "The `aria-live=\"polite\"` attribute, with no `role`"
+   "tested": "The `aria-live=\"polite\"` attribute, with no `role`",
+   "results": true
   },
   {
    "slug": "aria-owns",
@@ -521,7 +523,8 @@
      ]
     }
    ],
-   "tested": "The `aria-pressed` attribute on a `<button>`"
+   "tested": "The `aria-pressed` attribute on a `<button>`",
+   "results": true
   },
   {
    "slug": "spatial-nav",
@@ -1090,7 +1093,8 @@
      ]
     }
    ],
-   "tested": "The HbbTV configuration object, and the HbbTV 2.0.4 accessibility framework with `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery`"
+   "tested": "The HbbTV configuration object, and the HbbTV 2.0.4 accessibility framework with `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery`",
+   "results": true
   },
   {
    "slug": "headings",
@@ -1632,7 +1636,8 @@
      ]
     }
    ],
-   "tested": "The `<output>` element, with no `role` and no `aria-live`"
+   "tested": "The `<output>` element, with no `role` and no `aria-live`",
+   "results": true
   },
   {
    "slug": "dark-mode",
