@@ -77,6 +77,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
    ---
    name: aria-labelledby
    line: Whether other text on the page supplies the name
+   tested: The `aria-labelledby` attribute
    needs: [5, 2]
    technique: Semantics
    kind: listen
@@ -93,6 +94,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
 
    - `name` and `line` are what the app shows for the test.
    - `needs` are numbers from `app/config.json`, with the main need first.
+   - `tested` is what the test is about, in a few words. Put names from the code between backticks; the app shows them in a code font. It can be left out.
    - `technique` is the group it appears under on the Techniques page.
    - `kind` is how the test is judged: `listen` (with a screen reader), `look` (seen on screen), `setting` (a television setting that should reach the page) or `report` (the page says what it received).
    - `browser_check` is what the page checks automatically, or `none`.
