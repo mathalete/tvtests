@@ -83,6 +83,14 @@ function build() {
     needs.forEach(function (id) {
       if (needIds.indexOf(id) === -1) { problems.push(folder + "/test.md names user need " + id + ", which is not in app/config.json."); }
     });
+    // A browser check asks the browser a question that it can answer. There
+    // is no check for an event: a browser can send an event and have no
+    // property named for it, so such a check gives wrong answers.
+    [].concat(front.browser_check && front.browser_check !== "none" ? front.browser_check : []).forEach(function (check) {
+      if (!/^(element|inputType|idl|api|mediaQuery|selector) \S+( on \S+)?$/.test(check)) {
+        problems.push(folder + "/test.md: the browser check \"" + check + "\" is not one of element, inputType, idl, api, mediaQuery or selector.");
+      }
+    });
     if (front.kind && kinds.indexOf(front.kind) === -1) { problems.push(folder + "/test.md: kind must be one of " + kinds.join(", ") + "."); }
     test = {
       slug: folder,

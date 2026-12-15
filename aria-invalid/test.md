@@ -5,6 +5,6 @@ tested: The `aria-invalid="true"` attribute on an `<input>`
 needs: [7]
 technique: Forms
 kind: listen
-browser_check: [element input]
+browser_check: none
 depends_on: [input-type-text]
 ---

@@ -97,7 +97,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
    - `tested` is what the test is about, in a few words. Put names from the code between backticks; the app shows them in a code font. It can be left out.
    - `technique` is the group it appears under on the Techniques page.
    - `kind` is how the test is judged: `listen` (with a screen reader), `look` (seen on screen), `setting` (a television setting that should reach the page) or `report` (the page says what it received).
-   - `browser_check` is what the page checks automatically, or `none`.
+   - `browser_check` is what the page asks the browser, or `none`. It can ask about an element (`element dialog`), an input type (`inputType search`), a property (`idl showModal on dialog`), an object (`api matchMedia`), a media query (`mediaQuery forced-colors`) or a selector (`selector :focus-visible`). Ask only about the thing the test is about. There is no check for an event, because a browser can send an event and have no property named for it.
    - In `name` and in the heading of a test case, put a name from the code between backticks, as in `` `click` event ``. The app shows it in a code font. Spell it as it is in the code.
    - `arrow_script: off` keeps the app's arrow-button script off while focus is in the test case. Use it where the test's own page does not load `js/spatial-nav.js`, so the test is the same in both places.
    - `app_focus_style: off` stops the app adding its own focus style in the test case. Use it for a test about focus styles.

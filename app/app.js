@@ -703,18 +703,14 @@
       if (type === "element") { return document.createElement(name).toString() !== "[object HTMLUnknownElement]"; }
       if (type === "inputType") { node = document.createElement("input"); node.type = name; return node.type === name; }
       if (type === "idl") { return name in document.createElement(on || "div"); }
-      if (type === "event") {
-        if (on === "window") { return ("on" + name) in window; }
-        if (on === "document") { return ("on" + name) in document; }
-        return ("on" + name) in document.createElement(on || "div");
-      }
       if (type === "api") {
         path = name.split("."); obj = window;
         for (i = 0; i < path.length; i += 1) { if (!(path[i] in obj)) { return false; } obj = obj[path[i]]; }
         return true;
       }
       if (type === "mediaQuery") { return "matchMedia" in window && window.matchMedia("(" + name + ")").media !== "not all"; }
-      if (type === "selector") { return "CSS" in window && typeof window.CSS.supports === "function" && window.CSS.supports("selector(" + name + ")"); }
+      // A browser that does not know a selector does not accept it.
+      if (type === "selector") { document.querySelector(name); return true; }
     } catch (error) {
       return false;
     }
@@ -757,7 +753,7 @@
       line.appendChild(document.createTextNode("recognises " + checkName(test.checks[i]) + ": "));
       line.appendChild(add(el("span", "app-chip"), symbol(found ? "s" : "x"), document.createTextNode(found ? "Yes" : "No"), el("span", "app-hidden", ". ")));
     }
-    if (anyNo) { line.appendChild(document.createTextNode("The browser does not recognise this feature. The result of this test will not help you.")); }
+    if (anyNo) { line.appendChild(document.createTextNode("The browser does not say that it knows this feature. Do the test to make sure.")); }
     return line;
   }
 

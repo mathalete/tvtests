@@ -5,7 +5,7 @@ tested: The `blur` event, with `onblur`
 needs: [2]
 technique: Interaction
 kind: report
-browser_check: [event blur on button]
+browser_check: none
 ---
 
 ## Test case 1: the screen reader is off

@@ -5,7 +5,7 @@ tested: The `keydown` event, with `onkeydown`
 needs: [1]
 technique: Interaction
 kind: report
-browser_check: [event keydown on button]
+browser_check: none
 arrow_script: off
 ---
 

@@ -5,7 +5,7 @@ tested: The `keyup` event, with `onkeyup`
 needs: [1]
 technique: Interaction
 kind: report
-browser_check: [event keyup on button]
+browser_check: none
 arrow_script: off
 ---
 

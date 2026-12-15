@@ -5,7 +5,7 @@ tested: The `focus` event, with `onfocus`
 needs: [2]
 technique: Interaction
 kind: report
-browser_check: [event focus on button]
+browser_check: none
 ---
 
 ## Test case 1: the screen reader is off

@@ -5,5 +5,5 @@ tested: The `aria-pressed` attribute on a `<button>`
 needs: [4, 7]
 technique: Semantics
 kind: listen
-browser_check: [element button]
+browser_check: none
 ---

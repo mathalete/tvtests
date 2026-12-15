@@ -5,7 +5,7 @@ tested: The `focusout` event, with `onfocusout`
 needs: [2]
 technique: Interaction
 kind: report
-browser_check: [event focusout on document]
+browser_check: none
 ---
 
 ## Test case 1: the screen reader is off

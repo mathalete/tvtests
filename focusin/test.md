@@ -5,7 +5,7 @@ tested: The `focusin` event, with `onfocusin`
 needs: [2]
 technique: Interaction
 kind: report
-browser_check: [event focusin on document]
+browser_check: none
 ---
 
 ## Test case 1: the screen reader is off

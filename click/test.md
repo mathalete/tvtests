@@ -5,7 +5,7 @@ tested: The `click` event, with `onclick`
 needs: [1]
 technique: Interaction
 kind: report
-browser_check: [event click on button]
+browser_check: none
 ---
 
 ## Test case 1: the screen reader is off

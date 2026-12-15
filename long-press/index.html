@@ -48,8 +48,6 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li id="auto-0">Browser exposes the <code>keydown</code> event</li>
-    <li id="auto-1">Browser exposes the <code>keyup</code> event</li>
     <li>Screen reader: A <code>keydown</code> event should fire immediately when the key is pressed</li>
     <li>Screen reader: After a defined hold duration, the long press action should trigger</li>
     <li>Screen reader: A <code>keyup</code> event should fire when the key is released</li>
@@ -60,7 +58,7 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([{"type": "event", "name": "keydown", "on": "button", "id": "auto-0"}, {"type": "event", "name": "keyup", "on": "button", "id": "auto-1"}]);
+    SupportCheck.run([]);
   </script>
   <script src="../js/spatial-nav.js"></script>
   <script src="../js/back-key.js"></script>
