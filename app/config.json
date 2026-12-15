@@ -1,0 +1,61 @@
+{
+ "devices": [
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "reader": "Voice Guide"
+  },
+  {
+   "id": "firetv",
+   "name": "Fire TV",
+   "reader": "VoiceView"
+  },
+  {
+   "id": "googletv",
+   "name": "Google TV",
+   "reader": "TalkBack"
+  }
+ ],
+ "needs": [
+  {
+   "id": 1,
+   "title": "1. I can get to what I want quickly"
+  },
+  {
+   "id": 2,
+   "title": "2. I know where I am"
+  },
+  {
+   "id": 3,
+   "title": "3. I know what I can do"
+  },
+  {
+   "id": 4,
+   "title": "4. I can find and control audio description, and know when it is on"
+  },
+  {
+   "id": 5,
+   "title": "5. I know what this programme is about"
+  },
+  {
+   "id": 6,
+   "title": "6. I know how many options I have"
+  },
+  {
+   "id": 7,
+   "title": "7. I can trust what I hear"
+  },
+  {
+   "id": 8,
+   "title": "8. I do not have to remember everything"
+  },
+  {
+   "id": 9,
+   "title": "9. I can see what’s on the screen"
+  },
+  {
+   "id": 10,
+   "title": "10. I can watch television the way I want to, alone or with others"
+  }
+ ]
+}

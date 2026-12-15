@@ -73,46 +73,32 @@
  ],
  "tests": [
   {
-   "slug": "input-type-search",
-   "name": "Search field",
-   "line": "A field for typing a search",
-   "need": 1,
-   "also": [
-    3
+   "slug": "alt-text-focusable",
+   "name": "Alt text on a link",
+   "line": "Whether you hear the picture description on the link",
+   "need": 5,
+   "also": [],
+   "cat": "Images",
+   "kind": "listen",
+   "checks": [
+    "element img",
+    "idl alt on img"
    ],
-   "cat": "Forms"
+   "cases": []
   },
   {
-   "slug": "spatial-nav",
-   "name": "Arrow buttons with JavaScript",
-   "line": "Whether JavaScript must move focus between items",
-   "need": 1,
+   "slug": "alt-text-standalone",
+   "name": "Alt text on a picture",
+   "line": "Whether you hear the description of a picture on its own",
+   "need": 5,
    "also": [],
-   "cat": "Navigation"
-  },
-  {
-   "slug": "page-title",
-   "name": "Page title",
-   "line": "Whether you hear the page name when it opens or changes",
-   "need": 2,
-   "also": [],
-   "cat": "Navigation"
-  },
-  {
-   "slug": "headings",
-   "name": "Headings",
-   "line": "Whether you hear that it’s a heading and its level",
-   "need": 2,
-   "also": [],
-   "cat": "Structure"
-  },
-  {
-   "slug": "landmarks",
-   "name": "Landmarks",
-   "line": "Whether you hear the names of the main page areas",
-   "need": 2,
-   "also": [],
-   "cat": "Structure"
+   "cat": "Images",
+   "kind": "listen",
+   "checks": [
+    "element img",
+    "idl alt on img"
+   ],
+   "cases": []
   },
   {
    "slug": "aria-current",
@@ -120,215 +106,12 @@
    "line": "Whether you hear which menu item is the current page",
    "need": 2,
    "also": [],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "dialog",
-   "name": "Dialog",
-   "line": "Whether a box opens over the page and takes focus",
-   "need": 2,
-   "also": [
-    3
-   ],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "role-tab",
-   "name": "Tabs",
-   "line": "Whether you hear which tab is selected",
-   "need": 2,
-   "also": [
-    6
-   ],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "fieldset-legend",
-   "name": "Group of fields",
-   "line": "Whether you hear a shared name for a group of fields",
-   "need": 2,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "progressbar",
-   "name": "Progress bar",
-   "line": "Whether you hear how far through a programme you are",
-   "need": 2,
-   "also": [
-    3
-   ],
-   "cat": "Media"
-  },
-  {
-   "slug": "aria-owns",
-   "name": "aria-owns",
-   "line": "Whether separate items are read as part of a group",
-   "need": 2,
-   "also": [],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "button",
-   "name": "Button",
-   "line": "Whether you hear the button’s name and role",
-   "need": 3,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "label",
-   "name": "Label",
-   "line": "Whether you hear a field’s label",
-   "need": 3,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "checkbox",
-   "name": "Checkbox",
-   "line": "Whether you hear that a checkbox is ticked or unticked",
-   "need": 3,
-   "also": [
-    7
-   ],
-   "cat": "Forms"
-  },
-  {
-   "slug": "radio",
-   "name": "Radio buttons",
-   "line": "Whether you hear which option is selected",
-   "need": 3,
-   "also": [
-    6
-   ],
-   "cat": "Forms"
-  },
-  {
-   "slug": "select",
-   "name": "Dropdown",
-   "line": "Whether you can choose an option from a dropdown",
-   "need": 3,
-   "also": [
-    6
-   ],
-   "cat": "Forms"
-  },
-  {
-   "slug": "range",
-   "name": "Slider",
-   "line": "Whether you hear the slider’s value",
-   "need": 3,
-   "also": [
-    7
-   ],
-   "cat": "Forms",
-   "own": true
-  },
-  {
-   "slug": "textarea",
-   "name": "Text area",
-   "line": "A field for typing more than one line",
-   "need": 3,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "input-type-text",
-   "name": "Text field",
-   "line": "A field for typing text",
-   "need": 3,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "input-type-password",
-   "name": "Password field",
-   "line": "A field that hides what you type",
-   "need": 3,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "disabled-state",
-   "name": "Disabled control",
-   "line": "Whether you hear that a control is unavailable",
-   "need": 3,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "aria-expanded",
-   "name": "aria-expanded",
-   "line": "Whether you hear if a menu or section is open or closed",
-   "need": 3,
-   "also": [],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "long-press",
-   "name": "Long press",
-   "line": "What happens when you hold down a remote button",
-   "need": 3,
-   "also": [],
-   "cat": "Interaction",
-   "own": true
-  },
-  {
-   "slug": "video",
-   "name": "Video",
-   "line": "Whether you can use the video player’s own controls",
-   "need": 3,
-   "also": [
-    10
-   ],
-   "cat": "Media"
-  },
-  {
-   "slug": "aria-pressed",
-   "name": "aria-pressed",
-   "line": "Whether you hear that a toggle button is on or off",
-   "need": 4,
-   "also": [
-    7
-   ],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "hbbtv",
-   "name": "HbbTV settings",
-   "line": "Whether the app gets subtitle and audio description settings",
-   "need": 4,
-   "also": [
-    10
-   ],
-   "cat": "Platform",
-   "own": true
-  },
-  {
-   "slug": "aria-label",
-   "name": "aria-label",
-   "line": "Whether you hear the name the developer gives a button",
-   "need": 5,
-   "also": [
-    3
-   ],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "aria-labelledby",
-   "name": "aria-labelledby",
-   "line": "Whether other text on the page supplies the name",
-   "need": 5,
-   "also": [
-    2
-   ],
    "cat": "Semantics",
-   "hear": [
-    "Move to Play under Most Popular. The button’s full name should be “Most Popular”. You should hear no “Play”.",
-    "Move to Play under New and Trending. You should hear “Play” and “New and Trending” as one name."
+   "kind": "listen",
+   "checks": [
+    "element a"
    ],
-   "results": true
+   "cases": []
   },
   {
    "slug": "aria-describedby",
@@ -339,10 +122,563 @@
     3
    ],
    "cat": "Semantics",
-   "hear": [
-    "Move to Doctor Who and stay there. You should hear “Doctor Who”, then “New and Trending”."
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1",
+     "steps": [
+      "Given a screen reader is on",
+      "When I move to Doctor Who and stay there",
+      "Then I hear \"Doctor Who\"",
+      "And then I hear \"New and Trending\" without moving again"
+     ]
+    }
    ],
    "results": true
+  },
+  {
+   "slug": "aria-expanded",
+   "name": "aria-expanded",
+   "line": "Whether you hear if a menu or section is open or closed",
+   "need": 3,
+   "also": [],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "aria-hidden",
+   "name": "aria-hidden",
+   "line": "Whether the screen reader skips marked content",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "aria-invalid",
+   "name": "aria-invalid",
+   "line": "Whether you hear that a field has an error",
+   "need": 7,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element input"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "aria-label",
+   "name": "aria-label",
+   "line": "Whether you hear the name the developer gives a button",
+   "need": 5,
+   "also": [
+    3
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "aria-labelledby",
+   "name": "aria-labelledby",
+   "line": "Whether other text on the page supplies the name",
+   "need": 5,
+   "also": [
+    2
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: the button points only at the heading",
+     "steps": [
+      "Given a screen reader is on",
+      "When I move to Play under Most Popular",
+      "Then I hear \"Most Popular\" as the button's name",
+      "And I do not hear \"Play\""
+     ]
+    },
+    {
+     "title": "Test case 2: the button points at itself and the heading",
+     "steps": [
+      "Given a screen reader is on",
+      "When I move to Play under New and Trending",
+      "Then I hear \"Play\" and \"New and Trending\" as one name"
+     ]
+    }
+   ],
+   "results": true
+  },
+  {
+   "slug": "aria-owns",
+   "name": "aria-owns",
+   "line": "Whether separate items are read as part of a group",
+   "need": 2,
+   "also": [],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "aria-pressed",
+   "name": "aria-pressed",
+   "line": "Whether you hear that a toggle button is on or off",
+   "need": 4,
+   "also": [
+    7
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "spatial-nav",
+   "name": "Arrow buttons with JavaScript",
+   "line": "Whether JavaScript must move focus between items",
+   "need": 1,
+   "also": [],
+   "cat": "Navigation",
+   "kind": "report",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "assertive",
+   "name": "Assertive message",
+   "line": "Whether you hear the message straight away",
+   "need": 7,
+   "also": [
+    4
+   ],
+   "cat": "Notifications",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "autoplay",
+   "name": "Autoplay",
+   "line": "Whether video starts over the screen reader’s speech",
+   "need": 7,
+   "also": [
+    10
+   ],
+   "cat": "Media",
+   "kind": "listen",
+   "checks": [
+    "idl autoplay on video"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "blur",
+   "name": "Blur event",
+   "line": "Whether the page gets a signal when an item loses focus",
+   "need": 2,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event blur on button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "button",
+   "name": "Button",
+   "line": "Whether you hear the button’s name and role",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "captions",
+   "name": "Captions",
+   "line": "Whether the video can display subtitles",
+   "need": 10,
+   "also": [],
+   "cat": "Media",
+   "kind": "look",
+   "checks": [
+    "element track",
+    "idl textTracks on video"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "checkbox",
+   "name": "Checkbox",
+   "line": "Whether you hear that a checkbox is ticked or unticked",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType checkbox"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "click",
+   "name": "Click event",
+   "line": "Whether activating a button sends a click to the page",
+   "need": 1,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event click on button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "dark-mode",
+   "name": "Dark mode",
+   "line": "Whether the page gets the light or dark setting",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery prefers-color-scheme",
+    "api matchMedia"
+   ],
+   "cases": [],
+   "own": true
+  },
+  {
+   "slug": "decorative-images",
+   "name": "Decorative pictures",
+   "line": "Whether the screen reader skips decorative pictures",
+   "need": 7,
+   "also": [],
+   "cat": "Images",
+   "kind": "listen",
+   "checks": [
+    "element img",
+    "idl alt on img"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "dialog",
+   "name": "Dialog",
+   "line": "Whether a box opens over the page and takes focus",
+   "need": 2,
+   "also": [
+    3
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [
+    "element dialog",
+    "idl showModal on dialog"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "disabled-state",
+   "name": "Disabled control",
+   "line": "Whether you hear that a control is unavailable",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element button",
+    "idl disabled on input"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "display-none",
+   "name": "display: none",
+   "line": "Whether hidden content is skipped and takes up no space",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "select",
+   "name": "Dropdown",
+   "line": "Whether you can choose an option from a dropdown",
+   "need": 3,
+   "also": [
+    6
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element select",
+    "element option"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "focus",
+   "name": "Focus event",
+   "line": "Whether the page gets a signal when an item takes focus",
+   "need": 2,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event focus on button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "focusin",
+   "name": "Focusin event",
+   "line": "Whether the focus arrival signal reaches the whole page",
+   "need": 2,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event focusin on document"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "focusout",
+   "name": "Focusout event",
+   "line": "Whether the focus departure signal reaches the whole page",
+   "need": 2,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event focusout on document"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "forced-colors",
+   "name": "Forced colours",
+   "line": "Whether the page gets the high contrast setting",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery forced-colors",
+    "api matchMedia"
+   ],
+   "cases": [],
+   "own": true
+  },
+  {
+   "slug": "fieldset-legend",
+   "name": "Group of fields",
+   "line": "Whether you hear a shared name for a group of fields",
+   "need": 2,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element fieldset",
+    "element legend"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "hbbtv",
+   "name": "HbbTV settings",
+   "line": "Whether the app gets subtitle and audio description settings",
+   "need": 4,
+   "also": [
+    10
+   ],
+   "cat": "Platform",
+   "kind": "setting",
+   "checks": [],
+   "cases": [],
+   "own": true
+  },
+  {
+   "slug": "headings",
+   "name": "Headings",
+   "line": "Whether you hear that it’s a heading and its level",
+   "need": 2,
+   "also": [],
+   "cat": "Structure",
+   "kind": "listen",
+   "checks": [
+    "element h1",
+    "element h3",
+    "element h6"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "hidden-attribute",
+   "name": "hidden",
+   "line": "Whether hidden content is skipped by the screen reader",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding",
+   "kind": "listen",
+   "checks": [
+    "idl hidden on div"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "inert",
+   "name": "inert",
+   "line": "Whether a section of the page can be reached",
+   "need": 7,
+   "also": [
+    2
+   ],
+   "cat": "Hiding",
+   "kind": "listen",
+   "checks": [
+    "idl inert on div"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "svg",
+   "name": "Inline SVG",
+   "line": "Whether you hear the name of an SVG drawing",
+   "need": 5,
+   "also": [],
+   "cat": "Images",
+   "kind": "listen",
+   "checks": [
+    "api SVGSVGElement"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "keydown",
+   "name": "Keydown event",
+   "line": "Whether pressing a remote button sends a signal",
+   "need": 1,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event keydown on button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "keyup",
+   "name": "Keyup event",
+   "line": "Whether releasing a remote button sends a signal",
+   "need": 1,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event keyup on button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "label",
+   "name": "Label",
+   "line": "Whether you hear a field’s label",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element label",
+    "idl htmlFor on label"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "landmarks",
+   "name": "Landmarks",
+   "line": "Whether you hear the names of the main page areas",
+   "need": 2,
+   "also": [],
+   "cat": "Structure",
+   "kind": "listen",
+   "checks": [
+    "element nav",
+    "element main",
+    "element header",
+    "element footer",
+    "element aside"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "lists",
+   "name": "Lists",
+   "line": "Whether you hear how many items are in a list",
+   "need": 6,
+   "also": [],
+   "cat": "Structure",
+   "kind": "listen",
+   "checks": [
+    "element ul",
+    "element ol",
+    "element li"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "long-press",
+   "name": "Long press",
+   "line": "What happens when you hold down a remote button",
+   "need": 3,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [
+    "event keydown on button",
+    "event keyup on button"
+   ],
+   "cases": [],
+   "own": true
+  },
+  {
+   "slug": "prefers-contrast",
+   "name": "More contrast",
+   "line": "Whether the page gets the request for more contrast",
+   "need": 9,
+   "also": [],
+   "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery prefers-contrast",
+    "api matchMedia"
+   ],
+   "cases": [],
+   "own": true
   },
   {
    "slug": "aria-label-on-focus",
@@ -353,70 +689,44 @@
     2
    ],
    "cat": "Semantics",
-   "hear": [
-    "Move to Trailer, then back to Watch now. You should hear “On Featured programme”, “Watch now, The Listeners” and “1 of 2”."
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1",
+     "steps": [
+      "Given a screen reader is on",
+      "When I move to Trailer and then back to Watch now",
+      "Then I hear \"On Featured programme\", \"Watch now, The Listeners\" and \"1 of 2\"",
+      "And I do not hear \"Watch now\" by itself"
+     ]
+    }
    ],
    "results": true
   },
   {
-   "slug": "alt-text-focusable",
-   "name": "Alt text on a link",
-   "line": "Whether you hear the picture description on the link",
-   "need": 5,
+   "slug": "page-title",
+   "name": "Page title",
+   "line": "Whether you hear the page name when it opens or changes",
+   "need": 2,
    "also": [],
-   "cat": "Images"
+   "cat": "Navigation",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
   },
   {
-   "slug": "alt-text-standalone",
-   "name": "Alt text on a picture",
-   "line": "Whether you hear the description of a picture on its own",
-   "need": 5,
+   "slug": "input-type-password",
+   "name": "Password field",
+   "line": "A field that hides what you type",
+   "need": 3,
    "also": [],
-   "cat": "Images"
-  },
-  {
-   "slug": "visually-hidden",
-   "name": "Visually hidden text",
-   "line": "Whether you hear text that’s hidden on screen",
-   "need": 5,
-   "also": [
-    3
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType password"
    ],
-   "cat": "Hiding"
-  },
-  {
-   "slug": "svg",
-   "name": "Inline SVG",
-   "line": "Whether you hear the name of an SVG drawing",
-   "need": 5,
-   "also": [],
-   "cat": "Images"
-  },
-  {
-   "slug": "role-img",
-   "name": "role=img",
-   "line": "Whether you hear the name of something marked as a picture",
-   "need": 5,
-   "also": [],
-   "cat": "Semantics"
-  },
-  {
-   "slug": "lists",
-   "name": "Lists",
-   "line": "Whether you hear how many items are in a list",
-   "need": 6,
-   "also": [],
-   "cat": "Structure"
-  },
-  {
-   "slug": "assertive",
-   "name": "Assertive message",
-   "line": "Whether you hear the message straight away",
-   "need": 7,
-   "also": [
-    4
-   ],
-   "cat": "Notifications"
+   "cases": []
   },
   {
    "slug": "polite",
@@ -427,120 +737,48 @@
     4
    ],
    "cat": "Notifications",
-   "hear": [
-    "Press Load Content. Stay on the button. You should hear “Loading complete. 12 items loaded.”"
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1",
+     "steps": [
+      "Given a screen reader is on",
+      "When I press Load Content and stay on the button",
+      "Then I hear \"Loading complete. 12 items loaded.\" without moving"
+     ]
+    }
    ]
   },
   {
-   "slug": "role-alert",
-   "name": "role=alert",
-   "line": "Whether an alert speaks straight away",
-   "need": 7,
-   "also": [],
-   "cat": "Notifications"
-  },
-  {
-   "slug": "role-status",
-   "name": "role=status",
-   "line": "Whether a status update waits until speech has finished",
-   "need": 7,
-   "also": [],
-   "cat": "Notifications"
-  },
-  {
-   "slug": "aria-hidden",
-   "name": "aria-hidden",
-   "line": "Whether the screen reader skips marked content",
-   "need": 7,
-   "also": [],
-   "cat": "Hiding"
-  },
-  {
-   "slug": "hidden-attribute",
-   "name": "hidden",
-   "line": "Whether hidden content is skipped by the screen reader",
-   "need": 7,
-   "also": [],
-   "cat": "Hiding"
-  },
-  {
-   "slug": "display-none",
-   "name": "display: none",
-   "line": "Whether hidden content is skipped and takes up no space",
-   "need": 7,
-   "also": [],
-   "cat": "Hiding"
-  },
-  {
-   "slug": "visibility-hidden",
-   "name": "visibility: hidden",
-   "line": "Whether hidden content is skipped but keeps its space",
-   "need": 7,
-   "also": [],
-   "cat": "Hiding"
-  },
-  {
-   "slug": "inert",
-   "name": "inert",
-   "line": "Whether a section of the page can be reached",
-   "need": 7,
+   "slug": "progressbar",
+   "name": "Progress bar",
+   "line": "Whether you hear how far through a programme you are",
+   "need": 2,
    "also": [
-    2
+    3
    ],
-   "cat": "Hiding"
+   "cat": "Media",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
   },
   {
-   "slug": "decorative-images",
-   "name": "Decorative pictures",
-   "line": "Whether the screen reader skips decorative pictures",
-   "need": 7,
-   "also": [],
-   "cat": "Images"
-  },
-  {
-   "slug": "aria-invalid",
-   "name": "aria-invalid",
-   "line": "Whether you hear that a field has an error",
-   "need": 7,
-   "also": [],
-   "cat": "Forms"
-  },
-  {
-   "slug": "autoplay",
-   "name": "Autoplay",
-   "line": "Whether video starts over the screen reader’s speech",
-   "need": 7,
+   "slug": "radio",
+   "name": "Radio buttons",
+   "line": "Whether you hear which option is selected",
+   "need": 3,
    "also": [
-    10
+    6
    ],
-   "cat": "Media"
-  },
-  {
-   "slug": "dark-mode",
-   "name": "Dark mode",
-   "line": "Whether the page gets the light or dark setting",
-   "need": 9,
-   "also": [],
-   "cat": "Adaptability",
-   "own": true
-  },
-  {
-   "slug": "forced-colors",
-   "name": "Forced colours",
-   "line": "Whether the page gets the high contrast setting",
-   "need": 9,
-   "also": [],
-   "cat": "Adaptability",
-   "own": true
-  },
-  {
-   "slug": "prefers-contrast",
-   "name": "More contrast",
-   "line": "Whether the page gets the request for more contrast",
-   "need": 9,
-   "also": [],
-   "cat": "Adaptability",
-   "own": true
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType radio"
+   ],
+   "cases": []
   },
   {
    "slug": "reduce-motion",
@@ -549,7 +787,159 @@
    "need": 9,
    "also": [],
    "cat": "Adaptability",
+   "kind": "setting",
+   "checks": [
+    "mediaQuery prefers-reduced-motion",
+    "api matchMedia"
+   ],
+   "cases": [],
    "own": true
+  },
+  {
+   "slug": "remote-keys",
+   "name": "Remote buttons",
+   "line": "Which remote button presses the page receives",
+   "need": 1,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [],
+   "cases": [],
+   "own": true
+  },
+  {
+   "slug": "role-alert",
+   "name": "role=alert",
+   "line": "Whether an alert speaks straight away",
+   "need": 7,
+   "also": [],
+   "cat": "Notifications",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "role-img",
+   "name": "role=img",
+   "line": "Whether you hear the name of something marked as a picture",
+   "need": 5,
+   "also": [],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "role-status",
+   "name": "role=status",
+   "line": "Whether a status update waits until speech has finished",
+   "need": 7,
+   "also": [],
+   "cat": "Notifications",
+   "kind": "listen",
+   "checks": [
+    "element button"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "input-type-search",
+   "name": "Search field",
+   "line": "A field for typing a search",
+   "need": 1,
+   "also": [
+    3
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType search"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "range",
+   "name": "Slider",
+   "line": "Whether you hear the slider’s value",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType range"
+   ],
+   "cases": [],
+   "own": true
+  },
+  {
+   "slug": "role-tab",
+   "name": "Tabs",
+   "line": "Whether you hear which tab is selected",
+   "need": 2,
+   "also": [
+    6
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
+  },
+  {
+   "slug": "textarea",
+   "name": "Text area",
+   "line": "A field for typing more than one line",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "element textarea"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "input-type-text",
+   "name": "Text field",
+   "line": "A field for typing text",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType text"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "video",
+   "name": "Video",
+   "line": "Whether you can use the video player’s own controls",
+   "need": 3,
+   "also": [
+    10
+   ],
+   "cat": "Media",
+   "kind": "listen",
+   "checks": [
+    "element video",
+    "idl canPlayType on video"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "visibility-hidden",
+   "name": "visibility: hidden",
+   "line": "Whether hidden content is skipped but keeps its space",
+   "need": 7,
+   "also": [],
+   "cat": "Hiding",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
   },
   {
    "slug": "focus-visible",
@@ -559,80 +949,25 @@
    "also": [
     2
    ],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "captions",
-   "name": "Captions",
-   "line": "Whether the video can display subtitles",
-   "need": 10,
-   "also": [],
-   "cat": "Media"
-  },
-  {
-   "slug": "focus",
-   "name": "Focus event",
-   "line": "Whether the page gets a signal when an item takes focus",
-   "need": 2,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "blur",
-   "name": "Blur event",
-   "line": "Whether the page gets a signal when an item loses focus",
-   "need": 2,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "focusin",
-   "name": "Focusin event",
-   "line": "Whether the focus arrival signal reaches the whole page",
-   "need": 2,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "focusout",
-   "name": "Focusout event",
-   "line": "Whether the focus departure signal reaches the whole page",
-   "need": 2,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "click",
-   "name": "Click event",
-   "line": "Whether activating a button sends a click to the page",
-   "need": 1,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "keydown",
-   "name": "Keydown event",
-   "line": "Whether pressing a remote button sends a signal",
-   "need": 1,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "keyup",
-   "name": "Keyup event",
-   "line": "Whether releasing a remote button sends a signal",
-   "need": 1,
-   "also": [],
-   "cat": "Interaction"
-  },
-  {
-   "slug": "remote-keys",
-   "name": "Remote buttons",
-   "line": "Which remote button presses the page receives",
-   "need": 1,
-   "also": [],
    "cat": "Interaction",
-   "own": true
+   "kind": "look",
+   "checks": [
+    "selector :focus-visible"
+   ],
+   "cases": []
+  },
+  {
+   "slug": "visually-hidden",
+   "name": "Visually hidden text",
+   "line": "Whether you hear text that’s hidden on screen",
+   "need": 5,
+   "also": [
+    3
+   ],
+   "cat": "Hiding",
+   "kind": "listen",
+   "checks": [],
+   "cases": []
   }
  ]
 }

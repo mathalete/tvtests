@@ -1,0 +1,131 @@
+/*
+ * Builds app/tests.json, the list of tests the app reads, from the test.md
+ * file in each test's folder.
+ *
+ * To add a test: make a folder, put the test page in it as index.html, and
+ * add a test.md beside it. This script does the rest. It runs by itself on
+ * GitHub when a change is pushed, and can be run by hand:
+ *
+ *   node tools/build-tests.js            rebuild the list
+ *   node tools/build-tests.js --stamp    rebuild, and give the app a new
+ *                                        build label so televisions load it
+ *
+ * It needs Node and nothing else. Nothing here names a repository or an
+ * account, so it works wherever the repository lives.
+ */
+"use strict";
+
+var fs = require("fs");
+var path = require("path");
+
+var root = path.join(__dirname, "..");
+var problems = [];
+
+// The part of test.md between the two --- lines: "key: value" on each line.
+// A value in square brackets is a list.
+function readFront(text, folder) {
+  var match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
+  var front = {}, lines, i, parts, key, value;
+  if (!match) { problems.push(folder + "/test.md does not start with a --- block."); return null; }
+  lines = match[1].split(/\r?\n/);
+  for (i = 0; i < lines.length; i += 1) {
+    if (!lines[i].trim()) { continue; }
+    parts = /^([a-z_]+):\s*(.*)$/.exec(lines[i]);
+    if (!parts) { problems.push(folder + "/test.md: cannot read the line \"" + lines[i] + "\"."); continue; }
+    key = parts[1];
+    value = parts[2].trim();
+    if (/^\[.*\]$/.test(value)) {
+      value = value.slice(1, -1).split(",").map(function (item) { return item.trim(); }).filter(Boolean);
+    }
+    front[key] = value;
+  }
+  return { front: front, body: match[2] };
+}
+
+// The rest of test.md: a "## " heading for each test case, then its
+// Given, When, Then lines as a list.
+function readCases(body) {
+  var cases = [], current = null;
+  body.split(/\r?\n/).forEach(function (line) {
+    var heading = /^##\s+(.*)$/.exec(line), step = /^[-*]\s+(.*)$/.exec(line);
+    if (heading) {
+      current = { title: heading[1].trim(), steps: [] };
+      cases.push(current);
+    } else if (step && current) {
+      current.steps.push(step[1].trim());
+    }
+  });
+  return cases;
+}
+
+function build() {
+  var config = JSON.parse(fs.readFileSync(path.join(root, "app", "config.json"), "utf8"));
+  var needIds = config.needs.map(function (need) { return need.id; });
+  var kinds = ["listen", "look", "setting", "report"];
+  var tests = [], techniques = {};
+
+  fs.readdirSync(root).sort().forEach(function (folder) {
+    var file = path.join(root, folder, "test.md"), read, front, needs, test;
+    if (!fs.existsSync(file)) { return; }
+    if (!fs.existsSync(path.join(root, folder, "index.html"))) { problems.push(folder + " has a test.md but no index.html."); return; }
+    read = readFront(fs.readFileSync(file, "utf8"), folder);
+    if (!read) { return; }
+    front = read.front;
+    ["name", "line", "needs", "technique", "kind"].forEach(function (key) {
+      if (!front[key] || !front[key].length) { problems.push(folder + "/test.md has no \"" + key + "\"."); }
+    });
+    needs = [].concat(front.needs || []).map(Number);
+    needs.forEach(function (id) {
+      if (needIds.indexOf(id) === -1) { problems.push(folder + "/test.md names user need " + id + ", which is not in app/config.json."); }
+    });
+    if (front.kind && kinds.indexOf(front.kind) === -1) { problems.push(folder + "/test.md: kind must be one of " + kinds.join(", ") + "."); }
+    test = {
+      slug: folder,
+      name: front.name,
+      line: front.line,
+      need: needs[0],
+      also: needs.slice(1),
+      cat: front.technique,
+      kind: front.kind,
+      checks: front.browser_check && front.browser_check !== "none" ? [].concat(front.browser_check) : [],
+      cases: readCases(read.body)
+    };
+    if (front.runs_own_script === "true") { test.own = true; }
+    if (fs.existsSync(path.join(root, folder, "results.json"))) { test.results = true; }
+    techniques[front.technique] = true;
+    tests.push(test);
+  });
+
+  if (problems.length) {
+    console.error("The list was not built:\n- " + problems.join("\n- "));
+    process.exit(1);
+  }
+
+  tests.sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
+  fs.writeFileSync(path.join(root, "app", "tests.json"), JSON.stringify({
+    devices: config.devices,
+    cats: Object.keys(techniques).sort(),
+    needs: config.needs,
+    tests: tests
+  }, null, 1) + "\n");
+  console.log("Built app/tests.json with " + tests.length + " tests.");
+}
+
+// A new build label, and new ?v= numbers so a television does not use
+// stored copies. The time is UK time.
+function stamp() {
+  var file = path.join(root, "app", "index.html");
+  var page = fs.readFileSync(file, "utf8");
+  var parts = {};
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
+    .formatToParts(new Date()).forEach(function (part) { parts[part.type] = part.value; });
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var label = Number(parts.day) + " " + parts.month.slice(0, 3) + " " + parts.year + ", " + parts.hour + ":" + parts.minute;
+  var number = parts.year + ("0" + (months.indexOf(parts.month.slice(0, 3)) + 1)).slice(-2) + ("0" + parts.day).slice(-2) + "-" + parts.hour + parts.minute;
+  page = page.replace(/(id="build-label">)[^<]*/, "$1" + label).replace(/\?v=[0-9-]+/g, "?v=" + number);
+  fs.writeFileSync(file, page);
+  console.log("Build label is now " + label + ".");
+}
+
+build();
+if (process.argv.indexOf("--stamp") !== -1) { stamp(); }

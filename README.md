@@ -37,7 +37,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
 
 1. Keep each page as simple as possible. Every extra element can affect how a screen reader behaves. Apart from the back button, avoid additional navigation, analytics and external requests.
 
-2. Use plain HTML, CSS and JavaScript only. Do not use frameworks, libraries, build tools or package managers. Inline event handlers are acceptable where needed. Each test should work as a single HTML file using the shared assets in this repository.
+2. Use plain HTML, CSS and JavaScript only. Do not use frameworks, libraries or package managers. The pages are written by hand and are not built. The one script in `tools/` only makes the app's list of tests, and needs nothing but Node. Inline event handlers are acceptable where needed. Each test should work as a single HTML file using the shared assets in this repository.
 
 3. `tests.css` only styles the page layout, focus indicators and back button. Do not add CSS that changes the appearance of elements inside the test container. Default browser rendering is part of the test.
 
@@ -59,13 +59,49 @@ The **Code** section is generated directly from the live test markup, so it alwa
 
 `app/` is one page that runs the tests like a television app, for use with a remote: a menu on the left, the tests grouped by user need, and the results so far. It is at `/tvtests/app/`.
 
-- It reads the list of tests, their user needs and their technique groups from `app/tests.json`.
+- It reads the list of tests, their user needs and their technique groups from `app/tests.json`. That file is built from the `test.md` in each test's folder and is not edited by hand.
 - It reads each test from the test's own page when the test is opened, and copies the test case as it is. A test is written once, in its own folder, and keeps its own address.
 - The address never changes while the app is in use. Loading a new address from inside BBC iPlayer has closed iPlayer on a Samsung television.
 - The app adds no spoken messages and does not change the markup of a test case. It does style the test case to match the rest of the app. Those rules, in `app/app.css`, only change how the test looks (colour, font, spacing, borders) and never what a screen reader is given, so they do not set `display`, `visibility`, `content` or `list-style`. The test's own page stays unstyled, as rule 3 says.
-- "Load latest version" fetches the page again and, if the build label is newer, puts the new page in place of the one that is open. Change the build label in `app/index.html`, and the `?v=` numbers beside it, with every change that is published.
+- "Load latest version" fetches the page again and, if the build label is newer, puts the new page in place of the one that is open. Every published change needs a new build label: run `node tools/build-tests.js --stamp`, which also changes the `?v=` numbers.
 - The type sizes, the spacing steps and the colours are listed at the top of `app/app.css`. Use only those values, so the pages stay consistent.
 - Scripts are ES5, for older television browsers. Check with `npx -y acorn --ecma5 --silent app/app.js`.
+
+### Adding a test
+
+1. Make a folder named after the test, in lower case with hyphens.
+2. Add the test page to it as `index.html`, following the rules above.
+3. Add a `test.md` beside it:
+
+   ```markdown
+   ---
+   name: aria-labelledby
+   line: Whether other text on the page supplies the name
+   needs: [5, 2]
+   technique: Semantics
+   kind: listen
+   browser_check: none
+   ---
+
+   ## Test case 1: the button points only at the heading
+
+   - Given a screen reader is on
+   - When I move to Play under Most Popular
+   - Then I hear "Most Popular" as the button's name
+   - And I do not hear "Play"
+   ```
+
+   - `name` and `line` are what the app shows for the test.
+   - `needs` are numbers from `app/config.json`, with the main need first.
+   - `technique` is the group it appears under on the Techniques page.
+   - `kind` is how the test is judged: `listen` (with a screen reader), `look` (seen on screen), `setting` (a television setting that should reach the page) or `report` (the page says what it received).
+   - `browser_check` is what the page checks automatically, or `none`.
+   - `runs_own_script: true` is added for a test that needs its own page.
+   - Each `##` heading is a test case, in the order they are on the page, with its Given, When, Then.
+
+4. Push. A GitHub Action runs `node tools/build-tests.js`, rebuilds `app/tests.json` and gives the app a new build label. To do the same by hand, run `node tools/build-tests.js --stamp`.
+
+The televisions and the user needs are listed in `app/config.json`. Results go in a `results.json` in the test's folder.
 
 A result is one of: supported; supported, with a note; partly supported; not supported; not tested. A test judges the television, not the page.
 

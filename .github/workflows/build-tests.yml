@@ -1,0 +1,40 @@
+# Rebuilds the app's list of tests when a test's test.md, its results or the
+# app's settings change, and gives the app a new build label.
+# Nothing here names a repository or an account.
+name: Build the list of tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*/test.md"
+      - "*/results.json"
+      - "app/config.json"
+      - "tools/build-tests.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the list
+        run: node tools/build-tests.js
+      - name: Save it if it changed
+        run: |
+          if git diff --quiet -- app/tests.json; then
+            echo "The list has not changed."
+            exit 0
+          fi
+          node tools/build-tests.js --stamp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/tests.json app/index.html
+          git commit -m "Rebuild the list of tests"
+          git push

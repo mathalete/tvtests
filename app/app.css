@@ -514,6 +514,10 @@ li.app-row-static {
 	margin: 0.4rem 0 0;
 }
 
+.app-hear li {
+	margin-bottom: 0.2rem;
+}
+
 /* The box around a test case: the same panel as a row. */
 .test-case {
 	border: 1px solid #5a5a66;

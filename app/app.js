@@ -649,14 +649,31 @@
           wrap.appendChild(el("p", "app-small", label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1)));
         }
         wrap.appendChild(document.importNode(cases[i], true));
-        // What should be heard sits straight under the test case it is about.
-        if (test.hear && test.hear[i]) { wrap.appendChild(el("p", "app-p app-hear", test.hear[i])); }
+        // Its Given, When, Then sits straight under the test case.
+        if (test.cases[i]) { wrap.appendChild(criteria(test.cases[i].steps)); }
         holder.appendChild(wrap);
         count += 1;
       }
       describe(after, test, page, count);
       focusTest(holder, actions);
     });
+  }
+
+  // The Given, When, Then of a test case, from its test.md, as a list with
+  // the first word of each line in bold.
+  function criteria(steps) {
+    var list = el("ul", "app-plain app-hear"), i, parts, item;
+    for (i = 0; i < steps.length; i += 1) {
+      parts = /^(Given|When|Then|And|But)\s+(.*)$/.exec(steps[i]);
+      item = el("li");
+      if (parts) {
+        add(item, el("strong", "", parts[1]), document.createTextNode(" " + parts[2]));
+      } else {
+        item.appendChild(document.createTextNode(steps[i]));
+      }
+      list.appendChild(item);
+    }
+    return list;
   }
 
   // Focus goes straight to the test case, so there is nothing to press
@@ -677,7 +694,7 @@
   function describe(after, test, page, caseCount) {
     var list, items, i, j, text, line, devices = data.devices, tv, note;
 
-    if (!test.hear) {
+    if (!test.cases.length) {
       // Not yet reworded: the checks as they are on the test's own page.
       items = page.querySelectorAll("#criteria-list li");
       list = el("ul", "app-plain");
