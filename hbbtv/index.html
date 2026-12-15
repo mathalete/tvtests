@@ -9,10 +9,16 @@
 </head>
 <body>
   <h1>HbbTV accessibility framework</h1>
-  <p class="about">HbbTV terminals let applications read the TV's accessibility preferences: subtitle and audio description settings since before 2.0.4, and a wider framework of eight features from 2.0.4. This page reports what this terminal exposes. Outside an HbbTV application environment (for example in a TV's ordinary browser), everything below will honestly read Not supported.</p>
+  <p class="about">HbbTV terminals let applications read the TV's accessibility preferences: subtitle and audio description settings since before 2.0.4, and a wider framework of eight features from 2.0.4. The framework is asked with JSON-RPC messages over a WebSocket: <code>org.hbbtv.af.featureSupportInfo</code> says whether the television has a feature, and <code>org.hbbtv.af.featureSettingsQuery</code> gives its setting. This page reports what this terminal exposes. Outside an HbbTV application environment (for example in a TV's ordinary browser), everything below will honestly read Not supported.</p>
 
   <div class="test-case">
-    <p>The page asks the television these questions when it loads.</p>
+    <p>The page asks the television these questions when it loads. It only reads settings. It does not change them.</p>
+    <button id="ask-again">Ask the television again</button>
+
+    <p><strong>Accessibility framework, HbbTV 2.0.4</strong></p>
+    <ul id="af-list"></ul>
+
+    <p><strong>Basic settings</strong></p>
     <ul>
       <li id="probe-factory">Terminal exposes <code>oipfObjectFactory</code></li>
       <li id="probe-config">Terminal provides the OIPF Configuration object</li>
@@ -21,73 +27,218 @@
       <li id="probe-af">Terminal advertises the 2.0.4 accessibility framework (<code>json_rpc_server</code> in capabilities)</li>
     </ul>
     <p><strong>Reported values:</strong> <span id="values">none read yet</span></p>
+    <button id="ask-again-2">Ask the television again</button>
+
     <script>
       (function () {
-        var AUTO = { "probe-factory": null, "probe-config": null, "probe-subs": null, "probe-ad": null, "probe-af": null };
-        var values = [];
+        // The eight features of the HbbTV 2.0.4 accessibility framework
+        // (TS 102 796 V1.7.1, clause 15.3.1), by their names in the messages.
+        var FEATURES = [
+          ["screenReader", "Screen reader"],
+          ["subtitles", "Subtitles"],
+          ["audioDescription", "Audio description"],
+          ["highContrastUI", "High contrast"],
+          ["uiMagnifier", "Magnification"],
+          ["dialogueEnhancement", "Dialogue enhancement"],
+          ["inVisionSigning", "Signing"],
+          ["responseToUserAction", "Response to a button press"]
+        ];
+        // What the television can say about a feature (clause 15.2.2.1.2).
+        var SUPPORT = {
+          notSupported: "The television does not have it",
+          tvosSettingOnly: "The television has the setting, but does not do it itself",
+          tvosOnly: "Only in the television's own apps",
+          tvosAndHbbTV: "The setting has an effect in HbbTV apps",
+          supportedNoSetting: "The television has it, with no setting"
+        };
+        var objects = [], socket = null, wait = null;
 
-        function badge(id, ok, detail) {
-          var li = document.getElementById(id);
-          if (!li) return;
-          var span = document.createElement("span");
-          span.className = ok ? "badge-success" : "badge-failure";
-          span.textContent = ok ? "Supported" : "Not supported";
-          li.appendChild(document.createTextNode(" "));
-          li.appendChild(span);
-          if (detail) values.push(detail);
+        function hiddenObject(type) {
+          var el = document.createElement("object");
+          el.setAttribute("type", type);
+          // non-visual object; collapse so browsers without the plugin
+          // do not render a placeholder box
+          el.style.cssText = "position:absolute;width:0;height:0;border:0;overflow:hidden;";
+          document.body.appendChild(el);
+          objects.push(el);
+          return el;
         }
 
-        // 1. object factory
-        var hasFactory = "oipfObjectFactory" in window;
-        badge("probe-factory", hasFactory);
+        function ask() {
+          var values = [], i, old;
 
-        // 2. configuration object (factory first, object element fallback)
-        var config = null;
-        try {
-          if (hasFactory && typeof window.oipfObjectFactory.createConfigurationObject === "function") {
-            config = window.oipfObjectFactory.createConfigurationObject();
+          function badge(id, ok, detail) {
+            var li = document.getElementById(id), span;
+            if (!li) { return; }
+            span = document.createElement("span");
+            span.className = ok ? "badge-success" : "badge-failure";
+            span.textContent = ok ? "Supported" : "Not supported";
+            li.appendChild(document.createTextNode(" "));
+            li.appendChild(span);
+            if (detail) { values.push(detail); }
           }
-        } catch (e) {}
-        if (!config) {
+
+          // Start again: take away the answers and the objects from last time.
+          old = document.querySelectorAll(".test-case .badge-success, .test-case .badge-failure");
+          for (i = 0; i < old.length; i += 1) { old[i].parentNode.removeChild(old[i]); }
+          while (objects.length) { old = objects.pop(); if (old.parentNode) { old.parentNode.removeChild(old); } }
+          if (socket) { try { socket.close(); } catch (e) {} }
+          window.clearTimeout(wait);
+
+          // 1. object factory
+          var hasFactory = "oipfObjectFactory" in window;
+          badge("probe-factory", hasFactory);
+
+          // 2. configuration object (factory first, object element fallback)
+          var config = null, el;
           try {
-            var el = document.createElement("object");
-            el.setAttribute("type", "application/oipfConfiguration");
-            // non-visual object; collapse so browsers without the plugin
-            // do not render a placeholder box
-            el.style.cssText = "position:absolute;width:0;height:0;border:0;overflow:hidden;";
-            document.body.appendChild(el);
-            if (el.configuration) config = el;
+            if (hasFactory && typeof window.oipfObjectFactory.createConfigurationObject === "function") {
+              config = window.oipfObjectFactory.createConfigurationObject();
+            }
           } catch (e) {}
+          if (!config) {
+            try {
+              el = hiddenObject("application/oipfConfiguration");
+              if (el.configuration) { config = el; }
+            } catch (e) {}
+          }
+          var conf = config && (config.configuration || config);
+          badge("probe-config", !!(conf && typeof conf === "object" && ("subtitlesEnabled" in conf || "preferredSubtitleLanguage" in conf)));
+
+          // 3. + 4. preference reads
+          var subs = conf && "subtitlesEnabled" in conf ? conf.subtitlesEnabled : undefined;
+          badge("probe-subs", subs !== undefined, subs !== undefined ? "subtitles: " + subs : null);
+          var ad = conf && "audioDescriptionEnabled" in conf ? conf.audioDescriptionEnabled : undefined;
+          badge("probe-ad", ad !== undefined, ad !== undefined ? "audio description: " + ad : null);
+
+          // 5. accessibility framework advertised in capabilities XML
+          var afUrl = null, afVersion = null, xml, nodes;
+          try {
+            xml = hiddenObject("application/oipfCapabilities").xmlCapabilities;
+            if (xml && xml.getElementsByTagName) {
+              nodes = xml.getElementsByTagName("json_rpc_server");
+              if (nodes.length > 0) {
+                afUrl = nodes[0].getAttribute("url");
+                afVersion = nodes[0].getAttribute("version");
+              }
+            }
+          } catch (e) {}
+          badge("probe-af", !!afUrl, afUrl ? "framework endpoint version: " + afVersion : null);
+
+          document.getElementById("values").textContent =
+            values.length ? values.join("; ") : "none readable in this environment";
+
+          askFramework(afUrl);
         }
-        var conf = config && (config.configuration || config);
-        badge("probe-config", !!(conf && typeof conf === "object" && ("subtitlesEnabled" in conf || "preferredSubtitleLanguage" in conf)));
 
-        // 3. + 4. preference reads
-        var subs = conf && "subtitlesEnabled" in conf ? conf.subtitlesEnabled : undefined;
-        badge("probe-subs", subs !== undefined, subs !== undefined ? "subtitles: " + subs : null);
-        var ad = conf && "audioDescriptionEnabled" in conf ? conf.audioDescriptionEnabled : undefined;
-        badge("probe-ad", ad !== undefined, ad !== undefined ? "audio description: " + ad : null);
+        // 6. The accessibility framework. The page sends two kinds of
+        // message for each feature: org.hbbtv.af.featureSupportInfo, then
+        // org.hbbtv.af.featureSettingsQuery where the television has a
+        // setting. It does not send org.hbbtv.af.featureSuppress, which
+        // would turn a feature off.
+        function askFramework(url) {
+          var list = document.getElementById("af-list"), lines = {}, open = 0, done = false, i;
 
-        // 5. accessibility framework advertised in capabilities XML
-        var afUrl = null, afVersion = null;
-        try {
-          var capEl = document.createElement("object");
-          capEl.setAttribute("type", "application/oipfCapabilities");
-          capEl.style.cssText = "position:absolute;width:0;height:0;border:0;overflow:hidden;";
-          document.body.appendChild(capEl);
-          var xml = capEl.xmlCapabilities;
-          if (xml && xml.getElementsByTagName) {
-            var nodes = xml.getElementsByTagName("json_rpc_server");
-            if (nodes.length > 0) {
-              afUrl = nodes[0].getAttribute("url");
-              afVersion = nodes[0].getAttribute("version");
+          function line(feature, text, raw) {
+            var li = lines[feature], code;
+            while (li.childNodes.length > 1) { li.removeChild(li.lastChild); }
+            li.appendChild(document.createTextNode(" " + text));
+            if (raw) {
+              code = document.createElement("code");
+              code.textContent = raw;
+              li.appendChild(document.createTextNode(" "));
+              li.appendChild(code);
             }
           }
-        } catch (e) {}
-        badge("probe-af", !!afUrl, afUrl ? "framework endpoint version: " + afVersion : null);
+          function all(text) {
+            var j;
+            for (j = 0; j < FEATURES.length; j += 1) { if (!lines[FEATURES[j][0]].answered) { line(FEATURES[j][0], text); } }
+          }
+          function finish(text) {
+            if (done) { return; }
+            done = true;
+            window.clearTimeout(wait);
+            if (text) { all(text); }
+            try { socket.close(); } catch (e) {}
+          }
+          function send(id, method, feature) {
+            open += 1;
+            socket.send(JSON.stringify({ jsonrpc: "2.0", id: id, method: method, params: { feature: feature } }));
+          }
+          // The settings as the television gave them: "On" or "Off" first,
+          // then each other value with its name from the message.
+          function settings(value) {
+            var words = [], key;
+            if (typeof value.enabled === "boolean") { words.push(value.enabled ? "On" : "Off"); }
+            for (key in value) {
+              if (Object.prototype.hasOwnProperty.call(value, key) && key !== "enabled") {
+                words.push(key + ": " + (typeof value[key] === "object" ? JSON.stringify(value[key]) : value[key]));
+              }
+            }
+            return words.join(". ") + ".";
+          }
 
-        document.getElementById("values").textContent =
-          values.length ? values.join("; ") : "none readable in this environment";
+          while (list.firstChild) { list.removeChild(list.firstChild); }
+          for (i = 0; i < FEATURES.length; i += 1) {
+            lines[FEATURES[i][0]] = document.createElement("li");
+            lines[FEATURES[i][0]].appendChild(document.createElement("strong")).textContent = FEATURES[i][1] + ":";
+            list.appendChild(lines[FEATURES[i][0]]);
+          }
+          if (!url) { all("not available. The television has no accessibility framework."); return; }
+          if (!window.WebSocket) { all("not available. The browser has no WebSocket."); return; }
+          all("asking the television");
+          try {
+            socket = new window.WebSocket(url);
+          } catch (e) {
+            all("the browser did not let the page ask the television.");
+            return;
+          }
+          wait = window.setTimeout(function () { finish("the television did not answer."); }, 3000);
+
+          socket.onopen = function () {
+            var j;
+            // Say which messages the page will send, then ask about each feature.
+            socket.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "org.hbbtv.negotiateMethods", params: {
+              terminalToApp: [],
+              appToTerminal: ["org.hbbtv.af.featureSupportInfo", "org.hbbtv.af.featureSettingsQuery"]
+            } }));
+            for (j = 0; j < FEATURES.length; j += 1) { send(100 + j, "org.hbbtv.af.featureSupportInfo", FEATURES[j][0]); }
+          };
+          socket.onerror = function () { finish("the page could not connect to the accessibility framework."); };
+          socket.onmessage = function (event) {
+            var message, index, feature, value, problem;
+            try { message = JSON.parse(event.data); } catch (e) { return; }
+            if (!message || typeof message.id !== "number" || message.id < 100) { return; }
+            index = message.id % 100;
+            if (!FEATURES[index]) { return; }
+            feature = FEATURES[index][0];
+            value = message.result ? message.result.value : null;
+            problem = message.error ? "The television gave error " + message.error.code + (message.error.message ? ", " + message.error.message : "") + "." : "";
+            if (message.id < 200) {
+              // Whether the television has the feature.
+              if (problem || typeof value !== "string") {
+                line(feature, problem || "The television gave no answer that the page can read.");
+              } else if (value === "notSupported" || value === "supportedNoSetting" || !SUPPORT[value]) {
+                line(feature, (SUPPORT[value] || "The television gave an answer that is not in the specification") + ".", value);
+              } else {
+                lines[feature].support = value;
+                send(200 + index, "org.hbbtv.af.featureSettingsQuery", feature);
+              }
+            } else if (problem || !value || typeof value !== "object") {
+              // The setting itself.
+              line(feature, SUPPORT[lines[feature].support] + ". " + (problem || "The television did not give the setting."), lines[feature].support);
+            } else {
+              line(feature, settings(value) + " " + SUPPORT[lines[feature].support] + ".", lines[feature].support);
+            }
+            lines[feature].answered = true;
+            open -= 1;
+            if (open <= 0) { finish(""); }
+          };
+        }
+
+        document.getElementById("ask-again").onclick = ask;
+        document.getElementById("ask-again-2").onclick = ask;
+        ask();
       })();
     </script>
   </div>
@@ -95,8 +246,9 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified against the TV's own settings menu. If a preference is readable here but does not match the TV menu, the terminal's integration is faulty.</p>
   <ul id="criteria-list">
-    <li>The subtitle and audio description values above match the TV's settings menu</li>
-    <li>Changing the setting in the TV menu and reloading this page changes the reported value</li>
+    <li>The subtitle and audio description values above match the television's settings menu</li>
+    <li>The screen reader line reads On when the television's screen reader is on, and Off when it is off</li>
+    <li>After a setting is changed in the television's menu, "Ask the television again" shows the new value</li>
   </ul>
 
 
