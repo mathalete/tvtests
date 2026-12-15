@@ -1,0 +1,15 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120",
+   "case": 1,
+   "result": "s",
+   "heard": "Press buttons on the remote.",
+   "note": "Voice Guide was on, not off as the test case says. Every button tried was in the list: red, green, yellow and blue, play, rewind, pause, fast forward, the number buttons, and mute. Mute also changed the sound of the television. There are two Samsung remotes, a short one and a full one; which one was used for each button was not recorded."
+  }
+ ]
+}

@@ -1344,7 +1344,8 @@
     }
    ],
    "tested": "The `keydown` event, with `onkeydown`",
-   "arrows": false
+   "arrows": false,
+   "results": true
   },
   {
    "slug": "keyup",
@@ -1378,7 +1379,8 @@
     }
    ],
    "tested": "The `keyup` event, with `onkeyup`",
-   "arrows": false
+   "arrows": false,
+   "results": true
   },
   {
    "slug": "label",
@@ -1716,7 +1718,8 @@
      ]
     }
    ],
-   "tested": "The `keydown` and `keyup` events on `document`"
+   "tested": "The `keydown` and `keyup` events on `document`",
+   "results": true
   },
   {
    "slug": "role-alert",
@@ -1825,7 +1828,8 @@
      ]
     }
    ],
-   "tested": "The `<input type=\"search\">` element"
+   "tested": "The `<input type=\"search\">` element",
+   "results": true
   },
   {
    "slug": "select",

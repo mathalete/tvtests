@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120",
+   "case": 1,
+   "result": "n",
+   "heard": "Editing. Search, edit box. On-screen keyboard, lowercase a. Check the notification or open the SmartThings app for text input.",
+   "note": "The name \"Search\" and the role \"edit box\" were said. The placeholder \"Find a show\" was not heard. When focus arrived on the field, the television opened its own on-screen keyboard and said to use the SmartThings app to type. The tester had not seen that on the earlier software of this television."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120",
+   "case": 2,
+   "result": "s",
+   "heard": "On screen, A, B, B, C, C. Recommended text. List 1 item, AB.",
+   "note": "Typed with the on-screen keyboard of the television: the letters were said and shown in the field. The television offered recommended text. The field had its own clear button, and delete removed the text. The letters typed were not \"news\" as the test case says."
+  }
+ ]
+}

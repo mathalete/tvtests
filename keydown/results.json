@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-15",
+   "heard": "Nothing. The screen reader was off.",
+   "note": "Reported by the tester as working with Voice Guide off. The line under the button was not read out for this case.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120"
+  },
+  {
+   "device": "samsung",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-15",
+   "heard": "Press any key, button.",
+   "note": "The page showed \"keydown fired: Enter (13). Count: 1\", from the Select button when the test opened. The Down button, which the test case names, was not tried.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120"
+  }
+ ]
+}

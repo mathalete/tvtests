@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120",
+   "case": 1,
+   "result": "s",
+   "heard": "Nothing. The screen reader was off.",
+   "note": "Reported by the tester as working with Voice Guide off."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide",
+   "browser": "Chrome 120",
+   "case": 2,
+   "result": "s",
+   "heard": "Press and release any key, button.",
+   "note": "The count went up with each press. When the test opened, a keyup line was already under the button, from the release of the Select button that opened the test."
+  }
+ ]
+}
