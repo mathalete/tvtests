@@ -333,7 +333,7 @@ li.app-row-static {
 /* A column of results, one for each television. The same width in the
    names above a list, in the list and in a test's own results. */
 .app-cell {
-	flex: 0 0 10.5rem;
+	flex: 0 0 8.5rem;
 	box-sizing: border-box;
 	padding-right: 0.4rem;
 	font-size: 0.8rem;
@@ -347,7 +347,16 @@ li.app-row-static {
 
 /* The four counts for one television, on Home on a computer. */
 .app-cell-count {
-	flex-basis: 9rem;
+	flex-basis: 9.5rem;
+}
+
+/* The browser check, under a test's name. */
+.app-browser {
+	margin-top: -0.8rem;
+}
+
+.app-browser .app-chip {
+	margin-right: 0.8rem;
 }
 
 /* The markup of a test case. */
@@ -441,7 +450,7 @@ li.app-row-static {
 
 .app-bar {
 	display: inline-block;
-	width: 5rem;
+	width: 3rem;
 	height: 0.5rem;
 	margin-right: 0.4rem;
 	border-radius: 0.25rem;

@@ -6,6 +6,11 @@
    "reader": "Voice Guide"
   },
   {
+   "id": "lg",
+   "name": "LG",
+   "reader": "Audio Guidance"
+  },
+  {
    "id": "firetv",
    "name": "Fire TV",
    "reader": "VoiceView"

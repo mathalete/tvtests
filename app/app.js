@@ -83,6 +83,7 @@
 
   function recognise(agent) {
     if (/Tizen/i.test(agent)) { return "samsung"; }
+    if (/Web0S|webOS|NetCast/i.test(agent)) { return "lg"; }
     if (/AFT/.test(agent)) { return "firetv"; }
     if (/Android/i.test(agent) && /wv-atv|Android TV|GoogleTV|BRAVIA|Chromecast/i.test(agent)) { return "googletv"; }
     return "";
@@ -600,7 +601,7 @@
     var after = el("div");
     var actions = el("div", "app-actions");
 
-    add(main, pageTop(where, true), heading, holder, after, actions);
+    add(main, pageTop(where, true), heading, browserLine(test), holder, after, actions);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -659,6 +660,68 @@
     });
   }
 
+  // Step one of a test: does the browser recognise the feature? The same
+  // checks as on the tests' own pages, in the style of the HTML5 test.
+  // A check is written in test.md as "element dialog" or
+  // "idl showModal on dialog". It says what the browser recognises. It
+  // does not show what reaches the screen reader.
+  function detect(check) {
+    var parts = /^(\S+)\s+(\S+)(?:\s+on\s+(\S+))?$/.exec(check), type, name, on, node, path, obj, i;
+    if (!parts) { return null; }
+    type = parts[1]; name = parts[2]; on = parts[3];
+    try {
+      if (type === "element") { return document.createElement(name).toString() !== "[object HTMLUnknownElement]"; }
+      if (type === "inputType") { node = document.createElement("input"); node.type = name; return node.type === name; }
+      if (type === "idl") { return name in document.createElement(on || "div"); }
+      if (type === "event") {
+        if (on === "window") { return ("on" + name) in window; }
+        if (on === "document") { return ("on" + name) in document; }
+        return ("on" + name) in document.createElement(on || "div");
+      }
+      if (type === "api") {
+        path = name.split("."); obj = window;
+        for (i = 0; i < path.length; i += 1) { if (!(path[i] in obj)) { return false; } obj = obj[path[i]]; }
+        return true;
+      }
+      if (type === "mediaQuery") { return "matchMedia" in window && window.matchMedia("(" + name + ")").media !== "not all"; }
+      if (type === "selector") { return "CSS" in window && typeof window.CSS.supports === "function" && window.CSS.supports("selector(" + name + ")"); }
+    } catch (error) {
+      return false;
+    }
+    return null;
+  }
+
+  function checkName(check) {
+    var parts = /^(\S+)\s+(\S+)(?:\s+on\s+(\S+))?$/.exec(check);
+    if (!parts) { return check; }
+    return {
+      element: "the <" + parts[2] + "> element",
+      inputType: "input type \u201c" + parts[2] + "\u201d",
+      idl: parts[2] + (parts[3] ? " on <" + parts[3] + ">" : ""),
+      event: "the " + parts[2] + " event",
+      api: parts[2],
+      mediaQuery: "the " + parts[2] + " media query",
+      selector: "the " + parts[2] + " selector"
+    }[parts[1]] || check;
+  }
+
+  function browserLine(test) {
+    var line = el("p", "app-small app-browser"), i, found, anyNo = false;
+    line.appendChild(el("strong", "", "Browser check: "));
+    if (!test.checks || !test.checks.length) {
+      line.appendChild(document.createTextNode("none for this test. A page cannot ask the browser whether it supports this."));
+      return line;
+    }
+    for (i = 0; i < test.checks.length; i += 1) {
+      found = detect(test.checks[i]);
+      if (found === false) { anyNo = true; }
+      line.appendChild(document.createTextNode("recognises " + checkName(test.checks[i]) + ": "));
+      line.appendChild(add(el("span", "app-chip"), symbol(found ? "s" : "x"), document.createTextNode(found ? "Yes" : "No"), el("span", "app-hidden", ". ")));
+    }
+    if (anyNo) { line.appendChild(document.createTextNode("The browser does not recognise this, so the rest of the test tells you little.")); }
+    return line;
+  }
+
   // The Given, When, Then of a test case, from its test.md, as a list with
   // the first word of each line in bold.
   function criteria(steps) {
@@ -692,7 +755,7 @@
   // Under the test cases: the checks from the test's own page, where the
   // test has not been reworded yet, and the results so far.
   function describe(after, test, page, caseCount) {
-    var list, items, i, j, text, line, devices = data.devices, tv, note;
+    var list, items, i, j, text, line, devices = data.devices, tv;
 
     if (!test.cases.length) {
       // Not yet reworded: the checks as they are on the test's own page.
@@ -711,7 +774,7 @@
     }
 
     // The same columns as a list of tests: one for each television.
-    after.appendChild(el("h2", "app-h2", "Results"));
+    after.appendChild(el("h2", "app-h2", { listen: "Results with a screen reader", look: "Results on screen", setting: "Results with the television\u2019s setting", report: "Results reported by the page" }[test.kind] || "Results"));
     after.appendChild(columns(caseCount > 1 ? "Test case" : ""));
     list = el("ul", "app-list");
     for (i = 1; i <= Math.max(caseCount, 1); i += 1) {
@@ -720,24 +783,13 @@
         add(el("span", "app-row-name", caseCount > 1 ? "Test case " + i : "This test"), el("span", "app-hidden", "."))));
       for (j = 0; j < devices.length; j += 1) {
         tv = devices[j];
-        note = latestDate(test.slug, tv.id, i);
         text = el("span", "app-cell");
         text.appendChild(chip(caseResult(test.slug, tv.id, i), tv.name, null, true));
-        if (note) { text.appendChild(el("span", "app-cell-date", note)); }
         line.appendChild(text);
       }
       list.appendChild(line);
     }
     after.appendChild(list);
-  }
-
-  function latestDate(slug, deviceId, caseNumber) {
-    var list = records[slug] || [], i, date = "";
-    for (i = 0; i < list.length; i += 1) {
-      if (list[i].device === deviceId && list[i].case === caseNumber && list[i].date > date) { date = list[i].date; }
-    }
-    // Day and month only. The full date is on "What was heard".
-    return date ? formatDate(date).replace(/ \d{4}$/, "") : "";
   }
 
   /* ---------- The code of a test ---------- */
@@ -809,7 +861,7 @@
     var versions = { "1.2.1": "HbbTV 1.5", "1.3.1": "HbbTV 2.0", "1.4.1": "HbbTV 2.0.1", "1.5.1": "HbbTV 2.0.2", "1.6.1": "HbbTV 2.0.3", "1.7.1": "HbbTV 2.0.4" };
     var list = el("dl", "app-facts");
     var facts = [
-      ["Recognised as", device ? deviceById(device).name : "Not one of the three televisions tested"],
+      ["Recognised as", device ? deviceById(device).name : "Not one of the televisions tested"],
       ["Platform string", agent],
       ["Screen", window.screen.width + " by " + window.screen.height + ", page " + window.innerWidth + " by " + window.innerHeight],
       ["HbbTV", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "No version in the platform string"],
@@ -859,7 +911,7 @@
           "Settings a television shares with an HbbTV app, such as subtitles and audio description"
         ]));
       } },
-      { label: "How a test is run", build: function (box) {
+      { label: "Running a test", build: function (box) {
         box.appendChild(el("h2", "app-h2", "How a test is run"));
         box.appendChild(listOf("ol", [
           "Open the app on the television. The current results were recorded in BBC iPlayer. The television’s browser can behave differently. Record where you ran the test.",
@@ -870,7 +922,14 @@
           "Record exactly what you hear. Include the information from Device details."
         ]));
       } },
-      { label: "How screen readers move", build: function (box) {
+      { label: "The two steps", build: function (box) {
+        text(box, "The two steps", [
+          "Step 1 is the browser check. The page uses JavaScript to ask the browser whether it recognises the feature, such as an HTML element or an event. The answer is under the test\u2019s name. It does not show what reaches the screen reader, and most WAI-ARIA attributes cannot be checked this way.",
+          "Step 2 is the test itself. For most tests you listen to the screen reader. For some you look at the screen, change a setting on the television, or read what the page reports. Each test case says what should happen, as Given, When, Then.",
+          "If the browser does not recognise a feature, step 2 tells you little. If it does and the screen reader stays silent, the gap is more likely to be in the screen reader."
+        ]);
+      } },
+      { label: "Screen readers", build: function (box) {
         text(box, "How screen readers move", [
           "How you move through a page depends on the television and screen reader.",
           "TalkBack on Google TV and VoiceView on Fire TV can follow the page order. This lets you reach headings, lists and landmarks.",
@@ -878,7 +937,7 @@
           "A heading that cannot take focus may go unheard even when the page marks it up correctly."
         ]);
       } },
-      { label: "What the results mean", build: function (box) {
+      { label: "Results", build: function (box) {
         var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
         var meanings = {
           s: ". You hear everything expected as soon as you reach the item.",
