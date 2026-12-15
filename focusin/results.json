@@ -1,0 +1,15 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "Home, button. Settings, button. Exit, button. Settings, button.",
+   "note": "The page showed the focusin line for each button, and the count went from 1 to 4."
+  }
+ ]
+}

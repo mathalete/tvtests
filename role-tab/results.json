@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "heard": "Selected, General, tab, 1 of 3.",
+   "note": "The name of the tab list, \"Settings\", was not heard."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "Privacy, tab, 2 of 3.",
+   "note": "As expected, \"selected\" was not said."
+  }
+ ]
+}

@@ -10,6 +10,28 @@
    "software": "TalkBack 14.2",
    "browser": "Chrome 83",
    "verbosity": "High"
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "heard": "Most popular, button.",
+   "note": "\"Play\" was not said, as expected."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "p",
+   "heard": "New and trending, button.",
+   "note": "Only the heading was said as the name. \"Play\", which the button names as part of its own name, was not said."
   }
  ]
 }

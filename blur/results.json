@@ -1,0 +1,15 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "Focus me first, button. Then focus me, button.",
+   "note": "When focus moved from the first button to the second, the page showed \"blur event fired. Count: 1\"."
+  }
+ ]
+}

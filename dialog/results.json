@@ -1,0 +1,37 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "p",
+   "heard": "Open dialog, button. Cancel, button.",
+   "note": "Focus moved to Cancel when the dialog opened. The name \"Confirm deletion\" and the word dialog were not said."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "Cancel, button. Delete, button. Cancel, button. Delete, button.",
+   "note": "The arrow buttons kept focus on Cancel and Delete. In the app, the app also keeps keyboard focus in an open dialog."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 3,
+   "result": "s",
+   "heard": "Cancel, button. Open dialog, button.",
+   "note": "The dialog closed and focus went back to Open dialog."
+  }
+ ]
+}

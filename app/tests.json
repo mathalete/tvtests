@@ -215,7 +215,8 @@
      ]
     }
    ],
-   "tested": "The `aria-current=\"page\"` attribute on a link"
+   "tested": "The `aria-current=\"page\"` attribute on a link",
+   "results": true
   },
   {
    "slug": "aria-describedby",
@@ -478,7 +479,8 @@
      ]
     }
    ],
-   "tested": "The `aria-owns` attribute on a `<ul>`"
+   "tested": "The `aria-owns` attribute on a `<ul>`",
+   "results": true
   },
   {
    "slug": "aria-pressed",
@@ -677,7 +679,8 @@
      ]
     }
    ],
-   "tested": "The `blur` event, with `onblur`"
+   "tested": "The `blur` event, with `onblur`",
+   "results": true
   },
   {
    "slug": "button",
@@ -793,7 +796,8 @@
      ]
     }
    ],
-   "tested": "The `<dialog>` element, opened with `showModal()`"
+   "tested": "The `<dialog>` element, opened with `showModal()`",
+   "results": true
   },
   {
    "slug": "disabled-state",
@@ -888,7 +892,8 @@
      ]
     }
    ],
-   "tested": "The `focus` event, with `onfocus`"
+   "tested": "The `focus` event, with `onfocus`",
+   "results": true
   },
   {
    "slug": "focusin",
@@ -919,7 +924,8 @@
      ]
     }
    ],
-   "tested": "The `focusin` event, with `onfocusin`"
+   "tested": "The `focusin` event, with `onfocusin`",
+   "results": true
   },
   {
    "slug": "focusout",
@@ -950,7 +956,8 @@
      ]
     }
    ],
-   "tested": "The `focusout` event, with `onfocusout`"
+   "tested": "The `focusout` event, with `onfocusout`",
+   "results": true
   },
   {
    "slug": "forced-colors",
@@ -1010,7 +1017,8 @@
      ]
     }
    ],
-   "tested": "The `<fieldset>` and `<legend>` elements"
+   "tested": "The `<fieldset>` and `<legend>` elements",
+   "results": true
   },
   {
    "slug": "hbbtv",
@@ -1095,7 +1103,8 @@
      ]
     }
    ],
-   "tested": "The `<h3>` element"
+   "tested": "The `<h3>` element",
+   "results": true
   },
   {
    "slug": "hidden-attribute",
@@ -1171,7 +1180,8 @@
      ]
     }
    ],
-   "tested": "The `inert` attribute"
+   "tested": "The `inert` attribute",
+   "results": true
   },
   {
    "slug": "svg",
@@ -1467,7 +1477,8 @@
      ]
     }
    ],
-   "tested": "The `<nav>` element with `aria-label`"
+   "tested": "The `<nav>` element with `aria-label`",
+   "results": true
   },
   {
    "slug": "long-press",
@@ -1532,7 +1543,8 @@
      ]
     }
    ],
-   "tested": "The `aria-label` attribute, set by `onfocus` and removed by `onblur`"
+   "tested": "The `aria-label` attribute, set by `onfocus` and removed by `onblur`",
+   "results": true
   },
   {
    "slug": "output",
@@ -1697,7 +1709,8 @@
      ]
     }
    ],
-   "tested": "The `role=\"progressbar\"` attribute with `aria-valuetext`"
+   "tested": "The `role=\"progressbar\"` attribute with `aria-valuetext`",
+   "results": true
   },
   {
    "slug": "radio",
@@ -1953,7 +1966,8 @@
      ]
     }
    ],
-   "tested": "The `role=\"tab\"` and `aria-selected` attributes"
+   "tested": "The `role=\"tab\"` and `aria-selected` attributes",
+   "results": true
   },
   {
    "slug": "settings-compare",
@@ -2236,7 +2250,8 @@
     }
    ],
    "tested": "The `:focus` and `:focus-visible` selectors",
-   "plainFocus": true
+   "plainFocus": true,
+   "results": true
   },
   {
    "slug": "visually-hidden",

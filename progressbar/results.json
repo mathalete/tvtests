@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "x",
+   "heard": "Skip forward 5 minutes, button.",
+   "note": "Voice Guide reads only the item with keyboard focus, and this item cannot get keyboard focus, so it was not reached. \"Playback position\" was not heard."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "x",
+   "heard": "Skip forward 5 minutes, button.",
+   "note": "The bar moved on the screen when the button was selected. Nothing was said about the new position, and the bar could not be reached to read it."
+  }
+ ]
+}
