@@ -1,6 +1,6 @@
 ---
 name: Checkbox
-line: Whether you hear that a checkbox is ticked or unticked
+line: The screen reader says if the checkbox is ticked.
 needs: [3, 7]
 technique: Forms
 kind: listen

@@ -1,6 +1,6 @@
 ---
 name: Password field
-line: A field that hides what you type
+line: The field hides the text that the viewer types.
 needs: [3]
 technique: Forms
 kind: listen

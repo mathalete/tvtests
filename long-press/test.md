@@ -1,6 +1,6 @@
 ---
 name: Long press
-line: What happens when you hold down a remote button
+line: The page gets a signal when the viewer holds a remote button.
 needs: [3]
 technique: Interaction
 kind: report

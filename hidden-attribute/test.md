@@ -1,6 +1,6 @@
 ---
 name: hidden
-line: Whether hidden content is skipped by the screen reader
+line: The screen reader does not say hidden content.
 needs: [7]
 technique: Hiding
 kind: listen

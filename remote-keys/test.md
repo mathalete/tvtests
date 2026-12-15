@@ -1,6 +1,6 @@
 ---
 name: Remote buttons
-line: Which remote button presses the page receives
+line: The page shows which remote buttons it gets.
 needs: [1]
 technique: Interaction
 kind: report

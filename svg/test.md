@@ -1,6 +1,6 @@
 ---
 name: Inline SVG
-line: Whether you hear the name of an SVG drawing
+line: The screen reader says the name of an SVG picture.
 needs: [5]
 technique: Images
 kind: listen

@@ -1,6 +1,6 @@
 ---
 name: Captions
-line: Whether the video can display subtitles
+line: The video can show subtitles.
 needs: [10]
 technique: Media
 kind: look

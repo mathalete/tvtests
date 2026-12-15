@@ -1,6 +1,6 @@
 ---
 name: Focus event
-line: Whether the page gets a signal when an item takes focus
+line: The page gets a signal when an item gets focus.
 needs: [2]
 technique: Interaction
 kind: report

@@ -1,6 +1,6 @@
 ---
 name: Text field
-line: A field for typing text
+line: The viewer can type text in the field.
 needs: [3]
 technique: Forms
 kind: listen

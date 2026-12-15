@@ -1,6 +1,6 @@
 ---
 name: aria-owns
-line: Whether separate items are read as part of a group
+line: The screen reader says separate items as one group.
 needs: [2]
 technique: Semantics
 kind: listen

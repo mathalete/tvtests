@@ -1,6 +1,6 @@
 ---
 name: Alt text on a link
-line: Whether you hear the picture description on the link
+line: The screen reader says the alt text of a picture in a control.
 needs: [5]
 technique: Images
 kind: listen

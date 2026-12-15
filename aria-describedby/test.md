@@ -1,6 +1,6 @@
 ---
 name: aria-describedby
-line: Whether you hear a description after the name
+line: The screen reader says a description after the name.
 needs: [5, 3]
 technique: Semantics
 kind: listen

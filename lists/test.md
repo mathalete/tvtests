@@ -1,6 +1,6 @@
 ---
 name: Lists
-line: Whether you hear how many items are in a list
+line: The screen reader says the number of items in a list.
 needs: [6]
 technique: Structure
 kind: listen

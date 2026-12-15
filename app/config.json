@@ -4,25 +4,25 @@
    "id": "samsung",
    "name": "Samsung",
    "reader": "Voice Guide",
-   "setup": "Voice Guide on. Its other settings are not recorded yet."
+   "setup": "Voice Guide is on. The other settings are not in the record."
   },
   {
    "id": "lg",
    "name": "LG",
    "reader": "Audio Guidance",
-   "setup": "Audio Guidance on. Not tested yet."
+   "setup": "Audio Guidance is on. No tests were done."
   },
   {
    "id": "firetv",
    "name": "Fire TV",
    "reader": "VoiceView",
-   "setup": "VoiceView on. It has a Verbosity setting. The level used is not recorded yet."
+   "setup": "VoiceView is on. VoiceView has a verbosity setting. The level is not in the record."
   },
   {
    "id": "googletv",
    "name": "Google TV",
    "reader": "TalkBack",
-   "setup": "TalkBack on, with verbosity at High. A result says so where Low was used."
+   "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so."
   }
  ],
  "needs": [

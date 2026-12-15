@@ -1,6 +1,6 @@
 ---
 name: aria-expanded
-line: Whether you hear if a menu or section is open or closed
+line: The screen reader says if a menu is open or closed.
 needs: [3]
 technique: Semantics
 kind: listen

@@ -1,6 +1,6 @@
 ---
 name: visibility: hidden
-line: Whether hidden content is skipped but keeps its space
+line: The screen reader does not say content with visibility: hidden.
 needs: [7]
 technique: Hiding
 kind: listen

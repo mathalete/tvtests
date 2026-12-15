@@ -1,6 +1,6 @@
 ---
 name: Headings
-line: Whether you hear that it’s a heading and its level
+line: The screen reader says each heading and its level.
 needs: [2]
 technique: Structure
 kind: listen

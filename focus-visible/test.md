@@ -1,6 +1,6 @@
 ---
 name: Visible focus
-line: Whether the focus highlight appears
+line: The screen shows which item has focus.
 needs: [9, 2]
 technique: Interaction
 kind: look

@@ -1,6 +1,6 @@
 ---
 name: Disabled control
-line: Whether you hear that a control is unavailable
+line: The screen reader says that a control is not available.
 needs: [3]
 technique: Forms
 kind: listen

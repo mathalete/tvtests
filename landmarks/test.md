@@ -1,6 +1,6 @@
 ---
 name: Landmarks
-line: Whether you hear the names of the main page areas
+line: The screen reader says the name of each page area.
 needs: [2]
 technique: Structure
 kind: listen

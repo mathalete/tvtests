@@ -1,6 +1,6 @@
 ---
 name: Keyup event
-line: Whether releasing a remote button sends a signal
+line: The page gets a signal when the viewer releases a remote button.
 needs: [1]
 technique: Interaction
 kind: report

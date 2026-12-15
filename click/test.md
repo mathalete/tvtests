@@ -1,6 +1,6 @@
 ---
 name: Click event
-line: Whether activating a button sends a click to the page
+line: The page gets a click when the viewer selects a button.
 needs: [1]
 technique: Interaction
 kind: report

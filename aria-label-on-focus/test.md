@@ -1,6 +1,6 @@
 ---
 name: Name changes on focus
-line: Whether you hear the new name when focus arrives
+line: The screen reader says a name that changes when focus arrives.
 needs: [5, 2]
 technique: Semantics
 kind: listen

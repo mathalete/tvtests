@@ -1,6 +1,6 @@
 ---
 name: Text area
-line: A field for typing more than one line
+line: The viewer can type more than one line of text.
 needs: [3]
 technique: Forms
 kind: listen

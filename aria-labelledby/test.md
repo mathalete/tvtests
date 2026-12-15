@@ -1,6 +1,6 @@
 ---
 name: aria-labelledby
-line: Whether other text on the page supplies the name
+line: The screen reader gets the name from other text on the page.
 needs: [5, 2]
 technique: Semantics
 kind: listen

@@ -1,6 +1,6 @@
 ---
 name: Button
-line: Whether you hear the button’s name and role
+line: The screen reader says the name of the button and its role.
 needs: [3]
 technique: Forms
 kind: listen

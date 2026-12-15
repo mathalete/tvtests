@@ -1,6 +1,6 @@
 ---
 name: HbbTV settings
-line: Whether the app gets subtitle and audio description settings
+line: The app gets the subtitle and audio description settings.
 needs: [4, 10]
 technique: Platform
 kind: setting

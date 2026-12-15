@@ -1,6 +1,6 @@
 ---
 name: Reduce motion
-line: Whether the page gets the request for less motion
+line: The page gets the setting for less motion.
 needs: [9]
 technique: Adaptability
 kind: setting

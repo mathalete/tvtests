@@ -1,6 +1,6 @@
 ---
 name: Focusin event
-line: Whether the focus arrival signal reaches the whole page
+line: The full page gets the signal when focus arrives.
 needs: [2]
 technique: Interaction
 kind: report

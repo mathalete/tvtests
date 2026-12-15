@@ -1,6 +1,6 @@
 ---
 name: role=img
-line: Whether you hear the name of something marked as a picture
+line: The screen reader says the name of an item with role=img.
 needs: [5]
 technique: Semantics
 kind: listen

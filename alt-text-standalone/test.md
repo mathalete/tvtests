@@ -1,6 +1,6 @@
 ---
 name: Alt text on a picture
-line: Whether you hear the description of a picture on its own
+line: The screen reader says the alt text of a picture.
 needs: [5]
 technique: Images
 kind: listen

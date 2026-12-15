@@ -1,6 +1,6 @@
 ---
 name: Dialog
-line: Whether a box opens over the page and takes focus
+line: A dialog opens on top of the page and gets focus.
 needs: [2, 3]
 technique: Semantics
 kind: listen

@@ -1,6 +1,6 @@
 ---
 name: role=alert
-line: Whether an alert speaks straight away
+line: The screen reader says the alert immediately.
 needs: [7]
 technique: Notifications
 kind: listen

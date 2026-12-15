@@ -1,6 +1,6 @@
 ---
 name: Autoplay
-line: Whether video starts over the screen reader’s speech
+line: The page shows if a video starts automatically.
 needs: [7, 10]
 technique: Media
 kind: listen

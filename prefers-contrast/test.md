@@ -1,6 +1,6 @@
 ---
 name: More contrast
-line: Whether the page gets the request for more contrast
+line: The page gets the setting for more contrast.
 needs: [9]
 technique: Adaptability
 kind: setting

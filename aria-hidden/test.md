@@ -1,6 +1,6 @@
 ---
 name: aria-hidden
-line: Whether the screen reader skips marked content
+line: The screen reader does not say content with aria-hidden.
 needs: [7]
 technique: Hiding
 kind: listen

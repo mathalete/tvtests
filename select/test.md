@@ -1,6 +1,6 @@
 ---
 name: Dropdown
-line: Whether you can choose an option from a dropdown
+line: The viewer can select an option from a list.
 needs: [3, 6]
 technique: Forms
 kind: listen

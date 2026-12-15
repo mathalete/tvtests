@@ -1,6 +1,6 @@
 ---
 name: Label
-line: Whether you hear a field’s label
+line: The screen reader says the label of a field.
 needs: [3]
 technique: Forms
 kind: listen

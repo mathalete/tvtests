@@ -1,6 +1,6 @@
 ---
 name: Slider
-line: Whether you hear the slider’s value
+line: The screen reader says the value of the slider.
 needs: [3, 7]
 technique: Forms
 kind: listen

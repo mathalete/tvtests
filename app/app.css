@@ -38,7 +38,7 @@
  * Colour: page #0f0f14, panel #1c1c26, line #5a5a66, text #f2f2f2,
  * supporting text #b0b0b0, focus #f2f2f2 with text #0f0f14.
  * Results: supported #6fd08c, partly #ffc857, not supported #ff8a80,
- * no keyboard focus #9db8ff, not tested #8a8a96.
+ * not tested #8a8a96. Accent, for the current page and the criteria: #9db8ff.
  */
 
 html {
@@ -282,9 +282,9 @@ button.app-tile {
 /* A row that only shows information has no panel: just a line under it.
    Every one is the same height. */
 .app-row-static {
-	min-height: 2rem;
-	padding-top: 0.2rem;
-	padding-bottom: 0.2rem;
+	min-height: 2.4rem;
+	padding-top: 0.4rem;
+	padding-bottom: 0.4rem;
 	border-bottom: 1px solid #5a5a66;
 	border-radius: 0;
 	background-color: transparent;
@@ -347,8 +347,7 @@ li.app-row-static {
 
 /* The four counts for one television, on Home on a computer. */
 .app-cell-count {
-	flex-basis: 9rem;
-	white-space: nowrap;
+	flex-basis: 9.5rem;
 }
 
 /* The browser check, under a test's name. */
@@ -500,7 +499,6 @@ li.app-row-static {
 .app-s { border-top-color: #6fd08c; }
 .app-p-res { border-top-color: #ffc857; }
 .app-x { border-top-color: #ff8a80; }
-.app-f { border-top-color: #9db8ff; }
 
 .app-outcome {
 	margin-top: 0.4rem;
@@ -525,12 +523,33 @@ li.app-row-static {
 }
 
 /* What should be heard, under its test case. */
-.app-hear {
+/* The Given, When, Then of a test case. A line down the left and a tinted
+   background set it apart from the test case over it and the results
+   under it. The first word of each line is in the accent colour, in a
+   column of its own so the lines start at the same place. */
+.app-criteria {
 	margin: 0.4rem 0 0;
+	padding: 0.4rem 0.8rem;
+	border-left: 0.2rem solid #9db8ff;
+	border-radius: 0 0.3rem 0.3rem 0;
+	background-color: #16161e;
+	max-width: none;
 }
 
-.app-hear li {
+.app-criteria li {
+	position: relative;
 	margin-bottom: 0.2rem;
+	padding-left: 3.6rem;
+}
+
+.app-criteria li:last-child {
+	margin-bottom: 0;
+}
+
+.app-word {
+	position: absolute;
+	left: 0;
+	color: #9db8ff;
 }
 
 /* The box around a test case: the same panel as a row. */

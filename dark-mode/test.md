@@ -1,6 +1,6 @@
 ---
 name: Dark mode
-line: Whether the page gets the light or dark setting
+line: The page gets the light or dark setting of the television.
 needs: [9]
 technique: Adaptability
 kind: setting

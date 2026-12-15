@@ -1,6 +1,6 @@
 ---
 name: Decorative pictures
-line: Whether the screen reader skips decorative pictures
+line: The screen reader does not say decorative pictures.
 needs: [7]
 technique: Images
 kind: listen

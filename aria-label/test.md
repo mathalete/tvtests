@@ -1,6 +1,6 @@
 ---
 name: aria-label
-line: Whether you hear the name the developer gives a button
+line: The screen reader says the name that aria-label gives.
 needs: [5, 3]
 technique: Semantics
 kind: listen

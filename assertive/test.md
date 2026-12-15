@@ -1,6 +1,6 @@
 ---
 name: Assertive message
-line: Whether you hear the message straight away
+line: The screen reader says the message immediately.
 needs: [7, 4]
 technique: Notifications
 kind: listen

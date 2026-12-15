@@ -1,6 +1,6 @@
 ---
 name: aria-pressed
-line: Whether you hear that a toggle button is on or off
+line: The screen reader says if a button is on or off.
 needs: [4, 7]
 technique: Semantics
 kind: listen

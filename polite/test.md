@@ -1,6 +1,6 @@
 ---
 name: Polite message
-line: Whether the message waits for other speech to finish
+line: The screen reader says the message after other speech stops.
 needs: [7, 4]
 technique: Notifications
 kind: listen

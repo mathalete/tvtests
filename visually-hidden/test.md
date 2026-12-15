@@ -1,6 +1,6 @@
 ---
 name: Visually hidden text
-line: Whether you hear text that’s hidden on screen
+line: The screen reader says text that the screen does not show.
 needs: [5, 3]
 technique: Hiding
 kind: listen

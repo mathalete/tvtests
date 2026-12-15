@@ -1,6 +1,6 @@
 ---
 name: Video
-line: Whether you can use the video player’s own controls
+line: The viewer can use the controls of the video player.
 needs: [3, 10]
 technique: Media
 kind: listen

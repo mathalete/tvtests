@@ -1,6 +1,6 @@
 ---
 name: Progress bar
-line: Whether you hear how far through a programme you are
+line: The screen reader says the progress through a programme.
 needs: [2, 3]
 technique: Media
 kind: listen

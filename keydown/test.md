@@ -1,6 +1,6 @@
 ---
 name: Keydown event
-line: Whether pressing a remote button sends a signal
+line: The page gets a signal when the viewer presses a remote button.
 needs: [1]
 technique: Interaction
 kind: report

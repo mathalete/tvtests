@@ -1,6 +1,6 @@
 ---
 name: role=status
-line: Whether a status update waits until speech has finished
+line: The screen reader says the status after other speech stops.
 needs: [7]
 technique: Notifications
 kind: listen

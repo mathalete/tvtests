@@ -1,6 +1,6 @@
 ---
 name: Arrow buttons with JavaScript
-line: Whether JavaScript must move focus between items
+line: The television moves focus between items without JavaScript.
 needs: [1]
 technique: Navigation
 kind: report

@@ -1,6 +1,6 @@
 ---
 name: Page title
-line: Whether you hear the page name when it opens or changes
+line: The screen reader says the page title when the page changes.
 needs: [2]
 technique: Navigation
 kind: listen

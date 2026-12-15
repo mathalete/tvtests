@@ -1,6 +1,6 @@
 ---
 name: Forced colours
-line: Whether the page gets the high contrast setting
+line: The page gets the high contrast setting of the television.
 needs: [9]
 technique: Adaptability
 kind: setting

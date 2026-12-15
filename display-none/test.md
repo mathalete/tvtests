@@ -1,6 +1,6 @@
 ---
 name: display: none
-line: Whether hidden content is skipped and takes up no space
+line: The screen reader does not say content with display: none.
 needs: [7]
 technique: Hiding
 kind: listen
