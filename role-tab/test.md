@@ -6,3 +6,19 @@ technique: Semantics
 kind: listen
 browser_check: none
 ---
+
+## Test case 1: the selected tab
+
+- Given the screen reader is on
+- When I move focus to the "General" tab
+- Then the screen reader says "General"
+- And the screen reader says that it is selected
+- And the screen reader should say that it is a tab, and that it is 1 of 3
+- And the screen reader should say the name "Settings"
+
+## Test case 2: a tab that is not selected
+
+- Given the screen reader is on
+- When I move focus to the "Privacy" tab
+- Then the screen reader says "Privacy"
+- And the screen reader does not say that it is selected

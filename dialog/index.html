@@ -9,18 +9,19 @@
 </head>
 <body>
   <h1>Dialog (modal)</h1>
-  <p class="about">The <code>role="dialog"</code> attribute creates a modal dialog that requires user interaction before returning to the main content. Dialogs are pervasive in TV interfaces for settings, confirmations, and errors.</p>
+  <p class="about">The <code>&lt;dialog&gt;</code> element, opened with <code>showModal()</code>, creates a modal dialog that requires user interaction before returning to the main content. Dialogs are pervasive in TV interfaces for settings, confirmations, and errors.</p>
 
   <div class="test-case">
-    <button onclick="document.getElementById('dialog-backdrop').style.display='block'; document.getElementById('test-dialog').style.display='block'">Open dialog</button>
+    <button onclick="var d = document.getElementById('test-dialog'); if (d.showModal) { d.showModal(); }">Open dialog</button>
 
-    <div id="dialog-backdrop" class="demo-dialog-backdrop" style="display:none"></div>
-    <div id="test-dialog" role="dialog" aria-labelledby="dialog-title" aria-modal="true" class="demo-dialog" style="display:none">
+    <dialog id="test-dialog" aria-labelledby="dialog-title">
       <h2 id="dialog-title">Confirm deletion</h2>
       <p>Are you sure you want to delete this episode?</p>
-      <button onclick="this.closest('[role=dialog]').style.display='none'; document.getElementById('dialog-backdrop').style.display='none'">Cancel</button>
-      <button onclick="this.closest('[role=dialog]').style.display='none'; document.getElementById('dialog-backdrop').style.display='none'">Delete</button>
-    </div>
+      <form method="dialog">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="delete">Delete</button>
+      </form>
+    </dialog>
   </div>
 
   <h2>Checks</h2>

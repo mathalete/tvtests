@@ -12,12 +12,12 @@
   <p class="about">The <code>aria-owns</code> attribute establishes a parent-child relationship between elements in the accessibility tree when their DOM structure doesn't reflect that relationship. This is useful for visual layouts where related content is separated in the HTML but should be presented as a logical grouping to screen reader users.</p>
 
   <div class="test-case">
-    <div role="group" aria-label="Actions" aria-owns="owned-btn">
-      <button>Sort</button>
-    </div>
+    <ul aria-label="Actions" aria-owns="owned-item">
+      <li><button>Sort</button></li>
+    </ul>
 
     <div style="padding-top: 1rem;">
-      <button id="owned-btn">Filter</button>
+      <div role="listitem" id="owned-item"><button>Filter</button></div>
     </div>
   </div>
 

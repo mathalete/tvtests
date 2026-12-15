@@ -6,3 +6,18 @@ technique: Semantics
 kind: listen
 browser_check: [element a]
 ---
+
+## Test case 1: the link for the current page
+
+- Given the screen reader is on
+- When I move focus to the "Home" link
+- Then the screen reader says "Home"
+- And the screen reader says that it is the current page
+- And the screen reader should say that it is a link, or say how to select it
+
+## Test case 2: a link for a different page
+
+- Given the screen reader is on
+- When I move focus to the "About" link
+- Then the screen reader says "About"
+- And the screen reader does not say that it is the current page

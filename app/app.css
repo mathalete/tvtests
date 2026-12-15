@@ -522,6 +522,14 @@ li.app-row-static {
 	margin-bottom: 0.4rem;
 }
 
+/* The name of a test case over its criteria, where one piece of markup
+   has more than one test case. */
+.app-case .app-case-name {
+	margin: 0.8rem 0 0;
+	font-weight: bold;
+	color: #f2f2f2;
+}
+
 /* What should be heard, under its test case. */
 /* The Given, When, Then of a test case. A line down the left and a tinted
    background set it apart from the test case over it and the results
@@ -688,12 +696,25 @@ li.app-row-static {
 	max-width: 100%;
 }
 
-.test-case [role="dialog"] {
-	margin-bottom: 0.8rem;
-	padding: 0.8rem 0.8rem 0;
+/* A dialog in a test case. The browser puts it above the page and stops the
+   page behind it; these rules only give it the colours of the app. */
+.test-case dialog {
+	max-width: 24rem;
+	padding: 0.8rem 1.2rem 1.2rem;
 	border: 0.1rem solid #f2f2f2;
 	border-radius: 0.3rem;
-	background-color: #0f0f14;
+	color: #f2f2f2;
+	background-color: #1c1c26;
+}
+
+.test-case dialog:modal {
+	overscroll-behavior: contain;
+}
+
+.test-case dialog::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+	background-color: rgba(15, 15, 20, 0.8);
 }
 
 /* ---------- The menu ---------- */

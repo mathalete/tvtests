@@ -6,3 +6,11 @@ technique: Structure
 kind: listen
 browser_check: [element h1, element h3, element h6]
 ---
+
+## Test case 1: a level 3 heading
+
+- Given the screen reader can move to items that cannot get keyboard focus
+- When I move to the heading
+- Then the screen reader says "Most popular"
+- And the screen reader says that it is a heading
+- And the screen reader should say that it is level 3

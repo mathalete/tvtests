@@ -1,8 +1,16 @@
 ---
 name: Landmarks
-line: The screen reader says the name of each page area.
+line: The screen reader says the name of a navigation area.
 needs: [2]
 technique: Structure
 kind: listen
-browser_check: [element nav, element main, element header, element footer, element aside]
+browser_check: [element nav]
 ---
+
+## Test case 1: a navigation area with a name
+
+- Given the screen reader is on
+- When I move focus to the "TV Guide" button
+- Then the screen reader says "TV Guide"
+- And the screen reader says the name "Main"
+- And the screen reader should say that it is navigation

@@ -4,5 +4,21 @@ line: The screen reader says the progress through a programme.
 needs: [2, 3]
 technique: Media
 kind: listen
-browser_check: [element button]
+browser_check: none
 ---
+
+## Test case 1: the position in the programme
+
+- Given the screen reader can move to items that cannot get keyboard focus
+- When I move to the progress bar
+- Then the screen reader says "Playback position"
+- And the screen reader says "12 minutes of 58 minutes"
+- And the screen reader does not say a number or a percentage alone
+- And the screen reader should say that it is a progress bar
+
+## Test case 2: the position changes
+
+- Given the screen reader can move to items that cannot get keyboard focus
+- When I select "Skip forward 5 minutes"
+- And I move to the progress bar again
+- Then the screen reader says "17 minutes of 58 minutes"

@@ -628,7 +628,7 @@
     }
 
     get("../" + test.slug + "/index.html" + stamp, function (text) {
-      var page, cases, styles, i, wrap, label, count = 0;
+      var page, cases, styles, i, j, wrap, label, count = 0;
       // The viewer may have moved on while the test was loading.
       if (top().view !== "test" || top().param.slug !== param.slug) { return; }
       if (!text) {
@@ -651,10 +651,20 @@
         }
         wrap.appendChild(document.importNode(cases[i], true));
         // Its Given, When, Then sits straight under the test case.
-        if (test.cases[i]) { wrap.appendChild(criteria(test.cases[i].steps)); }
+        if (cases.length === 1 && test.cases.length > 1) {
+          // One piece of markup with more than one test case: each set of
+          // criteria has its own label.
+          for (j = 0; j < test.cases.length; j += 1) {
+            wrap.appendChild(el("p", "app-small app-case-name", test.cases[j].title));
+            wrap.appendChild(criteria(test.cases[j].steps));
+          }
+        } else if (test.cases[i]) {
+          wrap.appendChild(criteria(test.cases[i].steps));
+        }
         holder.appendChild(wrap);
         count += 1;
       }
+      count = Math.max(count, test.cases.length);
       if (test.cases.length) {
         after.appendChild(el("p", "app-small app-outcome", "The sequence of the words, and the words used, change between screen readers. The result shows what the screen reader tells the viewer."));
       }
@@ -1044,7 +1054,7 @@
   }
 
   function onKey(event) {
-    var code = event.keyCode, active = document.activeElement, buttons, i, at = -1;
+    var code = event.keyCode, active = document.activeElement, buttons, i, at = -1, open;
     lastKey = String(code);
 
     // In the menu: Up and Down stay inside it and stop at the ends, Right
@@ -1062,9 +1072,35 @@
       return;
     }
 
+    // While a test case has a dialog open, the browser stops the page behind
+    // it. The arrow buttons move between the dialog's own controls and stop
+    // at the ends, so focus cannot be sent to an item that cannot take it.
+    open = main.querySelector("dialog[open]");
+    if (open && code >= 37 && code <= 40) {
+      event.preventDefault();
+      event.stopPropagation();
+      buttons = open.querySelectorAll("button, a[href], input, select, textarea");
+      for (i = 0; i < buttons.length; i += 1) { if (buttons[i] === active) { at = i; } }
+      if (at < 0 && buttons.length) { buttons[0].focus(); }
+      if ((code === 37 || code === 38) && at > 0) { buttons[at - 1].focus(); }
+      if ((code === 39 || code === 40) && at > -1 && at < buttons.length - 1) { buttons[at + 1].focus(); }
+      return;
+    }
+
     // Back on the remote goes back a page. On Home it is left alone, so the
     // television can deal with it. Backspace is left alone in a field.
     if (BACK_KEYS[code] && !(code === 8 && isField(active))) {
+      // A dialog that a test case opened closes first. Escape does that
+      // without help; the Back button on a remote does not.
+      open = main.querySelector("dialog[open]");
+      if (open) {
+        if (code !== 27) {
+          event.preventDefault();
+          event.stopPropagation();
+          open.close();
+        }
+        return;
+      }
       if (stack.length > 1) {
         event.preventDefault();
         event.stopPropagation();

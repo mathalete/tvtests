@@ -1,8 +1,22 @@
 ---
 name: aria-owns
-line: The screen reader says separate items as one group.
+line: The screen reader says separate items as one list.
 needs: [2]
 technique: Semantics
 kind: listen
 browser_check: none
 ---
+
+## Test case 1: an item in the list
+
+- Given the screen reader is on
+- When I move focus to the "Sort" button
+- Then the screen reader says "Sort"
+- And the screen reader says that the list has 2 items
+
+## Test case 2: an item that the list owns
+
+- Given the screen reader is on
+- When I move focus to the "Filter" button
+- Then the screen reader says "Filter"
+- And the screen reader says that it is in the list, or that it is item 2 of 2

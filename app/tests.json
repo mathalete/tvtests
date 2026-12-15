@@ -149,7 +149,27 @@
    "checks": [
     "element a"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the link for the current page",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Home\" link",
+      "Then the screen reader says \"Home\"",
+      "And the screen reader says that it is the current page",
+      "And the screen reader should say that it is a link, or say how to select it"
+     ]
+    },
+    {
+     "title": "Test case 2: a link for a different page",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"About\" link",
+      "Then the screen reader says \"About\"",
+      "And the screen reader does not say that it is the current page"
+     ]
+    }
+   ]
   },
   {
    "slug": "aria-describedby",
@@ -284,13 +304,32 @@
   {
    "slug": "aria-owns",
    "name": "aria-owns",
-   "line": "The screen reader says separate items as one group.",
+   "line": "The screen reader says separate items as one list.",
    "need": 2,
    "also": [],
    "cat": "Semantics",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: an item in the list",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Sort\" button",
+      "Then the screen reader says \"Sort\"",
+      "And the screen reader says that the list has 2 items"
+     ]
+    },
+    {
+     "title": "Test case 2: an item that the list owns",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Filter\" button",
+      "Then the screen reader says \"Filter\"",
+      "And the screen reader says that it is in the list, or that it is item 2 of 2"
+     ]
+    }
+   ]
   },
   {
    "slug": "aria-pressed",
@@ -360,7 +399,24 @@
    "checks": [
     "event blur on button"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "When I move focus to \"Focus me first\" and then to \"Then focus me\"",
+      "Then the page shows \"blur event fired\""
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to \"Focus me first\" and then to \"Then focus me\"",
+      "Then the page shows \"blur event fired\""
+     ]
+    }
+   ]
   },
   {
    "slug": "button",
@@ -463,7 +519,40 @@
     "element dialog",
     "idl showModal on dialog"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the dialog opens",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select \"Open dialog\"",
+      "Then focus moves to the \"Cancel\" button",
+      "And the screen reader says \"Confirm deletion\"",
+      "And the screen reader says \"Cancel\"",
+      "And the screen reader should say that it is a dialog"
+     ]
+    },
+    {
+     "title": "Test case 2: focus stays in the dialog",
+     "steps": [
+      "Given the screen reader is on",
+      "And the dialog is open",
+      "When I press the arrow buttons",
+      "Then focus stays on the \"Cancel\" and \"Delete\" buttons",
+      "And the screen reader does not say \"Open dialog\""
+     ]
+    },
+    {
+     "title": "Test case 3: the dialog closes",
+     "steps": [
+      "Given the screen reader is on",
+      "And the dialog is open",
+      "When I select \"Cancel\"",
+      "Then the dialog closes",
+      "And focus moves to the \"Open dialog\" button",
+      "And the screen reader says \"Open dialog\""
+     ]
+    }
+   ]
   },
   {
    "slug": "disabled-state",
@@ -517,7 +606,24 @@
    "checks": [
     "event focus on button"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "When I move focus to the \"Play\" button",
+      "Then the page shows \"focus event fired\""
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Play\" button",
+      "Then the page shows \"focus event fired\""
+     ]
+    }
+   ]
   },
   {
    "slug": "focusin",
@@ -530,7 +636,24 @@
    "checks": [
     "event focusin on document"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "When I move focus to the \"Home\" button",
+      "Then the page shows \"focusin event fired on: Home\""
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Home\" button",
+      "Then the page shows \"focusin event fired on: Home\""
+     ]
+    }
+   ]
   },
   {
    "slug": "focusout",
@@ -543,7 +666,24 @@
    "checks": [
     "event focusout on document"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the screen reader is off",
+     "steps": [
+      "Given the screen reader is off",
+      "When I move focus to the \"Home\" button and then to the \"Settings\" button",
+      "Then the page shows \"focusout event fired on: Home\""
+     ]
+    },
+    {
+     "title": "Test case 2: the screen reader is on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Home\" button and then to the \"Settings\" button",
+      "Then the page shows \"focusout event fired on: Home\""
+     ]
+    }
+   ]
   },
   {
    "slug": "forced-colors",
@@ -572,7 +712,19 @@
     "element fieldset",
     "element legend"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the first field in the group",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"On\" radio button",
+      "Then the screen reader says the group name \"Subtitles\"",
+      "And the screen reader says \"On\"",
+      "And the screen reader should say that it is a radio button, and that it is selected",
+      "And the screen reader should say that it is a group"
+     ]
+    }
+   ]
   },
   {
    "slug": "hbbtv",
@@ -601,7 +753,18 @@
     "element h3",
     "element h6"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: a level 3 heading",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move to the heading",
+      "Then the screen reader says \"Most popular\"",
+      "And the screen reader says that it is a heading",
+      "And the screen reader should say that it is level 3"
+     ]
+    }
+   ]
   },
   {
    "slug": "hidden-attribute",
@@ -700,19 +863,26 @@
   {
    "slug": "landmarks",
    "name": "Landmarks",
-   "line": "The screen reader says the name of each page area.",
+   "line": "The screen reader says the name of a navigation area.",
    "need": 2,
    "also": [],
    "cat": "Structure",
    "kind": "listen",
    "checks": [
-    "element nav",
-    "element main",
-    "element header",
-    "element footer",
-    "element aside"
+    "element nav"
    ],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: a navigation area with a name",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"TV Guide\" button",
+      "Then the screen reader says \"TV Guide\"",
+      "And the screen reader says the name \"Main\"",
+      "And the screen reader should say that it is navigation"
+     ]
+    }
+   ]
   },
   {
    "slug": "lists",
@@ -786,13 +956,22 @@
   {
    "slug": "page-title",
    "name": "Page title",
-   "line": "The screen reader says the page title when the page changes.",
+   "line": "The screen reader says the page title when the title changes.",
    "need": 2,
    "also": [],
    "cat": "Navigation",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the title changes",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select \"Change the document title\"",
+      "Then the screen reader says the new title, which starts with \"Changed\""
+     ]
+    }
+   ]
   },
   {
    "slug": "input-type-password",
@@ -839,10 +1018,29 @@
    ],
    "cat": "Media",
    "kind": "listen",
-   "checks": [
-    "element button"
-   ],
-   "cases": []
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: the position in the programme",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move to the progress bar",
+      "Then the screen reader says \"Playback position\"",
+      "And the screen reader says \"12 minutes of 58 minutes\"",
+      "And the screen reader does not say a number or a percentage alone",
+      "And the screen reader should say that it is a progress bar"
+     ]
+    },
+    {
+     "title": "Test case 2: the position changes",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I select \"Skip forward 5 minutes\"",
+      "And I move to the progress bar again",
+      "Then the screen reader says \"17 minutes of 58 minutes\""
+     ]
+    }
+   ]
   },
   {
    "slug": "radio",
@@ -986,7 +1184,28 @@
    "cat": "Semantics",
    "kind": "listen",
    "checks": [],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: the selected tab",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"General\" tab",
+      "Then the screen reader says \"General\"",
+      "And the screen reader says that it is selected",
+      "And the screen reader should say that it is a tab, and that it is 1 of 3",
+      "And the screen reader should say the name \"Settings\""
+     ]
+    },
+    {
+     "title": "Test case 2: a tab that is not selected",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Privacy\" tab",
+      "Then the screen reader says \"Privacy\"",
+      "And the screen reader does not say that it is selected"
+     ]
+    }
+   ]
   },
   {
    "slug": "textarea",

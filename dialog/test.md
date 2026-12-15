@@ -6,3 +6,29 @@ technique: Semantics
 kind: listen
 browser_check: [element dialog, idl showModal on dialog]
 ---
+
+## Test case 1: the dialog opens
+
+- Given the screen reader is on
+- When I select "Open dialog"
+- Then focus moves to the "Cancel" button
+- And the screen reader says "Confirm deletion"
+- And the screen reader says "Cancel"
+- And the screen reader should say that it is a dialog
+
+## Test case 2: focus stays in the dialog
+
+- Given the screen reader is on
+- And the dialog is open
+- When I press the arrow buttons
+- Then focus stays on the "Cancel" and "Delete" buttons
+- And the screen reader does not say "Open dialog"
+
+## Test case 3: the dialog closes
+
+- Given the screen reader is on
+- And the dialog is open
+- When I select "Cancel"
+- Then the dialog closes
+- And focus moves to the "Open dialog" button
+- And the screen reader says "Open dialog"

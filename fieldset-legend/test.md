@@ -6,3 +6,12 @@ technique: Forms
 kind: listen
 browser_check: [element fieldset, element legend]
 ---
+
+## Test case 1: the first field in the group
+
+- Given the screen reader is on
+- When I move focus to the "On" radio button
+- Then the screen reader says the group name "Subtitles"
+- And the screen reader says "On"
+- And the screen reader should say that it is a radio button, and that it is selected
+- And the screen reader should say that it is a group
