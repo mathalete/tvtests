@@ -30,8 +30,9 @@
  *   0.2  between a name and the line under it
  *   0.4  between rows in a list, and under a section heading
  *   0.8  between blocks of text, between buttons, inside a panel
- *   1.2  under the title, and between the top row and the title
- *   1.6  above a section heading, and at the top of the page
+ *   1.2  under the title, between the top row and the title, and at
+ *        the top of the page
+ *   1.6  above a section heading
  *   2.4  at the right edge and above the build line
  *
  * Colour: page #0f0f14, panel #1c1c26, line #5a5a66, text #f2f2f2,
@@ -56,7 +57,7 @@ body {
 	margin: 0;
 	/* Space on the left for the closed menu, and at the edges, as
 	   televisions can crop the picture. */
-	padding: 1.6rem 2.4rem 2.4rem 5.6rem;
+	padding: 1.2rem 2.4rem 2.4rem 5.6rem;
 }
 
 /* Focus must be seen from across a room. :focus and not :focus-visible,
@@ -91,9 +92,8 @@ body {
 	margin-bottom: 0;
 }
 
-/* On a test there is no Back at the top, so the row is only as tall as its
-   text. That leaves room for the test, its results and its buttons on one
-   screen. */
+/* Home has no Back, as there is nowhere to go back to, so its top row is
+   only as tall as its text. */
 .app-top-plain {
 	min-height: 0;
 	margin-bottom: 0.4rem;
@@ -203,7 +203,7 @@ body {
 }
 
 .app-actions {
-	margin-top: 1.6rem;
+	margin-top: 0.8rem;
 }
 
 /* A page in parts: the buttons that choose the part. The part on show has
@@ -257,17 +257,50 @@ button.app-tile {
 }
 
 .app-tile {
-	display: block;
+	display: flex;
+	align-items: center;
 	height: 100%;
+}
+
+/* A row or tile that opens something is a filled panel with an arrow at
+   its end, and is at least two lines tall so the rows of a list match. */
+button.app-row,
+button.app-tile {
+	min-height: 3.4rem;
+}
+
+.app-go {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	margin-left: 0.4rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+}
+
+/* A row that only shows information has no panel: just a line under it.
+   Every one is the same height. */
+.app-row-static {
+	min-height: 2rem;
+	padding-top: 0.2rem;
+	padding-bottom: 0.2rem;
+	border-bottom: 1px solid #5a5a66;
+	border-radius: 0;
+	background-color: transparent;
+}
+
+.app-cell-date {
+	margin-left: 0.4rem;
+	color: #b0b0b0;
 }
 
 .app-list li {
 	margin-bottom: 0.4rem;
 }
 
-/* Rows of the same height, whether a name takes one line or two. */
-.app-even .app-row {
-	min-height: 3.4rem;
+li.app-row-static {
+	margin-bottom: 0;
 }
 
 .app-row-main {
@@ -341,6 +374,11 @@ button.app-tile {
 	border-bottom: 0.1rem solid #5a5a66;
 	font-weight: bold;
 	line-height: 1.3;
+}
+
+/* Above rows that end in an arrow, so the columns still line up. */
+.app-cols-go {
+	padding-right: 2.2rem;
 }
 
 .app-cols .app-cell {
@@ -473,7 +511,7 @@ button.app-tile {
 
 /* What should be heard, under its test case. */
 .app-hear {
-	margin: 0.8rem 0 0;
+	margin: 0.4rem 0 0;
 }
 
 /* The box around a test case: the same panel as a row. */
@@ -630,7 +668,7 @@ button.app-tile {
 	z-index: 5;
 	box-sizing: border-box;
 	width: 4rem;
-	padding: 1.6rem 0.4rem 0;
+	padding: 1.2rem 0.4rem 0;
 	overflow: hidden;
 	background-color: #0f0f14;
 }
@@ -774,6 +812,10 @@ button.app-tile {
 
 	.app-cell-line {
 		display: inline;
+	}
+
+	.app-row .app-go {
+		display: none;
 	}
 }
 

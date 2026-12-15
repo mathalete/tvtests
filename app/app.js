@@ -59,6 +59,18 @@
     return node;
   }
 
+  // A small arrow at the end of a row or tile that opens something, so it
+  // can be told apart from a row that only shows information.
+  function arrow() {
+    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "app-go");
+    path.setAttribute("d", "M9 5l7 7-7 7");
+    svg.appendChild(path);
+    return svg;
+  }
+
   function get(url, done) {
     var request = new XMLHttpRequest();
     request.onreadystatechange = function () {
@@ -280,6 +292,8 @@
 
   function back() {
     if (stack.length < 2) { return false; }
+    // Going back from a test lands on that test's row in the list.
+    if (top().view === "test") { stack[stack.length - 2].focus = "test-" + top().param.slug; }
     stack.pop();
     draw();
     return true;
@@ -357,8 +371,8 @@
 
   // The names above the columns of results: each television and its
   // screen reader. Hidden from a screen reader, as every row says them.
-  function columns(first) {
-    var node = el("div", "app-cols"), j, cell;
+  function columns(first, opens) {
+    var node = el("div", opens ? "app-cols app-cols-go" : "app-cols"), j, cell;
     node.setAttribute("aria-hidden", "true");
     node.appendChild(el("span", "", first));
     for (j = 0; j < data.devices.length; j += 1) {
@@ -413,7 +427,7 @@
       list = el("ul", "app-list");
       for (j = 0; j < data.devices.length; j += 1) {
         counts = tally(data.tests, data.devices[j].id);
-        item = el("li", "app-row");
+        item = el("li", "app-row app-row-static");
         item.appendChild(add(el("span", "app-row-main"),
           add(el("span", "app-row-name", data.devices[j].name), el("span", "app-hidden", ".")),
           add(el("span", "app-row-line", data.devices[j].reader), el("span", "app-hidden", "."))));
@@ -470,7 +484,8 @@
     var node = button("app-tile", null, kind + "-" + id, function () { go(kind, id); });
     var line = tests.length ? tests.length + (tests.length === 1 ? " test, " : " tests, ") + counts.run + " run on " + deviceById(shownDevice()).name : "No tests";
     // The full stop is for the screen reader, between the name and the line.
-    add(node, add(el("span", "app-tile-name", title), el("span", "app-hidden", ".")), el("span", "app-tile-line", line));
+    add(node, add(el("span", "app-row-main"),
+      add(el("span", "app-tile-name", title), el("span", "app-hidden", ".")), el("span", "app-tile-line", line)), arrow());
     item.appendChild(node);
     return item;
   }
@@ -486,7 +501,7 @@
       main.appendChild(el("p", "app-p", "There are no tests for this need yet. The example app reads back searches and repeats codes."));
       return;
     }
-    main.appendChild(columns(tests.length + (tests.length === 1 ? " test" : " tests")));
+    main.appendChild(columns(tests.length + (tests.length === 1 ? " test" : " tests"), true));
 
     for (i = 0; i < tests.length; i += 1) {
       item = el("li");
@@ -499,6 +514,7 @@
         cell.appendChild(chip(testResult(tests[i].slug, data.devices[j].id), data.devices[j].name, null, true));
         row.appendChild(cell);
       }
+      row.appendChild(arrow());
       item.appendChild(row);
       list.appendChild(item);
     }
@@ -520,7 +536,7 @@
   /* ---------- Results for every need ---------- */
 
   function drawResults() {
-    var legend = el("p", "app-small"), list = el("ul", "app-list app-even");
+    var legend = el("p", "app-small"), list = el("ul", "app-list");
     var order = ["s", "p", "x", "u"], i, j, item, row, cell, tests, counts;
 
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "Results"));
@@ -528,7 +544,7 @@
     for (i = 0; i < order.length; i += 1) { legend.appendChild(chip(order[i])); }
     main.appendChild(legend);
 
-    main.appendChild(columns("User need"));
+    main.appendChild(columns("User need", true));
 
     for (i = 0; i < data.needs.length; i += 1) {
       tests = testsIn("need", data.needs[i].id);
@@ -547,6 +563,7 @@
         }
         row.appendChild(cell);
       }
+      row.appendChild(arrow());
       item.appendChild(row);
       list.appendChild(item);
     }
@@ -583,7 +600,7 @@
     var after = el("div");
     var actions = el("div", "app-actions");
 
-    add(main, pageTop(where, false), heading, holder, after, actions);
+    add(main, pageTop(where, true), heading, holder, after, actions);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -602,11 +619,6 @@
       actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
     }
     actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
-    actions.appendChild(button("app-btn", "Back to list", "back", function () {
-      // Back lands on this test's row in the list.
-      stack[stack.length - 2].focus = "test-" + param.slug;
-      back();
-    }));
 
     if (test.own) {
       after.appendChild(el("p", "app-p", "Open this test separately at tvtests/" + test.slug + "/."));
@@ -686,7 +698,7 @@
     after.appendChild(columns(caseCount > 1 ? "Test case" : ""));
     list = el("ul", "app-list");
     for (i = 1; i <= Math.max(caseCount, 1); i += 1) {
-      line = el("li", "app-row");
+      line = el("li", "app-row app-row-static");
       line.appendChild(add(el("span", "app-row-main"),
         add(el("span", "app-row-name", caseCount > 1 ? "Test case " + i : "This test"), el("span", "app-hidden", "."))));
       for (j = 0; j < devices.length; j += 1) {
@@ -694,7 +706,7 @@
         note = latestDate(test.slug, tv.id, i);
         text = el("span", "app-cell");
         text.appendChild(chip(caseResult(test.slug, tv.id, i), tv.name, null, true));
-        if (note) { text.appendChild(el("span", "app-cell-line", note)); }
+        if (note) { text.appendChild(el("span", "app-cell-date", note)); }
         line.appendChild(text);
       }
       list.appendChild(line);
@@ -707,7 +719,8 @@
     for (i = 0; i < list.length; i += 1) {
       if (list[i].device === deviceId && list[i].case === caseNumber && list[i].date > date) { date = list[i].date; }
     }
-    return date ? formatDate(date) : "";
+    // Day and month only. The full date is on "What was heard".
+    return date ? formatDate(date).replace(/ \d{4}$/, "") : "";
   }
 
   /* ---------- The code of a test ---------- */
@@ -946,7 +959,6 @@
       if (stack.length > 1) {
         event.preventDefault();
         event.stopPropagation();
-        if (top().view === "test") { stack[stack.length - 2].focus = "test-" + top().param.slug; }
         back();
       }
     }
