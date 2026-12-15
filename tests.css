@@ -66,6 +66,8 @@ a {
 }
 
 .back {
+  display: inline-block;
+  text-decoration: none;
   font: inherit;
   color: var(--text);
   background-color: transparent;

@@ -18,7 +18,7 @@ Every test page follows the same layout:
 - A generated **Code** section showing the HTML being tested.
 - A **Checks** section explaining what to verify.
 - An example announcement, where relevant.
-- A **Back to test index** button.
+- A **Back to test index** link.
 
 Most pages also include the spatial navigation script (see below).
 
@@ -127,22 +127,11 @@ These tests measure native focus movement or raw key events, and the library wou
 
 If a test is specifically checking arrow keys or native focus movement, do not include the spatial navigation script.
 
-## Remote back button
+## Going back to the index
 
-`js/back-key.js` runs on every page except `remote-keys`, which provides the same behaviour itself.
+Each page has a **Back to test index** link. It is a plain link, so the browser does the move. No script on a test page sets a new address: in the BBC iPlayer web view on a Samsung television, an address set from a script has closed iPlayer.
 
-Pressing the remote's back button returns to the test index.
-
-Supported key codes are:
-
-- `10009` (Samsung Tizen)
-- `461` (LG webOS)
-- `Escape`
-- `Backspace`
-
-When a text field has focus, `Backspace` is ignored so users can edit text normally.
-
-This is needed because many TV browsers run without browser controls, so the page must provide a way to return to the index.
+For the same reason, the pages have no script for the remote's back button. What that button does on a test's own page is up to the television. In the app (`app/`), the back button goes back one page and the address never changes.
 
 ## Adding a test
 
@@ -175,7 +164,7 @@ Create a new folder using the feature name in lowercase with no spaces. Add a si
   <p><strong>Example announcement:</strong></p>
   <blockquote>What a correct announcement sounds like</blockquote>
 
-  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <a class="back" href="../">Back to test index</a>
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();

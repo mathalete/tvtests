@@ -47,9 +47,13 @@
           }
           return true;
         case "mediaQuery":
+          // A query that the browser does not know is not true and its
+          // opposite is not true. The text of the query does not show it:
+          // a newer browser keeps the text of a query that it does not know.
           return (
             "matchMedia" in window &&
-            window.matchMedia("(" + check.name + ")").media !== "not all"
+            (window.matchMedia("(" + check.name + ")").matches ||
+              window.matchMedia("not all and (" + check.name + ")").matches)
           );
         case "canPlay":
           // Whether the browser says that it can play the video files of

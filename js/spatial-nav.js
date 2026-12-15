@@ -1277,5 +1277,20 @@
 // not modified (no makeFocusable), so test markup stays untouched.
 SpatialNavigation.init();
 SpatialNavigation.add({
-	selector: 'button, a, input, select, textarea'
+	selector: 'button, a, input, select, textarea',
+	// Leave out an item that the browser will not put focus on: one behind
+	// an open dialog, one in an inert part of the page where the browser
+	// knows inert, and one that is not shown. Without this, focus is lost
+	// when the script sends it to such an item.
+	navigableFilter: function (elem) {
+		var open = document.querySelector('dialog[open]'), node = elem;
+		if (open && !open.contains(elem)) { return false; }
+		if ('inert' in document.createElement('div')) {
+			while (node && node !== document) {
+				if (node.inert) { return false; }
+				node = node.parentNode;
+			}
+		}
+		return window.getComputedStyle(elem).visibility !== 'hidden';
+	}
 });

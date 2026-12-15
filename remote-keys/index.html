@@ -12,7 +12,7 @@
   <p class="about">Logs every key event that reaches the page, so you can see which remote control buttons the platform forwards to web content.</p>
 
   <div class="test-case">
-    <p>Press buttons on the remote. Each key event appears below, newest first. The Back button is in the list, and then takes you out of the test.</p>
+    <p>Press buttons on the remote. Each key event appears below, newest first. The Back button is in the list. In the app, it then takes you out of the test.</p>
     <ol id="key-log"></ol>
     <script>
       (function () {
@@ -44,7 +44,7 @@
     <li>Navigation, media and colour buttons reach the page or are swallowed by the platform (note which)</li>
   </ul>
 
-  <button class="back" onclick="window.location.href='../'">Back to test index</button>
+  <a class="back" href="../">Back to test index</a>
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.run([]);

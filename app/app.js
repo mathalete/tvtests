@@ -725,7 +725,10 @@
         for (i = 0; i < path.length; i += 1) { if (!(path[i] in obj)) { return false; } obj = obj[path[i]]; }
         return true;
       }
-      if (type === "mediaQuery") { return "matchMedia" in window && window.matchMedia("(" + name + ")").media !== "not all"; }
+      // A media query that the browser does not know is not true, and its
+      // opposite is not true. A newer browser keeps the text of a query
+      // that it does not know, so the text does not show it.
+      if (type === "mediaQuery") { return "matchMedia" in window && (window.matchMedia("(" + name + ")").matches || window.matchMedia("not all and (" + name + ")").matches); }
       // The video files of the tests are MP4 with H.264 video and AAC sound.
       if (type === "canPlay") {
         node = document.createElement("video");

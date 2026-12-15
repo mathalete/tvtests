@@ -1901,6 +1901,52 @@
    "tested": "The `role=\"tab\"` and `aria-selected` attributes"
   },
   {
+   "slug": "settings-compare",
+   "name": "Television settings and media queries",
+   "line": "The page shows each setting of the television next to the media query that a page can ask.",
+   "need": 9,
+   "also": [
+    10
+   ],
+   "cat": "Platform",
+   "kind": "setting",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: no setting is on",
+     "steps": [
+      "Given no accessibility setting is on in the menu of the television",
+      "When I select \"Read the settings again\"",
+      "Then no line shows \"on\" in its \"Television\" part",
+      "And each \"Page\" part shows \"none\", \"no-preference\" or \"light\""
+     ]
+    },
+    {
+     "title": "Test case 2: high contrast",
+     "steps": [
+      "Given high contrast is on in the menu of the television",
+      "When I select \"Read the settings again\"",
+      "Then the \"High contrast\" line shows \"Television: on\"",
+      "And the \"High contrast\" line shows \"forced-colors: active\" or \"prefers-contrast: more\""
+     ],
+     "marks": [
+      "\"highContrastUI\"",
+      "\"forced-colors\"",
+      "\"prefers-contrast\""
+     ]
+    },
+    {
+     "title": "Test case 3: a different setting",
+     "steps": [
+      "Given I turned on colour inversion, greyscale, less motion, magnification or a different setting in the menu of the television",
+      "When I select \"Read the settings again\"",
+      "Then the line for that setting shows the change in its \"Television\" part, in its \"Page\" part, or in the two parts"
+     ]
+    }
+   ],
+   "tested": "The HbbTV 2.0.4 accessibility framework with `org.hbbtv.af.featureSettingsQuery`, next to the media queries `forced-colors`, `prefers-contrast`, `inverted-colors`, `prefers-color-scheme`, `prefers-reduced-motion` and `prefers-reduced-transparency`"
+  },
+  {
    "slug": "textarea",
    "name": "`<textarea>` element",
    "line": "The screen reader says the name of the text area and the text in it.",
