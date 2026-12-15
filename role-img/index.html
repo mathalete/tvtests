@@ -11,12 +11,16 @@
   <h1>role=&quot;img&quot;</h1>
   <p class="about">The <code>role="img"</code> attribute identifies non-image elements (like icon fonts, SVG graphics, or styled divs) as images in the accessibility tree. Combined with <code>aria-label</code>, this provides text alternatives for visual content that isn't implemented with traditional <code>&lt;img&gt;</code> elements. This pattern is common in TV interfaces for icons, badges, and graphical indicators.</p>
 
+  <p>Test case 1: a symbol in a button.</p>
   <div class="test-case">
     <button>
       <span role="img" aria-label="Play">▶</span>
     </button>
+  </div>
 
-    <a href="/show/rating">
+  <p>Test case 2: symbols in a link.</p>
+  <div class="test-case">
+    <a href="#" onclick="return false">
       <span role="img" aria-label="Rating: 4.5 stars">★★★★☆</span>
     </a>
   </div>

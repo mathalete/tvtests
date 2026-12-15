@@ -4,5 +4,18 @@ line: Whether you hear the name the developer gives a button
 needs: [5, 3]
 technique: Semantics
 kind: listen
-browser_check: [element button]
+browser_check: none
 ---
+
+## Test case 1: a button with a symbol and no text
+
+- Given the screen reader is on
+- When I move focus to the button
+- Then the screen reader says "Close dialog"
+- And the screen reader does not say a different name for the button
+
+## Test case 2: a list of links with a name
+
+- Given the screen reader can move to items that cannot get focus
+- When I move to the list of links
+- Then the screen reader says "Primary navigation"

@@ -11,12 +11,16 @@
   <h1>Alt text (focusable)</h1>
   <p class="about">The <code>alt</code> attribute provides a text alternative for images, allowing screen reader users to understand image content. This test evaluates whether alt text is announced for images placed inside focusable elements like buttons or links - the standard pattern for TV interfaces.</p>
 
+  <p>Test case 1: a picture in a button.</p>
   <div class="test-case">
     <button>
       <img src="../images/show-poster.svg" alt="Doctor Who: Season 1">
     </button>
+  </div>
 
-    <a href="/shows/doctor-who">
+  <p>Test case 2: a picture in a link.</p>
+  <div class="test-case">
+    <a href="#" onclick="return false">
       <img src="../images/thumbnail.svg" alt="Doctor Who">
     </a>
   </div>

@@ -11,15 +11,19 @@
   <h1>aria-label</h1>
   <p class="about">The <code>aria-label</code> attribute provides an accessible name for an element, overriding any text content or other labeling mechanisms. It's commonly used to label elements that have no visible text (like icon buttons) or to provide more descriptive labels than what's visually displayed.</p>
 
+  <p>Test case 1: a button with a symbol and no text.</p>
   <div class="test-case">
     <button aria-label="Close dialog">
       <span aria-hidden="true">×</span>
     </button>
+  </div>
 
+  <p>Test case 2: a list of links with a name.</p>
+  <div class="test-case">
     <nav aria-label="Primary navigation">
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/shows">Shows</a></li>
+        <li><a href="#" onclick="return false">Home</a></li>
+        <li><a href="#" onclick="return false">Shows</a></li>
       </ul>
     </nav>
   </div>

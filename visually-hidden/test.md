@@ -6,3 +6,10 @@ technique: Hiding
 kind: listen
 browser_check: none
 ---
+
+## Test case 1
+
+- Given the screen reader is on
+- When I move focus to the "Play" button
+- Then the screen reader says "Play Doctor Who episode one"
+- And the button shows only the word "Play"
