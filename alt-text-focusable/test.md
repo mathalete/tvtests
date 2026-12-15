@@ -5,7 +5,7 @@ tested: The `alt` attribute on an `<img>` in a `<button>` or a link
 needs: [5]
 technique: Images
 kind: listen
-browser_check: none
+browser_check: [element img, idl alt on img]
 ---
 
 ## Test case 1: a picture in a button

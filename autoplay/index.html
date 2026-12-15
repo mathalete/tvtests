@@ -18,6 +18,7 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
+    <li id="auto-0">Browser implements the <code>autoplay</code> property</li>
     <li id="auto-mp4">Browser says it can play MP4 video (H.264 and AAC)</li>
     <li>Playback starts without any user interaction</li>
     <li>Screen reader: speech is not interrupted or made unusable by the playing video</li>
@@ -27,7 +28,7 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([{"type": "canPlay", "name": "mp4", "id": "auto-mp4"}]);
+    SupportCheck.run([{"type": "canPlay", "name": "mp4", "id": "auto-mp4"}, {"type": "idl", "name": "autoplay", "on": "video", "id": "auto-0"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
 </body>

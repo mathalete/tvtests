@@ -746,13 +746,13 @@
     var parts = /^(\S+)\s+(\S+)(?:\s+on\s+(\S+))?$/.exec(check);
     if (!parts) { return check; }
     return {
-      element: "the <" + parts[2] + "> element",
-      inputType: "input type “" + parts[2] + "”",
-      idl: parts[2] + (parts[3] ? " on <" + parts[3] + ">" : ""),
-      api: parts[2],
-      mediaQuery: "the " + parts[2] + " media query",
-      selector: "the " + parts[2] + " selector",
-      canPlay: "says that it can play MP4 video (H.264 and AAC)"
+      element: "the `<" + parts[2] + ">` element",
+      inputType: "`<input type=\"" + parts[2] + "\">`",
+      idl: "`" + parts[2] + "`" + (parts[3] ? " on `<" + parts[3] + ">`" : ""),
+      api: "`" + parts[2] + "`",
+      mediaQuery: "the `" + parts[2] + "` media query",
+      selector: "the `" + parts[2] + "` selector",
+      canPlay: "MP4 video (H.264 and AAC)"
     }[parts[1]] || check;
   }
 
@@ -769,16 +769,16 @@
     var line = el("p", "app-small app-browser"), i, found, anyNo = false;
     line.appendChild(el("strong", "", "Browser check: "));
     if (!test.checks || !test.checks.length) {
-      line.appendChild(document.createTextNode("none. Every browser has this feature, or a page cannot ask the browser about it."));
+      line.appendChild(document.createTextNode("none. A page cannot ask the browser about this feature."));
       return line;
     }
     for (i = 0; i < test.checks.length; i += 1) {
       found = detect(test.checks[i]);
       if (found === false) { anyNo = true; }
-      line.appendChild(document.createTextNode((/^canPlay /.test(test.checks[i]) ? "" : "recognises ") + checkName(test.checks[i]) + ": "));
-      line.appendChild(add(el("span", "app-chip"), symbol(found ? "s" : "x"), document.createTextNode(found ? "Yes" : "No"), el("span", "app-hidden", ". ")));
+      rich(line, checkName(test.checks[i]) + ": ");
+      line.appendChild(add(el("span", "app-chip"), symbol(found ? "s" : "x"), document.createTextNode(found ? "Supported" : "Not supported"), el("span", "app-hidden", ". ")));
     }
-    if (anyNo) { line.appendChild(document.createTextNode("The browser does not say that it knows this feature. Do the test to make sure.")); }
+    if (anyNo) { line.appendChild(document.createTextNode("The browser says that it does not support this. Do the test to make sure.")); }
     return line;
   }
 

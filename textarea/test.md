@@ -5,7 +5,7 @@ tested: The `<textarea>` element
 needs: [3]
 technique: Forms
 kind: listen
-browser_check: none
+browser_check: [element textarea]
 ---
 
 ## Test case 1: the name of the text area

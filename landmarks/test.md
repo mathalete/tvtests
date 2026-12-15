@@ -5,7 +5,7 @@ tested: The `<nav>` element with `aria-label`
 needs: [2]
 technique: Structure
 kind: listen
-browser_check: none
+browser_check: [element nav]
 ---
 
 ## Test case 1: a navigation area with a name

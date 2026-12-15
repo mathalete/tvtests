@@ -23,6 +23,8 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the <code>&lt;track&gt;</code> element</li>
+    <li id="auto-1">Browser implements <code>video.textTracks</code></li>
     <li id="auto-mp4">Browser says it can play MP4 video (H.264 and AAC)</li>
     <li>Captions are displayed during playback</li>
     <li>Captions can be turned on and off from the player controls</li>
@@ -32,7 +34,7 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([{"type": "canPlay", "name": "mp4", "id": "auto-mp4"}]);
+    SupportCheck.run([{"type": "canPlay", "name": "mp4", "id": "auto-mp4"}, {"type": "element", "name": "track", "id": "auto-0"}, {"type": "idl", "name": "textTracks", "on": "video", "id": "auto-1"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
 </body>

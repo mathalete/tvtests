@@ -22,6 +22,8 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
+    <li id="auto-0">Browser recognises the <code>&lt;fieldset&gt;</code> element</li>
+    <li id="auto-1">Browser recognises the <code>&lt;legend&gt;</code> element</li>
     <li>Screen reader: the legend is announced when focus enters the group</li>
     <li>Screen reader: each radio is announced with its own label and state</li>
   </ul>
@@ -30,7 +32,7 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([]);
+    SupportCheck.run([{"type": "element", "name": "fieldset", "id": "auto-0"}, {"type": "element", "name": "legend", "id": "auto-1"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
 </body>

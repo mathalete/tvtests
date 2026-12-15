@@ -5,7 +5,7 @@ tested: The `<input type="radio">` element
 needs: [3, 6]
 technique: Forms
 kind: listen
-browser_check: none
+browser_check: [inputType radio]
 ---
 
 ## Test case 1: the selected radio button

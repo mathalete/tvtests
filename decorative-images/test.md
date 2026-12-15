@@ -5,7 +5,7 @@ tested: An `<img>` with an empty `alt=""` attribute
 needs: [7]
 technique: Images
 kind: listen
-browser_check: none
+browser_check: [element img, idl alt on img]
 ---
 
 ## Test case 1: a picture between text

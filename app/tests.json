@@ -89,7 +89,10 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element img",
+    "idl alt on img"
+   ],
    "cases": [
     {
      "title": "Test case 1: a picture in a button",
@@ -120,7 +123,10 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element img",
+    "idl alt on img"
+   ],
    "cases": [
     {
      "title": "Test case 1",
@@ -142,7 +148,10 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element img",
+    "idl alt on img"
+   ],
    "cases": [
     {
      "title": "Test case 1: a picture between text",
@@ -553,6 +562,7 @@
    "cat": "Platform",
    "kind": "setting",
    "checks": [
+    "api WebSocket",
     "canPlay mp4"
    ],
    "cases": [
@@ -620,6 +630,7 @@
    "cat": "Media",
    "kind": "look",
    "checks": [
+    "idl autoplay on video",
     "canPlay mp4"
    ],
    "cases": [
@@ -676,7 +687,9 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element button"
+   ],
    "cases": [
     {
      "title": "Test case 1: a button with text",
@@ -790,7 +803,10 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element button",
+    "idl disabled on button"
+   ],
    "cases": [
     {
      "title": "Test case 1: a button with `disabled`",
@@ -977,7 +993,10 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element fieldset",
+    "element legend"
+   ],
    "cases": [
     {
      "title": "Test case 1: the first field in the group",
@@ -1003,7 +1022,9 @@
    ],
    "cat": "Platform",
    "kind": "setting",
-   "checks": [],
+   "checks": [
+    "api WebSocket"
+   ],
    "cases": [
     {
      "title": "Test case 1: the screen reader is on",
@@ -1059,7 +1080,9 @@
    "also": [],
    "cat": "Structure",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element h3"
+   ],
    "cases": [
     {
      "title": "Test case 1: a level 3 heading",
@@ -1082,7 +1105,9 @@
    "also": [],
    "cat": "Hiding",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "idl hidden on div"
+   ],
    "cases": [
     {
      "title": "Test case 1: keyboard focus",
@@ -1156,7 +1181,9 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "api SVGSVGElement"
+   ],
    "cases": [
     {
      "title": "Test case 1",
@@ -1180,7 +1207,9 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "inputType checkbox"
+   ],
    "cases": [
     {
      "title": "Test case 1: a ticked checkbox",
@@ -1212,7 +1241,9 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "inputType password"
+   ],
    "cases": [
     {
      "title": "Test case 1: the name of the field",
@@ -1245,7 +1276,9 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "inputType range"
+   ],
    "cases": [
     {
      "title": "Test case 1: the name and the value",
@@ -1281,7 +1314,9 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "inputType text"
+   ],
    "cases": [
     {
      "title": "Test case 1: the name of the field",
@@ -1390,7 +1425,10 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element label",
+    "idl htmlFor on label"
+   ],
    "cases": [
     {
      "title": "Test case 1: a text field with a label",
@@ -1414,7 +1452,9 @@
    "also": [],
    "cat": "Structure",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element nav"
+   ],
    "cases": [
     {
      "title": "Test case 1: a navigation area with a name",
@@ -1504,7 +1544,9 @@
    ],
    "cat": "Notifications",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element output"
+   ],
    "cases": [
     {
      "title": "Test case 1: a new message",
@@ -1667,7 +1709,9 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "inputType radio"
+   ],
    "cases": [
     {
      "title": "Test case 1: the selected radio button",
@@ -1806,7 +1850,9 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "inputType search"
+   ],
    "cases": [
     {
      "title": "Test case 1: the name of the field",
@@ -1841,7 +1887,10 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element select",
+    "element option"
+   ],
    "cases": [
     {
      "title": "Test case 1: the name and the selected option",
@@ -1960,7 +2009,9 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element textarea"
+   ],
    "cases": [
     {
      "title": "Test case 1: the name of the text area",
@@ -1992,6 +2043,8 @@
    "cat": "Media",
    "kind": "look",
    "checks": [
+    "element track",
+    "idl textTracks on video",
     "canPlay mp4"
    ],
    "cases": [
@@ -2034,7 +2087,10 @@
    "also": [],
    "cat": "Structure",
    "kind": "listen",
-   "checks": [],
+   "checks": [
+    "element ul",
+    "element li"
+   ],
    "cases": [
     {
      "title": "Test case 1: a plain list",
@@ -2070,6 +2126,7 @@
    "cat": "Media",
    "kind": "listen",
    "checks": [
+    "element video",
     "canPlay mp4"
    ],
    "cases": [

@@ -5,7 +5,7 @@ tested: The `autoplay` attribute on a `<video>` that has `muted`
 needs: [7, 10]
 technique: Media
 kind: look
-browser_check: [canPlay mp4]
+browser_check: [idl autoplay on video, canPlay mp4]
 depends_on: [video]
 ---
 

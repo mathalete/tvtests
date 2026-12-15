@@ -5,7 +5,7 @@ tested: The `<input type="text">` element
 needs: [3]
 technique: Forms
 kind: listen
-browser_check: none
+browser_check: [inputType text]
 ---
 
 ## Test case 1: the name of the field

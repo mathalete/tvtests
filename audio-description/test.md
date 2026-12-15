@@ -5,7 +5,7 @@ tested: The audio description setting, from the HbbTV configuration object and `
 needs: [4, 10]
 technique: Platform
 kind: setting
-browser_check: [canPlay mp4]
+browser_check: [api WebSocket, canPlay mp4]
 ---
 
 ## Test case 1: the page reads the setting when it is on
