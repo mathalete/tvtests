@@ -21,6 +21,28 @@
    "result": "s",
    "heard": "Audio description in this page: On, button. Sound with audio description.",
    "note": "The switch started at On, from the basic setting. The video played, and the described sound was heard."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "u",
+   "heard": "Audio description, switch, on, disabled, 2 of 24 items.",
+   "note": "Not run. In the accessibility shortcuts of the television, the audio description setting was on and disabled, so it could not be turned off."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 4,
+   "result": "s",
+   "heard": "Sound with audio description. Main sound. There is no audio description. Sound with audio description.",
+   "note": "Run with Voice Guide off. While the video played, the switch of the page changed the sound each time. The setting of the television stayed on."
   }
  ]
 }
