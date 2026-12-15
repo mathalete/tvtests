@@ -5,7 +5,7 @@ tested: The `<label>` element with the `for` attribute
 needs: [3]
 technique: Forms
 kind: listen
-browser_check: [element label, idl htmlFor on label]
+browser_check: none
 depends_on: [input-type-text]
 ---
 

@@ -5,7 +5,7 @@ tested: The HbbTV configuration object, and the HbbTV 2.0.4 accessibility framew
 needs: [4, 10]
 technique: Platform
 kind: setting
-browser_check: [api WebSocket]
+browser_check: none
 ---
 
 ## Test case 1: the screen reader is on

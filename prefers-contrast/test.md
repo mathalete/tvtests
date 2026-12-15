@@ -5,7 +5,7 @@ tested: The `prefers-contrast` media query
 needs: [9]
 technique: Adaptability
 kind: setting
-browser_check: [mediaQuery prefers-contrast, api matchMedia]
+browser_check: [mediaQuery prefers-contrast]
 ---
 
 ## Test case 1: the setting is off

@@ -5,7 +5,7 @@ tested: The `forced-colors` media query
 needs: [9]
 technique: Adaptability
 kind: setting
-browser_check: [mediaQuery forced-colors, api matchMedia]
+browser_check: [mediaQuery forced-colors]
 ---
 
 ## Test case 1: the setting is off

@@ -5,7 +5,7 @@ tested: The `<h3>` element
 needs: [2]
 technique: Structure
 kind: listen
-browser_check: [element h3]
+browser_check: none
 ---
 
 ## Test case 1: a level 3 heading

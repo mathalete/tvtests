@@ -5,7 +5,7 @@ tested: The `<ul>` and `<li>` elements
 needs: [6]
 technique: Structure
 kind: listen
-browser_check: [element ul, element li]
+browser_check: none
 ---
 
 ## Test case 1: a plain list

@@ -5,7 +5,7 @@ tested: The `alt` attribute on an `<img>`
 needs: [5]
 technique: Images
 kind: listen
-browser_check: [element img, idl alt on img]
+browser_check: none
 ---
 
 ## Test case 1

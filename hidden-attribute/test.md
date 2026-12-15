@@ -5,7 +5,7 @@ tested: The `hidden` attribute
 needs: [7]
 technique: Hiding
 kind: listen
-browser_check: [idl hidden on div]
+browser_check: none
 ---
 
 ## Test case 1: keyboard focus

@@ -5,7 +5,7 @@ tested: The `<input type="checkbox">` element
 needs: [3, 7]
 technique: Forms
 kind: listen
-browser_check: [inputType checkbox]
+browser_check: none
 ---
 
 ## Test case 1: a ticked checkbox

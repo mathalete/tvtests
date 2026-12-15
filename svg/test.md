@@ -5,7 +5,7 @@ tested: An `<svg>` with `role="img"` and a `<title>`
 needs: [5]
 technique: Images
 kind: listen
-browser_check: [api SVGSVGElement]
+browser_check: none
 ---
 
 ## Test case 1

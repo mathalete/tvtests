@@ -5,7 +5,7 @@ tested: The `<input type="search">` element
 needs: [1, 3]
 technique: Forms
 kind: listen
-browser_check: [inputType search]
+browser_check: none
 ---
 
 ## Test case 1: the name of the field

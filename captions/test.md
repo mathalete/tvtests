@@ -5,7 +5,7 @@ tested: The `<track>` element with `kind="captions"`
 needs: [10]
 technique: Media
 kind: look
-browser_check: [element track, idl textTracks on video]
+browser_check: [canPlay mp4]
 depends_on: [video]
 ---
 

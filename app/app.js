@@ -726,6 +726,11 @@
         return true;
       }
       if (type === "mediaQuery") { return "matchMedia" in window && window.matchMedia("(" + name + ")").media !== "not all"; }
+      // The video files of the tests are MP4 with H.264 video and AAC sound.
+      if (type === "canPlay") {
+        node = document.createElement("video");
+        return typeof node.canPlayType === "function" && node.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"') !== "";
+      }
       // A browser that does not know a selector does not accept it.
       if (type === "selector") { document.querySelector(name); return true; }
     } catch (error) {
@@ -741,10 +746,10 @@
       element: "the <" + parts[2] + "> element",
       inputType: "input type “" + parts[2] + "”",
       idl: parts[2] + (parts[3] ? " on <" + parts[3] + ">" : ""),
-      event: "the " + parts[2] + " event",
       api: parts[2],
       mediaQuery: "the " + parts[2] + " media query",
-      selector: "the " + parts[2] + " selector"
+      selector: "the " + parts[2] + " selector",
+      canPlay: "says that it can play MP4 video (H.264 and AAC)"
     }[parts[1]] || check;
   }
 
@@ -767,7 +772,7 @@
     for (i = 0; i < test.checks.length; i += 1) {
       found = detect(test.checks[i]);
       if (found === false) { anyNo = true; }
-      line.appendChild(document.createTextNode("recognises " + checkName(test.checks[i]) + ": "));
+      line.appendChild(document.createTextNode((/^canPlay /.test(test.checks[i]) ? "" : "recognises ") + checkName(test.checks[i]) + ": "));
       line.appendChild(add(el("span", "app-chip"), symbol(found ? "s" : "x"), document.createTextNode(found ? "Yes" : "No"), el("span", "app-hidden", ". ")));
     }
     if (anyNo) { line.appendChild(document.createTextNode("The browser does not say that it knows this feature. Do the test to make sure.")); }

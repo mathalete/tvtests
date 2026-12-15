@@ -5,7 +5,7 @@ tested: The `<select>` element
 needs: [3, 6]
 technique: Forms
 kind: listen
-browser_check: [element select, element option]
+browser_check: none
 ---
 
 ## Test case 1: the name and the selected option

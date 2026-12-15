@@ -5,7 +5,7 @@ tested: The `<video>` element with the `controls` attribute, which shows the pla
 needs: [3, 10]
 technique: Media
 kind: listen
-browser_check: [element video, idl canPlayType on video]
+browser_check: [canPlay mp4]
 ---
 
 ## Test case 1: focus on the video

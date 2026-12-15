@@ -38,7 +38,6 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li id="auto-0">Browser supports the <code>forced-colors</code> media query</li>
-    <li id="auto-1">Browser implements <code>window.matchMedia</code></li>
     <li>In the platform's high contrast mode, page colours are replaced by the system palette</li>
     <li>Text, borders and the button remain distinguishable in that mode</li>
   </ul>
@@ -48,7 +47,7 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([{"type": "mediaQuery", "name": "forced-colors", "id": "auto-0"}, {"type": "api", "name": "matchMedia", "id": "auto-1"}]);
+    SupportCheck.run([{"type": "mediaQuery", "name": "forced-colors", "id": "auto-0"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
   <script src="../js/back-key.js"></script>

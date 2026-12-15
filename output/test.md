@@ -5,7 +5,7 @@ tested: The `<output>` element, with no `role` and no `aria-live`
 needs: [7, 4]
 technique: Notifications
 kind: listen
-browser_check: [element output]
+browser_check: none
 ---
 
 ## Test case 1: a new message

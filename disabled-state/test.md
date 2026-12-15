@@ -5,7 +5,7 @@ tested: The `disabled` attribute on a `<button>`
 needs: [3]
 technique: Forms
 kind: listen
-browser_check: [element button, idl disabled on button]
+browser_check: none
 ---
 
 ## Test case 1: a button with `disabled`

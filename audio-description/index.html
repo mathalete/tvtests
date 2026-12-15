@@ -160,6 +160,7 @@
   <h2>Checks</h2>
   <p>These are checked against the television's own settings menu, and by listening to the video.</p>
   <ul id="criteria-list">
+    <li id="auto-mp4">Browser says it can play MP4 video (H.264 and AAC)</li>
     <li>The "Television setting" line matches the audio description setting in the television's menu</li>
     <li>The switch starts in the same state as the television's setting</li>
     <li>The switch changes the sound of the video, and the "Television setting" line stays the same</li>
@@ -169,7 +170,7 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([]);
+    SupportCheck.run([{"type": "canPlay", "name": "mp4", "id": "auto-mp4"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
   <script src="../js/back-key.js"></script>

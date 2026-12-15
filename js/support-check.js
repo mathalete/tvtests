@@ -51,6 +51,12 @@
             "matchMedia" in window &&
             window.matchMedia("(" + check.name + ")").media !== "not all"
           );
+        case "canPlay":
+          // Whether the browser says that it can play the video files of
+          // the tests: MP4 with H.264 video and AAC sound.
+          el = document.createElement("video");
+          return typeof el.canPlayType === "function" &&
+            el.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"') !== "";
         case "selector":
           return (
             "CSS" in window &&

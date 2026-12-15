@@ -89,10 +89,7 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [
-    "element img",
-    "idl alt on img"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a picture in a button",
@@ -123,10 +120,7 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [
-    "element img",
-    "idl alt on img"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1",
@@ -148,10 +142,7 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [
-    "element img",
-    "idl alt on img"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a picture between text",
@@ -561,7 +552,7 @@
    "cat": "Platform",
    "kind": "setting",
    "checks": [
-    "api WebSocket"
+    "canPlay mp4"
    ],
    "cases": [
     {
@@ -628,7 +619,7 @@
    "cat": "Media",
    "kind": "look",
    "checks": [
-    "idl autoplay on video"
+    "canPlay mp4"
    ],
    "cases": [
     {
@@ -684,9 +675,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "element button"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a button with text",
@@ -799,10 +788,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "element button",
-    "idl disabled on button"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a button with `disabled`",
@@ -957,8 +943,7 @@
    "cat": "Adaptability",
    "kind": "setting",
    "checks": [
-    "mediaQuery forced-colors",
-    "api matchMedia"
+    "mediaQuery forced-colors"
    ],
    "cases": [
     {
@@ -990,10 +975,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "element fieldset",
-    "element legend"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the first field in the group",
@@ -1019,9 +1001,7 @@
    ],
    "cat": "Platform",
    "kind": "setting",
-   "checks": [
-    "api WebSocket"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the screen reader is on",
@@ -1077,9 +1057,7 @@
    "also": [],
    "cat": "Structure",
    "kind": "listen",
-   "checks": [
-    "element h3"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a level 3 heading",
@@ -1102,9 +1080,7 @@
    "also": [],
    "cat": "Hiding",
    "kind": "listen",
-   "checks": [
-    "idl hidden on div"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: keyboard focus",
@@ -1178,9 +1154,7 @@
    "also": [],
    "cat": "Images",
    "kind": "listen",
-   "checks": [
-    "api SVGSVGElement"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1",
@@ -1204,9 +1178,7 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "inputType checkbox"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a ticked checkbox",
@@ -1238,9 +1210,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "inputType password"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the name of the field",
@@ -1273,9 +1243,7 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "inputType range"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the name and the value",
@@ -1311,9 +1279,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "inputType text"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the name of the field",
@@ -1420,10 +1386,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "element label",
-    "idl htmlFor on label"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a text field with a label",
@@ -1447,9 +1410,7 @@
    "also": [],
    "cat": "Structure",
    "kind": "listen",
-   "checks": [
-    "element nav"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a navigation area with a name",
@@ -1539,9 +1500,7 @@
    ],
    "cat": "Notifications",
    "kind": "listen",
-   "checks": [
-    "element output"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a new message",
@@ -1563,8 +1522,7 @@
    "cat": "Adaptability",
    "kind": "setting",
    "checks": [
-    "mediaQuery prefers-color-scheme",
-    "api matchMedia"
+    "mediaQuery prefers-color-scheme"
    ],
    "cases": [
     {
@@ -1597,8 +1555,7 @@
    "cat": "Adaptability",
    "kind": "setting",
    "checks": [
-    "mediaQuery prefers-contrast",
-    "api matchMedia"
+    "mediaQuery prefers-contrast"
    ],
    "cases": [
     {
@@ -1631,8 +1588,7 @@
    "cat": "Adaptability",
    "kind": "setting",
    "checks": [
-    "mediaQuery prefers-reduced-motion",
-    "api matchMedia"
+    "mediaQuery prefers-reduced-motion"
    ],
    "cases": [
     {
@@ -1707,9 +1663,7 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "inputType radio"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the selected radio button",
@@ -1847,9 +1801,7 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "inputType search"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the name of the field",
@@ -1883,10 +1835,7 @@
    ],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "element select",
-    "element option"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the name and the selected option",
@@ -1959,9 +1908,7 @@
    "also": [],
    "cat": "Forms",
    "kind": "listen",
-   "checks": [
-    "element textarea"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: the name of the text area",
@@ -1993,8 +1940,7 @@
    "cat": "Media",
    "kind": "look",
    "checks": [
-    "element track",
-    "idl textTracks on video"
+    "canPlay mp4"
    ],
    "cases": [
     {
@@ -2036,10 +1982,7 @@
    "also": [],
    "cat": "Structure",
    "kind": "listen",
-   "checks": [
-    "element ul",
-    "element li"
-   ],
+   "checks": [],
    "cases": [
     {
      "title": "Test case 1: a plain list",
@@ -2075,8 +2018,7 @@
    "cat": "Media",
    "kind": "listen",
    "checks": [
-    "element video",
-    "idl canPlayType on video"
+    "canPlay mp4"
    ],
    "cases": [
     {
