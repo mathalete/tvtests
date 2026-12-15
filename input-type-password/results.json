@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "x",
+   "heard": "Editing, PIN, edit box. On-screen keyboard, lowercase q.",
+   "note": "The name was said, and \"edit box\", not that it is a password field. When focus arrived, the television opened its own on-screen keyboard and said \"Check the notification or open the SmartThings app for text input\"."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "1 character. 2 characters. 3 characters. 4 characters.",
+   "note": "The field showed dots. Voice Guide said the number of characters and not the characters. On the keyboard it said each key as focus moved to it, for example \"3, 4, 5\"."
+  }
+ ]
+}

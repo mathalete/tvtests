@@ -12,7 +12,7 @@ browser_check: [element video, canPlay mp4]
 
 - Given the screen reader is on
 - When I move focus to the video
-- And the screen reader says that it is a video, or says how to play it
+- Then the screen reader says that it is a video, or says how to play it
 
 ## Test case 2: play
 

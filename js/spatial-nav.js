@@ -1277,7 +1277,9 @@
 // not modified (no makeFocusable), so test markup stays untouched.
 SpatialNavigation.init();
 SpatialNavigation.add({
-	selector: 'button, a, input, select, textarea',
+	// video[controls] takes focus too. Without it in the list, the arrow
+	// buttons could not move focus off a video.
+	selector: 'button, a, input, select, textarea, video[controls]',
 	// Leave out an item that the browser will not put focus on: one behind
 	// an open dialog, one in an inert part of the page where the browser
 	// knows inert, and one that is not shown. Without this, focus is lost

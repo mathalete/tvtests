@@ -882,7 +882,7 @@
     if (caseCount > 1) {
       // The result of the test: the weakest result of its test cases.
       line = el("li", "app-row app-row-static app-row-total");
-      line.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", "This test"), el("span", "app-hidden", "."))));
+      line.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", "Result of the test"), el("span", "app-row-line", "The weakest result of the test cases"), el("span", "app-hidden", "."))));
       for (j = 0; j < devices.length; j += 1) {
         text = el("span", "app-cell");
         text.appendChild(chip(testResult(test.slug, devices[j].id), devices[j].name, partRun(test.slug, devices[j].id), true));
@@ -905,9 +905,6 @@
       list.appendChild(line);
     }
     after.appendChild(list);
-    if (caseCount > 1) {
-      after.appendChild(el("p", "app-small", "The result of the test is the weakest result of its test cases."));
-    }
     // The software that each result is for.
     for (j = 0; j < devices.length; j += 1) {
       text = softwareOf(test.slug, devices[j].id);
@@ -1646,7 +1643,7 @@
     // so moving around a test case is the same in both places. Left with
     // nothing further left opens the menu.
     window.SpatialNavigation.clear();
-    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea, #app-main .app-code", navigableFilter: function (node) { return !isInert(node) && window.getComputedStyle(node).visibility !== "hidden"; } });
+    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea, #app-main video[controls], #app-main .app-code", navigableFilter: function (node) { return !isInert(node) && window.getComputedStyle(node).visibility !== "hidden"; } });
     // Some tests are about what the television does with the arrow buttons
     // when a page has no script for them. While focus is in the test case
     // of such a test, the arrow script of the app is off.

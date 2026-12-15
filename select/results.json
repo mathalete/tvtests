@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "p",
+   "heard": "Video quality, drop down list.",
+   "note": "The name and the role were said. The selected option, \"HD\", was not said until the list was opened: \"Selected, HD\"."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "Selected, HD. Selected, SD. Selected, Auto.",
+   "note": "The list opened with the Select button, each option was said with its state, and the chosen option showed in the select element."
+  }
+ ]
+}

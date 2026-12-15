@@ -280,7 +280,8 @@
      ]
     }
    ],
-   "tested": "The `aria-expanded` attribute on a `<button>`"
+   "tested": "The `aria-expanded` attribute on a `<button>`",
+   "results": true
   },
   {
    "slug": "aria-hidden",
@@ -705,7 +706,8 @@
      ]
     }
    ],
-   "tested": "The `<button>` element"
+   "tested": "The `<button>` element",
+   "results": true
   },
   {
    "slug": "click",
@@ -821,9 +823,18 @@
       "Then the screen reader says \"Play episode\"",
       "And the screen reader says that it is disabled, dimmed or not available"
      ]
+    },
+    {
+     "title": "Test case 2: keyboard focus",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move through the test case with the arrow buttons",
+      "Then focus does not go to the \"Play episode\" button"
+     ]
     }
    ],
-   "tested": "The `disabled` attribute on a `<button>`"
+   "tested": "The `disabled` attribute on a `<button>`",
+   "results": true
   },
   {
    "slug": "display-none",
@@ -1242,7 +1253,8 @@
      ]
     }
    ],
-   "tested": "The `<input type=\"checkbox\">` element"
+   "tested": "The `<input type=\"checkbox\">` element",
+   "results": true
   },
   {
    "slug": "input-type-password",
@@ -1275,7 +1287,8 @@
      ]
     }
    ],
-   "tested": "The `<input type=\"password\">` element"
+   "tested": "The `<input type=\"password\">` element",
+   "results": true
   },
   {
    "slug": "range",
@@ -1315,7 +1328,8 @@
      ]
     }
    ],
-   "tested": "The `<input type=\"range\">` element"
+   "tested": "The `<input type=\"range\">` element",
+   "results": true
   },
   {
    "slug": "input-type-text",
@@ -1356,7 +1370,8 @@
      ]
     }
    ],
-   "tested": "The `<input type=\"text\">` element"
+   "tested": "The `<input type=\"text\">` element",
+   "results": true
   },
   {
    "slug": "keydown",
@@ -1453,7 +1468,8 @@
    "tested": "The `<label>` element with the `for` attribute",
    "depends": [
     "input-type-text"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "landmarks",
@@ -1519,7 +1535,8 @@
      ]
     }
    ],
-   "tested": "A long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds"
+   "tested": "A long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds",
+   "results": true
   },
   {
    "slug": "aria-label-on-focus",
@@ -1756,7 +1773,8 @@
      ]
     }
    ],
-   "tested": "The `<input type=\"radio\">` element"
+   "tested": "The `<input type=\"radio\">` element",
+   "results": true
   },
   {
    "slug": "remote-keys",
@@ -1928,7 +1946,8 @@
      ]
     }
    ],
-   "tested": "The `<select>` element"
+   "tested": "The `<select>` element",
+   "results": true
   },
   {
    "slug": "role-tab",
@@ -2051,7 +2070,8 @@
      ]
     }
    ],
-   "tested": "The `<textarea>` element"
+   "tested": "The `<textarea>` element",
+   "results": true
   },
   {
    "slug": "captions",
@@ -2154,7 +2174,7 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to the video",
-      "And the screen reader says that it is a video, or says how to play it"
+      "Then the screen reader says that it is a video, or says how to play it"
      ]
     },
     {
@@ -2176,7 +2196,8 @@
      ]
     }
    ],
-   "tested": "The `<video>` element with the `controls` attribute, which shows the play and pause controls of the browser"
+   "tested": "The `<video>` element with the `controls` attribute, which shows the play and pause controls of the browser",
+   "results": true
   },
   {
    "slug": "visibility-hidden",

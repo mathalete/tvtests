@@ -14,3 +14,9 @@ browser_check: [element button, idl disabled on button]
 - When I move to the button
 - Then the screen reader says "Play episode"
 - And the screen reader says that it is disabled, dimmed or not available
+
+## Test case 2: keyboard focus
+
+- Given the screen reader is on
+- When I move through the test case with the arrow buttons
+- Then focus does not go to the "Play episode" button

@@ -1,0 +1,37 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "heard": "Editing, Programme name, edit box.",
+   "note": "When focus arrived, the television opened its own on-screen keyboard and said \"Check the notification or open the SmartThings app for text input\"."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "On-screen keyboard, lowercase a.",
+   "note": "The keyboard opened when focus arrived on the field."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 3,
+   "result": "s",
+   "heard": "A, B, B, I, P, R, T, U. Recommended text, list, 64 items. About, button, 2 of 64.",
+   "note": "The letters were said and shown. Suggestions were above the keyboard, with their number and position, and one could be chosen."
+  }
+ ]
+}
