@@ -91,6 +91,14 @@ body {
 	margin-bottom: 0;
 }
 
+/* On a test there is no Back at the top, so the row is only as tall as its
+   text. That leaves room for the test, its results and its buttons on one
+   screen. */
+.app-top-plain {
+	min-height: 0;
+	margin-bottom: 0.4rem;
+}
+
 .app-kicker {
 	margin: 0;
 	font-size: 0.8rem;
@@ -302,6 +310,25 @@ button.app-tile {
 .app-cell-line {
 	display: block;
 	color: #b0b0b0;
+}
+
+/* The four counts for one television, on Home on a computer. */
+.app-cell-count {
+	flex-basis: 9rem;
+}
+
+/* The markup of a test case. */
+.app-code {
+	margin: 0 0 0.8rem;
+	padding: 0.8rem;
+	border-radius: 0.3rem;
+	background-color: #1c1c26;
+	font-family: Menlo, Consolas, "Courier New", monospace;
+	font-size: 0.8rem;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	tab-size: 2;
 }
 
 /* The names of the columns: body size and bold, with a line under them,
@@ -678,6 +705,26 @@ button.app-tile {
 	overflow: visible;
 	clip: auto;
 	margin-left: 0.8rem;
+}
+
+/* With a mouse, the menu also opens when the pointer is over it. Only
+   where there is a pointer that can hover, so it does not stay open after
+   a tap on a touch screen. */
+@media (hover: hover) {
+	#app-menu:hover {
+		width: 14rem;
+		background-color: #1c1c26;
+		border-right: 1px solid #5a5a66;
+	}
+
+	#app-menu:hover span {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip: auto;
+		margin-left: 0.8rem;
+	}
 }
 
 #app-build {

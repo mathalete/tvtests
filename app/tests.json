@@ -69,10 +69,6 @@
   {
    "id": 10,
    "title": "10. I can watch television the way I want to, alone or with others"
-  },
-  {
-   "id": 0,
-   "title": "Getting around"
   }
  ],
  "tests": [
@@ -90,10 +86,8 @@
    "slug": "spatial-nav",
    "name": "Arrow buttons with JavaScript",
    "line": "Whether JavaScript must move focus between items",
-   "need": 0,
-   "also": [
-    1
-   ],
+   "need": 1,
+   "also": [],
    "cat": "Navigation"
   },
   {
@@ -579,7 +573,7 @@
    "slug": "focus",
    "name": "Focus event",
    "line": "Whether the page gets a signal when an item takes focus",
-   "need": 0,
+   "need": 2,
    "also": [],
    "cat": "Interaction"
   },
@@ -587,7 +581,7 @@
    "slug": "blur",
    "name": "Blur event",
    "line": "Whether the page gets a signal when an item loses focus",
-   "need": 0,
+   "need": 2,
    "also": [],
    "cat": "Interaction"
   },
@@ -595,7 +589,7 @@
    "slug": "focusin",
    "name": "Focusin event",
    "line": "Whether the focus arrival signal reaches the whole page",
-   "need": 0,
+   "need": 2,
    "also": [],
    "cat": "Interaction"
   },
@@ -603,7 +597,7 @@
    "slug": "focusout",
    "name": "Focusout event",
    "line": "Whether the focus departure signal reaches the whole page",
-   "need": 0,
+   "need": 2,
    "also": [],
    "cat": "Interaction"
   },
@@ -611,7 +605,7 @@
    "slug": "click",
    "name": "Click event",
    "line": "Whether activating a button sends a click to the page",
-   "need": 0,
+   "need": 1,
    "also": [],
    "cat": "Interaction"
   },
@@ -619,7 +613,7 @@
    "slug": "keydown",
    "name": "Keydown event",
    "line": "Whether pressing a remote button sends a signal",
-   "need": 0,
+   "need": 1,
    "also": [],
    "cat": "Interaction"
   },
@@ -627,7 +621,7 @@
    "slug": "keyup",
    "name": "Keyup event",
    "line": "Whether releasing a remote button sends a signal",
-   "need": 0,
+   "need": 1,
    "also": [],
    "cat": "Interaction"
   },
@@ -635,7 +629,7 @@
    "slug": "remote-keys",
    "name": "Remote buttons",
    "line": "Which remote button presses the page receives",
-   "need": 0,
+   "need": 1,
    "also": [],
    "cat": "Interaction",
    "own": true

@@ -24,6 +24,7 @@
 
   var data = null;        // tests.json
   var records = {};       // slug -> array of result records
+  var sources = {};       // slug -> the markup of each test case, as text
   var stack = [];         // where the viewer has been: {view, param, focus}
   var lastInPage = null;  // the item focus was on before it went to the menu
   var lastKey = "None yet";
@@ -105,6 +106,14 @@
   // then those that also serve it. For a technique, those in its category.
   function testsIn(kind, id) {
     var first = [], also = [], i, test;
+    if (kind === "all") {
+      first = data.tests.slice();
+      first.sort(function (a, b) {
+        var x = a.name.toLowerCase(), y = b.name.toLowerCase();
+        return x < y ? -1 : (x > y ? 1 : 0);
+      });
+      return first;
+    }
     for (i = 0; i < data.tests.length; i += 1) {
       test = data.tests[i];
       if (kind === "cat") {
@@ -287,7 +296,7 @@
 
   function setCurrent(view) {
     var buttons = menu.getElementsByTagName("button"), i, owner;
-    owner = { home: "home", needs: "needs", need: "needs", cats: "cats", cat: "cats", results: "results", device: "device", about: "about" }[view];
+    owner = { home: "home", needs: "needs", need: "needs", cats: "cats", cat: "cats", all: "all", results: "results", device: "device", about: "about" }[view];
     for (i = 0; i < buttons.length; i += 1) {
       if (owner && buttons[i].getAttribute("data-view") === owner) {
         buttons[i].setAttribute("aria-current", "page");
@@ -299,10 +308,10 @@
 
   function draw() {
     var state = top();
-    var views = { home: drawHome, needs: drawNeeds, cats: drawCats, need: drawList, cat: drawList, results: drawResults, test: drawTest, heard: drawHeard, device: drawDevice, about: drawAbout };
+    var views = { home: drawHome, needs: drawNeeds, cats: drawCats, need: drawList, cat: drawList, all: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, device: drawDevice, about: drawAbout };
     while (main.firstChild) { main.removeChild(main.firstChild); }
     window.scrollTo(0, 0);
-    if (state.view !== "test" && state.view !== "heard") { setCurrent(state.view); }
+    if (state.view !== "test" && state.view !== "heard" && state.view !== "code") { setCurrent(state.view); }
     views[state.view](state.param);
     if (state.view !== "test") { focusFirst(); }
   }
@@ -310,7 +319,7 @@
   // The top of every page: Back, where the page has one, and the name of
   // the page above this one. It is the same height on every page.
   function pageTop(above, withBack) {
-    var node = el("div", "app-top");
+    var node = el("div", withBack ? "app-top" : "app-top app-top-plain");
     if (withBack) { node.appendChild(button("app-btn", "Back", "back", function () { back(); })); }
     node.appendChild(el("p", "app-kicker", above));
     return node;
@@ -382,25 +391,43 @@
     var actions = el("div", "app-actions");
     var next = nextUntested();
     var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["u", "", "Not tested"]];
-    var i, item, carry;
+    var i, j, item, carry;
 
     add(main,
       pageTop("BBC television accessibility", false),
       el("h1", "app-h1", "Television tests"),
-      el("p", "app-p", "Check what this television and its screen reader support. Tests are grouped by what viewers with sight loss need."),
-      el("h2", "app-h2", device ? tv.name + " with " + tv.reader : "Results for " + tv.name + " with " + tv.reader));
-    if (!device) {
-      main.appendChild(el("p", "app-small", "Results for this device are unavailable. Showing Samsung results."));
+      el("p", "app-p", "Check what this television and its screen reader support. Tests are grouped by what viewers with sight loss need."));
+    if (device) {
+      // On a television the app recognises: that television's results.
+      main.appendChild(el("h2", "app-h2", tv.name + " with " + tv.reader));
+      for (i = 0; i < kinds.length; i += 1) {
+        item = el("li", "app-count " + kinds[i][1]);
+        add(item, el("span", "app-count-number", String(counts[kinds[i][0]])), symbol(kinds[i][0]), document.createTextNode(kinds[i][2]));
+        list.appendChild(item);
+      }
+      main.appendChild(list);
+    } else {
+      // On a computer, or a television the app does not recognise: a row
+      // for every television.
+      main.appendChild(el("h2", "app-h2", "Results on each television"));
+      list = el("ul", "app-list");
+      for (j = 0; j < data.devices.length; j += 1) {
+        counts = tally(data.tests, data.devices[j].id);
+        item = el("li", "app-row");
+        item.appendChild(add(el("span", "app-row-main"),
+          add(el("span", "app-row-name", data.devices[j].name), el("span", "app-hidden", ".")),
+          add(el("span", "app-row-line", data.devices[j].reader), el("span", "app-hidden", "."))));
+        for (i = 0; i < kinds.length; i += 1) {
+          item.appendChild(add(el("span", "app-cell app-cell-count"), symbol(kinds[i][0]),
+            document.createTextNode(counts[kinds[i][0]] + " " + kinds[i][2].toLowerCase()), el("span", "app-hidden", ". ")));
+        }
+        list.appendChild(item);
+      }
+      main.appendChild(list);
     }
-    for (i = 0; i < kinds.length; i += 1) {
-      item = el("li", "app-count " + kinds[i][1]);
-      add(item, el("span", "app-count-number", String(counts[kinds[i][0]])), symbol(kinds[i][0]), document.createTextNode(kinds[i][2]));
-      list.appendChild(item);
-    }
-    main.appendChild(list);
 
     if (next) {
-      carry = button("app-btn", "Resume " + testBySlug(next.slug).name, "carry", function () {
+      carry = button("app-btn", "Next test to run: " + testBySlug(next.slug).name, "carry", function () {
         remember();
         stack.push({ view: next.kind, param: next.id, focus: "test-" + next.slug });
         stack.push({ view: "test", param: { kind: next.kind, id: next.id, slug: next.slug }, focus: null });
@@ -411,6 +438,7 @@
     }
     add(actions,
       button("app-btn", "Tests by user need", "needs", function () { go("needs"); }),
+      button("app-btn", "All tests", "all", function () { go("all"); }),
       button("app-btn", "All results", "results", function () { go("results"); }),
       button("app-btn", "About these tests", "about", function () { go("about"); }));
     main.appendChild(actions);
@@ -450,10 +478,10 @@
   function drawList(id) {
     var kind = top().view;
     var tests = testsIn(kind, id);
-    var title = kind === "need" ? needById(id).title : id;
+    var title = kind === "need" ? needById(id).title : (kind === "all" ? "All tests" : id);
     var list = el("ul", "app-list"), i, j, item, row, cell;
 
-    add(main, pageTop(kind === "need" ? "User needs" : "Techniques", true), el("h1", "app-h1", title));
+    add(main, pageTop(kind === "need" ? "User needs" : (kind === "all" ? "Television tests" : "Techniques"), true), el("h1", "app-h1", title));
     if (!tests.length) {
       main.appendChild(el("p", "app-p", "There are no tests for this need yet. The example app reads back searches and repeats codes."));
       return;
@@ -549,7 +577,7 @@
     var place = 0, i;
     for (i = 0; i < list.length; i += 1) { if (list[i].slug === param.slug) { place = i; } }
 
-    var where = (param.kind === "need" ? needById(param.id).title : param.id) + ", test " + (place + 1) + " of " + list.length;
+    var where = (param.kind === "need" ? needById(param.id).title : (param.kind === "all" ? "All tests" : param.id)) + ", test " + (place + 1) + " of " + list.length;
     var heading = el("h1", "app-h1", test.name);
     var holder = el("div", "app-cases");
     var after = el("div");
@@ -569,6 +597,9 @@
     }
     if ((records[test.slug] || []).length) {
       actions.appendChild(button("app-btn", "What was heard", "heard", function () { go("heard", param.slug); }));
+    }
+    if (!test.own) {
+      actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
     }
     actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
     actions.appendChild(button("app-btn", "Back to list", "back", function () {
@@ -597,7 +628,9 @@
       styles = page.getElementsByTagName("style");
       for (i = 0; i < styles.length; i += 1) { holder.appendChild(document.importNode(styles[i], true)); }
       cases = page.querySelectorAll(".test-case");
+      sources[test.slug] = [];
       for (i = 0; i < cases.length; i += 1) {
+        sources[test.slug].push(tidy(cases[i].innerHTML));
         wrap = el("div", "app-case");
         label = cases[i].previousElementSibling;
         if (cases.length > 1) {
@@ -675,6 +708,40 @@
       if (list[i].device === deviceId && list[i].case === caseNumber && list[i].date > date) { date = list[i].date; }
     }
     return date ? formatDate(date) : "";
+  }
+
+  /* ---------- The code of a test ---------- */
+
+  // The markup of a test case as it is written on the test's own page,
+  // with the shared indent taken off.
+  function tidy(markup) {
+    var lines = markup.replace(/\t/g, "  ").split("\n"), kept = [], indent = null, i, found;
+    for (i = 0; i < lines.length; i += 1) {
+      if (/\S/.test(lines[i])) {
+        found = /^ */.exec(lines[i])[0].length;
+        if (indent === null || found < indent) { indent = found; }
+        kept.push(lines[i]);
+      } else if (kept.length) {
+        kept.push("");
+      }
+    }
+    while (kept.length && !kept[kept.length - 1]) { kept.pop(); }
+    for (i = 0; i < kept.length; i += 1) { kept[i] = kept[i].slice(indent || 0); }
+    return kept.join("\n");
+  }
+
+  function drawCode(slug) {
+    var test = testBySlug(slug), list = sources[slug] || [], shown = [], i;
+    function part(source, index) {
+      return {
+        label: "Test case " + (index + 1),
+        build: function (box) { box.appendChild(el("pre", "app-code", source)); }
+      };
+    }
+    add(main, pageTop(test.name, true), el("h1", "app-h1", "Code"),
+      el("p", "app-p", "The markup inside the test case, as it is written on the test\u2019s own page."));
+    for (i = 0; i < list.length; i += 1) { shown.push(part(list[i], i)); }
+    parts(shown);
   }
 
   /* ---------- What was heard ---------- */
