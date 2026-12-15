@@ -9,13 +9,15 @@ browser_check: none
 
 ## Test case 1: the button points only at the heading
 
-- Given a screen reader is on
-- When I move to Play under Most Popular
-- Then I hear "Most Popular" as the button's name
-- And I do not hear "Play"
+- Given the screen reader is on
+- When I move focus to the "Play" button below "Most Popular"
+- Then the screen reader says "Most Popular" as the name of the button
+- And the screen reader does not say "Play"
+- And the screen reader should say that it is a button, or say how to select it
 
 ## Test case 2: the button points at itself and the heading
 
-- Given a screen reader is on
-- When I move to Play under New and Trending
-- Then I hear "Play" and "New and Trending" as one name
+- Given the screen reader is on
+- When I move focus to the "Play" button below "New and Trending"
+- Then the screen reader says "Play" and "New and Trending" as the name of the button
+- And the screen reader should say that it is a button, or say how to select it

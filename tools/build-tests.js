@@ -90,10 +90,17 @@ function build() {
       checks: front.browser_check && front.browser_check !== "none" ? [].concat(front.browser_check) : [],
       cases: readCases(read.body)
     };
+    if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
     if (front.runs_own_script === "true") { test.own = true; }
     if (fs.existsSync(path.join(root, folder, "results.json"))) { test.results = true; }
     techniques[front.technique] = true;
     tests.push(test);
+  });
+
+  tests.forEach(function (test) {
+    (test.depends || []).forEach(function (other) {
+      if (!tests.some(function (item) { return item.slug === other; })) { problems.push(test.slug + "/test.md depends on \"" + other + "\", which is not a test."); }
+    });
   });
 
   if (problems.length) {

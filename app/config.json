@@ -3,22 +3,26 @@
   {
    "id": "samsung",
    "name": "Samsung",
-   "reader": "Voice Guide"
+   "reader": "Voice Guide",
+   "setup": "Voice Guide on. Its other settings are not recorded yet."
   },
   {
    "id": "lg",
    "name": "LG",
-   "reader": "Audio Guidance"
+   "reader": "Audio Guidance",
+   "setup": "Audio Guidance on. Not tested yet."
   },
   {
    "id": "firetv",
    "name": "Fire TV",
-   "reader": "VoiceView"
+   "reader": "VoiceView",
+   "setup": "VoiceView on. It has a Verbosity setting. The level used is not recorded yet."
   },
   {
    "id": "googletv",
    "name": "Google TV",
-   "reader": "TalkBack"
+   "reader": "TalkBack",
+   "setup": "TalkBack on, with verbosity at High. A result says so where Low was used."
   }
  ],
  "needs": [

@@ -38,7 +38,7 @@
  * Colour: page #0f0f14, panel #1c1c26, line #5a5a66, text #f2f2f2,
  * supporting text #b0b0b0, focus #f2f2f2 with text #0f0f14.
  * Results: supported #6fd08c, partly #ffc857, not supported #ff8a80,
- * not tested #8a8a96.
+ * no keyboard focus #9db8ff, not tested #8a8a96.
  */
 
 html {
@@ -347,7 +347,8 @@ li.app-row-static {
 
 /* The four counts for one television, on Home on a computer. */
 .app-cell-count {
-	flex-basis: 9.5rem;
+	flex-basis: 9rem;
+	white-space: nowrap;
 }
 
 /* The browser check, under a test's name. */
@@ -499,6 +500,11 @@ li.app-row-static {
 .app-s { border-top-color: #6fd08c; }
 .app-p-res { border-top-color: #ffc857; }
 .app-x { border-top-color: #ff8a80; }
+.app-f { border-top-color: #9db8ff; }
+
+.app-outcome {
+	margin-top: 0.4rem;
+}
 
 /* ---------- A test case ---------- */
 

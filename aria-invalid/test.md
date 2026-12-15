@@ -5,4 +5,5 @@ needs: [7]
 technique: Forms
 kind: listen
 browser_check: [element input]
+depends_on: [input-type-text]
 ---

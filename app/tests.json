@@ -3,22 +3,26 @@
   {
    "id": "samsung",
    "name": "Samsung",
-   "reader": "Voice Guide"
+   "reader": "Voice Guide",
+   "setup": "Voice Guide on. Its other settings are not recorded yet."
   },
   {
    "id": "lg",
    "name": "LG",
-   "reader": "Audio Guidance"
+   "reader": "Audio Guidance",
+   "setup": "Audio Guidance on. Not tested yet."
   },
   {
    "id": "firetv",
    "name": "Fire TV",
-   "reader": "VoiceView"
+   "reader": "VoiceView",
+   "setup": "VoiceView on. It has a Verbosity setting. The level used is not recorded yet."
   },
   {
    "id": "googletv",
    "name": "Google TV",
-   "reader": "TalkBack"
+   "reader": "TalkBack",
+   "setup": "TalkBack on, with verbosity at High. A result says so where Low was used."
   }
  ],
  "cats": [
@@ -95,7 +99,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to the button",
-      "Then the screen reader says \"Doctor Who: Season 1\""
+      "Then the screen reader says \"Doctor Who: Season 1\"",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     },
     {
@@ -103,7 +108,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to the link",
-      "Then the screen reader says \"Doctor Who\""
+      "Then the screen reader says \"Doctor Who\"",
+      "And the screen reader should say that it is a link, or say how to select it"
      ]
     }
    ]
@@ -124,13 +130,10 @@
     {
      "title": "Test case 1",
      "steps": [
-      "Given the screen reader can move to items that cannot get focus",
+      "Given the screen reader can move to items that cannot get keyboard focus",
       "When I move to the picture",
       "Then the screen reader says \"BBC iPlayer\"",
-      "Given the screen reader moves only to items that can get focus",
-      "When I move through the page",
-      "Then the picture does not get focus",
-      "And the screen reader says nothing for the picture"
+      "And the screen reader should say that it is a picture"
      ]
     }
    ]
@@ -163,10 +166,11 @@
     {
      "title": "Test case 1",
      "steps": [
-      "Given a screen reader is on",
-      "When I move to Doctor Who and stay there",
-      "Then I hear \"Doctor Who\"",
-      "And then I hear \"New and Trending\" without moving again"
+      "Given the screen reader is on",
+      "When I move focus to the \"Doctor Who\" button and stay there",
+      "Then the screen reader says \"Doctor Who\"",
+      "And the screen reader says \"New and Trending\" as a description of the button",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
    ],
@@ -207,7 +211,10 @@
    "checks": [
     "element input"
    ],
-   "cases": []
+   "cases": [],
+   "depends": [
+    "input-type-text"
+   ]
   },
   {
    "slug": "aria-label",
@@ -227,13 +234,14 @@
       "Given the screen reader is on",
       "When I move focus to the button",
       "Then the screen reader says \"Close dialog\"",
-      "And the screen reader does not say a different name for the button"
+      "And the screen reader does not say a different name for the button",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     },
     {
      "title": "Test case 2: a list of links with a name",
      "steps": [
-      "Given the screen reader can move to items that cannot get focus",
+      "Given the screen reader can move to items that cannot get keyboard focus",
       "When I move to the list of links",
       "Then the screen reader says \"Primary navigation\""
      ]
@@ -255,18 +263,20 @@
     {
      "title": "Test case 1: the button points only at the heading",
      "steps": [
-      "Given a screen reader is on",
-      "When I move to Play under Most Popular",
-      "Then I hear \"Most Popular\" as the button's name",
-      "And I do not hear \"Play\""
+      "Given the screen reader is on",
+      "When I move focus to the \"Play\" button below \"Most Popular\"",
+      "Then the screen reader says \"Most Popular\" as the name of the button",
+      "And the screen reader does not say \"Play\"",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     },
     {
      "title": "Test case 2: the button points at itself and the heading",
      "steps": [
-      "Given a screen reader is on",
-      "When I move to Play under New and Trending",
-      "Then I hear \"Play\" and \"New and Trending\" as one name"
+      "Given the screen reader is on",
+      "When I move focus to the \"Play\" button below \"New and Trending\"",
+      "Then the screen reader says \"Play\" and \"New and Trending\" as the name of the button",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
    ],
@@ -335,7 +345,10 @@
    "checks": [
     "idl autoplay on video"
    ],
-   "cases": []
+   "cases": [],
+   "depends": [
+    "video"
+   ]
   },
   {
    "slug": "blur",
@@ -375,7 +388,10 @@
     "element track",
     "idl textTracks on video"
    ],
-   "cases": []
+   "cases": [],
+   "depends": [
+    "video"
+   ]
   },
   {
    "slug": "checkbox",
@@ -631,9 +647,10 @@
     {
      "title": "Test case 1",
      "steps": [
-      "Given the screen reader can move to items that cannot get focus",
+      "Given the screen reader can move to items that cannot get keyboard focus",
       "When I move to the star",
-      "Then the screen reader says \"Five star rating\" one time"
+      "Then the screen reader says \"Five star rating\" one time",
+      "And the screen reader should say that it is a picture"
      ]
     }
    ]
@@ -676,7 +693,10 @@
     "element label",
     "idl htmlFor on label"
    ],
-   "cases": []
+   "cases": [],
+   "depends": [
+    "input-type-text"
+   ]
   },
   {
    "slug": "landmarks",
@@ -755,10 +775,11 @@
     {
      "title": "Test case 1",
      "steps": [
-      "Given a screen reader is on",
-      "When I move to Trailer and then back to Watch now",
-      "Then I hear \"On Featured programme\", \"Watch now, The Listeners\" and \"1 of 2\"",
-      "And I do not hear \"Watch now\" by itself"
+      "Given the screen reader is on",
+      "When I move focus to \"Trailer\" and then to \"Watch now\"",
+      "Then the screen reader says \"On Featured programme\", \"Watch now, The Listeners\" and \"1 of 2\"",
+      "And the screen reader does not say \"Watch now\" without the other words",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
    ],
@@ -803,9 +824,9 @@
     {
      "title": "Test case 1",
      "steps": [
-      "Given a screen reader is on",
-      "When I press Load Content and stay on the button",
-      "Then I hear \"Loading complete. 12 items loaded.\" without moving"
+      "Given the screen reader is on",
+      "When I select \"Load Content\" and stay on the button",
+      "Then the screen reader says \"Loading complete. 12 items loaded.\""
      ]
     }
    ]
@@ -896,7 +917,8 @@
       "Given the screen reader is on",
       "When I move focus to the button",
       "Then the screen reader says \"Play\"",
-      "And the screen reader does not say a different name for the button"
+      "And the screen reader does not say a different name for the button",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     },
     {
@@ -905,7 +927,8 @@
       "Given the screen reader is on",
       "When I move focus to the link",
       "Then the screen reader says \"Rating: 4.5 stars\"",
-      "And the screen reader does not say a different name for the link"
+      "And the screen reader does not say a different name for the link",
+      "And the screen reader should say that it is a link, or say how to select it"
      ]
     }
    ]
@@ -1053,7 +1076,8 @@
       "Given the screen reader is on",
       "When I move focus to the \"Play\" button",
       "Then the screen reader says \"Play Doctor Who episode one\"",
-      "And the button shows only the word \"Play\""
+      "And the button shows only the word \"Play\"",
+      "And the screen reader should say that it is a button, or say how to select it"
      ]
     }
    ]

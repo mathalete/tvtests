@@ -9,7 +9,8 @@ browser_check: none
 
 ## Test case 1
 
-- Given a screen reader is on
-- When I move to Doctor Who and stay there
-- Then I hear "Doctor Who"
-- And then I hear "New and Trending" without moving again
+- Given the screen reader is on
+- When I move focus to the "Doctor Who" button and stay there
+- Then the screen reader says "Doctor Who"
+- And the screen reader says "New and Trending" as a description of the button
+- And the screen reader should say that it is a button, or say how to select it

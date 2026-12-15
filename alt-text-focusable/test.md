@@ -12,9 +12,11 @@ browser_check: [element img, idl alt on img]
 - Given the screen reader is on
 - When I move focus to the button
 - Then the screen reader says "Doctor Who: Season 1"
+- And the screen reader should say that it is a button, or say how to select it
 
 ## Test case 2: a picture in a link
 
 - Given the screen reader is on
 - When I move focus to the link
 - Then the screen reader says "Doctor Who"
+- And the screen reader should say that it is a link, or say how to select it

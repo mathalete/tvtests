@@ -13,3 +13,4 @@ browser_check: none
 - When I move focus to the "Play" button
 - Then the screen reader says "Play Doctor Who episode one"
 - And the button shows only the word "Play"
+- And the screen reader should say that it is a button, or say how to select it

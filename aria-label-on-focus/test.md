@@ -9,7 +9,8 @@ browser_check: none
 
 ## Test case 1
 
-- Given a screen reader is on
-- When I move to Trailer and then back to Watch now
-- Then I hear "On Featured programme", "Watch now, The Listeners" and "1 of 2"
-- And I do not hear "Watch now" by itself
+- Given the screen reader is on
+- When I move focus to "Trailer" and then to "Watch now"
+- Then the screen reader says "On Featured programme", "Watch now, The Listeners" and "1 of 2"
+- And the screen reader does not say "Watch now" without the other words
+- And the screen reader should say that it is a button, or say how to select it

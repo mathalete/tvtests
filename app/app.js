@@ -31,8 +31,8 @@
   var device = recognise(navigator.userAgent);
 
   var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
-  var WORDS = { s: "Supported", n: "Supported, with a note", p: "Partly supported", x: "Not supported", u: "Not tested" };
-  var COLOURS = { s: "#6fd08c", n: "#6fd08c", p: "#ffc857", x: "#ff8a80", u: "#8a8a96" };
+  var WORDS = { s: "Supported", n: "Supported, with a note", p: "Partly supported", x: "Not supported", f: "No keyboard focus", u: "Not tested" };
+  var COLOURS = { s: "#6fd08c", n: "#6fd08c", p: "#ffc857", x: "#ff8a80", f: "#9db8ff", u: "#8a8a96" };
 
   /* ---------- Small helpers ---------- */
 
@@ -170,15 +170,19 @@
   // All supported gives supported, with a note if any had one. None
   // supported gives not supported. Anything else is partly supported.
   function combine(results) {
-    var good = 0, noted = 0, bad = 0, part = 0, i;
+    var good = 0, noted = 0, bad = 0, part = 0, none = 0, i;
     if (!results.length) { return "u"; }
     for (i = 0; i < results.length; i += 1) {
       if (results[i] === "s") { good += 1; }
       if (results[i] === "n") { good += 1; noted += 1; }
       if (results[i] === "x") { bad += 1; }
       if (results[i] === "p") { part += 1; }
+      if (results[i] === "f") { none += 1; }
     }
-    if (part || (good && bad)) { return "p"; }
+    // "No keyboard focus" stands when it is the only result. With others,
+    // the test is partly supported.
+    if (none && !good && !bad && !part) { return "f"; }
+    if (part || none || (good && bad)) { return "p"; }
     if (bad) { return "x"; }
     return noted ? "n" : "s";
   }
@@ -194,7 +198,7 @@
     svg.setAttribute("class", "app-sym");
     shape.setAttribute("cx", "12");
     shape.setAttribute("cy", "12");
-    if (result === "u" || result === "p") {
+    if (result === "u" || result === "p" || result === "f") {
       shape.setAttribute("r", "9");
       shape.setAttribute("fill", "none");
       shape.setAttribute("stroke", colour);
@@ -209,8 +213,9 @@
     if (result === "s" || result === "n") { mark.setAttribute("d", "M7 12.5l3.2 3.2L17 9"); }
     if (result === "x") { mark.setAttribute("d", "M8 8l8 8M16 8l-8 8"); }
     if (result === "p") { mark.setAttribute("d", "M12 4a8 8 0 0 0 0 16z"); mark.setAttribute("fill", colour); }
+    if (result === "f") { mark.setAttribute("d", "M7 12h10"); mark.setAttribute("fill", "none"); mark.setAttribute("stroke", colour); mark.setAttribute("stroke-width", "2.4"); }
     if (result !== "u") {
-      if (result !== "p") {
+      if (result !== "p" && result !== "f") {
         mark.setAttribute("fill", "none");
         mark.setAttribute("stroke", "#0f0f14");
         mark.setAttribute("stroke-width", "2.4");
@@ -235,7 +240,7 @@
 
   // Counts for a list of tests on one device.
   function tally(tests, deviceId) {
-    var counts = { s: 0, p: 0, x: 0, u: 0, run: 0, all: tests.length }, i, result;
+    var counts = { s: 0, p: 0, x: 0, f: 0, u: 0, run: 0, all: tests.length }, i, result;
     for (i = 0; i < tests.length; i += 1) {
       result = testResult(tests[i].slug, deviceId);
       if (result === "n") { result = "s"; }
@@ -246,7 +251,7 @@
   }
 
   function bar(counts) {
-    var node = el("span", "app-bar"), order = ["s", "p", "x"], i, part;
+    var node = el("span", "app-bar"), order = ["s", "p", "x", "f"], i, part;
     node.setAttribute("aria-hidden", "true");
     for (i = 0; i < order.length; i += 1) {
       if (counts[order[i]]) {
@@ -405,7 +410,7 @@
     var list = el("ul", "app-counts");
     var actions = el("div", "app-actions");
     var next = nextUntested();
-    var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["u", "", "Not tested"]];
+    var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["f", "app-f", "No keyboard focus"], ["u", "", "Not tested"]];
     var i, j, item, carry;
 
     add(main,
@@ -538,7 +543,7 @@
 
   function drawResults() {
     var legend = el("p", "app-small"), list = el("ul", "app-list");
-    var order = ["s", "p", "x", "u"], i, j, item, row, cell, tests, counts;
+    var order = ["s", "p", "x", "f", "u"], i, j, item, row, cell, tests, counts;
 
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "Results"));
     legend.setAttribute("aria-hidden", "true");
@@ -578,6 +583,7 @@
     if (counts.s) { parts.push(counts.s + " supported"); }
     if (counts.p) { parts.push(counts.p + " partly supported"); }
     if (counts.x) { parts.push(counts.x + " not supported"); }
+    if (counts.f) { parts.push(counts.f + " with no keyboard focus"); }
     return parts.length ? ", " + parts.join(", ") + ". " : ". ";
   }
 
@@ -655,6 +661,9 @@
         holder.appendChild(wrap);
         count += 1;
       }
+      if (test.cases.length) {
+        after.appendChild(el("p", "app-small app-outcome", "The order and the exact words depend on the screen reader. The result is about what the viewer is told."));
+      }
       describe(after, test, page, count);
       focusTest(holder, actions);
     });
@@ -696,7 +705,7 @@
     if (!parts) { return check; }
     return {
       element: "the <" + parts[2] + "> element",
-      inputType: "input type \u201c" + parts[2] + "\u201d",
+      inputType: "input type “" + parts[2] + "”",
       idl: parts[2] + (parts[3] ? " on <" + parts[3] + ">" : ""),
       event: "the " + parts[2] + " event",
       api: parts[2],
@@ -774,7 +783,7 @@
     }
 
     // The same columns as a list of tests: one for each television.
-    after.appendChild(el("h2", "app-h2", { listen: "Results with a screen reader", look: "Results on screen", setting: "Results with the television\u2019s setting", report: "Results reported by the page" }[test.kind] || "Results"));
+    after.appendChild(el("h2", "app-h2", { listen: "Results with a screen reader", look: "Results on screen", setting: "Results with the television’s setting", report: "Results reported by the page" }[test.kind] || "Results"));
     after.appendChild(columns(caseCount > 1 ? "Test case" : ""));
     list = el("ul", "app-list");
     for (i = 1; i <= Math.max(caseCount, 1); i += 1) {
@@ -790,6 +799,25 @@
       list.appendChild(line);
     }
     after.appendChild(list);
+    waiting(after, test);
+  }
+
+  // A test that depends on another is not worth running on a television
+  // where the other is not supported. Say so, so that "Not tested" there
+  // has a reason.
+  function waiting(after, test) {
+    var i, j, other, blocked;
+    for (i = 0; i < (test.depends || []).length; i += 1) {
+      other = testBySlug(test.depends[i]);
+      blocked = [];
+      for (j = 0; j < data.devices.length; j += 1) {
+        if (other && testResult(other.slug, data.devices[j].id) === "x") { blocked.push(data.devices[j].name); }
+      }
+      if (other) {
+        after.appendChild(el("p", "app-small", "This test depends on “" + other.name + "”." +
+          (blocked.length ? " That is not supported on " + blocked.join(", ") + ", so this test is not run there." : "")));
+      }
+    }
   }
 
   /* ---------- The code of a test ---------- */
@@ -821,7 +849,7 @@
       };
     }
     add(main, pageTop(test.name, true), el("h1", "app-h1", "Code"),
-      el("p", "app-p", "The markup inside the test case, as it is written on the test\u2019s own page."));
+      el("p", "app-p", "The markup inside the test case, as it is written on the test’s own page."));
     for (i = 0; i < list.length; i += 1) { shown.push(part(list[i], i)); }
     parts(shown);
   }
@@ -891,7 +919,7 @@
     }
     add(main, pageTop("Television tests", true), el("h1", "app-h1", "About these tests"));
     parts([
-      { label: "What this is", build: function (box) {
+      { label: "Overview", build: function (box) {
         text(box, "What this is", [
           "These tests check the web features that television apps use. Apps such as BBC iPlayer use HTML pages, often delivered through HbbTV. The television’s screen reader reads those pages aloud.",
           "Each test checks one feature. Use the results to compare what different televisions support.",
@@ -922,29 +950,38 @@
           "Record exactly what you hear. Include the information from Device details."
         ]));
       } },
-      { label: "The two steps", build: function (box) {
+      { label: "Two steps", build: function (box) {
         text(box, "The two steps", [
-          "Step 1 is the browser check. The page uses JavaScript to ask the browser whether it recognises the feature, such as an HTML element or an event. The answer is under the test\u2019s name. It does not show what reaches the screen reader, and most WAI-ARIA attributes cannot be checked this way.",
+          "Step 1 is the browser check. The page uses JavaScript to ask the browser whether it recognises the feature, such as an HTML element or an event. The answer is under the test’s name. It does not show what reaches the screen reader, and most WAI-ARIA attributes cannot be checked this way.",
           "Step 2 is the test itself. For most tests you listen to the screen reader. For some you look at the screen, change a setting on the television, or read what the page reports. Each test case says what should happen, as Given, When, Then.",
           "If the browser does not recognise a feature, step 2 tells you little. If it does and the screen reader stays silent, the gap is more likely to be in the screen reader."
         ]);
       } },
       { label: "Screen readers", build: function (box) {
         text(box, "How screen readers move", [
-          "How you move through a page depends on the television and screen reader.",
-          "TalkBack on Google TV and VoiceView on Fire TV can follow the page order. This lets you reach headings, lists and landmarks.",
-          "Voice Guide on Samsung and Audio Guidance on LG can move between items that take focus when you use the arrow buttons on the remote. This can leave other content out.",
-          "A heading that cannot take focus may go unheard even when the page marks it up correctly."
+          "A television has two kinds of focus. Keyboard focus is where the remote is. Only controls such as buttons, links and fields can get it. Some screen readers also have a focus of their own, which can move to anything on the page.",
+          "TalkBack on Google TV and VoiceView on Fire TV can move through all of the page, in page order. They can get to headings, lists and pictures.",
+          "Voice Guide on Samsung and Audio Guidance on LG read the item that has keyboard focus. They do not get to anything else.",
+          "So a heading or a picture can go unheard on those televisions when the page marks it up correctly. The result for that is “No keyboard focus”. It is not a fault in the screen reader. The information needs to be on something that gets keyboard focus."
         ]);
       } },
+      { label: "Settings", build: function (box) {
+        var list = el("dl", "app-facts"), i;
+        text(box, "Settings used", ["What a screen reader says depends on its settings, most of all its verbosity. These are the settings used for the results here."]);
+        for (i = 0; i < data.devices.length; i += 1) {
+          add(list, el("dt", "", data.devices[i].name + " with " + data.devices[i].reader), el("dd", "", data.devices[i].setup || "Not recorded yet."));
+        }
+        box.appendChild(list);
+      } },
       { label: "Results", build: function (box) {
-        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
+        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "f", "u"], i, item;
         var meanings = {
-          s: ". You hear everything expected as soon as you reach the item.",
-          n: ". You hear what’s expected, with a problem such as a long pause.",
-          p: ". You hear what’s expected in some conditions, such as at one verbosity setting.",
-          x: ". You hear something incorrect, or the expected speech is missing.",
-          u: ". There’s no result yet."
+          s: ". The viewer is told everything expected on reaching the item.",
+          n: ". As above, with a problem such as a long pause.",
+          p: ". Told only some of it, or only at some settings. For example, the name is said but not that it is a button.",
+          x: ". The screen reader gets to the item and the viewer is not told what is expected.",
+          f: ". The item cannot get keyboard focus, and this screen reader reads only what has it.",
+          u: ". No result yet. A test is not run where a test it depends on is not supported."
         };
         box.appendChild(el("h2", "app-h2", "What the results mean"));
         for (i = 0; i < order.length; i += 1) {
@@ -953,7 +990,7 @@
           list.appendChild(item);
         }
         box.appendChild(list);
-        box.appendChild(el("p", "app-p", "The results describe what happened on each television during these tests."));
+        box.appendChild(el("p", "app-p", "A result is about the television as a whole: its browser and its screen reader together."));
       } }
     ]);
   }

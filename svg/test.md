@@ -9,6 +9,7 @@ browser_check: [api SVGSVGElement]
 
 ## Test case 1
 
-- Given the screen reader can move to items that cannot get focus
+- Given the screen reader can move to items that cannot get keyboard focus
 - When I move to the star
 - Then the screen reader says "Five star rating" one time
+- And the screen reader should say that it is a picture

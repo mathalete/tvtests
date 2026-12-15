@@ -13,9 +13,10 @@ browser_check: none
 - When I move focus to the button
 - Then the screen reader says "Close dialog"
 - And the screen reader does not say a different name for the button
+- And the screen reader should say that it is a button, or say how to select it
 
 ## Test case 2: a list of links with a name
 
-- Given the screen reader can move to items that cannot get focus
+- Given the screen reader can move to items that cannot get keyboard focus
 - When I move to the list of links
 - Then the screen reader says "Primary navigation"

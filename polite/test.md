@@ -9,6 +9,6 @@ browser_check: none
 
 ## Test case 1
 
-- Given a screen reader is on
-- When I press Load Content and stay on the button
-- Then I hear "Loading complete. 12 items loaded." without moving
+- Given the screen reader is on
+- When I select "Load Content" and stay on the button
+- Then the screen reader says "Loading complete. 12 items loaded."
