@@ -12,8 +12,29 @@
   <p class="about">Logs every key event that reaches the page, so you can see which remote control buttons the platform forwards to web content.</p>
 
   <div class="test-case">
-    <p>Press buttons on the remote. Each key event appears below, newest first. The back button (or Escape) is logged, then returns to the index.</p>
+    <p>Press buttons on the remote. Each key event appears below, newest first. The Back button is in the list, and then takes you out of the test.</p>
     <ol id="key-log"></ol>
+    <script>
+      (function () {
+        // One set of listeners, even if the test is opened more than once.
+        if (window.remoteKeysListening) { return; }
+        window.remoteKeysListening = true;
+        function record(evt) {
+          var log = document.getElementById("key-log"), li;
+          if (!log) { return; }
+          li = document.createElement("li");
+          li.textContent = evt.type + ", key: " + (evt.key || "n/a") +
+            ", keyCode: " + evt.keyCode + ", code: " + (evt.code || "n/a");
+          log.insertBefore(li, log.firstChild);
+          while (log.childNodes.length > 30) {
+            log.removeChild(log.lastChild);
+          }
+        }
+        // Capture, so a key is in the list even if a later script stops it.
+        document.addEventListener("keydown", record, true);
+        document.addEventListener("keyup", record, true);
+      })();
+    </script>
   </div>
 
   <h2>Checks</h2>
@@ -27,26 +48,6 @@
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.run([]);
-  </script>
-  <script>
-    (function () {
-      var log = document.getElementById("key-log");
-      var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
-      function record(evt) {
-        var li = document.createElement("li");
-        li.textContent = evt.type + ", key: " + (evt.key || "n/a") +
-          ", keyCode: " + evt.keyCode + ", code: " + (evt.code || "n/a");
-        log.insertBefore(li, log.firstChild);
-        while (log.childNodes.length > 30) {
-          log.removeChild(log.lastChild);
-        }
-        if (evt.type === "keydown" && BACK_KEYS[evt.keyCode]) {
-          window.location.href = "../";
-        }
-      }
-      document.addEventListener("keydown", record);
-      document.addEventListener("keyup", record);
-    })();
   </script>
 </body>
 </html>

@@ -33,6 +33,26 @@
   <div class="test-case">
     <p>The box below animates continuously. If the system reduce-motion setting is on and the browser supports the media query, it should be still.</p>
     <div class="motion-box" aria-hidden="true"></div>
+    <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+    <script>
+      (function () {
+        var out = document.getElementById("pref-status");
+        if (!("matchMedia" in window)) {
+          out.textContent = "cannot be read (no matchMedia)";
+          return;
+        }
+        var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+        function render() {
+          out.textContent = mq.matches ? "Reduce motion on" : "Reduce motion off";
+        }
+        render();
+        if (typeof mq.addEventListener === "function") {
+          mq.addEventListener("change", render);
+        } else if (typeof mq.addListener === "function") {
+          mq.addListener(render);
+        }
+      })();
+    </script>
   </div>
 
   <h2>Checks</h2>
@@ -43,7 +63,6 @@
     <li>The animated box stops when the system reduce-motion setting is on</li>
   </ul>
 
-  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
 
   <button class="back" onclick="window.location.href='../'">Back to test index</button>
   <script src="../js/support-check.js"></script>
@@ -53,24 +72,6 @@
       {"id": "auto-0", "type": "mediaQuery", "name": "prefers-reduced-motion"},
       {"id": "auto-1", "type": "api", "name": "matchMedia"}
     ]);
-
-    (function () {
-      var out = document.getElementById("pref-status");
-      if (!("matchMedia" in window)) {
-        out.textContent = "cannot be read (no matchMedia)";
-        return;
-      }
-      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      function render() {
-        out.textContent = mq.matches ? "Reduce motion on" : "Reduce motion off";
-      }
-      render();
-      if (typeof mq.addEventListener === "function") {
-        mq.addEventListener("change", render);
-      } else if (typeof mq.addListener === "function") {
-        mq.addListener(render);
-      }
-    })();
   </script>
   <script src="../js/spatial-nav.js"></script>
   <script src="../js/back-key.js"></script>

@@ -5,5 +5,4 @@ needs: [3]
 technique: Interaction
 kind: report
 browser_check: none
-runs_own_script: true
 ---

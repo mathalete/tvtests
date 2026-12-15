@@ -6,7 +6,6 @@ needs: [1]
 technique: Interaction
 kind: report
 browser_check: none
-runs_own_script: true
 ---
 
 ## Test case 1: a button on the remote

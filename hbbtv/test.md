@@ -5,5 +5,4 @@ needs: [4, 10]
 technique: Platform
 kind: setting
 browser_check: none
-runs_own_script: true
 ---

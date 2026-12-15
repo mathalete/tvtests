@@ -795,6 +795,26 @@ li.app-row-static {
 
 /* A dialog in a test case. The browser puts it above the page and stops the
    page behind it; these rules only give it the colours of the app. */
+/* The answers that the script of a test writes: the words say the answer,
+   and the colour is the same as for a result. */
+.test-case .badge-success,
+.test-case .badge-failure {
+	padding: 0.05rem 0.4rem;
+	border: 0.1rem solid;
+	border-radius: 0.2rem;
+	font-size: 0.8rem;
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+.test-case .badge-success {
+	color: #6fd08c;
+}
+
+.test-case .badge-failure {
+	color: #ff8a80;
+}
+
 .test-case dialog {
 	max-width: 24rem;
 	padding: 0.8rem 1.2rem 1.2rem;

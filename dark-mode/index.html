@@ -32,6 +32,26 @@
     <div class="scheme-panel">
       <p>This panel is white with dark text in light mode, and dark with light text when the system prefers dark.</p>
     </div>
+    <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+    <script>
+      (function () {
+        var out = document.getElementById("pref-status");
+        if (!("matchMedia" in window)) {
+          out.textContent = "cannot be read (no matchMedia)";
+          return;
+        }
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        function render() {
+          out.textContent = mq.matches ? "Dark" : "Light";
+        }
+        render();
+        if (typeof mq.addEventListener === "function") {
+          mq.addEventListener("change", render);
+        } else if (typeof mq.addListener === "function") {
+          mq.addListener(render);
+        }
+      })();
+    </script>
   </div>
 
   <h2>Checks</h2>
@@ -42,7 +62,6 @@
     <li>The panel switches between light and dark when the system appearance setting changes</li>
   </ul>
 
-  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
 
   <button class="back" onclick="window.location.href='../'">Back to test index</button>
   <script src="../js/support-check.js"></script>
@@ -52,24 +71,6 @@
       {"id": "auto-0", "type": "mediaQuery", "name": "prefers-color-scheme"},
       {"id": "auto-1", "type": "api", "name": "matchMedia"}
     ]);
-
-    (function () {
-      var out = document.getElementById("pref-status");
-      if (!("matchMedia" in window)) {
-        out.textContent = "cannot be read (no matchMedia)";
-        return;
-      }
-      var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      function render() {
-        out.textContent = mq.matches ? "Dark" : "Light";
-      }
-      render();
-      if (typeof mq.addEventListener === "function") {
-        mq.addEventListener("change", render);
-      } else if (typeof mq.addListener === "function") {
-        mq.addListener(render);
-      }
-    })();
   </script>
   <script src="../js/spatial-nav.js"></script>
   <script src="../js/back-key.js"></script>

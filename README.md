@@ -102,7 +102,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
    - `arrow_script: off` keeps the app's arrow-button script off while focus is in the test case. Use it where the test's own page does not load `js/spatial-nav.js`, so the test is the same in both places.
    - `app_focus_style: off` stops the app adding its own focus style in the test case. Use it for a test about focus styles.
    - A `Code:` line under the heading of a test case names, between backticks, the pieces of code that the test case is about. "Show code" marks each line that holds one with the number of the test case.
-   - `runs_own_script: true` is added for a test that needs its own page.
+   - A test that needs a script puts it in a `<script>` element inside its `<div class="test-case">`, with every element the script writes to. The app runs that script when it shows the test. A script that listens on `document` or `window` must add its listeners one time only, because the app can show the test more than once.
    - Each `##` heading is a test case, in the order they are on the page, with its Given, When, Then.
 
 4. Push. A GitHub Action runs `node tools/build-tests.js`, rebuilds `app/tests.json` and gives the app a new build label. To do the same by hand, run `node tools/build-tests.js --stamp`.

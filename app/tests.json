@@ -549,8 +549,7 @@
     "api matchMedia"
    ],
    "cases": [],
-   "tested": "The `prefers-color-scheme` media query",
-   "own": true
+   "tested": "The `prefers-color-scheme` media query"
   },
   {
    "slug": "decorative-images",
@@ -777,8 +776,7 @@
     "api matchMedia"
    ],
    "cases": [],
-   "tested": "The `forced-colors` media query",
-   "own": true
+   "tested": "The `forced-colors` media query"
   },
   {
    "slug": "fieldset-legend",
@@ -818,8 +816,7 @@
    "cat": "Platform",
    "kind": "setting",
    "checks": [],
-   "cases": [],
-   "own": true
+   "cases": []
   },
   {
    "slug": "headings",
@@ -1055,8 +1052,7 @@
    "cat": "Interaction",
    "kind": "report",
    "checks": [],
-   "cases": [],
-   "own": true
+   "cases": []
   },
   {
    "slug": "prefers-contrast",
@@ -1071,8 +1067,7 @@
     "api matchMedia"
    ],
    "cases": [],
-   "tested": "The `prefers-contrast` media query",
-   "own": true
+   "tested": "The `prefers-contrast` media query"
   },
   {
    "slug": "aria-label-on-focus",
@@ -1206,8 +1201,7 @@
     "api matchMedia"
    ],
    "cases": [],
-   "tested": "The `prefers-reduced-motion` media query",
-   "own": true
+   "tested": "The `prefers-reduced-motion` media query"
   },
   {
    "slug": "remote-keys",
@@ -1229,8 +1223,7 @@
      ]
     }
    ],
-   "tested": "The `keydown` and `keyup` events on `document`",
-   "own": true
+   "tested": "The `keydown` and `keyup` events on `document`"
   },
   {
    "slug": "role-alert",
@@ -1339,8 +1332,7 @@
     "inputType range"
    ],
    "cases": [],
-   "tested": "The `<input type=\"range\">` element",
-   "own": true
+   "tested": "The `<input type=\"range\">` element"
   },
   {
    "slug": "role-tab",

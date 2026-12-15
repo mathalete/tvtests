@@ -23,6 +23,18 @@
     <div class="contrast-panel">
       <p>This panel uses default contrast, and stronger borders and text when the system asks for more contrast.</p>
     </div>
+    <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+    <script>
+      (function () {
+        var out = document.getElementById("pref-status");
+        if (!("matchMedia" in window)) { out.textContent = "cannot be read (no matchMedia)"; return; }
+        var mq = window.matchMedia("(prefers-contrast: more)");
+        function render() { out.textContent = mq.matches ? "More contrast" : "Default"; }
+        render();
+        if (typeof mq.addEventListener === "function") { mq.addEventListener("change", render); }
+        else if (typeof mq.addListener === "function") { mq.addListener(render); }
+      })();
+    </script>
   </div>
 
   <h2>Checks</h2>
@@ -33,24 +45,12 @@
     <li>The panel changes when the system contrast setting changes</li>
   </ul>
 
-  <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
 
   <button class="back" onclick="window.location.href='../'">Back to test index</button>
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
     SupportCheck.run([{"type": "mediaQuery", "name": "prefers-contrast", "id": "auto-0"}, {"type": "api", "name": "matchMedia", "id": "auto-1"}]);
-  </script>
-  <script>
-    (function () {
-      var out = document.getElementById("pref-status");
-      if (!("matchMedia" in window)) { out.textContent = "cannot be read (no matchMedia)"; return; }
-      var mq = window.matchMedia("(prefers-contrast: more)");
-      function render() { out.textContent = mq.matches ? "More contrast" : "Default"; }
-      render();
-      if (typeof mq.addEventListener === "function") { mq.addEventListener("change", render); }
-      else if (typeof mq.addListener === "function") { mq.addListener(render); }
-    })();
   </script>
   <script src="../js/spatial-nav.js"></script>
   <script src="../js/back-key.js"></script>

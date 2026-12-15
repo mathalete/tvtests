@@ -337,9 +337,13 @@
   }
 
   function draw() {
-    var state = top();
+    var state = top(), leftovers, i;
     var views = { home: drawHome, needs: drawNeeds, cats: drawCats, need: drawList, cat: drawList, all: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, device: drawDevice, about: drawAbout };
     while (main.firstChild) { main.removeChild(main.firstChild); }
+    // The script of a test can put an object at the end of the page to ask
+    // the television a question. It goes when the page changes.
+    leftovers = document.querySelectorAll("body > object");
+    for (i = 0; i < leftovers.length; i += 1) { leftovers[i].parentNode.removeChild(leftovers[i]); }
     window.scrollTo(0, 0);
     if (state.view !== "test" && state.view !== "heard" && state.view !== "code") { setCurrent(state.view); }
     views[state.view](state.param);
@@ -406,7 +410,7 @@
     for (i = 0; i < data.needs.length; i += 1) {
       list = testsIn("need", data.needs[i].id);
       for (j = 0; j < list.length; j += 1) {
-        if (!list[j].own && list[j].need === data.needs[i].id && testResult(list[j].slug, shownDevice()) === "u") {
+        if (list[j].need === data.needs[i].id && testResult(list[j].slug, shownDevice()) === "u") {
           return { kind: "need", id: data.needs[i].id, slug: list[j].slug };
         }
       }
@@ -635,14 +639,8 @@
     actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
     actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
 
-    if (test.own) {
-      after.appendChild(el("p", "app-p", "This test is not in the app. Open the test at tvtests/" + test.slug + "/."));
-      focusTest(holder, actions);
-      return;
-    }
-
     get("../" + test.slug + "/index.html" + stamp, function (text) {
-      var page, cases, styles, i, j, wrap, label, count = 0;
+      var page, cases, styles, i, j, wrap, label, copy, scripts, found, count = 0;
       // The viewer may have moved on while the test was loading.
       if (top().view !== "test" || top().param.slug !== param.slug) { return; }
       if (!text) {
@@ -663,7 +661,16 @@
         if (cases.length > 1) {
           wrap.appendChild(elRich("p", "app-small", test.cases[i] ? test.cases[i].title : (label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1))));
         }
-        wrap.appendChild(document.importNode(cases[i], true));
+        copy = document.importNode(cases[i], true);
+        // A script that comes with the markup does not run when it is put
+        // in the page this way. Take each one out; it is run below.
+        scripts = [];
+        found = copy.getElementsByTagName("script");
+        while (found.length) {
+          if (!found[0].src) { scripts.push(found[0].textContent); }
+          found[0].parentNode.removeChild(found[0]);
+        }
+        wrap.appendChild(copy);
         if (test.arrows === false) {
           wrap.appendChild(el("p", "app-small", "The arrow-button script of the app is off while focus is in this test case, as it is on the page of the test. Press Back to go out of the test case."));
         }
@@ -679,6 +686,13 @@
           wrap.appendChild(criteria(test.cases[i].steps));
         }
         holder.appendChild(wrap);
+        // The scripts of the test case, now that its markup is in the page.
+        // The same text as in the file of the test, run without change.
+        for (j = 0; j < scripts.length; j += 1) {
+          found = document.createElement("script");
+          found.text = scripts[j];
+          copy.appendChild(found);
+        }
         count += 1;
       }
       count = Math.max(count, test.cases.length);
@@ -775,7 +789,7 @@
   }
 
   // Focus goes straight to the test case, so there is nothing to press
-  // past. A test with nothing that takes focus starts on the buttons.
+  // past. A test with nothing that takes focus starts on Back.
   // True for an item in a part of the page that the browser has made
   // inert. Where the browser does not know the inert attribute, the
   // attribute changes nothing, so the app does not act on it either: to
@@ -799,7 +813,9 @@
       all = holder.querySelectorAll(".test-case button, .test-case a[href], .test-case input, .test-case select, .test-case textarea, .test-case video[controls]");
       for (i = 0; i < all.length && !target; i += 1) { if (!isInert(all[i]) && !all[i].disabled && !all[i].hidden) { target = all[i]; } }
     }
-    target = target || actions.querySelector("[data-key='next']") || actions.querySelector("button");
+    // A test case with nothing that takes focus: focus goes to Back, at the
+    // top, so the test case is on the screen and not above it.
+    target = target || main.querySelector("[data-key='back']") || actions.querySelector("button");
     if (target) { target.focus(); }
   }
 
@@ -1183,7 +1199,7 @@
     if (found.js.length) { shown.push(part("JavaScript", "JavaScript", found.js.join("\n\n"), marks)); has.push("JavaScript"); }
     note = "This is the " + (has.length > 1 ? has.slice(0, -1).join(", ") + " and " + has[has.length - 1] : has[0] || "code") +
       " of the test, as it is in the file of the test.";
-    if (found.js.length && found.html.length && !test.own) { note += " The JavaScript part shows the script from the HTML again, one statement on each line."; }
+    if (found.js.length && found.html.length) { note += " The JavaScript part shows the script from the HTML again, with one statement on each line where the script is in an attribute."; }
     main.appendChild(el("p", "app-p", note + " To read more of a long piece of code, move focus to the code and press the Down arrow button."));
     parts(shown);
   }

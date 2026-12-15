@@ -105,7 +105,6 @@ function build() {
     };
     if (front.tested) { test.tested = front.tested; }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
-    if (front.runs_own_script === "true") { test.own = true; }
     // The app's own arrow-button script stays off inside this test case,
     // as it is on the test's own page.
     if (front.arrow_script === "off") { test.arrows = false; }
