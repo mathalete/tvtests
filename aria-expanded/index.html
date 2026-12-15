@@ -16,9 +16,8 @@
       const expanded = this.getAttribute('aria-expanded') === 'true';
       this.setAttribute('aria-expanded', !expanded);
       document.getElementById('details-panel').hidden = expanded;
-      this.textContent = expanded ? 'Show details' : 'Hide details';
     ">
-      Show details
+      Details
     </button>
     <div id="details-panel" hidden style="padding-top: 1rem;">
       <p>Additional information about this item that can be shown or hidden.</p>
@@ -34,7 +33,7 @@
   </ul>
 
   <p><strong>Example announcement:</strong></p>
-  <blockquote>Show details, button, collapsed</blockquote>
+  <blockquote>Details, button, collapsed</blockquote>
 
   <button class="back" onclick="window.location.href='../'">Back to test index</button>
   <script src="../js/support-check.js"></script>

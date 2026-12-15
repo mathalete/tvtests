@@ -21,6 +21,7 @@
         var timer = null;
         var longPressed = false;
         var HOLD_MS = 500;
+        var count = 0;
 
         btn.addEventListener('keydown', function (e) {
           if (e.repeat) return;
@@ -28,7 +29,8 @@
             longPressed = false;
             timer = setTimeout(function () {
               longPressed = true;
-              out.textContent = 'Long press detected (' + HOLD_MS + 'ms hold)';
+              count += 1;
+              out.textContent = 'Long press detected (' + HOLD_MS + 'ms hold). Count: ' + count;
             }, HOLD_MS);
           }
         });
@@ -37,7 +39,8 @@
           if (e.keyCode === 13 || e.keyCode === 32) {
             clearTimeout(timer);
             if (!longPressed) {
-              out.textContent = 'Short press (click)';
+              count += 1;
+              out.textContent = 'Short press (click). Count: ' + count;
             }
           }
         });

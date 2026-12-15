@@ -7,3 +7,23 @@ technique: Forms
 kind: listen
 browser_check: [inputType radio]
 ---
+
+## Test case 1: the selected radio button
+
+Code: `id="hd"`
+
+- Given the screen reader is on
+- When I move focus to the "HD" radio button
+- Then the screen reader says "HD"
+- And the screen reader says the group name "Video quality"
+- And the screen reader says that it is selected
+- And the screen reader should say that it is a radio button, and that it is 2 of 3
+
+## Test case 2: a radio button that is not selected
+
+Code: `id="sd"`
+
+- Given the screen reader is on
+- When I move focus to the "SD" radio button
+- Then the screen reader says "SD"
+- And the screen reader does not say that it is selected

@@ -126,9 +126,9 @@ function build() {
     process.exit(1);
   }
 
-  // By name, without the backticks that mark code in a name.
+  // By name, from its first letter: a name can start with a backtick or "<".
   tests.sort(function (a, b) {
-    var x = a.name.replace(/`/g, "").toLowerCase(), y = b.name.replace(/`/g, "").toLowerCase();
+    var x = a.name.replace(/^[^a-z0-9]+/i, "").toLowerCase(), y = b.name.replace(/^[^a-z0-9]+/i, "").toLowerCase();
     return x < y ? -1 : (x > y ? 1 : 0);
   });
   fs.writeFileSync(path.join(root, "app", "tests.json"), JSON.stringify({

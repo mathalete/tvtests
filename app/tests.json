@@ -206,13 +206,39 @@
   {
    "slug": "aria-expanded",
    "name": "`aria-expanded`",
-   "line": "The screen reader says if a menu is open or closed.",
+   "line": "The screen reader says if a panel is open or closed.",
    "need": 3,
    "also": [],
    "cat": "Semantics",
    "kind": "listen",
    "checks": [],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the panel is closed",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Details\" button",
+      "Then the screen reader says \"Details\"",
+      "And the screen reader says that it is collapsed, or closed",
+      "And the screen reader should say that it is a button, or say how to select it"
+     ],
+     "marks": [
+      "aria-expanded=\"false\""
+     ]
+    },
+    {
+     "title": "Test case 2: the panel is open",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the \"Details\" button",
+      "Then the page shows the text under the button",
+      "And the screen reader says that it is expanded, or open"
+     ],
+     "marks": [
+      "this.setAttribute('aria-expanded', !expanded);"
+     ]
+    }
+   ],
    "tested": "The `aria-expanded` attribute on a `<button>`"
   },
   {
@@ -459,7 +485,7 @@
   },
   {
    "slug": "button",
-   "name": "Button",
+   "name": "`<button>` element",
    "line": "The screen reader says the name of the button and its role.",
    "need": 3,
    "also": [],
@@ -468,7 +494,17 @@
    "checks": [
     "element button"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: a button with text",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the button",
+      "Then the screen reader says \"Play episode\"",
+      "And the screen reader should say that it is a button, or say how to select it"
+     ]
+    }
+   ],
    "tested": "The `<button>` element"
   },
   {
@@ -488,22 +524,6 @@
    "depends": [
     "video"
    ]
-  },
-  {
-   "slug": "checkbox",
-   "name": "Checkbox",
-   "line": "The screen reader says if the checkbox is ticked.",
-   "need": 3,
-   "also": [
-    7
-   ],
-   "cat": "Forms",
-   "kind": "listen",
-   "checks": [
-    "inputType checkbox"
-   ],
-   "cases": [],
-   "tested": "The `<input type=\"checkbox\">` element"
   },
   {
    "slug": "click",
@@ -628,8 +648,8 @@
   },
   {
    "slug": "disabled-state",
-   "name": "Disabled control",
-   "line": "The screen reader says that a control is not available.",
+   "name": "`disabled` attribute",
+   "line": "The screen reader says that a button is not available.",
    "need": 3,
    "also": [],
    "cat": "Forms",
@@ -638,7 +658,17 @@
     "element button",
     "idl disabled on button"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: a button with `disabled`",
+     "steps": [
+      "Given the screen reader can move to items that cannot get keyboard focus",
+      "When I move to the button",
+      "Then the screen reader says \"Play episode\"",
+      "And the screen reader says that it is disabled, dimmed or not available"
+     ]
+    }
+   ],
    "tested": "The `disabled` attribute on a `<button>`"
   },
   {
@@ -652,23 +682,6 @@
    "checks": [],
    "cases": [],
    "tested": "The CSS declaration `display: none`"
-  },
-  {
-   "slug": "select",
-   "name": "Dropdown",
-   "line": "The viewer can select an option from a list.",
-   "need": 3,
-   "also": [
-    6
-   ],
-   "cat": "Forms",
-   "kind": "listen",
-   "checks": [
-    "element select",
-    "element option"
-   ],
-   "cases": [],
-   "tested": "The `<select>` element"
   },
   {
    "slug": "focus",
@@ -965,6 +978,156 @@
    "tested": "An `<svg>` with `role=\"img\"` and a `<title>`"
   },
   {
+   "slug": "checkbox",
+   "name": "`<input type=\"checkbox\">`",
+   "line": "The screen reader says if the checkbox is ticked.",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType checkbox"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: a ticked checkbox",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the checkbox",
+      "Then the screen reader says \"Enable subtitles\"",
+      "And the screen reader says that it is ticked, checked or on",
+      "And the screen reader should say that it is a checkbox"
+     ]
+    },
+    {
+     "title": "Test case 2: the tick is removed",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the checkbox",
+      "Then the tick goes from the checkbox",
+      "And the screen reader says that it is not ticked, not checked or off"
+     ]
+    }
+   ],
+   "tested": "The `<input type=\"checkbox\">` element"
+  },
+  {
+   "slug": "input-type-password",
+   "name": "`<input type=\"password\">`",
+   "line": "The field hides the text that the viewer types.",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType password"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the name of the field",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the field",
+      "Then the screen reader says \"PIN\"",
+      "And the screen reader should say that it is a password field"
+     ]
+    },
+    {
+     "title": "Test case 2: text in the field",
+     "steps": [
+      "Given the screen reader is on",
+      "When I type \"1234\" in the field with the keyboard of the television",
+      "Then the field shows 4 dots",
+      "And the screen reader does not say \"1234\""
+     ]
+    }
+   ],
+   "tested": "The `<input type=\"password\">` element"
+  },
+  {
+   "slug": "range",
+   "name": "`<input type=\"range\">`",
+   "line": "The screen reader says the value of the slider.",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType range"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the name and the value",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the slider",
+      "Then the screen reader says \"Volume\"",
+      "And the screen reader says \"50\"",
+      "And the screen reader should say that it is a slider"
+     ]
+    },
+    {
+     "title": "Test case 2: the value changes",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the slider",
+      "When I press the Right arrow button",
+      "Then the page shows \"Value: 51\"",
+      "And the screen reader says \"51\""
+     ],
+     "marks": [
+      "oninput"
+     ]
+    }
+   ],
+   "tested": "The `<input type=\"range\">` element"
+  },
+  {
+   "slug": "input-type-text",
+   "name": "`<input type=\"text\">`",
+   "line": "The viewer can type text in the field.",
+   "need": 3,
+   "also": [],
+   "cat": "Forms",
+   "kind": "listen",
+   "checks": [
+    "inputType text"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the name of the field",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the field",
+      "Then the screen reader says \"Programme name\"",
+      "And the screen reader should say that it is a text field, or say how to type in it"
+     ]
+    },
+    {
+     "title": "Test case 2: the keyboard opens",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the field",
+      "Then the keyboard of the television opens"
+     ]
+    },
+    {
+     "title": "Test case 3: text in the field",
+     "steps": [
+      "Given the screen reader is on",
+      "When I type \"news\" in the field with the keyboard of the television",
+      "Then the field shows \"news\"",
+      "And the screen reader says the letters, or says \"news\""
+     ]
+    }
+   ],
+   "tested": "The `<input type=\"text\">` element"
+  },
+  {
    "slug": "keydown",
    "name": "`keydown` event",
    "line": "The page gets a signal when the viewer presses a remote button.",
@@ -1034,7 +1197,7 @@
   },
   {
    "slug": "label",
-   "name": "Label",
+   "name": "`<label>` element",
    "line": "The screen reader says the label of a field.",
    "need": 3,
    "also": [],
@@ -1044,7 +1207,16 @@
     "element label",
     "idl htmlFor on label"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: a text field with a label",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the field",
+      "Then the screen reader says \"Search programmes\""
+     ]
+    }
+   ],
    "tested": "The `<label>` element with the `for` attribute",
    "depends": [
     "input-type-text"
@@ -1099,7 +1271,36 @@
    "cat": "Interaction",
    "kind": "report",
    "checks": [],
-   "cases": []
+   "cases": [
+    {
+     "title": "Test case 1: a short press",
+     "steps": [
+      "Given the screen reader is off",
+      "When I press and quickly release the Select button on \"Press and hold\"",
+      "Then the page shows \"Short press (click)\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 2: a long press",
+     "steps": [
+      "Given the screen reader is off",
+      "When I hold the Select button on \"Press and hold\" for 1 second",
+      "Then the page shows \"Long press detected (500ms hold)\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 3: a long press with the screen reader on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I hold the Select button on \"Press and hold\" for 1 second",
+      "Then the page shows \"Long press detected (500ms hold)\"",
+      "And the count on the page goes up by 1"
+     ]
+    }
+   ],
+   "tested": "A long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds"
   },
   {
    "slug": "prefers-contrast",
@@ -1140,20 +1341,6 @@
     }
    ],
    "tested": "The `aria-label` attribute, set by `onfocus` and removed by `onblur`"
-  },
-  {
-   "slug": "input-type-password",
-   "name": "Password field",
-   "line": "The field hides the text that the viewer types.",
-   "need": 3,
-   "also": [],
-   "cat": "Forms",
-   "kind": "listen",
-   "checks": [
-    "inputType password"
-   ],
-   "cases": [],
-   "tested": "The `<input type=\"password\">` element"
   },
   {
    "slug": "polite",
@@ -1232,7 +1419,34 @@
    "checks": [
     "inputType radio"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the selected radio button",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"HD\" radio button",
+      "Then the screen reader says \"HD\"",
+      "And the screen reader says the group name \"Video quality\"",
+      "And the screen reader says that it is selected",
+      "And the screen reader should say that it is a radio button, and that it is 2 of 3"
+     ],
+     "marks": [
+      "id=\"hd\""
+     ]
+    },
+    {
+     "title": "Test case 2: a radio button that is not selected",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"SD\" radio button",
+      "Then the screen reader says \"SD\"",
+      "And the screen reader does not say that it is selected"
+     ],
+     "marks": [
+      "id=\"sd\""
+     ]
+    }
+   ],
    "tested": "The `<input type=\"radio\">` element"
   },
   {
@@ -1366,20 +1580,41 @@
    "tested": "The `<input type=\"search\">` element"
   },
   {
-   "slug": "range",
-   "name": "Slider",
-   "line": "The screen reader says the value of the slider.",
+   "slug": "select",
+   "name": "`<select>` element",
+   "line": "The viewer can select an option from a list.",
    "need": 3,
    "also": [
-    7
+    6
    ],
    "cat": "Forms",
    "kind": "listen",
    "checks": [
-    "inputType range"
+    "element select",
+    "element option"
    ],
-   "cases": [],
-   "tested": "The `<input type=\"range\">` element"
+   "cases": [
+    {
+     "title": "Test case 1: the name and the selected option",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the select element",
+      "Then the screen reader says \"Video quality\"",
+      "And the screen reader says \"HD\"",
+      "And the screen reader should say that it is a list of options, a combo box or a pop-up button, or say how to open it"
+     ]
+    },
+    {
+     "title": "Test case 2: a different option",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the select element and then select \"SD\"",
+      "Then the select element shows \"SD\"",
+      "And the screen reader says \"SD\""
+     ]
+    }
+   ],
+   "tested": "The `<select>` element"
   },
   {
    "slug": "role-tab",
@@ -1424,8 +1659,8 @@
   },
   {
    "slug": "textarea",
-   "name": "Text area",
-   "line": "The viewer can type more than one line of text.",
+   "name": "`<textarea>` element",
+   "line": "The screen reader says the name of the text area and the text in it.",
    "need": 3,
    "also": [],
    "cat": "Forms",
@@ -1433,27 +1668,32 @@
    "checks": [
     "element textarea"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "title": "Test case 1: the name of the text area",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the text area",
+      "Then the screen reader says \"Your feedback\"",
+      "And the screen reader should say that it is a text area or a text field, or say how to type in it"
+     ]
+    },
+    {
+     "title": "Test case 2: text in the text area",
+     "steps": [
+      "Given the screen reader is on",
+      "When I type \"news\" in the text area with the keyboard of the television",
+      "Then the text area shows \"news\"",
+      "And the screen reader says the letters, or says \"news\""
+     ]
+    }
+   ],
    "tested": "The `<textarea>` element"
   },
   {
-   "slug": "input-type-text",
-   "name": "Text field",
-   "line": "The viewer can type text in the field.",
-   "need": 3,
-   "also": [],
-   "cat": "Forms",
-   "kind": "listen",
-   "checks": [
-    "inputType text"
-   ],
-   "cases": [],
-   "tested": "The `<input type=\"text\">` element"
-  },
-  {
    "slug": "video",
-   "name": "Video",
-   "line": "The viewer can use the controls of the video player.",
+   "name": "`<video>` element",
+   "line": "The viewer can play and stop a video with the remote.",
    "need": 3,
    "also": [
     10
@@ -1464,8 +1704,35 @@
     "element video",
     "idl canPlayType on video"
    ],
-   "cases": [],
-   "tested": "The `<video>` element with `controls`"
+   "cases": [
+    {
+     "title": "Test case 1: focus on the video",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the video",
+      "And the screen reader should say that it is a video, or say how to play it"
+     ]
+    },
+    {
+     "title": "Test case 2: play",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the video",
+      "When I press the Select button",
+      "Then the video plays"
+     ]
+    },
+    {
+     "title": "Test case 3: stop",
+     "steps": [
+      "Given the screen reader is on",
+      "And the video plays",
+      "When I press the Select button",
+      "Then the video stops"
+     ]
+    }
+   ],
+   "tested": "The `<video>` element with the `controls` attribute, which shows the play and pause controls of the browser"
   },
   {
    "slug": "visibility-hidden",

@@ -137,7 +137,7 @@
     if (kind === "all") {
       first = data.tests.slice();
       first.sort(function (a, b) {
-        var x = plain(a.name).toLowerCase(), y = plain(b.name).toLowerCase();
+        var x = a.name.replace(/^[^a-z0-9]+/i, "").toLowerCase(), y = b.name.replace(/^[^a-z0-9]+/i, "").toLowerCase();
         return x < y ? -1 : (x > y ? 1 : 0);
       });
       return first;
