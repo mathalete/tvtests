@@ -8,8 +8,8 @@
    "heard": "Nothing. The screen reader was off.",
    "note": "The page showed \"click event fired\" and the count went up by 1.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide",
-   "browser": "Chrome 120"
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130"
   },
   {
    "device": "samsung",
@@ -19,8 +19,8 @@
    "heard": "Play, button.",
    "note": "One press of Select. The page showed \"click event fired. Count: 1\".",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide",
-   "browser": "Chrome 120"
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130"
   }
  ]
 }
