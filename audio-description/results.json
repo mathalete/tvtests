@@ -29,9 +29,9 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 2,
-   "result": "u",
-   "heard": "Audio description, switch, on, disabled, 2 of 24 items.",
-   "note": "Not run. In the accessibility shortcuts of the television, the audio description setting was on and disabled, so it could not be turned off."
+   "result": "p",
+   "heard": "Nothing. The screen reader was off.",
+   "note": "Audio description was turned off in the menu of the television. That was possible only while a live channel was on the screen; inside the app the setting was disabled. After the app was loaded again, the switch of the page started at Off, so the basic setting gave \"off\". The \"Television setting\" line was not read out. The accessibility framework does not give this setting on this television (see test case 1)."
   },
   {
    "device": "samsung",
@@ -42,7 +42,7 @@
    "case": 4,
    "result": "s",
    "heard": "Sound with audio description. Main sound. There is no audio description. Sound with audio description.",
-   "note": "Run with Voice Guide off. While the video played, the switch of the page changed the sound each time. The setting of the television stayed on."
+   "note": "Run with Voice Guide off. While the video played, the switch of the page changed the sound each time. The setting of the television stayed on. Run again with the setting of the television off: the switch of the page started at Off, and changed the sound to the described version and back."
   }
  ]
 }
