@@ -20,7 +20,8 @@
    "case": 2,
    "result": "x",
    "heard": "Skip forward 5 minutes, button.",
-   "note": "The bar moved on the screen when the button was selected. Nothing was said about the new position, and the bar could not be reached to read it."
+   "note": "Nothing was said about the new position, and the bar could not be reached to read it.",
+   "seen": "The bar moved when the button was selected."
   }
  ]
 }

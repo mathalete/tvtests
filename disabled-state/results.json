@@ -8,8 +8,8 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "s",
-   "heard": "Nothing.",
-   "note": "The button did not get focus. Voice Guide reads only the item with keyboard focus, so test case 1 cannot be run on this television."
+   "note": "Voice Guide reads only the item with keyboard focus, so test case 1 cannot be run on this television.",
+   "seen": "The button did not get focus."
   }
  ]
 }

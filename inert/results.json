@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Dialog button (should be reachable), button.",
-   "note": "Focus did not go to the button in the inert part of the page."
+   "seen": "Focus did not go to the button in the inert part of the page."
   }
  ]
 }

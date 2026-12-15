@@ -8,8 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "x",
-   "heard": "Nothing.",
-   "note": "Voice Guide reads only the item with keyboard focus, and this item cannot get keyboard focus, so it was not reached."
+   "note": "Nothing was said. Voice Guide reads only the item with keyboard focus, and this item cannot get keyboard focus, so it was not reached."
   }
  ]
 }

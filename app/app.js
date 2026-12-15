@@ -655,7 +655,7 @@
       }));
     }
     if ((records[test.slug] || []).length) {
-      actions.appendChild(button("app-btn", "What was heard", "heard", function () { go("heard", param.slug); }));
+      actions.appendChild(button("app-btn", "What was recorded", "heard", function () { go("heard", param.slug); }));
     }
     actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
     actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
@@ -1276,10 +1276,16 @@
 
   function drawHeard(slug) {
     var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
-    add(main, pageTop(test.name, true), el("h1", "app-h1", "What was heard"),
-      el("p", "app-p", "These are the words that the screen reader said in this test."));
+    add(main, pageTop(test.name, true), el("h1", "app-h1", "What was recorded"),
+      el("p", "app-p", "This is the record of each test case: the words of the screen reader, and the things that the page showed."));
     for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i)); }
     parts(shown);
+  }
+
+  // One part of a record, with a label that says what kind of thing it is.
+  function said(text, label) {
+    if (!text) { return null; }
+    return add(el("div", "app-said"), el("p", "app-small", label), el("blockquote", "app-quote", text));
   }
 
   function heardPart(record, index) {
@@ -1293,7 +1299,10 @@
         add(box,
           el("h2", "app-h2", "Test case " + record.case + ", " + tv.name + " with " + tv.reader),
           add(el("p", "app-small"), chip(record.result), document.createTextNode(facts.join(", ") + ".")),
-          el("blockquote", "app-quote", record.heard),
+          said(record.heard, "The screen reader said:"),
+          said(record.sound, "The sound of the video:"),
+          said(record.showed, "The page showed:"),
+          said(record.seen, "Seen on the screen:"),
           record.note ? el("p", "app-p", "Note: " + record.note) : null,
           el("p", "app-small", record.source));
       }

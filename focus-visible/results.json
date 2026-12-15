@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Styled with :focus, button.",
-   "note": "A thick white outline showed."
+   "seen": "A thick white outline round the button."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "Styled with :focus-visible, button.",
-   "note": "A thick white outline showed, the same as on the first button."
+   "seen": "A thick white outline round the button, the same as on the first button."
   }
  ]
 }

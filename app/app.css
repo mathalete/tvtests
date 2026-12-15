@@ -473,6 +473,21 @@ li.app-row-static {
 
 /* The names of the columns: body size and bold, with a line under them,
    so it is clear which television each result belongs to. */
+.app-said .app-small {
+	margin-bottom: 0.2rem;
+}
+
+/* A record can be long. Its quotes use the full width, so the record
+   stays on one screen. */
+.app-said .app-quote {
+	max-width: none;
+	padding: 0.4rem 0.8rem;
+}
+
+.app-said + .app-p {
+	max-width: none;
+}
+
 .app-cols {
 	display: flex;
 	align-items: flex-end;

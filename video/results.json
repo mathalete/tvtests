@@ -19,8 +19,8 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "x",
-   "heard": "Nothing more.",
-   "note": "The video did not play when Select was pressed. The controls inside the video element could not get focus with the remote, with Voice Guide on. The same kind of file played in the audio description test, where a button in the page starts the video."
+   "note": "The controls inside the video element could not get focus with the remote, with Voice Guide on. The same kind of file played in the audio description test, where a button in the page starts the video.",
+   "seen": "The video did not play when Select was pressed."
   }
  ]
 }

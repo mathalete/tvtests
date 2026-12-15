@@ -9,7 +9,8 @@
    "case": 1,
    "result": "p",
    "heard": "Ask the television again, button.",
-   "note": "Audio description was on in the menu of the television. The basic setting showed \"on\". The accessibility framework gave error -23, \"Invalid accessibility settings query\"; in the HbbTV settings test the framework says the television does not have audio description (notSupported). So one of the two ways gives the setting. The page has since been changed to show \"the television does not give this setting here\" for that answer."
+   "note": "Audio description was on in the menu of the television. In the HbbTV settings test the framework says the television does not have audio description (notSupported). So one of the two ways gives the setting. The page has since been changed to show \"the television does not give this setting here\" for that answer.",
+   "showed": "Television setting. Basic: on. Accessibility framework: the television gave error -23, Invalid accessibility settings query."
   },
   {
    "device": "samsung",
@@ -19,8 +20,9 @@
    "browser": "Chrome 130",
    "case": 3,
    "result": "s",
-   "heard": "Audio description in this page: On, button. Sound with audio description.",
-   "note": "The switch started at On, from the basic setting. The video played, and the described sound was heard."
+   "heard": "Audio description in this page: On, button.",
+   "note": "The switch started at On, from the basic setting, and the video played.",
+   "sound": "Sound with audio description."
   },
   {
    "device": "samsung",
@@ -30,8 +32,8 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "p",
-   "heard": "Nothing. The screen reader was off.",
-   "note": "Audio description was turned off in the menu of the television. That was possible only while a live channel was on the screen; inside the app the setting was disabled. After the app was loaded again, the switch of the page started at Off, and the page showed \"Basic: off\". The accessibility framework line showed error -23 again. The accessibility framework does not give this setting on this television (see test case 1)."
+   "note": "Voice Guide was off. Audio description was turned off in the menu of the television. That was possible only while a live channel was on the screen; inside the app the setting was disabled. After the app was loaded again, the switch of the page started at Off.",
+   "showed": "Television setting. Basic: off. Accessibility framework: the television gave error -23, Invalid accessibility settings query."
   },
   {
    "device": "samsung",
@@ -41,8 +43,8 @@
    "browser": "Chrome 130",
    "case": 4,
    "result": "s",
-   "heard": "Sound with audio description. Main sound. There is no audio description. Sound with audio description.",
-   "note": "Run with Voice Guide off. While the video played, the switch of the page changed the sound each time. The setting of the television stayed on. Run again with the setting of the television off: the switch of the page started at Off, and changed the sound to the described version and back."
+   "note": "Voice Guide was off. While the video played, the switch of the page changed the sound each time. The setting of the television stayed on. Run again with the setting of the television off: the switch of the page started at Off, and changed the sound to the described version and back.",
+   "sound": "Sound with audio description. Main sound. There is no audio description. Sound with audio description."
   }
  ]
 }

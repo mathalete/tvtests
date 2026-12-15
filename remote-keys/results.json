@@ -8,8 +8,8 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "heard": "Press buttons on the remote.",
-   "note": "Tried with Voice Guide on and with it off, and with both Samsung remotes, the short one and the full one. Every button tried was in the list: red, green, yellow and blue, play, rewind, pause, fast forward, the number buttons, and mute. Mute also changed the sound of the television."
+   "note": "Tried with Voice Guide on and with it off, and with both Samsung remotes, the short one and the full one. Mute also changed the sound of the television.",
+   "showed": "A keydown line and a keyup line for every button tried: red, green, yellow and blue, play, rewind, pause, fast forward, the number buttons, and mute."
   }
  ]
 }

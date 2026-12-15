@@ -5,11 +5,11 @@
    "case": 1,
    "result": "s",
    "date": "2026-12-15",
-   "heard": "Nothing. The screen reader was off.",
-   "note": "The page showed \"click event fired\" and the count went up by 1.",
+   "note": "Voice Guide was off.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130"
+   "browser": "Chrome 130",
+   "showed": "click event fired, and the count went up by 1."
   },
   {
    "device": "samsung",
@@ -17,10 +17,11 @@
    "result": "s",
    "date": "2026-12-15",
    "heard": "Play, button.",
-   "note": "One press of Select. The page showed \"click event fired. Count: 1\".",
+   "note": "One press of the Select button.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130"
+   "browser": "Chrome 130",
+   "showed": "click event fired. Count: 1"
   }
  ]
 }

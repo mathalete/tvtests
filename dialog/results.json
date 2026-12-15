@@ -20,7 +20,8 @@
    "case": 2,
    "result": "s",
    "heard": "Cancel, button. Delete, button. Cancel, button. Delete, button.",
-   "note": "The arrow buttons kept focus on Cancel and Delete. In the app, the app also keeps keyboard focus in an open dialog."
+   "note": "In the app, the app also keeps keyboard focus in an open dialog.",
+   "seen": "The arrow buttons kept focus on Cancel and Delete."
   },
   {
    "device": "samsung",
@@ -31,7 +32,7 @@
    "case": 3,
    "result": "s",
    "heard": "Cancel, button. Open dialog, button.",
-   "note": "The dialog closed and focus went back to Open dialog."
+   "seen": "The dialog closed and focus went back to Open dialog."
   }
  ]
 }

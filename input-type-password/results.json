@@ -20,7 +20,8 @@
    "case": 2,
    "result": "s",
    "heard": "1 character. 2 characters. 3 characters. 4 characters.",
-   "note": "The field showed dots. Voice Guide said the number of characters and not the characters. On the keyboard it said each key as focus moved to it, for example \"3, 4, 5\"."
+   "note": "Voice Guide said the number of characters and not the characters. On the keyboard it said each key as focus moved to it, for example \"3, 4, 5\".",
+   "seen": "Dots in the field."
   }
  ]
 }

@@ -19,7 +19,8 @@
    "case": 2,
    "result": "p",
    "heard": "Expanded, Details, button.",
-   "note": "When the button was selected, the panel opened and the attribute changed, but nothing was said. \"Expanded\" was said only after focus moved off the button and back."
+   "note": "Nothing was said when the button was selected. \"Expanded\" was said only after focus moved off the button and back.",
+   "seen": "The panel opened when the button was selected."
   }
  ]
 }

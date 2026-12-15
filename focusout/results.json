@@ -9,7 +9,7 @@
    "case": 2,
    "result": "s",
    "heard": "Home, button. Settings, button. Exit, button.",
-   "note": "The page showed \"focusout event fired on: Home. Count: 1\", then \"on: Settings. Count: 2\"."
+   "showed": "focusout event fired on: Home. Count: 1. Then: focusout event fired on: Settings. Count: 2"
   }
  ]
 }

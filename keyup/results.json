@@ -8,8 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "heard": "Nothing. The screen reader was off.",
-   "note": "Reported by the tester as working with Voice Guide off."
+   "note": "Voice Guide was off. Reported by the tester as working."
   },
   {
    "device": "samsung",
@@ -20,7 +19,8 @@
    "case": 2,
    "result": "s",
    "heard": "Press and release any key, button.",
-   "note": "The count went up with each press. When the test opened, a keyup line was already under the button, from the release of the Select button that opened the test."
+   "note": "When the test opened, a keyup line was already under the button, from the release of the Select button that opened the test.",
+   "showed": "A keyup line, with the count going up at each press."
   }
  ]
 }

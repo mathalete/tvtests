@@ -9,7 +9,8 @@
    "case": 3,
    "result": "s",
    "heard": "Press and hold, button.",
-   "note": "The page showed \"Long press detected (500ms hold)\" with the count going up. A short press with the screen reader on also showed \"Short press (click)\"."
+   "note": "A short press with the screen reader on also showed \"Short press (click)\".",
+   "showed": "Long press detected (500ms hold), with the count going up."
   }
  ]
 }

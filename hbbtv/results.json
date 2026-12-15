@@ -8,8 +8,8 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "heard": "Ask the television again, button.",
-   "note": "With Voice Guide on, the page showed \"Screen reader: On. speed: 100. The setting has an effect in HbbTV apps. tvosAndHbbTV\". The other lines: Subtitles off, tvosAndHbbTV. Audio description notSupported. High contrast off, tvosOnly. Magnification off, tvosOnly. Dialogue enhancement notSupported. Signing notSupported. Response to a button press on, type audio, tvosOnly. Basic settings: all five supported; subtitles false; audio description true; framework version 1.7.1. The basic setting gives audio description as true, and the framework says the television does not have it."
+   "note": "Voice Guide was on. The basic setting gives audio description as true, and the framework says the television does not have it.",
+   "showed": "Screen reader: On. speed: 100. The setting has an effect in HbbTV apps (tvosAndHbbTV). Subtitles: Off (tvosAndHbbTV). Audio description: notSupported. High contrast: Off (tvosOnly). Magnification: Off (tvosOnly). Dialogue enhancement: notSupported. Signing: notSupported. Response to a button press: On, type audio (tvosOnly). Basic settings: all five supported. Reported values: subtitles: false; audio description: true; framework endpoint version: 1.7.1"
   }
  ]
 }

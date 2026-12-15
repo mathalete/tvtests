@@ -5,8 +5,7 @@
    "case": 1,
    "result": "s",
    "date": "2026-12-15",
-   "heard": "Nothing. The screen reader was off.",
-   "note": "Reported by the tester as working with Voice Guide off. The line under the button was not read out for this case.",
+   "note": "Voice Guide was off. Reported by the tester as working. The line under the button was not read out for this case.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130"
@@ -17,10 +16,11 @@
    "result": "s",
    "date": "2026-12-15",
    "heard": "Press any key, button.",
-   "note": "The Select button was pressed on \"Press any key\". The page showed \"keydown fired: Enter (13). Count: 1\".",
+   "note": "The Select button was pressed on \"Press any key\".",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130"
+   "browser": "Chrome 130",
+   "showed": "keydown fired: Enter (13). Count: 1"
   }
  ]
 }
