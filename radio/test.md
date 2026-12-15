@@ -21,6 +21,8 @@ Code: `id="hd"`
 
 ## Test case 2: a radio button that is not selected
 
+Control: yes
+
 Code: `id="sd"`
 
 - Given the screen reader is on

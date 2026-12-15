@@ -20,6 +20,8 @@ Code: `aria-current="page"`
 
 ## Test case 2: a link for a different page
 
+Control: yes
+
 Code: `>About<`
 
 - Given the screen reader is on

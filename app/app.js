@@ -164,7 +164,7 @@
   /* ---------- Results ---------- */
 
   // The result of one test case on one device, from its records. A case
-  // with no record is "u", not tested. Where records disagree it is "p".
+  // with no record is "u", not tested.
   function caseResult(slug, deviceId, caseNumber) {
     var list = records[slug] || [], found = [], i;
     for (i = 0; i < list.length; i += 1) {
@@ -173,29 +173,44 @@
     return combine(found);
   }
 
-  // The result of a whole test on one device: every case that has been run.
+  // The test cases of a test that count in its result. A test case marked
+  // "Control: yes" in test.md is a check that nothing more is said. It
+  // would pass on a television that ignores the technique, so it is shown
+  // and does not count.
+  function countingCases(test) {
+    var numbers = [], i;
+    for (i = 0; i < test.cases.length; i += 1) { if (!test.cases[i].control) { numbers.push(i + 1); } }
+    if (!numbers.length) { numbers.push(1); }
+    return numbers;
+  }
+
+  // How many of those test cases have a result on one device.
+  function runCount(slug, deviceId) {
+    var test = testBySlug(slug), numbers = countingCases(test), run = 0, i;
+    for (i = 0; i < numbers.length; i += 1) { if (caseResult(slug, deviceId, numbers[i]) !== "u") { run += 1; } }
+    return { run: run, all: numbers.length };
+  }
+
+  // The result of a whole test on one device: the weakest result of the
+  // test cases that count and have been run.
   function testResult(slug, deviceId) {
-    var list = records[slug] || [], found = [], i;
-    for (i = 0; i < list.length; i += 1) {
-      if (list[i].device === deviceId) { found.push(list[i].result); }
+    var test = testBySlug(slug), numbers = countingCases(test), found = [], i, result;
+    for (i = 0; i < numbers.length; i += 1) {
+      result = caseResult(slug, deviceId, numbers[i]);
+      if (result !== "u") { found.push(result); }
     }
     return combine(found);
   }
 
-  // All supported gives supported, with a note if any had one. None
-  // supported gives not supported. Anything else is partly supported.
+  // The weakest result. One "not supported" gives not supported. If not,
+  // one "partly supported" gives partly supported. If not, one note gives
+  // supported with a note. This is the rule of the HTML5 accessibility
+  // tests by Steve Faulkner: a feature is as good as its weakest part.
   function combine(results) {
-    var good = 0, noted = 0, bad = 0, part = 0, i;
+    var order = ["x", "p", "n", "s"], i;
     if (!results.length) { return "u"; }
-    for (i = 0; i < results.length; i += 1) {
-      if (results[i] === "s") { good += 1; }
-      if (results[i] === "n") { good += 1; noted += 1; }
-      if (results[i] === "x") { bad += 1; }
-      if (results[i] === "p") { part += 1; }
-    }
-    if (part || (good && bad)) { return "p"; }
-    if (bad) { return "x"; }
-    return noted ? "n" : "s";
+    for (i = 0; i < order.length; i += 1) { if (results.indexOf(order[i]) > -1) { return order[i]; } }
+    return "u";
   }
 
   function symbol(result) {
@@ -246,6 +261,12 @@
     // A full stop for the screen reader, so results in a row do not run on.
     node.appendChild(el("span", "app-hidden", ". "));
     return node;
+  }
+
+  // Words for a result that is not from every test case: " (1 of 2 run)".
+  function partRun(slug, deviceId) {
+    var count = runCount(slug, deviceId);
+    return count.run && count.run < count.all ? " (" + count.run + " of " + count.all + " run)" : "";
   }
 
   // Counts for a list of tests on one device.
@@ -532,7 +553,7 @@
         add(el("span", "app-row-line", tests[i].line), el("span", "app-hidden", "."))));
       for (j = 0; j < data.devices.length; j += 1) {
         cell = el("span", "app-cell");
-        cell.appendChild(chip(testResult(tests[i].slug, data.devices[j].id), data.devices[j].name, null, true));
+        cell.appendChild(chip(testResult(tests[i].slug, data.devices[j].id), data.devices[j].name, partRun(tests[i].slug, data.devices[j].id), true));
         row.appendChild(cell);
       }
       row.appendChild(arrow());
@@ -858,10 +879,23 @@
     after.appendChild(el("h2", "app-h2", { listen: "Results with a screen reader", look: "Results on screen", setting: "Results with the television’s setting", report: "Results reported by the page" }[test.kind] || "Results"));
     after.appendChild(columns(caseCount > 1 ? "Test case" : ""));
     list = el("ul", "app-list");
+    if (caseCount > 1) {
+      // The result of the test: the weakest result of its test cases.
+      line = el("li", "app-row app-row-static app-row-total");
+      line.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", "This test"), el("span", "app-hidden", "."))));
+      for (j = 0; j < devices.length; j += 1) {
+        text = el("span", "app-cell");
+        text.appendChild(chip(testResult(test.slug, devices[j].id), devices[j].name, partRun(test.slug, devices[j].id), true));
+        line.appendChild(text);
+      }
+      list.appendChild(line);
+    }
     for (i = 1; i <= Math.max(caseCount, 1); i += 1) {
       line = el("li", "app-row app-row-static");
       line.appendChild(add(el("span", "app-row-main"),
-        add(el("span", "app-row-name", caseCount > 1 ? "Test case " + i : "This test"), el("span", "app-hidden", "."))));
+        add(el("span", "app-row-name", caseCount > 1 ? "Test case " + i : "This test"),
+          test.cases[i - 1] && test.cases[i - 1].control ? el("span", "app-row-line", "A check. It does not count in the result of the test.") : null,
+          el("span", "app-hidden", "."))));
       for (j = 0; j < devices.length; j += 1) {
         tv = devices[j];
         text = el("span", "app-cell");
@@ -871,7 +905,30 @@
       list.appendChild(line);
     }
     after.appendChild(list);
+    if (caseCount > 1) {
+      after.appendChild(el("p", "app-small", "The result of the test is the weakest result of its test cases."));
+    }
+    // The software that each result is for.
+    for (j = 0; j < devices.length; j += 1) {
+      text = softwareOf(test.slug, devices[j].id);
+      if (text) { after.appendChild(el("p", "app-small", devices[j].name + ": " + text)); }
+    }
     waiting(after, test);
+  }
+
+  // The software and the date of the newest result of a test on a device.
+  function softwareOf(slug, deviceId) {
+    var list = records[slug] || [], newest = null, i, parts;
+    for (i = 0; i < list.length; i += 1) {
+      if (list[i].device === deviceId && (!newest || list[i].date >= newest.date)) { newest = list[i]; }
+    }
+    if (!newest) { return ""; }
+    parts = [];
+    if (newest.software && newest.software !== "Not recorded") { parts.push(newest.software); }
+    if (newest.browser) { parts.push(newest.browser); }
+    if (newest.verbosity) { parts.push("verbosity " + newest.verbosity); }
+    parts.push("tested " + formatDate(newest.date));
+    return parts.join(", ") + ".";
   }
 
   // A test that depends on another is not worth running on a television
@@ -1358,6 +1415,14 @@
         box.appendChild(list);
         box.appendChild(el("p", "app-p", "A result is for the full television: the browser and the screen reader together."));
         box.appendChild(el("p", "app-p", "A result is an observation of what a television does. It is not approval or criticism of a manufacturer or a product."));
+      } },
+      { label: "Result of a test", build: function (box) {
+        text(box, "The result of a test", [
+          "A test can have more than one test case. Each test case has its own result. The result of the test is the weakest result of its test cases: one “Not supported” makes the test “Not supported”.",
+          "A check is a test case that makes sure the screen reader does not say something. A check does not count in the result of the test.",
+          "If only some test cases have a result, the result shows the number, for example “Supported (1 of 2 run)”.",
+          "Each result is for one television, with the software it had on the date of the test. The page of the test shows that software."
+        ]);
       } }
     ]);
   }

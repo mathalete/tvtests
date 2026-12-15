@@ -210,6 +210,7 @@
       "Then the screen reader says \"About\"",
       "And the screen reader does not say that it is the current page"
      ],
+     "control": true,
      "marks": [
       ">About<"
      ]
@@ -1748,6 +1749,7 @@
       "Then the screen reader says \"SD\"",
       "And the screen reader does not say that it is selected"
      ],
+     "control": true,
      "marks": [
       "id=\"sd\""
      ]
@@ -1961,6 +1963,7 @@
       "Then the screen reader says \"Privacy\"",
       "And the screen reader does not say that it is selected"
      ],
+     "control": true,
      "marks": [
       "id=\"tab-privacy\""
      ]

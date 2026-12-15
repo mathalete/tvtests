@@ -21,6 +21,8 @@ Code: `aria-selected="true"`
 
 ## Test case 2: a tab that is not selected
 
+Control: yes
+
 Code: `id="tab-privacy"`
 
 - Given the screen reader is on

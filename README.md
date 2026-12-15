@@ -101,6 +101,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
    - In `name` and in the heading of a test case, put a name from the code between backticks, as in `` `click` event ``. The app shows it in a code font. Spell it as it is in the code.
    - `arrow_script: off` keeps the app's arrow-button script off while focus is in the test case. Use it where the test's own page does not load `js/spatial-nav.js`, so the test is the same in both places.
    - `app_focus_style: off` stops the app adding its own focus style in the test case. Use it for a test about focus styles.
+   - A `Control: yes` line under the heading of a test case marks a check: a test case that makes sure the screen reader does not say something. It would pass on a television that ignores the technique, so the app shows it and does not count it in the result of the test. The result of a test is the weakest result of its other test cases.
    - A `Code:` line under the heading of a test case names, between backticks, the pieces of code that the test case is about. "Show code" marks each line that holds one with the number of the test case.
    - A test that needs a script puts it in a `<script>` element inside its `<div class="test-case">`, with every element the script writes to. The app runs that script when it shows the test. A script that listens on `document` or `window` must add its listeners one time only, because the app can show the test more than once.
    - Each `##` heading is a test case, in the order they are on the page, with its Given, When, Then.

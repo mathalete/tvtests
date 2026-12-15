@@ -299,6 +299,15 @@ button.app-tile {
 	margin-bottom: 0.4rem;
 }
 
+/* The result of the test, over the results of its test cases. */
+.app-row-total {
+	border-bottom-width: 0.15rem;
+}
+
+.app-row-total .app-row-name {
+	font-size: 1.1rem;
+}
+
 li.app-row-static {
 	margin-bottom: 0;
 }

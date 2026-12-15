@@ -53,6 +53,9 @@ function readCases(body) {
     if (heading) {
       current = { title: heading[1].trim(), steps: [] };
       cases.push(current);
+    } else if (/^Control:\s*yes\s*$/i.test(line) && current) {
+      // A check that nothing more is said. It does not count in the result.
+      current.control = true;
     } else if (code && current) {
       found = code[1].match(/`[^`]+`/g) || [];
       current.marks = (current.marks || []).concat(found.map(function (item) { return item.slice(1, -1); }));
