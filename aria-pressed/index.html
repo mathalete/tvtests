@@ -15,9 +15,11 @@
     <button aria-pressed="false" onclick="
       const pressed = this.getAttribute('aria-pressed') === 'true';
       this.setAttribute('aria-pressed', !pressed);
+      document.getElementById('pressed-output').textContent = 'aria-pressed is now ' + !pressed;
     ">
       Mute
     </button>
+    <p id="pressed-output">aria-pressed is now false</p>
   </div>
 
   <h2>Checks</h2>

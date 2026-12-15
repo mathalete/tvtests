@@ -20,7 +20,7 @@
    "case": 2,
    "result": "x",
    "heard": "Off, Mute, switch.",
-   "note": "After the Select button was pressed a few times, and after focus moved off the button and back, Voice Guide still said \"off\". The page does not show the state, so the tester could not see if the attribute changed."
+   "note": "After the Select button was pressed a few times, and after focus moved off the button and back, Voice Guide still said \"off\". The page does not show the state, so the tester could not see if the attribute changed. The page has since been changed to show the value of the attribute. Run this test case again."
   }
  ]
 }
