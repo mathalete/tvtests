@@ -766,7 +766,7 @@
     var line = el("p", "app-small app-browser"), i, found, anyNo = false;
     line.appendChild(el("strong", "", "Browser check: "));
     if (!test.checks || !test.checks.length) {
-      line.appendChild(document.createTextNode("not available. A page cannot ask the browser about this feature."));
+      line.appendChild(document.createTextNode("none. Every browser has this feature, or a page cannot ask the browser about it."));
       return line;
     }
     for (i = 0; i < test.checks.length; i += 1) {
