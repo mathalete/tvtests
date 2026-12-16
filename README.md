@@ -100,7 +100,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
    - `browser_check` is what the page asks the browser, or `none`. It can ask about an element (`element dialog`), an input type (`inputType search`), a property (`idl showModal on dialog`), an object (`api matchMedia`), a media query (`mediaQuery forced-colors`), a selector (`selector :focus-visible`), or if it can play the video files of the tests (`canPlay mp4`). Ask about the thing the test is about: the element, input type, property or query that the test uses. The answer is shown as Supported or Not supported, so a result from an old television shows if its browser has the feature. There is no check for an event, because a browser can send an event and have no property named for it.
    - In `name` and in the heading of a test case, put a name from the code between backticks, as in `` `click` event ``. The app shows it in a code font. Spell it as it is in the code.
    - `related` lists the folders of tests about a like technique, as in `related: [aria-label, aria-labelledby]`. The app shows a button for each under the test. It can be left out. A value cannot contain a comma, because a comma separates the items of a list.
-   - Name a test for the element, attribute, selector, class, event or media query that it is about, followed by that word, as in `` `<dialog>` element `` or `` `aria-current` attribute ``. A name that shows a value needs no word after it, as in `` `role="alert"` ``. Give a plain name to a test of a behaviour, such as "Long press".
+   - Name a test for the element, attribute, selector, class, event or media query that it is about, followed by that word, as in `` `<dialog>` element `` or `` `aria-current` attribute ``. A name that shows a value needs no word after it, as in `` `role="alert"` ``. Give a plain name to a test of a behaviour, such as "Custom long press".
    - `arrow_script: off` keeps the app's arrow-button script off while focus is in the test case. Use it where the test's own page does not load `js/spatial-nav.js`, so the test is the same in both places.
    - `app_focus_style: off` stops the app adding its own focus style in the test case. Use it for a test about focus styles.
    - A `Control: yes` line under the heading of a test case marks a check: a test case that makes sure the screen reader does not say something. It would pass on a television that ignores the technique, so the app shows it and does not count it in the result of the test. The result of a test is the weakest result of its other test cases.
@@ -126,6 +126,16 @@ Each platform in `devices` has an `id`, a `name` and a `reader` (the name of its
 - `where`: where the tests were run, such as in BBC iPlayer.
 
 A result is one of: supported; supported, with a note; partly supported; not supported; not tested. A test judges the television, not the page.
+
+### The accessibility settings of a platform
+
+`app/settings/<id>.json` lists the accessibility settings of one platform, where `<id>` is the id of the platform in `app/config.json`. The app shows them from "Accessibility settings" on the platform's part of Results. A platform with no file shows "not recorded".
+
+- `from` says where the list comes from: the menu, the model, the software and the date.
+- `groups` is a list of groups. Each has a `name` and its `settings`.
+- A setting has a `name`, as the menu of the platform shows it, and `says`, the description that the platform shows for it, word for word. Use `null` for `says` when the description is not recorded. Do not write a description of your own.
+- `answer` says if an app can find out that the setting is on: `hbbtv` (the HbbTV 2.0.4 setting), `older` (the older HbbTV setting only), `query` (a media query), `no` (it was tested and the page was not told), `none` (a page has no way to ask) or `untested`.
+- `observed` is what was seen in the tests, in one or two sentences. `tests` lists the folders of the tests behind the answer. `parts` lists settings inside this setting, each with a `name` and `says`.
 
 ## Spatial navigation
 

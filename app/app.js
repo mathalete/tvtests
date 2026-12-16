@@ -357,7 +357,7 @@
   function back() {
     if (stack.length < 2) { return false; }
     // Going back from a test lands on that test's row in the list.
-    if (top().view === "test") { stack[stack.length - 2].focus = "test-" + top().param.slug; }
+    if (top().view === "test") { stack[stack.length - 2].focus = (stack[stack.length - 2].view === "setting" ? "related-" : "test-") + top().param.slug; }
     stack.pop();
     draw();
     return true;
@@ -374,7 +374,7 @@
 
   function setCurrent(view) {
     var buttons = menu.getElementsByTagName("button"), i, owner;
-    owner = { home: "home", tests: "tests", need: "tests", cat: "tests", results: "results", platforms: "results", about: "about" }[view];
+    owner = { home: "home", tests: "tests", need: "tests", cat: "tests", results: "results", platforms: "results", settings: "results", setting: "results", about: "about" }[view];
     for (i = 0; i < buttons.length; i += 1) {
       if (owner && buttons[i].getAttribute("data-view") === owner) {
         buttons[i].setAttribute("aria-current", "page");
@@ -386,7 +386,7 @@
 
   function draw() {
     var state = top(), leftovers, i;
-    var views = { home: drawHome, tests: drawTests, need: drawList, cat: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, platforms: drawPlatforms, about: drawAbout };
+    var views = { home: drawHome, tests: drawTests, need: drawList, cat: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, platforms: drawPlatforms, settings: drawSettings, setting: drawSetting, about: drawAbout };
     while (main.firstChild) { main.removeChild(main.firstChild); }
     // The script of a test can put an object at the end of the page to ask
     // the television a question. It goes when the page changes.
@@ -490,7 +490,6 @@
     var i, j, item, carry;
 
     add(main,
-      pageTop("BBC television accessibility", false),
       el("h1", "app-h1", HOME_NAME),
       el("p", "app-p", "These tests show which web features each platform supports, in its browser and its screen reader. A platform is a television, or a streaming device that is connected to a television. Each test is in a group for a user need."));
     if (device) {
@@ -693,7 +692,7 @@
           remember();
           stack.push({ view: "platforms", param: null, focus: null, part: index });
           draw();
-        })));
+        }), button("app-btn", "Accessibility settings", "settings-" + tv.id, function () { go("settings", tv.id); })));
         if (!counts.run) { return; }
         box.appendChild(el("h2", "app-h2", "Results by user need"));
         needRows(box, [tv], true);
@@ -1514,6 +1513,88 @@
       el("p", "app-p", "A result is for the platform and the versions on this page. A new version of the software can change a result."));
     for (i = 0; i < data.devices.length; i += 1) { list.push(partFor(data.devices[i])); }
     parts(list);
+  }
+
+  /* ---------- The accessibility settings of a platform ---------- */
+
+  // Can an app find out that a setting is on? The result symbol and the
+  // words for each answer in app/settings/<id>.json.
+  var ANSWERS = {
+    hbbtv: ["s", "Yes, with the HbbTV 2.0.4 setting"],
+    older: ["p", "Yes, with the older HbbTV setting only"],
+    query: ["s", "Yes, with a media query"],
+    no: ["x", "No"],
+    none: ["o", "A page has no way to ask"],
+    untested: ["u", "Not tested"]
+  };
+
+  function answer(setting) {
+    var found = ANSWERS[setting.answer] || ANSWERS.untested, node = el("span", "app-chip");
+    add(node, symbol(found[0]), document.createTextNode(found[1]), el("span", "app-hidden", ". "));
+    return node;
+  }
+
+  function drawSettings(id) {
+    var tv = deviceById(id), all = (data.settings || {})[id], list = [], g;
+    function groupPart(group, index) {
+      return { label: group.name, build: function (box) {
+        var rows = el("ul", "app-list"), head = el("div", "app-cols app-cols-go"), i, item, row, cell;
+        head.setAttribute("aria-hidden", "true");
+        add(head, el("span", "", group.settings.length + (group.settings.length === 1 ? " setting" : " settings")),
+          el("span", "app-cell app-cell-answer", "Can an app find out that it is on?"));
+        box.appendChild(head);
+        for (i = 0; i < group.settings.length; i += 1) {
+          item = el("li");
+          row = button("app-row", null, "setting-" + index + "-" + i, (function (place) {
+            return function () { go("setting", { device: id, group: index, place: place }); };
+          }(i)));
+          cell = el("span", "app-cell app-cell-answer");
+          add(cell, el("span", "app-hidden", "Can an app find out that it is on? "), answer(group.settings[i]));
+          add(row, add(el("span", "app-row-main"),
+            add(el("span", "app-row-name", group.settings[i].name), el("span", "app-hidden", ".")),
+            add(el("span", "app-row-line", group.settings[i].says || "The description on the television is not recorded."), el("span", "app-hidden", " "))),
+            cell, arrow());
+          item.appendChild(row);
+          rows.appendChild(item);
+        }
+        box.appendChild(rows);
+      } };
+    }
+    add(main, pageTop("Results, " + tv.name, true), el("h1", "app-h1", "Accessibility settings: " + tv.name));
+    if (!all) {
+      main.appendChild(el("p", "app-p", "The accessibility settings of this platform are not recorded."));
+      return;
+    }
+    main.appendChild(el("p", "app-small", "From: " + all.from + " The line under each name is the description that the television shows."));
+    for (g = 0; g < all.groups.length; g += 1) { list.push(groupPart(all.groups[g], g)); }
+    parts(list);
+  }
+
+  function drawSetting(param) {
+    var tv = deviceById(param.device), group = data.settings[param.device].groups[param.group], setting = group.settings[param.place];
+    var tests = setting.tests || [], facts, row, i;
+    add(main, pageTop("Accessibility settings: " + tv.name + ", " + group.name.toLowerCase(), true), el("h1", "app-h1", setting.name));
+    main.appendChild(el("h2", "app-h2", "What the television says"));
+    main.appendChild(setting.says ? el("blockquote", "app-quote", setting.says) : el("p", "app-p", "The description on the television is not recorded."));
+    if (setting.parts) {
+      facts = el("dl", "app-facts app-facts-two");
+      for (i = 0; i < setting.parts.length; i += 1) {
+        facts.appendChild(add(el("div"), el("dt", "", setting.parts[i].name), el("dd", "", setting.parts[i].says)));
+      }
+      main.appendChild(facts);
+    }
+    main.appendChild(el("h2", "app-h2", "Can an app find out that it is on?"));
+    main.appendChild(add(el("p", "app-p"), answer(setting)));
+    if (setting.observed) { main.appendChild(elRich("p", "app-p", setting.observed)); }
+    if (setting.answer === "none") { main.appendChild(el("p", "app-p", "HbbTV 2.0.4 has no setting for this, and there is no media query for it.")); }
+    main.appendChild(el("h2", "app-h2", tests.length === 1 ? "Test" : "Tests"));
+    if (tests.length) {
+      row = el("div", "app-actions");
+      for (i = 0; i < tests.length; i += 1) { row.appendChild(relatedButton(testBySlug(tests[i]))); }
+      main.appendChild(row);
+    } else {
+      main.appendChild(el("p", "app-p", setting.answer === "none" ? "No test." : "No test yet."));
+    }
   }
 
   /* ---------- About ---------- */

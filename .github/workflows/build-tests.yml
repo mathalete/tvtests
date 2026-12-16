@@ -10,6 +10,7 @@ on:
       - "*/test.md"
       - "*/results.json"
       - "app/config.json"
+      - "app/settings/*.json"
       - "tools/build-tests.js"
   workflow_dispatch:
 

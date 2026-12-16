@@ -1,12 +1,12 @@
 ---
-name: Long press
-line: The page gets a signal when the viewer holds a remote button.
-tested: A long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds
+name: Custom long press
+line: The browser has no long press. This is a custom long press, from the `keydown` and `keyup` events and a timer.
+tested: A custom long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds
 needs: [3]
 technique: Interaction
 kind: report
 browser_check: none
-related: [keydown, keyup, click, remote-keys]
+related: [keydown, keyup, key-repeat, click, remote-keys]
 ---
 
 ## Test case 1: a short press

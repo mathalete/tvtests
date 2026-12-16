@@ -1,0 +1,185 @@
+{
+ "from": "The Accessibility menu of the Samsung S90F (2025), Tizen 10.0, on 16 Dec 2026.",
+ "groups": [
+  {
+   "name": "Screen reader",
+   "settings": [
+    {
+     "name": "Voice Guide Settings",
+     "says": "Set up Voice Guide. This feature will read and describe menus and options to help with basic TV functions.",
+     "answer": "hbbtv",
+     "observed": "The television reported On with Voice Guide on, and Off with Voice Guide off.",
+     "tests": [
+      "hbbtv-screen-reader"
+     ],
+     "parts": [
+      {
+       "name": "Volume",
+       "says": "Adjust the Voice Guide volume."
+      },
+      {
+       "name": "Speed",
+       "says": "Adjust the Voice Guide speed."
+      },
+      {
+       "name": "Pitch",
+       "says": "Adjust the Voice Guide pitch."
+      },
+      {
+       "name": "TV Background Volume",
+       "says": "Choose the TV volume level when Voice Guide is speaking."
+      }
+     ]
+    },
+    {
+     "name": "Audio Screen",
+     "says": "Hear on-screen information read aloud through voice guidance.",
+     "answer": "none"
+    }
+   ]
+  },
+  {
+   "name": "Seeing the screen",
+   "settings": [
+    {
+     "name": "Auto Picture Off",
+     "says": "Turns off the screen but keeps playing sound. Press any button (except Power or Volume Up/Down) on your remote to turn the screen back on.",
+     "answer": "none"
+    },
+    {
+     "name": "Magnification",
+     "says": "Zooms in on images or text. You can adjust the zoom level or pan across the screen.",
+     "answer": "no",
+     "observed": "With Magnification on, the HbbTV 2.0.4 magnification setting reported Off.",
+     "tests": [
+      "hbbtv-magnification"
+     ]
+    },
+    {
+     "name": "High Contrast",
+     "says": "Increase the contrast between the text and background for Smart Hub and the Settings menu.",
+     "answer": "hbbtv",
+     "observed": "The HbbTV 2.0.4 setting reported On with High Contrast on, and Off with it off. The media queries `forced-colors` and `prefers-contrast` did not change.",
+     "tests": [
+      "hbbtv-high-contrast",
+      "forced-colors",
+      "prefers-contrast"
+     ]
+    },
+    {
+     "name": "Zoom Menu and Text",
+     "says": "Change the size of menus and other text.",
+     "answer": "hbbtv",
+     "observed": "With Zoom Menu and Text on, the HbbTV 2.0.4 magnification setting reported On.",
+     "tests": [
+      "hbbtv-magnification"
+     ]
+    },
+    {
+     "name": "Greyscale",
+     "says": "Displays content in black and white.",
+     "answer": "none"
+    },
+    {
+     "name": "Colour Inversion",
+     "says": "Inverts all the colours on screen, so light colours become dark and dark colours become light.",
+     "answer": "no",
+     "observed": "The colours on the screen inverted. The media query `inverted-colors` did not change.",
+     "tests": [
+      "inverted-colors"
+     ]
+    },
+    {
+     "name": "SeeColors Mode",
+     "says": null,
+     "answer": "none"
+    },
+    {
+     "name": "Moving Text and Image",
+     "says": null,
+     "answer": "no",
+     "observed": "With Moving Text and Image off, the media query `prefers-reduced-motion` did not change.",
+     "tests": [
+      "reduce-motion"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sound",
+   "settings": [
+    {
+     "name": "Audio Description Settings",
+     "says": "Set up Audio Description to hear a voice describe the on-screen action. Available for supported content.",
+     "answer": "older",
+     "observed": "The television says that it does not have the HbbTV 2.0.4 setting. The older HbbTV setting gives On and Off.",
+     "tests": [
+      "hbbtv-audio-description"
+     ]
+    },
+    {
+     "name": "Multi-output Audio",
+     "says": "Use your TV speakers and Bluetooth devices at the same time. When on, you can set the volume so your Bluetooth devices are louder than the TV speakers.",
+     "answer": "none"
+    }
+   ]
+  },
+  {
+   "name": "Subtitles and signing",
+   "settings": [
+    {
+     "name": "Subtitle Settings",
+     "says": null,
+     "answer": "hbbtv",
+     "observed": "The television reported On, with the language, and Off.",
+     "tests": [
+      "hbbtv-subtitles",
+      "captions"
+     ]
+    },
+    {
+     "name": "Sign Language Zoom Settings",
+     "says": "Set up the sign language window zoom level.",
+     "answer": "no",
+     "observed": "The television says that it does not have the HbbTV 2.0.4 signing setting.",
+     "tests": [
+      "hbbtv-signing"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Remote and menus",
+   "settings": [
+    {
+     "name": "Learn TV Remote",
+     "says": null,
+     "answer": "none"
+    },
+    {
+     "name": "Menu Learning Screen",
+     "says": null,
+     "answer": "none"
+    },
+    {
+     "name": "Remote Button Repeat Settings",
+     "says": "Configure the button repeat settings. When on, the button repeat rate slows down while you press and hold a button on the remote.",
+     "answer": "untested",
+     "tests": [
+      "key-repeat"
+     ]
+    },
+    {
+     "name": "Accessibility Shortcut Settings",
+     "says": null,
+     "answer": "none"
+    },
+    {
+     "name": "Time to Take Action",
+     "says": null,
+     "answer": "none"
+    }
+   ]
+  }
+ ]
+}

@@ -50,6 +50,193 @@
    "os": "Android TV OS 14, build UTTA.260813.002, security patch of 1 August 2026"
   }
  ],
+ "settings": {
+  "samsung": {
+   "from": "The Accessibility menu of the Samsung S90F (2025), Tizen 10.0, on 16 Dec 2026.",
+   "groups": [
+    {
+     "name": "Screen reader",
+     "settings": [
+      {
+       "name": "Voice Guide Settings",
+       "says": "Set up Voice Guide. This feature will read and describe menus and options to help with basic TV functions.",
+       "answer": "hbbtv",
+       "observed": "The television reported On with Voice Guide on, and Off with Voice Guide off.",
+       "tests": [
+        "hbbtv-screen-reader"
+       ],
+       "parts": [
+        {
+         "name": "Volume",
+         "says": "Adjust the Voice Guide volume."
+        },
+        {
+         "name": "Speed",
+         "says": "Adjust the Voice Guide speed."
+        },
+        {
+         "name": "Pitch",
+         "says": "Adjust the Voice Guide pitch."
+        },
+        {
+         "name": "TV Background Volume",
+         "says": "Choose the TV volume level when Voice Guide is speaking."
+        }
+       ]
+      },
+      {
+       "name": "Audio Screen",
+       "says": "Hear on-screen information read aloud through voice guidance.",
+       "answer": "none"
+      }
+     ]
+    },
+    {
+     "name": "Seeing the screen",
+     "settings": [
+      {
+       "name": "Auto Picture Off",
+       "says": "Turns off the screen but keeps playing sound. Press any button (except Power or Volume Up/Down) on your remote to turn the screen back on.",
+       "answer": "none"
+      },
+      {
+       "name": "Magnification",
+       "says": "Zooms in on images or text. You can adjust the zoom level or pan across the screen.",
+       "answer": "no",
+       "observed": "With Magnification on, the HbbTV 2.0.4 magnification setting reported Off.",
+       "tests": [
+        "hbbtv-magnification"
+       ]
+      },
+      {
+       "name": "High Contrast",
+       "says": "Increase the contrast between the text and background for Smart Hub and the Settings menu.",
+       "answer": "hbbtv",
+       "observed": "The HbbTV 2.0.4 setting reported On with High Contrast on, and Off with it off. The media queries `forced-colors` and `prefers-contrast` did not change.",
+       "tests": [
+        "hbbtv-high-contrast",
+        "forced-colors",
+        "prefers-contrast"
+       ]
+      },
+      {
+       "name": "Zoom Menu and Text",
+       "says": "Change the size of menus and other text.",
+       "answer": "hbbtv",
+       "observed": "With Zoom Menu and Text on, the HbbTV 2.0.4 magnification setting reported On.",
+       "tests": [
+        "hbbtv-magnification"
+       ]
+      },
+      {
+       "name": "Greyscale",
+       "says": "Displays content in black and white.",
+       "answer": "none"
+      },
+      {
+       "name": "Colour Inversion",
+       "says": "Inverts all the colours on screen, so light colours become dark and dark colours become light.",
+       "answer": "no",
+       "observed": "The colours on the screen inverted. The media query `inverted-colors` did not change.",
+       "tests": [
+        "inverted-colors"
+       ]
+      },
+      {
+       "name": "SeeColors Mode",
+       "says": null,
+       "answer": "none"
+      },
+      {
+       "name": "Moving Text and Image",
+       "says": null,
+       "answer": "no",
+       "observed": "With Moving Text and Image off, the media query `prefers-reduced-motion` did not change.",
+       "tests": [
+        "reduce-motion"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sound",
+     "settings": [
+      {
+       "name": "Audio Description Settings",
+       "says": "Set up Audio Description to hear a voice describe the on-screen action. Available for supported content.",
+       "answer": "older",
+       "observed": "The television says that it does not have the HbbTV 2.0.4 setting. The older HbbTV setting gives On and Off.",
+       "tests": [
+        "hbbtv-audio-description"
+       ]
+      },
+      {
+       "name": "Multi-output Audio",
+       "says": "Use your TV speakers and Bluetooth devices at the same time. When on, you can set the volume so your Bluetooth devices are louder than the TV speakers.",
+       "answer": "none"
+      }
+     ]
+    },
+    {
+     "name": "Subtitles and signing",
+     "settings": [
+      {
+       "name": "Subtitle Settings",
+       "says": null,
+       "answer": "hbbtv",
+       "observed": "The television reported On, with the language, and Off.",
+       "tests": [
+        "hbbtv-subtitles",
+        "captions"
+       ]
+      },
+      {
+       "name": "Sign Language Zoom Settings",
+       "says": "Set up the sign language window zoom level.",
+       "answer": "no",
+       "observed": "The television says that it does not have the HbbTV 2.0.4 signing setting.",
+       "tests": [
+        "hbbtv-signing"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Remote and menus",
+     "settings": [
+      {
+       "name": "Learn TV Remote",
+       "says": null,
+       "answer": "none"
+      },
+      {
+       "name": "Menu Learning Screen",
+       "says": null,
+       "answer": "none"
+      },
+      {
+       "name": "Remote Button Repeat Settings",
+       "says": "Configure the button repeat settings. When on, the button repeat rate slows down while you press and hold a button on the remote.",
+       "answer": "untested",
+       "tests": [
+        "key-repeat"
+       ]
+      },
+      {
+       "name": "Accessibility Shortcut Settings",
+       "says": null,
+       "answer": "none"
+      },
+      {
+       "name": "Time to Take Action",
+       "says": null,
+       "answer": "none"
+      }
+     ]
+    }
+   ]
+  }
+ },
  "cats": [
   "Adaptability",
   "Forms",
@@ -891,6 +1078,54 @@
     "keyup",
     "remote-keys",
     "long-press"
+   ],
+   "results": true
+  },
+  {
+   "slug": "long-press",
+   "name": "Custom long press",
+   "line": "The browser has no long press. This is a custom long press, from the `keydown` and `keyup` events and a timer.",
+   "need": 3,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a short press",
+     "steps": [
+      "Given the screen reader is off",
+      "When I press and quickly release the Select button on \"Press and hold\"",
+      "Then the page shows \"Short press (click)\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 2: a long press",
+     "steps": [
+      "Given the screen reader is off",
+      "When I hold the Select button on \"Press and hold\" for 1 second",
+      "Then the page shows \"Long press detected (500ms hold)\"",
+      "And the count on the page goes up by 1"
+     ]
+    },
+    {
+     "title": "Test case 3: a long press with the screen reader on",
+     "steps": [
+      "Given the screen reader is on",
+      "When I hold the Select button on \"Press and hold\" for 1 second",
+      "Then the page shows \"Long press detected (500ms hold)\"",
+      "And the count on the page goes up by 1"
+     ]
+    }
+   ],
+   "tested": "A custom long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds",
+   "related": [
+    "keydown",
+    "keyup",
+    "key-repeat",
+    "click",
+    "remote-keys"
    ],
    "results": true
   },
@@ -1760,6 +1995,44 @@
    "results": true
   },
   {
+   "slug": "key-repeat",
+   "name": "Held button: repeated `keydown` events",
+   "line": "The page gets the `keydown` event again and again while the viewer holds a remote button.",
+   "need": 3,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: the Select button is held",
+     "steps": [
+      "Given the screen reader is off",
+      "And the setting of the television for slower button repeats is off",
+      "When I hold the Select button on \"Hold Select\" for 3 seconds, then release it",
+      "Then the page shows \"Repeated keydown events\" with a number above 0",
+      "And the page shows \"Repeats in each second\" with a number"
+     ]
+    },
+    {
+     "title": "Test case 2: the television's setting for slower repeats is on",
+     "steps": [
+      "Given the screen reader is off",
+      "And the setting of the television for slower button repeats is on",
+      "When I hold the Select button on \"Hold Select\" for 3 seconds, then release it",
+      "Then the number for \"Repeats in each second\" is lower than in test case 1"
+     ]
+    }
+   ],
+   "tested": "Repeated `keydown` events while the Select button is held, and how fast they come",
+   "related": [
+    "keydown",
+    "keyup",
+    "long-press"
+   ],
+   "results": true
+  },
+  {
    "slug": "hidden-attribute",
    "name": "`hidden` attribute",
    "line": "The screen reader does not say hidden content.",
@@ -2194,6 +2467,7 @@
    "tested": "The `keydown` event, with `onkeydown`",
    "related": [
     "keyup",
+    "key-repeat",
     "click",
     "remote-keys",
     "long-press"
@@ -2273,53 +2547,6 @@
     "aria-label",
     "aria-labelledby",
     "fieldset-legend"
-   ],
-   "results": true
-  },
-  {
-   "slug": "long-press",
-   "name": "Long press",
-   "line": "The page gets a signal when the viewer holds a remote button.",
-   "need": 3,
-   "also": [],
-   "cat": "Interaction",
-   "kind": "report",
-   "checks": [],
-   "cases": [
-    {
-     "title": "Test case 1: a short press",
-     "steps": [
-      "Given the screen reader is off",
-      "When I press and quickly release the Select button on \"Press and hold\"",
-      "Then the page shows \"Short press (click)\"",
-      "And the count on the page goes up by 1"
-     ]
-    },
-    {
-     "title": "Test case 2: a long press",
-     "steps": [
-      "Given the screen reader is off",
-      "When I hold the Select button on \"Press and hold\" for 1 second",
-      "Then the page shows \"Long press detected (500ms hold)\"",
-      "And the count on the page goes up by 1"
-     ]
-    },
-    {
-     "title": "Test case 3: a long press with the screen reader on",
-     "steps": [
-      "Given the screen reader is on",
-      "When I hold the Select button on \"Press and hold\" for 1 second",
-      "Then the page shows \"Long press detected (500ms hold)\"",
-      "And the count on the page goes up by 1"
-     ]
-    }
-   ],
-   "tested": "A long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds",
-   "related": [
-    "keydown",
-    "keyup",
-    "click",
-    "remote-keys"
    ],
    "results": true
   },

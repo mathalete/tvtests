@@ -143,8 +143,25 @@ function build() {
     var x = a.name.replace(/^[^a-z0-9]+/i, "").toLowerCase(), y = b.name.replace(/^[^a-z0-9]+/i, "").toLowerCase();
     return x < y ? -1 : (x > y ? 1 : 0);
   });
+  // The accessibility settings of each platform, from app/settings/<id>.json,
+  // where <id> is the id of the platform in app/config.json.
+  var settings = {}, settingsDir = path.join(root, "app", "settings");
+  var slugs = tests.map(function (test) { return test.slug; });
+  config.devices.forEach(function (tv) {
+    var file = path.join(settingsDir, tv.id + ".json");
+    if (!fs.existsSync(file)) { return; }
+    settings[tv.id] = JSON.parse(fs.readFileSync(file, "utf8"));
+    settings[tv.id].groups.forEach(function (group) {
+      group.settings.forEach(function (setting) {
+        (setting.tests || []).forEach(function (slug) {
+          if (slugs.indexOf(slug) === -1) { throw new Error("app/settings/" + tv.id + ".json names the test " + slug + ", which does not exist."); }
+        });
+      });
+    });
+  });
   fs.writeFileSync(path.join(root, "app", "tests.json"), JSON.stringify({
     devices: config.devices,
+    settings: settings,
     cats: Object.keys(techniques).sort(),
     needs: config.needs,
     tests: tests

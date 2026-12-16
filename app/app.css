@@ -1153,3 +1153,9 @@ li.app-row-static {
 	width: 6.5rem;
 	margin: 0 0.6rem 0 0;
 }
+
+/* ---------- The accessibility settings of a platform ---------- */
+
+.app-cell-answer {
+	flex-basis: 19rem;
+}
