@@ -1051,3 +1051,27 @@ li.app-row-static {
 		border: 1px solid CanvasText;
 	}
 }
+
+/* Platforms tested: the details in two columns, so that one platform fits
+   on the screen. Each name and its value stay together. */
+.app-facts-two {
+	max-width: none;
+	-webkit-column-count: 2;
+	column-count: 2;
+	-webkit-column-gap: 2rem;
+	column-gap: 2rem;
+}
+
+.app-facts-two div {
+	display: inline-block;
+	width: 100%;
+	-webkit-column-break-inside: avoid;
+	break-inside: avoid;
+}
+
+@media (max-width: 50rem) {
+	.app-facts-two {
+		-webkit-column-count: 1;
+		column-count: 1;
+	}
+}

@@ -4,25 +4,43 @@
    "id": "samsung",
    "name": "Samsung",
    "reader": "Voice Guide",
-   "setup": "Voice Guide is on. The other settings are not in the record."
+   "setup": "Voice Guide is on. The speed is 100. The other settings are not recorded.",
+   "kind": "Television",
+   "model": "Samsung S90F, a 2025 model",
+   "osName": "Tizen 10.0",
+   "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
+   "readerVersion": "Voice Guide. It is part of the software of the television.",
+   "where": "In BBC iPlayer."
   },
   {
    "id": "lg",
    "name": "LG",
    "reader": "Audio Guidance",
-   "setup": "Audio Guidance is on. No tests were done."
+   "setup": "No tests were done.",
+   "kind": "Television",
+   "where": "No tests were done."
   },
   {
    "id": "firetv",
    "name": "Fire TV",
    "reader": "VoiceView",
-   "setup": "VoiceView is on. VoiceView has a verbosity setting. The level is not in the record."
+   "setup": "VoiceView has a verbosity setting. The level is not recorded.",
+   "kind": "Streaming device",
+   "connected": "Samsung S90F television",
+   "where": "No tests were done."
   },
   {
    "id": "googletv",
    "name": "Google TV",
    "reader": "TalkBack",
-   "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so."
+   "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so.",
+   "kind": "Streaming device",
+   "connected": "Samsung S90F television",
+   "browser": "Chrome 83",
+   "readerVersion": "TalkBack 14.2",
+   "where": "In BBC iPlayer."
   }
  ],
  "needs": [

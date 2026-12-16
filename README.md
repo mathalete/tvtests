@@ -108,7 +108,20 @@ The **Code** section is generated directly from the live test markup, so it alwa
 
 4. Push. A GitHub Action runs `node tools/build-tests.js`, rebuilds `app/tests.json` and gives the app a new build label. To do the same by hand, run `node tools/build-tests.js --stamp`.
 
-The televisions and the user needs are listed in `app/config.json`. Results go in a `results.json` in the test's folder.
+The platforms and the user needs are listed in `app/config.json`. A platform is a television, or a streaming device that is connected to a television. Results go in a `results.json` in the test's folder.
+
+Each platform in `devices` has an `id`, a `name` and a `reader` (the name of its screen reader). These fields are optional, and the page "Platforms tested" shows "Not recorded" for one that is missing:
+
+- `kind`: "Television" or "Streaming device".
+- `model`: the model of the television or the device.
+- `connected`: for a streaming device, the television it is connected to.
+- `osName`: the operating system and its version in a few words, shown on Home.
+- `os`: the operating system in full, with the firmware.
+- `browser`: the browser engine and its version.
+- `hbbtv`: the HbbTV version, where the platform has one.
+- `readerVersion`: the screen reader and its version.
+- `setup`: the settings of the screen reader, such as verbosity.
+- `where`: where the tests were run, such as in BBC iPlayer.
 
 A result is one of: supported; supported, with a note; partly supported; not supported; not tested. A test judges the television, not the page.
 
