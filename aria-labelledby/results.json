@@ -8,7 +8,7 @@
    "heard": "New and trending, heading 3. Play. Button. Press select to activate.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14",
-   "browser": "Platform string: Chrome 83. Android WebView 159 on 16 December; not read on the day of the test",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {

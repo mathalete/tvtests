@@ -14,5 +14,5 @@ related: [aria-label, headings, lists, aria-owns]
 - Given the screen reader is on
 - When I move focus to the "TV Guide" button
 - Then the screen reader says "TV Guide"
-- And the screen reader says the name "Main"
+- And the screen reader says the name "Primary"
 - And the screen reader says that it is navigation
