@@ -21,6 +21,19 @@
    "result": "s",
    "note": "Voice Guide was off. Each press of the setting in the app changed the sound of the video between the described version and the main version. The setting of the television did not change. With the setting of the television off, the setting in the app started at Off, and changed the sound in the same way.",
    "sound": "Sound with audio description. Main sound. There is no audio description. Sound with audio description."
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "Audio description in the app: On, button. Press select to activate.",
+   "note": "TalkBack was on.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High",
+   "sound": "The sound changed between \"Sound with audio description.\" and \"Main sound. There is no audio description.\" when the button was selected."
   }
  ]
 }

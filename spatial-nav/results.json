@@ -20,6 +20,30 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "seen": "Focus went to the item below each time, not to the next item in the page."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "Button 1, button. Button 2, button.",
+   "note": "TalkBack was on. The Right arrow button moved from \"Button 1\" to \"Button 2\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Button 1, button. Button 2, button.",
+   "note": "TalkBack was on. The Down arrow button moved from \"Button 1\" to \"Button 2\", not to \"Button 4\". The Right and Down arrow buttons did the same thing: each moved to the next item in the order of the page, from \"Button 1\" through to \"Button 5\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
