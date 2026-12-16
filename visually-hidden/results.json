@@ -21,6 +21,16 @@
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "seen": "The button showed only the word \"Play\"."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "heard": "Play Doctor Who episode one, button."
   }
  ]
 }

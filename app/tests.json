@@ -180,7 +180,8 @@
     "decorative-images",
     "svg",
     "role-img"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "alt-text-focusable",
@@ -220,7 +221,8 @@
     "decorative-images",
     "svg",
     "role-img"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "aria-current",
@@ -2675,7 +2677,8 @@
     "alt-text-focusable",
     "decorative-images",
     "svg"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "role-status",
@@ -2826,7 +2829,8 @@
     "alt-text-focusable",
     "decorative-images",
     "role-img"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "textarea",
