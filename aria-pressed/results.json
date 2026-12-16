@@ -21,6 +21,18 @@
    "result": "x",
    "heard": "Off, Mute, switch.",
    "note": "Voice Guide still said \"off\" after the Select button was pressed, and after focus moved off the button and back."
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "On.",
+   "note": "Selected again, TalkBack said \"Off\", then \"On\" on the next press.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
