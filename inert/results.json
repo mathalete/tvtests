@@ -10,6 +10,16 @@
    "result": "s",
    "heard": "Dialog button (should be reachable), button.",
    "seen": "Focus did not go to the button in the inert part of the page."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "note": "Voice Guide was on. The content with the inert attribute could not be reached and was not said. Voice Guide reads only the item with keyboard focus."
   }
  ]
 }

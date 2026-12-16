@@ -2,14 +2,14 @@
  "records": [
   {
    "device": "samsung",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "heard": "Unable to play media. Video, disabled.",
-   "note": "Voice Guide said \"Video\", and also \"Unable to play media\" and \"disabled\"."
+   "heard": "Video.",
+   "note": "On 15 December, Voice Guide said \"Unable to play media. Video, disabled.\" On 16 December it said only \"Video\"."
   },
   {
    "device": "samsung",
@@ -19,8 +19,20 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "x",
-   "note": "The controls inside the video element could not get focus with the remote, with Voice Guide on. The same kind of file played in the audio description test, where a button in the page starts the video.",
-   "seen": "The video did not play when Select was pressed."
+   "note": "Focus went to the video, and Select did nothing: the video did not play. Seen on 15 and 16 December, with Voice Guide on. The same kind of file played in the audio description test, where a button in the page starts the video.",
+   "seen": "The video did not play when Select was pressed.",
+   "heard": "Video."
+  },
+  {
+   "device": "samsung",
+   "case": 3,
+   "result": "x",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "note": "The video did not play, so Select could not stop it. Select did nothing on the video.",
+   "heard": "Video."
   }
  ]
 }

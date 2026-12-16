@@ -2,13 +2,23 @@
  "records": [
   {
    "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "x",
+   "note": "The disabled button could not be reached with Voice Guide on or off. So the viewer is not told that the button is there, or that it is disabled."
+  },
+  {
+   "device": "samsung",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 2,
    "result": "s",
-   "note": "Voice Guide reads only the item with keyboard focus, so test case 1 cannot be run on this television.",
+   "note": "Focus did not go to the disabled button, with Voice Guide on or off.",
    "seen": "The button did not get focus."
   }
  ]

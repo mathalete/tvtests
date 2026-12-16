@@ -6,7 +6,7 @@ needs: [2]
 technique: Structure
 kind: listen
 browser_check: [element nav]
-related: [headings, lists, aria-owns, role-tab]
+related: [aria-label, headings, lists, aria-owns]
 ---
 
 ## Test case 1: a navigation area with a name

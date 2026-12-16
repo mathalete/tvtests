@@ -1,24 +1,18 @@
 ---
-name: `aria-label` attribute
+name: `aria-label` attribute on a button
 line: The screen reader says the name that aria-label gives.
-tested: The `aria-label` attribute
+tested: The `aria-label` attribute on a `<button>` that has no text
 needs: [5, 3]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [aria-labelledby, aria-describedby, aria-label-on-focus, visually-hidden]
+related: [landmarks, aria-labelledby, aria-describedby, aria-label-on-focus]
 ---
 
-## Test case 1: a button with a symbol and no text
+## Test case 1
 
 - Given the screen reader is on
 - When I move focus to the button
 - Then the screen reader says "Close dialog"
 - And the screen reader does not say a different name for the button
 - And the screen reader should say that it is a button, or say how to select it
-
-## Test case 2: a list of links with a name
-
-- Given the screen reader can move to items that cannot get keyboard focus
-- When I move to the list of links
-- Then the screen reader says "Primary navigation"

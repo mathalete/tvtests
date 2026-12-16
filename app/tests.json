@@ -297,7 +297,8 @@
     "aria-labelledby",
     "aria-label-on-focus",
     "visually-hidden"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "aria-expanded",
@@ -405,7 +406,7 @@
   },
   {
    "slug": "aria-label",
-   "name": "`aria-label` attribute",
+   "name": "`aria-label` attribute on a button",
    "line": "The screen reader says the name that aria-label gives.",
    "need": 5,
    "also": [
@@ -416,7 +417,7 @@
    "checks": [],
    "cases": [
     {
-     "title": "Test case 1: a button with a symbol and no text",
+     "title": "Test case 1",
      "steps": [
       "Given the screen reader is on",
       "When I move focus to the button",
@@ -424,23 +425,16 @@
       "And the screen reader does not say a different name for the button",
       "And the screen reader should say that it is a button, or say how to select it"
      ]
-    },
-    {
-     "title": "Test case 2: a list of links with a name",
-     "steps": [
-      "Given the screen reader can move to items that cannot get keyboard focus",
-      "When I move to the list of links",
-      "Then the screen reader says \"Primary navigation\""
-     ]
     }
    ],
-   "tested": "The `aria-label` attribute",
+   "tested": "The `aria-label` attribute on a `<button>` that has no text",
    "related": [
+    "landmarks",
     "aria-labelledby",
     "aria-describedby",
-    "aria-label-on-focus",
-    "visually-hidden"
-   ]
+    "aria-label-on-focus"
+   ],
+   "results": true
   },
   {
    "slug": "aria-label-on-focus",
@@ -2321,10 +2315,10 @@
    ],
    "tested": "The `<nav>` element with `aria-label`",
    "related": [
+    "aria-label",
     "headings",
     "lists",
-    "aria-owns",
-    "role-tab"
+    "aria-owns"
    ],
    "results": true
   },
