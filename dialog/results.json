@@ -32,6 +32,42 @@
    "result": "s",
    "heard": "Cancel, button. Open dialog, button.",
    "seen": "The dialog closed and focus went back to Open dialog."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Cancel, button. Press select to activate.",
+   "note": "Focus moved to the \"Cancel\" button. TalkBack did not say that it is a dialog, and did not say \"Confirm deletion\" when the dialog opened.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "Delete, button. Press select to activate. Cancel, button. Confirm deletion, heading 2. Are you sure you want to delete this episode?",
+   "note": "TalkBack stayed inside the dialog. It moved to the two buttons, and up to the heading and the text of the dialog. It did not move to \"Open dialog\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 3,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "Open dialog, button.",
+   "note": "The dialog closed when \"Cancel\" was selected, and focus went back to the \"Open dialog\" button.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }

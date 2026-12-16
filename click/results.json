@@ -22,6 +22,28 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "showed": "click event fired. Count: 1"
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "note": "TalkBack was off. The page showed \"click event fired\" and the count went up by 1 on each press, to 3.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "note": "TalkBack was on. The page showed \"click event fired\" when the \"Play\" button was selected.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
