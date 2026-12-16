@@ -9,7 +9,7 @@
    "model": "Samsung S90F, a 2025 model",
    "osName": "Tizen 10.0",
    "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
+   "browser": "Chrome 130, from the platform string. The browser does not give its version in a different way.",
    "hbbtv": "1.7.1, which is HbbTV 2.0.4",
    "readerVersion": "Voice Guide. It is part of the software of the television.",
    "where": "In BBC iPlayer."
@@ -33,7 +33,7 @@
    "model": "Fire TV Cube, 3rd generation",
    "osName": "Fire OS 7.7.1.8",
    "os": "Fire OS 7.7.1.8 (PS7718/5826), Fire TV Home version 7330553.1",
-   "browser": "Chromium 138 (138.0.7204.244)"
+   "browser": "Android WebView 138, on Chromium 138 (138.0.7204.244). The platform string agrees."
   },
   {
    "id": "googletv",
@@ -42,7 +42,7 @@
    "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so.",
    "kind": "Streaming device",
    "connected": "Samsung S90F television",
-   "browser": "The platform string says Chrome 83. The engine is newer: it knows the :where() selector, which came in Chrome 88.",
+   "browser": "Android WebView 159, on Chromium 159. The platform string says Chrome 83.",
    "readerVersion": "TalkBack 14.2",
    "where": "In BBC iPlayer.",
    "model": "Chromecast HD, with Google TV",
