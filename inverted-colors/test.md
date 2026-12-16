@@ -11,7 +11,7 @@ related: [forced-colors, prefers-contrast, dark-mode, hbbtv-high-contrast]
 
 ## Test case 1: the setting is off
 
-- Given the setting for colour inversion is off
+- Given the setting for colour inversion is off, or the television has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Not inverted"
 - And the panel has a thin border

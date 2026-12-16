@@ -11,7 +11,7 @@ related: [reduce-motion, prefers-contrast, forced-colors]
 
 ## Test case 1: the setting is off
 
-- Given the setting for less transparency is off
+- Given the setting for less transparency is off, or the television has no setting for it
 - When I open the test
 - Then the page shows "Current preference: No preference"
 - And the panel has a thin border

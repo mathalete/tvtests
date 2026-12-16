@@ -11,7 +11,7 @@ related: [prefers-contrast, dark-mode, reduce-motion, inverted-colors]
 
 ## Test case 1: the setting is off
 
-- Given high contrast is off on the television
+- Given high contrast is off on the television, or the television has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Not active"
 - And the panel is blue on white

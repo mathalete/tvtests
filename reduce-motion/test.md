@@ -11,7 +11,7 @@ related: [forced-colors, prefers-contrast, dark-mode, inverted-colors]
 
 ## Test case 1: the setting is off
 
-- Given the setting for less motion is off
+- Given the setting for less motion is off, or the television has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Reduce motion off"
 - And the box moves from side to side

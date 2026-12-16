@@ -11,7 +11,7 @@ related: [forced-colors, dark-mode, reduce-motion, inverted-colors]
 
 ## Test case 1: the setting is off
 
-- Given the setting for more contrast is off
+- Given the setting for more contrast is off, or the television has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Default"
 - And the panel has a thin grey border
