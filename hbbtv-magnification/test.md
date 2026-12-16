@@ -21,7 +21,7 @@ Code: `"uiMagnifier"` `org.hbbtv.af.featureSupportInfo`
 
 Code: `org.hbbtv.af.featureSettingsQuery`
 
-- Given magnification is on in the menu of the television
+- Given a setting that makes the screen or its text larger is on in the menu of the television
 - When I select "Ask the television again"
 - Then the line "Is it on?" shows "On"
 
@@ -29,6 +29,6 @@ Code: `org.hbbtv.af.featureSettingsQuery`
 
 Code: `org.hbbtv.af.featureSettingsQuery`
 
-- Given magnification is off in the menu of the television
+- Given no setting that makes the screen or its text larger is on in the menu of the television
 - When I select "Ask the television again"
 - Then the line "Is it on?" shows "Off"

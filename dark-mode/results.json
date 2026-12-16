@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "showed": "Browser check: Supported. Current preference: Light.",
+   "note": "The television has no setting for a dark or a light appearance."
+  },
+  {
+   "device": "samsung",
+   "case": 2,
+   "result": "u",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "showed": "Browser check: the prefers-color-scheme media query: Supported.",
+   "note": "No setting on the television. The Accessibility menu has no setting for a dark or a light appearance."
+  }
+ ]
+}

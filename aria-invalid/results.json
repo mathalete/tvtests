@@ -8,8 +8,8 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "x",
-   "heard": "Editing. Email address. On-screen keyboard. Not an email. Lowercase a. Check the notification or open the SmartThings app for text input. Press and hold microphone. Enter text with your voice.",
-   "note": "The name of the field and its text, \"not an email\", were said. Nothing was said about an error or an invalid field, and \"Enter a valid email address.\" was not said. The television opened its own keyboard when focus went to the field."
+   "heard": "Editing. Email address. Paragraph. On-screen keyboard. Not an email. Lowercase a. Check the notification or open the SmartThings app for text input. Press and hold microphone. Enter text with your voice.",
+   "note": "The name of the field and its text, \"not an email\", were said. Nothing was said about an error or an invalid field. Voice Guide said \"paragraph\", which is the type of the element that holds the description, and did not say the description, \"Enter a valid email address.\" The television opened its own keyboard when focus went to the field."
   }
  ]
 }

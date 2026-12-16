@@ -1304,7 +1304,8 @@
     "dark-mode",
     "reduce-motion",
     "inverted-colors"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "headings",
@@ -1480,7 +1481,7 @@
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given magnification is on in the menu of the television",
+      "Given a setting that makes the screen or its text larger is on in the menu of the television",
       "When I select \"Ask the television again\"",
       "Then the line \"Is it on?\" shows \"On\""
      ],
@@ -1491,7 +1492,7 @@
     {
      "title": "Test case 3: the setting is off",
      "steps": [
-      "Given magnification is off in the menu of the television",
+      "Given no setting that makes the screen or its text larger is on in the menu of the television",
       "When I select \"Ask the television again\"",
       "Then the line \"Is it on?\" shows \"Off\""
      ],
@@ -2133,7 +2134,8 @@
     "prefers-contrast",
     "dark-mode",
     "hbbtv-high-contrast"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "keydown",
@@ -2399,7 +2401,8 @@
     "prefers-contrast",
     "reduce-motion",
     "inverted-colors"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "prefers-contrast",
@@ -2438,7 +2441,8 @@
     "dark-mode",
     "reduce-motion",
     "inverted-colors"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "reduce-motion",
@@ -2477,7 +2481,8 @@
     "prefers-contrast",
     "dark-mode",
     "inverted-colors"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "reduced-transparency",
@@ -2515,7 +2520,8 @@
     "reduce-motion",
     "prefers-contrast",
     "forced-colors"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "progressbar",

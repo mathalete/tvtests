@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "showed": "Browser check: Supported. Current preference: Reduce motion off.",
+   "note": "Moving Text and Image was on, which is how the television comes."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "x",
+   "showed": "Current preference: Reduce motion off.",
+   "note": "Moving Text and Image was turned off in the Accessibility menu of the television, which is the setting for less motion. The page showed no change. The page listens for a change. The app was not closed and opened again."
+  }
+ ]
+}

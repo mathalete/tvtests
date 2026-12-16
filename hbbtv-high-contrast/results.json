@@ -10,6 +10,28 @@
    "result": "s",
    "showed": "High contrast: Off. Only in the television's own apps (tvosOnly).",
    "note": "The setting in the menu of the television was not recorded, so test cases 2 and 3 have no result."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "s",
+   "showed": "Is it on? On.",
+   "note": "High Contrast was turned on in the Accessibility menu of the television."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 3,
+   "result": "s",
+   "showed": "Is it on? Off.",
+   "note": "High Contrast was turned off in the Accessibility menu of the television."
   }
  ]
 }

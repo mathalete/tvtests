@@ -1,0 +1,16 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "showed": "Browser check: the inverted-colors media query: Not supported. Current preference: Not inverted.",
+   "seen": "The colours on the screen were inverted.",
+   "note": "Colour Inversion was turned on in the Accessibility menu of the television before the test was opened."
+  }
+ ]
+}

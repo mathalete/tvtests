@@ -1,0 +1,25 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "showed": "Browser check: Supported. Current preference: No preference.",
+   "note": "The television has no setting for less transparency."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "u",
+   "note": "No setting on the television. The Accessibility menu has no setting for less transparency."
+  }
+ ]
+}
