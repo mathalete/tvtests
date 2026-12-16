@@ -1084,3 +1084,8 @@ li.app-row-static {
 .app-related .app-h2 {
 	margin-bottom: 0.4rem;
 }
+
+/* Space between the rows of results on a test and the notes under them. */
+.app-list + .app-small {
+	margin-top: 0.8rem;
+}
