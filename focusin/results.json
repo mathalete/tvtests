@@ -21,6 +21,29 @@
    "result": "s",
    "heard": "Home, button. Settings, button. Exit, button. Settings, button.",
    "showed": "The focusin line for each button, with the count going from 1 to 4."
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Home, button. Press select to activate. Settings, button. Press select to activate. Exit, button. Press select to activate. Home, button. Press select to activate.",
+   "note": "TalkBack moved to \"Settings\", \"Exit\" and back to \"Home\". The page stayed at \"focusin event fired on: Home\", with the count at 1.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "note": "TalkBack was off. The page showed the event for each button that focus moved to, and the count went up each time.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }

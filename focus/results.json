@@ -22,6 +22,29 @@
    "heard": "Play, button.",
    "note": "Shown when the test opened and focus went to the \"Play\" button.",
    "showed": "focus event fired. Count: 1"
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "note": "TalkBack was off. The page showed \"focus event fired\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Play, button. Press select to activate.",
+   "note": "TalkBack moved off the \"Play\" button and back to it. The count on the page stayed at 1.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
