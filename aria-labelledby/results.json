@@ -1,17 +1,6 @@
 {
  "records": [
   {
-   "device": "googletv",
-   "case": 2,
-   "result": "x",
-   "date": "2026-12-14",
-   "heard": "New and trending, heading 3. Play. Button. Press select to activate.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
-   "verbosity": "High"
-  },
-  {
    "device": "samsung",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
@@ -32,6 +21,30 @@
    "result": "p",
    "heard": "New and trending, button.",
    "note": "Only the heading was said as the name. \"Play\", which the button names as part of its own name, was not said."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Play. Button. Press select to activate.",
+   "note": "TalkBack said \"Play\" and did not say \"Most Popular\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Play. Button. Press select to activate.",
+   "note": "In this test case the button points at its own id and at the id of the heading. TalkBack said \"Play\" and did not say \"New and Trending\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
