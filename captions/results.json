@@ -1,0 +1,14 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "result": "s",
+   "case": 1,
+   "seen": "The video played from \"Play the video\", and the captions showed."
+  }
+ ]
+}

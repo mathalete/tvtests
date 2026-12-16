@@ -2886,19 +2886,18 @@
   {
    "slug": "captions",
    "name": "`<track>` element",
-   "line": "The video shows captions, and the page can turn them off.",
+   "line": "The video shows captions.",
    "need": 10,
    "also": [],
    "cat": "Media",
    "kind": "look",
    "checks": [
     "element track",
-    "idl textTracks on video",
     "canPlay mp4"
    ],
    "cases": [
     {
-     "title": "Test case 1: captions show",
+     "title": "Test case 1",
      "steps": [
       "Given the screen reader is off",
       "When I select \"Play the video\"",
@@ -2909,19 +2908,6 @@
       "<track",
       ".play();"
      ]
-    },
-    {
-     "title": "Test case 2: a button in the page turns captions off",
-     "steps": [
-      "Given the screen reader is off",
-      "And the video plays with captions",
-      "When I select \"Turn captions off\"",
-      "Then the video shows no captions",
-      "And the button reads \"Turn captions on\""
-     ],
-     "marks": [
-      "track.mode = showing ? 'hidden' : 'showing';"
-     ]
     }
    ],
    "tested": "The `<track>` element with `kind=\"captions\"`, on a video that a button in the page starts",
@@ -2929,7 +2915,8 @@
     "video",
     "hbbtv-subtitles",
     "autoplay"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "lists",

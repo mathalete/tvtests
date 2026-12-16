@@ -2,6 +2,17 @@
  "records": [
   {
    "device": "samsung",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "showed": "Current preference: Not inverted.",
+   "note": "Colour Inversion was off."
+  },
+  {
+   "device": "samsung",
    "case": 2,
    "result": "x",
    "date": "2026-12-16",

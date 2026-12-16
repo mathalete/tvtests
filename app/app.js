@@ -31,8 +31,8 @@
   var device = recognise(navigator.userAgent);
 
   var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
-  var WORDS = { s: "Supported", n: "Supported, with a note", p: "Partly supported", x: "Not supported", u: "Not tested" };
-  var COLOURS = { s: "#6fd08c", n: "#6fd08c", p: "#ffc857", x: "#ff8a80", u: "#8a8a96" };
+  var WORDS = { s: "Supported", n: "Supported, with a note", p: "Partly supported", x: "Not supported", u: "Not tested", o: "No setting on the television" };
+  var COLOURS = { s: "#6fd08c", n: "#6fd08c", p: "#ffc857", x: "#ff8a80", u: "#8a8a96", o: "#8a8a96" };
 
   /* ---------- Small helpers ---------- */
 
@@ -170,6 +170,10 @@
     for (i = 0; i < list.length; i += 1) {
       if (list[i].device === deviceId && list[i].case === caseNumber) { found.push(list[i].result); }
     }
+    // "o": the television has no setting for this test case, so it cannot
+    // be run there. It is done, and it does not count in the result of
+    // the test.
+    if (found.length && combine(found) === "u" && found.indexOf("o") > -1) { return "o"; }
     return combine(found);
   }
 
@@ -197,7 +201,7 @@
     var test = testBySlug(slug), numbers = countingCases(test), found = [], i, result;
     for (i = 0; i < numbers.length; i += 1) {
       result = caseResult(slug, deviceId, numbers[i]);
-      if (result !== "u") { found.push(result); }
+      if (result !== "u" && result !== "o") { found.push(result); }
     }
     return combine(found);
   }
@@ -224,7 +228,7 @@
     svg.setAttribute("class", "app-sym");
     shape.setAttribute("cx", "12");
     shape.setAttribute("cy", "12");
-    if (result === "u" || result === "p") {
+    if (result === "u" || result === "p" || result === "o") {
       shape.setAttribute("r", "9");
       shape.setAttribute("fill", "none");
       shape.setAttribute("stroke", colour);
@@ -239,6 +243,8 @@
     if (result === "s" || result === "n") { mark.setAttribute("d", "M7 12.5l3.2 3.2L17 9"); }
     if (result === "x") { mark.setAttribute("d", "M8 8l8 8M16 8l-8 8"); }
     if (result === "p") { mark.setAttribute("d", "M12 4a8 8 0 0 0 0 16z"); mark.setAttribute("fill", colour); }
+    // No setting: a line through the ring.
+    if (result === "o") { mark.setAttribute("d", "M7 12h10"); mark.setAttribute("stroke", colour); mark.setAttribute("stroke-width", "2"); svg.appendChild(mark); return svg; }
     if (result !== "u") {
       if (result !== "p") {
         mark.setAttribute("fill", "none");
@@ -257,7 +263,7 @@
     var node = el("span", "app-chip");
     if (before) { node.appendChild(el("span", "app-hidden app-device", before + ": ")); }
     node.appendChild(symbol(result));
-    node.appendChild(document.createTextNode((short && result === "n" ? "Supported, note" : WORDS[result]) + (after || "")));
+    node.appendChild(document.createTextNode((short && result === "n" ? "Supported, note" : (short && result === "o" ? "No setting" : WORDS[result])) + (after || "")));
     // A full stop for the screen reader, so results in a row do not run on.
     node.appendChild(el("span", "app-hidden", ". "));
     return node;
@@ -756,7 +762,7 @@
       }
       count = Math.max(count, test.cases.length);
       if (test.cases.length && test.kind === "setting") {
-        after.appendChild(el("p", "app-small app-outcome", "A browser can know a setting that the television does not have. If the television has no setting for a test case, the result of that test case is “Not tested”, with the note “no setting on the television”. An app can then give the viewer its own control."));
+        after.appendChild(el("p", "app-small app-outcome", "A browser can know a setting that the television does not have. If the television has no setting for a test case, the result of that test case is “No setting”. It does not count in the result of the test. An app can then give the viewer its own control."));
       }
       if (test.cases.length && test.kind === "listen") {
         after.appendChild(el("p", "app-small app-outcome", "The sequence of the words, and the words used, change between screen readers. The result shows what the screen reader tells the viewer."));
