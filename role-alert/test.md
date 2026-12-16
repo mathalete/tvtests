@@ -6,6 +6,7 @@ needs: [7]
 technique: Notifications
 kind: listen
 browser_check: none
+related: [assertive, polite, role-status, output]
 ---
 
 ## Test case 1: a new message

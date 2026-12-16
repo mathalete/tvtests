@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>prefers-reduced-transparency media query</title>
+  <link rel="stylesheet" href="../tests.css">
+  <style>
+    /* test-specific styles; literal colours so the panel reflects only
+       this page's own media query, not the site theme */
+    .setting-panel { border: 1px solid #999999; padding: 1rem; color: #000000; background-color: rgba(244, 244, 244, 0.5); }
+    @media (prefers-reduced-transparency: reduce) {
+      .setting-panel { border: 3px solid #000000; background-color: #f4f4f4; }
+    }
+  </style>
+</head>
+<body>
+  <h1><code>prefers-reduced-transparency</code> media query</h1>
+  <p class="about">The <code>prefers-reduced-transparency</code> media query lets a page know that the viewer asked the system for less transparency. A page can then use solid backgrounds.</p>
+
+  <div class="test-case">
+    <div class="setting-panel">
+      <p>This panel has a background that you can see through, and a solid background with a thick border when the system asks for less transparency.</p>
+    </div>
+    <p><strong>Current preference:</strong> <span id="pref-status">unknown</span></p>
+    <script>
+      (function () {
+        var out = document.getElementById("pref-status");
+        if (!("matchMedia" in window)) { out.textContent = "cannot be read (no matchMedia)"; return; }
+        var mq = window.matchMedia("(prefers-reduced-transparency: reduce)");
+        function render() { out.textContent = mq.matches ? "Reduce transparency" : "No preference"; }
+        render();
+        if (typeof mq.addEventListener === "function") { mq.addEventListener("change", render); }
+        else if (typeof mq.addListener === "function") { mq.addListener(render); }
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified by observing the test case. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser supports the <code>prefers-reduced-transparency</code> media query</li>
+    <li>The panel changes when the setting for less transparency changes</li>
+  </ul>
+
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([{"type": "mediaQuery", "name": "prefers-reduced-transparency", "id": "auto-0"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@
    "case": 1,
    "result": "p",
    "heard": "Ask the television again, button.",
-   "note": "Audio description was on in the menu of the television. In the HbbTV settings test the framework says the television does not have audio description (notSupported). So one of the two ways gives the setting. The page has since been changed to show \"the television does not give this setting here\" for that answer.",
+   "note": "Audio description was on in the menu of the television. The television says that it does not have the HbbTV 2.0.4 setting for audio description (notSupported). So one of the two ways gives the setting. The page has since been changed to show \"the television does not give this setting here\" for that answer.",
    "showed": "Television setting. Basic: on. Accessibility framework: the television gave error -23, Invalid accessibility settings query."
   },
   {
@@ -21,7 +21,7 @@
    "case": 3,
    "result": "s",
    "heard": "Audio description in this page: On, button.",
-   "note": "The switch started at On, from the basic setting, and the video played.",
+   "note": "The switch started at On, from the older HbbTV setting, and the video played.",
    "sound": "Sound with audio description."
   },
   {

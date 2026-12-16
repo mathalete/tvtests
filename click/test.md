@@ -6,6 +6,7 @@ needs: [1]
 technique: Interaction
 kind: report
 browser_check: none
+related: [keydown, keyup, remote-keys, long-press]
 ---
 
 ## Test case 1: the screen reader is off

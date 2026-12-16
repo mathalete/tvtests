@@ -6,6 +6,7 @@ needs: [9]
 technique: Adaptability
 kind: setting
 browser_check: [mediaQuery prefers-color-scheme]
+related: [forced-colors, prefers-contrast, reduce-motion, inverted-colors]
 ---
 
 ## Test case 1: the setting is off

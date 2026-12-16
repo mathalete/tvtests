@@ -6,6 +6,7 @@ needs: [10]
 technique: Media
 kind: look
 browser_check: [element track, idl textTracks on video, canPlay mp4]
+related: [video, hbbtv-subtitles, autoplay]
 depends_on: [video]
 ---
 

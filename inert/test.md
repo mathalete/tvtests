@@ -6,6 +6,7 @@ needs: [7, 2]
 technique: Hiding
 kind: listen
 browser_check: [idl inert on div]
+related: [aria-hidden, hidden-attribute, disabled-state, dialog]
 ---
 
 ## Test case 1: keyboard focus

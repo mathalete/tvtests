@@ -1,11 +1,12 @@
 ---
-name: `aria-label`
+name: `aria-label` attribute
 line: The screen reader says the name that aria-label gives.
 tested: The `aria-label` attribute
 needs: [5, 3]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [aria-labelledby, aria-describedby, aria-label-on-focus, visually-hidden]
 ---
 
 ## Test case 1: a button with a symbol and no text

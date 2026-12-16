@@ -6,6 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [inputType password]
+related: [input-type-text, input-type-search, textarea, label]
 ---
 
 ## Test case 1: the name of the field

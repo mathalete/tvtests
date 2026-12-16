@@ -1,11 +1,12 @@
 ---
-name: `aria-describedby`
+name: `aria-describedby` attribute
 line: The screen reader says a description after the name.
 tested: The `aria-describedby` attribute
 needs: [5, 3]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [aria-label, aria-labelledby, aria-label-on-focus, visually-hidden]
 ---
 
 ## Test case 1

@@ -1,11 +1,12 @@
 ---
-name: Alt text on a picture
+name: `alt` attribute on an `<img>`
 line: The screen reader says the alt text of a picture.
 tested: The `alt` attribute on an `<img>`
 needs: [5]
 technique: Images
 kind: listen
 browser_check: [element img, idl alt on img]
+related: [alt-text-focusable, decorative-images, svg, role-img]
 ---
 
 ## Test case 1

@@ -6,6 +6,7 @@ needs: [3, 10]
 technique: Media
 kind: listen
 browser_check: [element video, canPlay mp4]
+related: [autoplay, captions, audio-description, progressbar]
 ---
 
 ## Test case 1: focus on the video

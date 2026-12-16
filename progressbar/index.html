@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
-  <title>Progress bar</title>
+  <title>&lt;progress&gt; element and role="progressbar"</title>
   <link rel="stylesheet" href="../tests.css">
   <style>
-    /* test-specific styles: draw the progress bar. The length of the line
-       under the text shows the position. */
+    /* test-specific styles. The progress element keeps the look that the
+       browser gives it, with a width only. The element with the progressbar
+       role is drawn here: the length of the line under the text shows the
+       position. */
+    #pg {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
     #pb {
       margin-bottom: 1rem;
       padding: 0.25rem 0 0.75rem;
@@ -21,29 +28,44 @@
   </style>
 </head>
 <body>
-  <h1>Progress bar</h1>
-  <p class="about">The <code>progressbar</code> role with <code>aria-valuetext</code> reports playback position in a media player. Screen reader users depend on it to know where they are in a programme.</p>
+  <h1><code>&lt;progress&gt;</code> element and <code>role="progressbar"</code></h1>
+  <p class="about">A progress bar reports the playback position in a media player. This page has two: the HTML <code>&lt;progress&gt;</code> element with a <code>&lt;label&gt;</code>, and a <code>&lt;div&gt;</code> with the <code>progressbar</code> role and <code>aria-valuetext</code>. The browser draws the <code>&lt;progress&gt;</code> element and it is hard to style, so a team can choose the role on an element that it can style. Screen reader users depend on a progress bar to know where they are in a programme.</p>
 
   <div class="test-case">
+    <p><label for="pg">Programme position</label></p>
+    <progress id="pg" max="58" value="12">12 / 58</progress>
     <div role="progressbar" aria-label="Playback position" aria-valuemin="0" aria-valuemax="58" aria-valuenow="12" aria-valuetext="12 minutes of 58 minutes" id="pb">12 / 58</div>
-    <button onclick="var pb = document.getElementById('pb'); var v = Math.min(58, Number(pb.getAttribute('aria-valuenow')) + 5); pb.setAttribute('aria-valuenow', v); pb.setAttribute('aria-valuetext', v + ' minutes of 58 minutes'); pb.textContent = v + ' / 58'; pb.style.backgroundSize = Math.round(v / 58 * 100) + '% 0.5rem';">
-      Skip forward 5 minutes
-    </button>
+    <button onclick="skipForward()">Skip forward 5 minutes</button>
+    <script>
+      // Move the two progress bars forward by 5 minutes, to 58 at most.
+      function skipForward() {
+        var pg = document.getElementById("pg");
+        var pb = document.getElementById("pb");
+        var v = Math.min(58, Number(pb.getAttribute("aria-valuenow")) + 5);
+        pg.value = v;
+        pg.textContent = v + " / 58";
+        pb.setAttribute("aria-valuenow", v);
+        pb.setAttribute("aria-valuetext", v + " minutes of 58 minutes");
+        pb.textContent = v + " / 58";
+        pb.style.backgroundSize = Math.round(v / 58 * 100) + "% 0.5rem";
+      }
+    </script>
   </div>
 
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: the progress bar is announced with its label and current value</li>
+    <li id="auto-0">Browser supports the <code>&lt;progress&gt;</code> element</li>
+    <li>Screen reader: each progress bar is announced with its label and current value</li>
     <li>Screen reader: the updated position is announced after pressing the button</li>
-    <li>Screen reader: the value is read as minutes (aria-valuetext), not as a bare number</li>
+    <li>Screen reader: the value of the element with the <code>progressbar</code> role is read as minutes (aria-valuetext), not as a bare number</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([]);
+    SupportCheck.run([{"type": "element", "name": "progress", "id": "auto-0"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
 </body>

@@ -1075,3 +1075,12 @@ li.app-row-static {
 		column-count: 1;
 	}
 }
+
+/* The row of related tests under a test. */
+.app-related {
+	margin-top: 1.6rem;
+}
+
+.app-related .app-h2 {
+	margin-bottom: 0.4rem;
+}

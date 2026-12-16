@@ -1,11 +1,12 @@
 ---
-name: Visible focus
+name: `:focus` and `:focus-visible` selectors
 line: The screen shows which item has focus.
 tested: The `:focus` and `:focus-visible` selectors
 needs: [9, 2]
 technique: Interaction
 kind: look
 browser_check: [selector :focus-visible]
+related: [focus, blur, focusin, focusout]
 app_focus_style: off
 ---
 

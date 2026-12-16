@@ -6,6 +6,7 @@ needs: [3]
 technique: Interaction
 kind: report
 browser_check: none
+related: [keydown, keyup, click, remote-keys]
 ---
 
 ## Test case 1: a short press

@@ -1,11 +1,12 @@
 ---
-name: Group of fields
+name: `<fieldset>` and `<legend>` elements
 line: The screen reader says the name of a group of fields.
 tested: The `<fieldset>` and `<legend>` elements
 needs: [2]
 technique: Forms
 kind: listen
 browser_check: [element fieldset, element legend]
+related: [radio, checkbox, label]
 ---
 
 ## Test case 1: the first field in the group

@@ -6,6 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [element button]
+related: [click, disabled-state, aria-pressed, aria-expanded]
 ---
 
 ## Test case 1: a button with text

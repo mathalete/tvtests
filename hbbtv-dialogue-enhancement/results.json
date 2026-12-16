@@ -1,0 +1,14 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From the page that showed all eight settings, in BBC iPlayer. That page asked the same questions. It was divided into one test for each setting on 16 December 2026.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "x",
+   "showed": "Dialogue enhancement: The television does not have it (notSupported)."
+  }
+ ]
+}

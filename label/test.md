@@ -6,6 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [element label, idl htmlFor on label]
+related: [input-type-text, aria-label, aria-labelledby, fieldset-legend]
 depends_on: [input-type-text]
 ---
 

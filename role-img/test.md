@@ -6,6 +6,7 @@ needs: [5]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [alt-text-standalone, alt-text-focusable, decorative-images, svg]
 ---
 
 ## Test case 1: a symbol in a button

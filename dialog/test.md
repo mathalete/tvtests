@@ -1,11 +1,12 @@
 ---
-name: Dialog
+name: `<dialog>` element
 line: A dialog opens on top of the page and gets focus.
 tested: The `<dialog>` element, opened with `showModal()`
 needs: [2, 3]
 technique: Semantics
 kind: listen
 browser_check: [element dialog, idl showModal on dialog]
+related: [inert, button, headings]
 ---
 
 ## Test case 1: the dialog opens

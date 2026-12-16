@@ -6,6 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [element textarea]
+related: [input-type-text, input-type-search, input-type-password, label]
 ---
 
 ## Test case 1: the name of the text area

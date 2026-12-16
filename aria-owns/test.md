@@ -1,11 +1,12 @@
 ---
-name: `aria-owns`
+name: `aria-owns` attribute
 line: The screen reader says separate items as one list.
 tested: The `aria-owns` attribute on a `<ul>`
 needs: [2]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [headings, landmarks, lists, role-tab]
 ---
 
 ## Test case 1: an item in the list

@@ -1,11 +1,12 @@
 ---
-name: `aria-expanded`
+name: `aria-expanded` attribute
 line: The screen reader says if a panel is open or closed.
 tested: The `aria-expanded` attribute on a `<button>`
 needs: [3]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [aria-pressed, aria-current, disabled-state, button]
 ---
 
 ## Test case 1: the panel is closed

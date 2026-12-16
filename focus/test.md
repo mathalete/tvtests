@@ -6,6 +6,7 @@ needs: [2]
 technique: Interaction
 kind: report
 browser_check: none
+related: [blur, focusin, focusout, focus-visible]
 ---
 
 ## Test case 1: the screen reader is off

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>HbbTV setting: dialogue enhancement</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>HbbTV setting: dialogue enhancement</h1>
+  <p class="about">From HbbTV 2.0.4, an application can ask the television about its accessibility settings. This page asks about one setting: dialogue enhancement. It asks two questions: does the television have the setting, and is it on. It sends <code>org.hbbtv.af.featureSupportInfo</code> and <code>org.hbbtv.af.featureSettingsQuery</code> for <code>"dialogueEnhancement"</code>. Outside an HbbTV application, for example in the ordinary browser of a television, the page shows that the television has no HbbTV 2.0.4 accessibility settings.</p>
+
+  <div class="test-case">
+    <p>The page asks the television about this setting when it opens. It only reads the setting. It does not change it.</p>
+    <p><strong>Does the television have this setting?</strong> <span id="hs-has">Not asked yet.</span></p>
+    <p><strong>Is it on?</strong> <span id="hs-on">Not asked yet.</span></p>
+    <p><strong>Where it has an effect:</strong> <span id="hs-where">Not asked yet.</span></p>
+    <p><strong>The answers as the television sent them:</strong> <code id="hs-raw">none</code></p>
+    <button id="hs-again">Ask the television again</button>
+
+    <script>
+      (function () {
+        // The name of this setting in the HbbTV 2.0.4 messages
+        // (TS 102 796 V1.7.1, clause 15.3.1).
+        var FEATURE = "dialogueEnhancement";
+        // Where the setting has an effect: the answers that a television
+        // can give to org.hbbtv.af.featureSupportInfo (clause 15.2.2.1.2).
+        var WHERE = {
+          tvosSettingOnly: "The television has the setting, but does not do it itself.",
+          tvosOnly: "In the television's own screens only. Not in HbbTV apps.",
+          tvosAndHbbTV: "In the television's own screens and in HbbTV apps, such as BBC iPlayer."
+        };
+        var objects = [], socket = null, wait = null;
+
+        function show(id, text) { document.getElementById(id).textContent = text; }
+
+        function hiddenObject(type) {
+          var el = document.createElement("object");
+          el.setAttribute("type", type);
+          // non-visual object; collapse so browsers without the plugin
+          // do not render a placeholder box
+          el.style.cssText = "position:absolute;width:0;height:0;border:0;overflow:hidden;";
+          document.body.appendChild(el);
+          objects.push(el);
+          return el;
+        }
+
+        function ask() {
+          var url = null, raw = [], done = false, where = "", el, xml, nodes;
+
+          // The page stops here, with one answer for the first line.
+          function stop(has, on, where) {
+            if (done) { return; }
+            done = true;
+            window.clearTimeout(wait);
+            show("hs-has", has);
+            show("hs-on", on || "No answer, because the television did not give the setting.");
+            show("hs-where", where || "No answer.");
+            show("hs-raw", raw.length ? raw.join(" ") : "none");
+            try { socket.close(); } catch (e) {}
+          }
+
+          // Start again: take away the objects from last time.
+          while (objects.length) { el = objects.pop(); if (el.parentNode) { el.parentNode.removeChild(el); } }
+          if (socket) { try { socket.close(); } catch (e) {} }
+          window.clearTimeout(wait);
+          socket = null;
+
+          // The television says in its list of capabilities where an
+          // application can send the HbbTV 2.0.4 messages.
+          try {
+            xml = hiddenObject("application/oipfCapabilities").xmlCapabilities;
+            if (xml && xml.getElementsByTagName) {
+              nodes = xml.getElementsByTagName("json_rpc_server");
+              if (nodes.length > 0) { url = nodes[0].getAttribute("url"); }
+            }
+          } catch (e) {}
+
+          if (!url) { stop("No. The television has no HbbTV 2.0.4 accessibility settings."); return; }
+          if (!window.WebSocket) { stop("The page cannot ask, because the browser has no WebSocket."); return; }
+          show("hs-has", "Asking the television.");
+          try {
+            socket = new window.WebSocket(url);
+          } catch (e) {
+            stop("The browser did not let the page ask the television.");
+            return;
+          }
+          wait = window.setTimeout(function () { stop("The television did not answer."); }, 3000);
+
+          socket.onopen = function () {
+            // Say which messages the page will send. Then ask the first
+            // question: does the television have this setting? The page
+            // does not send org.hbbtv.af.featureSuppress, which turns a
+            // feature off.
+            socket.send(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "org.hbbtv.negotiateMethods", params: {
+              terminalToApp: [],
+              appToTerminal: ["org.hbbtv.af.featureSupportInfo", "org.hbbtv.af.featureSettingsQuery"]
+            } }));
+            socket.send(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "org.hbbtv.af.featureSupportInfo", params: { feature: FEATURE } }));
+          };
+          socket.onerror = function () { stop("The page could not connect to the television to ask."); };
+          socket.onmessage = function (event) {
+            var message, value, key, more = [];
+            try { message = JSON.parse(event.data); } catch (e) { return; }
+            if (!message || (message.id !== 2 && message.id !== 3)) { return; }
+            value = message.result ? message.result.value : null;
+            raw.push(message.error ? "error " + message.error.code : (typeof value === "string" ? value : JSON.stringify(value)));
+            if (message.id === 2) {
+              if (message.error) {
+                stop("The television gave an error (number " + message.error.code + ").");
+              } else if (value === "notSupported") {
+                stop("No. The television says that it does not have this setting.");
+              } else if (value === "supportedNoSetting") {
+                stop("Yes. The television always does this, and there is no setting to change.", "There is no setting.", "No answer.");
+              } else if (WHERE[value]) {
+                // It has the setting. The second question: is it on?
+                where = WHERE[value];
+                socket.send(JSON.stringify({ jsonrpc: "2.0", id: 3, method: "org.hbbtv.af.featureSettingsQuery", params: { feature: FEATURE } }));
+              } else {
+                stop("The television gave an answer that the page does not know.");
+              }
+              return;
+            }
+            if (message.error || !value || typeof value.enabled !== "boolean") {
+              // Error -23 means that the television does not give the setting.
+              stop("Yes.", "The television did not say.", where);
+              return;
+            }
+            // Other details of the setting, such as the speed of the
+            // screen reader, with their names from the message.
+            for (key in value) {
+              if (Object.prototype.hasOwnProperty.call(value, key) && key !== "enabled") {
+                more.push(key + " " + (typeof value[key] === "object" ? JSON.stringify(value[key]) : value[key]));
+              }
+            }
+            stop("Yes.", (value.enabled ? "On" : "Off") + (more.length ? ". Other details: " + more.join(", ") + "." : "."), where);
+          };
+        }
+
+        document.getElementById("hs-again").onclick = ask;
+        ask();
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified against the TV's own settings menu.</p>
+  <ul id="criteria-list">
+    <li id="auto-0">Browser supports <code>WebSocket</code>, which the page uses to ask the television</li>
+    <li>The page shows that the television has the setting</li>
+    <li>The line "Is it on?" matches the setting in the menu of the television, after "Ask the television again"</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.run([{"type": "api", "name": "WebSocket", "id": "auto-0"}]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

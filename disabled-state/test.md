@@ -6,6 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [element button, idl disabled on button]
+related: [aria-expanded, aria-pressed, aria-current, button]
 ---
 
 ## Test case 1: a button with `disabled`

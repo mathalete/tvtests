@@ -1,11 +1,12 @@
 ---
-name: `aria-labelledby`
+name: `aria-labelledby` attribute
 line: The screen reader gets the name from other text on the page.
 tested: The `aria-labelledby` attribute
 needs: [5, 2]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [aria-label, aria-describedby, aria-label-on-focus, visually-hidden]
 ---
 
 ## Test case 1: the button points only at the heading

@@ -1,11 +1,12 @@
 ---
-name: `aria-invalid`
+name: `aria-invalid` attribute
 line: The screen reader says that a field has an error.
 tested: The `aria-invalid="true"` attribute on an `<input type="text">`
 needs: [7]
 technique: Forms
 kind: listen
 browser_check: none
+related: [input-type-text, label, role-alert]
 depends_on: [input-type-text]
 ---
 

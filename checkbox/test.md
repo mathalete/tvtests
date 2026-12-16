@@ -6,6 +6,7 @@ needs: [3, 7]
 technique: Forms
 kind: listen
 browser_check: [inputType checkbox]
+related: [radio, select, range, fieldset-legend]
 ---
 
 ## Test case 1: a ticked checkbox

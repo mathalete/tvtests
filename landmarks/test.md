@@ -1,11 +1,12 @@
 ---
-name: Landmarks
+name: `<nav>` element
 line: The screen reader says the name of a navigation area.
 tested: The `<nav>` element with `aria-label`
 needs: [2]
 technique: Structure
 kind: listen
 browser_check: [element nav]
+related: [headings, lists, aria-owns, role-tab]
 ---
 
 ## Test case 1: a navigation area with a name

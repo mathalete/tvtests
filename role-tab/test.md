@@ -1,11 +1,12 @@
 ---
-name: Tabs
+name: `role="tablist"` and `role="tab"`
 line: The screen reader says which tab is selected.
 tested: The `role="tab"` and `aria-selected` attributes
 needs: [2, 6]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [headings, landmarks, lists, aria-owns]
 ---
 
 ## Test case 1: the selected tab

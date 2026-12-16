@@ -6,6 +6,7 @@ needs: [1]
 technique: Interaction
 kind: report
 browser_check: none
+related: [keydown, click, remote-keys, long-press]
 arrow_script: off
 ---
 

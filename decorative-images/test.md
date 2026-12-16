@@ -6,6 +6,7 @@ needs: [7]
 technique: Images
 kind: listen
 browser_check: [element img, idl alt on img]
+related: [alt-text-standalone, alt-text-focusable, svg, role-img]
 ---
 
 ## Test case 1: a picture between text

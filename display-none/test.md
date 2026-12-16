@@ -6,6 +6,7 @@ needs: [7]
 technique: Hiding
 kind: listen
 browser_check: none
+related: [aria-hidden, hidden-attribute, visibility-hidden, inert]
 ---
 
 ## Test case 1: keyboard focus

@@ -6,6 +6,7 @@ needs: [1]
 technique: Interaction
 kind: report
 browser_check: none
+related: [keydown, keyup, click, long-press]
 ---
 
 ## Test case 1: a button on the remote

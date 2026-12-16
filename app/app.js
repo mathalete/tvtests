@@ -554,6 +554,9 @@
     var list = el("ul", "app-list"), i, j, item, row, cell;
 
     add(main, pageTop(kind === "need" ? "User needs" : (kind === "all" ? HOME_NAME : "Techniques"), true), el("h1", "app-h1", title));
+    if (kind === "need" && tests.length) {
+      main.appendChild(el("p", "app-p", "These tests are for common techniques that can help with this user need. The list is not complete."));
+    }
     if (!tests.length) {
       main.appendChild(el("p", "app-p", "No tests are available for this user need. The example app says each search again and repeats each code."));
       return;
@@ -645,6 +648,14 @@
 
   // Reads a test from its own page and shows its test cases here. The test
   // case elements are copied as they are, and nothing in them is changed.
+  function relatedButton(other) {
+    var node = button("app-btn", null, "related-" + other.slug, function () {
+      go("test", { kind: "need", id: other.need, slug: other.slug });
+    });
+    rich(node, other.name);
+    return node;
+  }
+
   function drawTest(param) {
     var test = testBySlug(param.slug);
     var list = testsIn(param.kind, param.id);
@@ -657,7 +668,9 @@
     var after = el("div");
     var actions = el("div", "app-actions");
 
-    add(main, pageTop(where, true), heading, testedLine(test), browserLine(test), holder, after, actions);
+    var related = el("div", "app-related");
+
+    add(main, pageTop(where, true), heading, testedLine(test), browserLine(test), holder, after, actions, related);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -674,6 +687,16 @@
     }
     actions.appendChild(button("app-btn", "Show code", "code", function () { go("code", param.slug); }));
     actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
+
+    // Tests about a like technique, from "related" in test.md. Each opens
+    // in the group for its own user need, and Back returns to this test.
+    if ((test.related || []).length) {
+      related.appendChild(el("h2", "app-h2", "Related tests"));
+      related.appendChild(el("div", "app-actions"));
+      for (i = 0; i < test.related.length; i += 1) {
+        related.lastChild.appendChild(relatedButton(testBySlug(test.related[i])));
+      }
+    }
 
     get("../" + test.slug + "/index.html" + stamp, function (text) {
       var page, cases, styles, i, j, wrap, label, copy, scripts, found, count = 0;

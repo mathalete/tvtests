@@ -1,11 +1,12 @@
 ---
-name: `aria-current`
+name: `aria-current` attribute
 line: The screen reader says which menu item is the current page.
 tested: The `aria-current="page"` attribute on a link
 needs: [2]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [aria-expanded, aria-pressed, disabled-state, button]
 ---
 
 ## Test case 1: the link for the current page

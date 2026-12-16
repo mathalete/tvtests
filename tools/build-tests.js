@@ -108,6 +108,8 @@ function build() {
     };
     if (front.tested) { test.tested = front.tested; }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
+    // Tests about a like technique. The app shows a button for each.
+    if (front.related && front.related !== "none") { test.related = [].concat(front.related); }
     // The app's own arrow-button script stays off inside this test case,
     // as it is on the test's own page.
     if (front.arrow_script === "off") { test.arrows = false; }
@@ -121,6 +123,13 @@ function build() {
   tests.forEach(function (test) {
     (test.depends || []).forEach(function (other) {
       if (!tests.some(function (item) { return item.slug === other; })) { problems.push(test.slug + "/test.md depends on \"" + other + "\", which is not a test."); }
+    });
+  });
+
+  tests.forEach(function (test) {
+    (test.related || []).forEach(function (other) {
+      if (!tests.some(function (item) { return item.slug === other; })) { problems.push(test.slug + "/test.md has the related test \"" + other + "\", which is not a test."); }
+      if (other === test.slug) { problems.push(test.slug + "/test.md names itself as a related test."); }
     });
   });
 

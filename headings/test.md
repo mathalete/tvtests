@@ -1,11 +1,12 @@
 ---
-name: Headings
+name: `<h3>` element
 line: The screen reader says each heading and its level.
 tested: The `<h3>` element
 needs: [2]
 technique: Structure
 kind: listen
 browser_check: [element h3]
+related: [landmarks, lists, aria-owns, role-tab]
 ---
 
 ## Test case 1: a level 3 heading

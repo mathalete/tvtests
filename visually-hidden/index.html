@@ -4,43 +4,46 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
-  <title>Visually hidden text</title>
+  <title>.visually-hidden class</title>
   <link rel="stylesheet" href="../tests.css">
   <style>
-    /* test-specific styles: the visually-hidden technique under test */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    /* test-specific styles: the class under test. It is the
+       "Visually Hidden Utility" from the accessibility guide of Google's
+       Modern Web Guidance, copied as it is. */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
     }
   </style>
 </head>
 <body>
-  <h1>Visually hidden text</h1>
-  <p class="about">The visually-hidden CSS technique hides text from sighted users while keeping it available to screen readers, often used to give buttons fuller names.</p>
+  <h1><code>.visually-hidden</code> class</h1>
+  <p class="about">A visually hidden class hides text from the screen and keeps it available to screen readers. It is often used to give a button a fuller name. This page uses the <code>.visually-hidden</code> class from the accessibility guide of Google's Modern Web Guidance. Its selector uses <code>:where()</code>, which older browsers do not know. In such a browser the rule has no effect and the text shows on the screen.</p>
 
   <div class="test-case">
-    <button>Play<span class="sr-only"> Doctor Who episode one</span></button>
+    <button>Play<span class="visually-hidden"> Doctor Who episode one</span></button>
   </div>
 
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
+    <li id="auto-0">Browser supports the <code>:where()</code> selector that the class uses</li>
     <li>Screen reader: the full name is announced, including the visually hidden part</li>
-    <li>Sighted check: only the word Play is visible on the button</li>
+    <li>The screen shows only the word "Play"</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>
   <script src="../js/support-check.js"></script>
   <script>
     SupportCheck.printCode();
-    SupportCheck.run([]);
+    SupportCheck.run([{"type": "selector", "name": ".visually-hidden:where(:not(:active))", "id": "auto-0"}]);
   </script>
   <script src="../js/spatial-nav.js"></script>
 </body>

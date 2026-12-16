@@ -9,12 +9,12 @@
 </head>
 <body>
   <h1>Audio description, read and switch</h1>
-  <p class="about">An application can read whether audio description is on in the television, and then play a described version of a programme. This page reads the setting in two ways: the HbbTV configuration object, and the accessibility framework of HbbTV 2.0.4 with <code>org.hbbtv.af.featureSettingsQuery</code>. Its own switch then changes the sound of a short video between the main sound and a described version. Nothing in HbbTV 2.0.4 lets an application change the setting of the television, so the switch works in this page only. Outside an HbbTV application, the two settings read "not available" and the switch still works.</p>
+  <p class="about">An application can read whether audio description is on in the television, and then play a described version of a programme. This page reads the setting in two ways: the older HbbTV setting, <code>configuration.audioDescriptionEnabled</code>, and the HbbTV 2.0.4 setting, with <code>org.hbbtv.af.featureSettingsQuery</code>. Its own switch then changes the sound of a short video between the main sound and a described version. Nothing in HbbTV 2.0.4 lets an application change the setting of the television, so the switch works in this page only. Outside an HbbTV application, the two settings read "not available" and the switch still works.</p>
 
   <div class="test-case">
     <video id="ad-video" loop preload="metadata" src="../media/ad-main.mp4"></video>
 
-    <p><strong>Television setting.</strong> Basic: <span id="ad-basic">not read yet</span>. Accessibility framework: <span id="ad-framework">not read yet</span>.</p>
+    <p><strong>Television setting.</strong> From the older HbbTV setting: <span id="ad-basic">not read yet</span>. From the HbbTV 2.0.4 setting: <span id="ad-framework">not read yet</span>.</p>
     <button id="ad-again">Ask the television again</button>
 
     <p><strong>Sound now:</strong> <span id="ad-now">main sound</span>. <span id="ad-why"></span></p>
@@ -67,7 +67,8 @@
           if (socket) { try { socket.close(); } catch (e) {} }
           window.clearTimeout(wait);
 
-          // 1. The basic setting: configuration.audioDescriptionEnabled.
+          // 1. The older HbbTV setting: configuration.audioDescriptionEnabled.
+          // It was in HbbTV before 2.0.4.
           try {
             if ("oipfObjectFactory" in window && typeof window.oipfObjectFactory.createConfigurationObject === "function") {
               config = window.oipfObjectFactory.createConfigurationObject();
@@ -83,7 +84,7 @@
           basic = conf && "audioDescriptionEnabled" in conf ? conf.audioDescriptionEnabled : undefined;
           show("ad-basic", basic === undefined ? "not available" : (basic ? "on" : "off"));
 
-          // 2. The accessibility framework of HbbTV 2.0.4:
+          // 2. The HbbTV 2.0.4 setting:
           // org.hbbtv.af.featureSettingsQuery for "audioDescription". The
           // page only asks. No message changes the setting of the television.
           try {
@@ -100,9 +101,9 @@
             window.clearTimeout(wait);
             show("ad-framework", text);
             try { socket.close(); } catch (e) {}
-            // The framework is the first choice. The basic setting is the second.
-            follow(value, "accessibility framework");
-            follow(basic, "basic setting");
+            // The HbbTV 2.0.4 setting is the first choice. The older setting is the second.
+            follow(value, "HbbTV 2.0.4 setting");
+            follow(basic, "older HbbTV setting");
             if (!started) {
               started = true;
               show("ad-why", "The television gave no setting, so the page started with Off.");
@@ -124,10 +125,10 @@
               terminalToApp: [],
               appToTerminal: ["org.hbbtv.af.featureSupportInfo", "org.hbbtv.af.featureSettingsQuery"]
             } }));
-            // First: does the television have audio description in the framework?
+            // First: does the television have the audio description setting?
             socket.send(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "org.hbbtv.af.featureSupportInfo", params: { feature: "audioDescription" } }));
           };
-          socket.onerror = function () { finish("the page could not connect to the accessibility framework"); };
+          socket.onerror = function () { finish("the page could not connect to the television to ask"); };
           socket.onmessage = function (event) {
             var message, value;
             try { message = JSON.parse(event.data); } catch (e) { return; }

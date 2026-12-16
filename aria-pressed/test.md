@@ -1,11 +1,12 @@
 ---
-name: `aria-pressed`
+name: `aria-pressed` attribute
 line: The screen reader says if a button is on or off.
 tested: The `aria-pressed` attribute on a `<button>`
 needs: [4, 7]
 technique: Semantics
 kind: listen
 browser_check: none
+related: [aria-expanded, aria-current, disabled-state, button]
 ---
 
 ## Test case 1: the button is not pressed

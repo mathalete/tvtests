@@ -1,11 +1,12 @@
 ---
-name: Search field
+name: `<input type="search">`
 line: The viewer can type a search in the field.
 tested: The `<input type="search">` element
 needs: [1, 3]
 technique: Forms
 kind: listen
 browser_check: [inputType search]
+related: [input-type-text, input-type-password, textarea, label]
 ---
 
 ## Test case 1: the name of the field

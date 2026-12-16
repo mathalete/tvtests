@@ -1,11 +1,12 @@
 ---
-name: Alt text on a link
+name: `alt` attribute on an `<img>` in a button or link
 line: The screen reader says the alt text of a picture in a control.
 tested: The `alt` attribute on an `<img>` in a `<button>` or a link
 needs: [5]
 technique: Images
 kind: listen
 browser_check: [element img, idl alt on img]
+related: [alt-text-standalone, decorative-images, svg, role-img]
 ---
 
 ## Test case 1: a picture in a button

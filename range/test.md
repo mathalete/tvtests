@@ -6,6 +6,7 @@ needs: [3, 7]
 technique: Forms
 kind: listen
 browser_check: [inputType range]
+related: [progressbar, select, checkbox]
 ---
 
 ## Test case 1: the name and the value
