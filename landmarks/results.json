@@ -10,6 +10,18 @@
    "result": "x",
    "heard": "TV Guide, button. Watchlist, button. A to Z, button.",
    "note": "Nothing was said about a navigation area or its name."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "p",
+   "date": "2026-12-16",
+   "heard": "In Primary. TV Guide, button. Press select to activate.",
+   "note": "TalkBack said the name of the navigation area, \"Primary\". It did not say that it is navigation.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }

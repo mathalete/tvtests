@@ -21,6 +21,18 @@
    "result": "x",
    "heard": "Drama and soaps, button. Films, button. Comedy, button.",
    "note": "The name and \"button\" were said for each item. Nothing was said about a list, the number of items, or the position in the list."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "In list, 3 items. 1 of 3. News, button. Press select to activate. 2 of 3. Sport, button. 3 of 3. Bullet. Weather, button.",
+   "note": "TalkBack said \"Bullet\" before \"Weather\" and not before the other two.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
