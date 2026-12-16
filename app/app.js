@@ -198,11 +198,14 @@
   // The result of a whole test on one device: the weakest result of the
   // test cases that count and have been run.
   function testResult(slug, deviceId) {
-    var test = testBySlug(slug), numbers = countingCases(test), found = [], i, result;
+    var test = testBySlug(slug), numbers = countingCases(test), found = [], none = 0, i, result;
     for (i = 0; i < numbers.length; i += 1) {
       result = caseResult(slug, deviceId, numbers[i]);
+      if (result === "o") { none += 1; }
       if (result !== "u" && result !== "o") { found.push(result); }
     }
+    // Every test case that was done has no setting on the television.
+    if (!found.length && none) { return "o"; }
     return combine(found);
   }
 
@@ -277,7 +280,7 @@
 
   // Counts for a list of tests on one device.
   function tally(tests, deviceId) {
-    var counts = { s: 0, p: 0, x: 0, u: 0, run: 0, all: tests.length }, i, result;
+    var counts = { s: 0, p: 0, x: 0, o: 0, u: 0, run: 0, all: tests.length }, i, result;
     for (i = 0; i < tests.length; i += 1) {
       result = testResult(tests[i].slug, deviceId);
       if (result === "n") { result = "s"; }
@@ -288,7 +291,7 @@
   }
 
   function bar(counts) {
-    var node = el("span", "app-bar"), order = ["s", "p", "x"], i, part;
+    var node = el("span", "app-bar"), order = ["s", "p", "x", "o"], i, part;
     node.setAttribute("aria-hidden", "true");
     for (i = 0; i < order.length; i += 1) {
       if (counts[order[i]]) {
@@ -299,6 +302,24 @@
       }
     }
     return node;
+  }
+
+  // The counts of a bar as symbols and numbers, so the bar does not rely
+  // on colour. Hidden from a screen reader, which is given the words.
+  function marks(counts) {
+    var node = el("span", "app-marks"), order = ["s", "p", "x", "o", "u"], i;
+    node.setAttribute("aria-hidden", "true");
+    for (i = 0; i < order.length; i += 1) {
+      if (counts[order[i]]) { add(node, add(el("span", "app-mark"), symbol(order[i]), document.createTextNode(String(counts[order[i]])))); }
+    }
+    return node;
+  }
+
+  // The counts in words.
+  function countWords(counts) {
+    var names = [["s", "supported"], ["p", "partly supported"], ["x", "not supported"], ["o", "no setting"], ["u", "not tested"]], parts = [], i;
+    for (i = 0; i < names.length; i += 1) { if (counts[names[i][0]]) { parts.push(counts[names[i][0]] + " " + names[i][1]); } }
+    return parts.join(", ");
   }
 
   /* ---------- Moving between pages ---------- */
@@ -353,7 +374,7 @@
 
   function setCurrent(view) {
     var buttons = menu.getElementsByTagName("button"), i, owner;
-    owner = { home: "home", needs: "needs", need: "needs", cats: "cats", cat: "cats", all: "all", results: "results", device: "device", about: "about" }[view];
+    owner = { home: "home", tests: "tests", need: "tests", cat: "tests", results: "results", platforms: "results", about: "about" }[view];
     for (i = 0; i < buttons.length; i += 1) {
       if (owner && buttons[i].getAttribute("data-view") === owner) {
         buttons[i].setAttribute("aria-current", "page");
@@ -365,7 +386,7 @@
 
   function draw() {
     var state = top(), leftovers, i;
-    var views = { home: drawHome, needs: drawNeeds, cats: drawCats, need: drawList, cat: drawList, all: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, device: drawDevice, platforms: drawPlatforms, about: drawAbout };
+    var views = { home: drawHome, tests: drawTests, need: drawList, cat: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, platforms: drawPlatforms, about: drawAbout };
     while (main.firstChild) { main.removeChild(main.firstChild); }
     // The script of a test can put an object at the end of the page to ask
     // the television a question. It goes when the page changes.
@@ -465,7 +486,7 @@
     var list = el("ul", "app-counts");
     var actions = el("div", "app-actions");
     var next = nextUntested();
-    var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["u", "", "Not tested"]];
+    var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["o", "", "No setting"], ["u", "", "Not tested"]];
     var i, j, item, carry;
 
     add(main,
@@ -513,32 +534,34 @@
       actions.appendChild(carry);
     }
     add(actions,
-      button("app-btn", "User needs", "needs", function () { go("needs"); }),
-      button("app-btn", "All tests", "all", function () { go("all"); }),
-      button("app-btn", "All results", "results", function () { go("results"); }),
-      button("app-btn", "Platforms", "platforms", function () { go("platforms"); }),
+      button("app-btn", "Tests", "tests", function () { go("tests"); }),
+      button("app-btn", "Results", "results", function () { go("results"); }),
       button("app-btn", "About", "about", function () { go("about"); }));
     main.appendChild(actions);
   }
 
-  /* ---------- Lists of needs and techniques ---------- */
+  /* ---------- Tests: by user need, by category, and all ---------- */
 
-  function drawNeeds() {
-    var list = el("ul", "app-tiles"), i;
-    add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "User needs"),
-      el("p", "app-p", "Select a user need to see its tests."));
-    for (i = 0; i < data.needs.length; i += 1) { list.appendChild(tile("need", data.needs[i].id, data.needs[i].title)); }
-    main.appendChild(list);
-    markFirst(list);
-  }
-
-  function drawCats() {
-    var list = el("ul", "app-tiles"), i;
-    add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "Techniques"),
-      el("p", "app-p", "Select a technique to see its tests."));
-    for (i = 0; i < data.cats.length; i += 1) { list.appendChild(tile("cat", data.cats[i], data.cats[i])); }
-    main.appendChild(list);
-    markFirst(list);
+  function drawTests() {
+    function tiles(kind, items, words) {
+      return function (box) {
+        var list = el("ul", "app-tiles"), i;
+        box.appendChild(el("p", "app-p", words));
+        for (i = 0; i < items.length; i += 1) { list.appendChild(tile(kind, kind === "need" ? items[i].id : items[i], kind === "need" ? items[i].title : items[i])); }
+        box.appendChild(list);
+      };
+    }
+    add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "Tests"));
+    parts([
+      { label: "User needs", build: tiles("need", data.needs, "Each test is in a group for a user need. Select a user need to see its tests.") },
+      { label: "Categories", build: tiles("cat", data.cats, "The categories make a test easier to find. Select a category to see its tests.") },
+      { label: "All tests", build: function (box) {
+        var words = [], j;
+        for (j = 0; j < data.devices.length; j += 1) { words.push(data.devices[j].name + " " + tally(data.tests, data.devices[j].id).run); }
+        box.appendChild(el("p", "app-p", "Tests with a result on each platform, of " + data.tests.length + ": " + words.join(", ") + "."));
+        testRows(box, "all", null, testsIn("all"));
+      } }
+    ]);
   }
 
   function tile(kind, id, title) {
@@ -556,10 +579,9 @@
   function drawList(id) {
     var kind = top().view;
     var tests = testsIn(kind, id);
-    var title = kind === "need" ? needById(id).title : (kind === "all" ? "All tests" : id);
-    var list = el("ul", "app-list"), i, j, item, row, cell;
+    var title = kind === "need" ? needById(id).title : id;
 
-    add(main, pageTop(kind === "need" ? "User needs" : (kind === "all" ? HOME_NAME : "Techniques"), true), el("h1", "app-h1", title));
+    add(main, pageTop(kind === "need" ? "Tests, user needs" : "Tests, categories", true), el("h1", "app-h1", title));
     if (kind === "need" && tests.length) {
       main.appendChild(el("p", "app-p", "These tests are for common techniques that can help with this user need. The list is not complete."));
     }
@@ -567,7 +589,13 @@
       main.appendChild(el("p", "app-p", "No tests are available for this user need. The example app says each search again and repeats each code."));
       return;
     }
-    main.appendChild(columns(tests.length + (tests.length === 1 ? " test" : " tests"), true));
+    testRows(main, kind, id, tests);
+  }
+
+  // Rows of tests with the result on each platform.
+  function testRows(box, kind, id, tests) {
+    var list = el("ul", "app-list"), i, j, item, row, cell;
+    box.appendChild(columns(tests.length + (tests.length === 1 ? " test" : " tests"), true));
 
     for (i = 0; i < tests.length; i += 1) {
       item = el("li");
@@ -584,8 +612,8 @@
       item.appendChild(row);
       list.appendChild(item);
     }
-    main.appendChild(list);
-    markFirst(list);
+    box.appendChild(list);
+    if (box === main) { markFirst(list); }
   }
 
   // Arriving on a list, focus starts on its first item and not on Back,
@@ -602,48 +630,96 @@
   /* ---------- Results for every need ---------- */
 
   function drawResults() {
-    var legend = el("p", "app-small"), list = el("ul", "app-list");
-    var order = ["s", "p", "x", "u"], i, j, item, row, cell, tests, counts;
+    var legend = el("p", "app-small"), order = ["s", "p", "x", "o", "u"], list = [], i;
+
+    function needRows(box, devices, wide) {
+      var rows = el("ul", "app-list"), n, j, item, row, cell, tests, counts;
+      for (n = 0; n < data.needs.length; n += 1) {
+        tests = testsIn("need", data.needs[n].id);
+        item = el("li");
+        row = button("app-row", null, "need-" + data.needs[n].id, needOpener(data.needs[n].id));
+        row.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", data.needs[n].title), el("span", "app-hidden", "."))));
+        for (j = 0; j < devices.length; j += 1) {
+          cell = el("span", wide ? "app-cell app-cell-wide" : "app-cell");
+          if (tests.length) {
+            counts = tally(tests, devices[j].id);
+            add(cell, el("span", "app-hidden app-device", devices[j].name + ": "), bar(counts),
+              wide ? add(el("span", "", countWords(counts)), el("span", "app-hidden", ". ")) : marks(counts));
+            if (!wide) { cell.appendChild(el("span", "app-hidden", summary(counts))); }
+          } else if (j === 0) {
+            cell.appendChild(document.createTextNode("No tests"));
+          }
+          row.appendChild(cell);
+        }
+        row.appendChild(arrow());
+        item.appendChild(row);
+        rows.appendChild(item);
+      }
+      box.appendChild(rows);
+    }
+
+    // The tests with one result on one platform, as rows that open the test.
+    function testsWith(box, tv, result, heading) {
+      var rows = el("ul", "app-list"), found = 0, t, item, row, got;
+      for (t = 0; t < data.tests.length; t += 1) {
+        got = testResult(data.tests[t].slug, tv.id);
+        if (got === result) {
+          found += 1;
+          item = el("li");
+          row = button("app-row", null, "test-" + data.tests[t].slug, opener("need", data.tests[t].need, data.tests[t].slug));
+          add(row, add(el("span", "app-row-main"),
+            add(elRich("span", "app-row-name", data.tests[t].name), el("span", "app-hidden", ".")),
+            add(el("span", "app-row-line", data.tests[t].line), el("span", "app-hidden", "."))), arrow());
+          item.appendChild(row);
+          rows.appendChild(item);
+        }
+      }
+      if (found) { add(box, el("h2", "app-h2", heading + ": " + found + (found === 1 ? " test" : " tests")), rows); }
+    }
+
+    function platformPart(tv, index) {
+      return { label: tv.name, build: function (box) {
+        var counts = tally(data.tests, tv.id), date = lastTested(tv.id), boxes = el("ul", "app-counts");
+        var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["o", "", "No setting"], ["u", "", "Not tested"]], k, item;
+        box.appendChild(el("h2", "app-h2", tv.name + ", " + platformLine(tv, true)));
+        box.appendChild(el("p", "app-small", (date ? "Newest result: " + formatDate(date) + ". " : "No results are recorded for this platform. ") + "A result is for this platform with the software it had on the day."));
+        for (k = 0; k < kinds.length; k += 1) {
+          item = el("li", "app-count " + kinds[k][1]);
+          add(item, el("span", "app-count-number", String(counts[kinds[k][0]])), symbol(kinds[k][0]), document.createTextNode(kinds[k][2]), el("span", "app-hidden", ". "));
+          boxes.appendChild(item);
+        }
+        box.appendChild(boxes);
+        box.appendChild(add(el("div", "app-actions"), button("app-btn", "Details of this platform", "details-" + tv.id, function () {
+          remember();
+          stack.push({ view: "platforms", param: null, focus: null, part: index });
+          draw();
+        })));
+        if (!counts.run) { return; }
+        box.appendChild(el("h2", "app-h2", "Results by user need"));
+        needRows(box, [tv], true);
+        testsWith(box, tv, "x", "Not supported");
+        testsWith(box, tv, "p", "Partly supported");
+        testsWith(box, tv, "o", "No setting on the television");
+      } };
+    }
 
     add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "Results"));
     legend.setAttribute("aria-hidden", "true");
-    for (i = 0; i < order.length; i += 1) { legend.appendChild(chip(order[i])); }
+    for (i = 0; i < order.length; i += 1) { legend.appendChild(chip(order[i], null, null, true)); }
     main.appendChild(legend);
 
-    main.appendChild(columns("User need", true));
-
-    for (i = 0; i < data.needs.length; i += 1) {
-      tests = testsIn("need", data.needs[i].id);
-      item = el("li");
-      row = button("app-row", null, "need-" + data.needs[i].id, needOpener(data.needs[i].id));
-      row.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", data.needs[i].title), el("span", "app-hidden", "."))));
-      for (j = 0; j < data.devices.length; j += 1) {
-        cell = el("span", "app-cell");
-        if (tests.length) {
-          counts = tally(tests, data.devices[j].id);
-          add(cell, el("span", "app-hidden app-device", data.devices[j].name + ": "), bar(counts),
-            document.createTextNode(counts.run + " of " + counts.all + " run"),
-            el("span", "app-hidden", summary(counts)));
-        } else if (j === 0) {
-          cell.appendChild(document.createTextNode("No tests"));
-        }
-        row.appendChild(cell);
-      }
-      row.appendChild(arrow());
-      item.appendChild(row);
-      list.appendChild(item);
-    }
-    main.appendChild(list);
-    markFirst(list);
+    list.push({ label: "All platforms", build: function (box) {
+      box.appendChild(columns("User need", true));
+      needRows(box, data.devices, false);
+    } });
+    for (i = 0; i < data.devices.length; i += 1) { list.push(platformPart(data.devices[i], i)); }
+    parts(list);
   }
 
   // What the coloured bar shows, in words for a screen reader.
   function summary(counts) {
-    var parts = [];
-    if (counts.s) { parts.push(counts.s + " supported"); }
-    if (counts.p) { parts.push(counts.p + " partly supported"); }
-    if (counts.x) { parts.push(counts.x + " not supported"); }
-    return parts.length ? ", " + parts.join(", ") + ". " : ". ";
+    var words = countWords(counts);
+    return words ? words + ". " : "No tests. ";
   }
 
   function needOpener(id) {
@@ -1355,7 +1431,7 @@
 
   /* ---------- Device details ---------- */
 
-  function drawDevice() {
+  function deviceFacts(box) {
     var agent = navigator.userAgent, hbbtv = /HbbTV\/([\d.]+)/.exec(agent);
     var versions = { "1.2.1": "HbbTV 1.5", "1.3.1": "HbbTV 2.0", "1.4.1": "HbbTV 2.0.1", "1.5.1": "HbbTV 2.0.2", "1.6.1": "HbbTV 2.0.3", "1.7.1": "HbbTV 2.0.4" };
     var list = el("dl", "app-facts app-facts-two");
@@ -1368,14 +1444,14 @@
       ["Last remote button pressed", lastKey],
       ["Build", buildLabel]
     ], i;
-    add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "Device details"),
+    add(box, el("h2", "app-h2", "This device"),
       el("p", "app-p", "Record these details with each result. The television, its software and the verbosity setting of the screen reader can change the result."));
     for (i = 0; i < facts.length; i += 1) {
       // Each name and its value in one block, so the two columns do not
       // divide them.
       list.appendChild(add(el("div"), el("dt", "", facts[i][0]), el("dd", "", facts[i][1])));
     }
-    main.appendChild(list);
+    box.appendChild(list);
   }
 
   // A newer browser gives its name and version apart from the platform
@@ -1434,7 +1510,7 @@
         box.appendChild(facts);
       } };
     }
-    add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "Platforms tested"),
+    add(main, pageTop("Results", true), el("h1", "app-h1", "Platforms tested"),
       el("p", "app-p", "A result is for the platform and the versions on this page. A new version of the software can change a result."));
     for (i = 0; i < data.devices.length; i += 1) { list.push(partFor(data.devices[i])); }
     parts(list);
@@ -1513,12 +1589,13 @@
         box.appendChild(list);
       } },
       { label: "Results", build: function (box) {
-        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "u"], i, item;
+        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "o", "u"], i, item;
         var meanings = {
           s: ". The viewer is told all the expected information.",
           n: ". As above, with a problem, such as a long pause or a missing line with “should”.",
           p: ". The technique gives some of its information, for example one of the two parts of a name.",
           x: ". The viewer is not told what the user need depends on.",
+          o: ". The television does not have the setting, so the test cannot be run there.",
           u: ". No result yet, or not done because a test it depends on is not supported."
         };
         box.appendChild(el("h2", "app-h2", "What the results mean"));
@@ -1537,7 +1614,8 @@
           "A line with “should” helps the viewer and is not the point of the test. If it is not said, the result is “Supported, with a note”. If the information that the user need depends on is not said, the result is “Not supported”.",
           "“Supported (1 of 2 run)” means that only some test cases have a result. Each result is for one television with the software it had on the day. The page of the test shows that software."
         ]);
-      } }
+      } },
+      { label: "This device", build: deviceFacts }
     ]);
   }
 

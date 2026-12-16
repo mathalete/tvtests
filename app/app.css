@@ -123,9 +123,12 @@ body {
 
 /* Reading text is kept to a comfortable line, about 70 characters. */
 .app-p,
-.app-plain,
 .app-facts {
 	max-width: 36rem;
+}
+
+.app-plain {
+	max-width: 48rem;
 }
 
 .app-p {
@@ -354,9 +357,10 @@ li.app-row-static {
 	color: #b0b0b0;
 }
 
-/* The four counts for one television, on Home on a computer. */
+/* The counts for one platform, on Home on a computer. */
 .app-cell-count {
-	flex-basis: 9.5rem;
+	flex-basis: 8.3rem;
+	white-space: nowrap;
 }
 
 /* The browser check, under a test's name. */
@@ -588,7 +592,7 @@ li.app-row-static {
 	height: 100%;
 }
 
-/* The four counts on Home. */
+/* The counts on Home. */
 .app-counts {
 	display: flex;
 	flex-wrap: wrap;
@@ -1088,4 +1092,65 @@ li.app-row-static {
 /* Space between the rows of results on a test and the notes under them. */
 .app-list + .app-small {
 	margin-top: 0.8rem;
+}
+
+/* ---------- The logo, at the foot of the menu ---------- */
+
+#app-menu .app-logo {
+	position: absolute;
+	bottom: 1.2rem;
+	left: 0.4rem;
+}
+
+/* The rules for the icons of the menu do not apply to the logo. */
+#app-menu .app-logo svg {
+	display: block;
+	width: 3.2rem;
+	height: auto;
+	stroke: none;
+}
+
+#app-menu.is-open .app-logo {
+	left: 1rem;
+}
+
+#app-menu.is-open .app-logo svg {
+	width: 8rem;
+}
+
+/* ---------- Counts beside a bar ---------- */
+
+/* The bar and, under it, a symbol and a number for each result, so the
+   bar does not rely on colour. */
+.app-cell .app-bar {
+	display: block;
+	width: 6.5rem;
+	margin: 0 0 0.3rem;
+}
+
+.app-marks {
+	display: block;
+	white-space: nowrap;
+}
+
+.app-mark {
+	margin-right: 0.4rem;
+}
+
+.app-mark .app-sym {
+	width: 0.9rem;
+	height: 0.9rem;
+	margin-right: 0.15rem;
+	vertical-align: -0.15rem;
+}
+
+/* One platform: the counts in words beside the bar. */
+.app-cell-wide {
+	flex-basis: 26rem;
+}
+
+.app-cell-wide .app-bar {
+	display: inline-block;
+	width: 6.5rem;
+	margin: 0 0.6rem 0 0;
 }
