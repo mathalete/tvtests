@@ -207,12 +207,12 @@
       {
        "name": "Learn TV Remote",
        "says": null,
-       "answer": "none"
+       "answer": "apart"
       },
       {
        "name": "Menu Learning Screen",
        "says": null,
-       "answer": "none"
+       "answer": "apart"
       },
       {
        "name": "Remote Button Repeat Settings",
@@ -225,12 +225,7 @@
       {
        "name": "Accessibility Shortcut Settings",
        "says": null,
-       "answer": "none"
-      },
-      {
-       "name": "Time to Take Action",
-       "says": null,
-       "answer": "none"
+       "answer": "apart"
       }
      ]
     }

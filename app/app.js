@@ -1524,7 +1524,8 @@
     older: ["p", "Yes, with the older HbbTV setting only"],
     query: ["s", "Yes, with a media query"],
     no: ["x", "No"],
-    none: ["o", "A page has no way to ask"],
+    none: ["o", "An app has no way to ask"],
+    apart: ["o", "Not about apps"],
     untested: ["u", "Not tested"]
   };
 
@@ -1587,13 +1588,14 @@
     main.appendChild(add(el("p", "app-p"), answer(setting)));
     if (setting.observed) { main.appendChild(elRich("p", "app-p", setting.observed)); }
     if (setting.answer === "none") { main.appendChild(el("p", "app-p", "HbbTV 2.0.4 has no setting for this, and there is no media query for it.")); }
+    if (setting.answer === "apart") { main.appendChild(el("p", "app-p", "This setting is for the television and its remote. It is not about apps.")); }
     main.appendChild(el("h2", "app-h2", tests.length === 1 ? "Test" : "Tests"));
     if (tests.length) {
       row = el("div", "app-actions");
       for (i = 0; i < tests.length; i += 1) { row.appendChild(relatedButton(testBySlug(tests[i]))); }
       main.appendChild(row);
     } else {
-      main.appendChild(el("p", "app-p", setting.answer === "none" ? "No test." : "No test yet."));
+      main.appendChild(el("p", "app-p", setting.answer === "none" || setting.answer === "apart" ? "No test." : "No test yet."));
     }
   }
 

@@ -134,7 +134,7 @@ A result is one of: supported; supported, with a note; partly supported; not sup
 - `from` says where the list comes from: the menu, the model, the software and the date.
 - `groups` is a list of groups. Each has a `name` and its `settings`.
 - A setting has a `name`, as the menu of the platform shows it, and `says`, the description that the platform shows for it, word for word. Use `null` for `says` when the description is not recorded. Do not write a description of your own.
-- `answer` says if an app can find out that the setting is on: `hbbtv` (the HbbTV 2.0.4 setting), `older` (the older HbbTV setting only), `query` (a media query), `no` (it was tested and the page was not told), `none` (a page has no way to ask) or `untested`.
+- `answer` says if an app can find out that the setting is on: `hbbtv` (the HbbTV 2.0.4 setting), `older` (the older HbbTV setting only), `query` (a media query), `no` (it was tested and the app was not told), `none` (an app has no way to ask), `apart` (the setting is for the television and its remote, and is not about apps) or `untested`.
 - `observed` is what was seen in the tests, in one or two sentences. `tests` lists the folders of the tests behind the answer. `parts` lists settings inside this setting, each with a `name` and `says`.
 
 ## Spatial navigation
