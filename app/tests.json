@@ -803,9 +803,6 @@
     }
    ],
    "tested": "The `autoplay` attribute on a `<video>` that has `muted`",
-   "depends": [
-    "video"
-   ],
    "related": [
     "video",
     "captions",
@@ -2904,12 +2901,13 @@
      "title": "Test case 1: captions show",
      "steps": [
       "Given the screen reader is off",
-      "When I play the video",
+      "When I select \"Play the video\"",
       "Then the video shows \"This is the first caption.\"",
       "And then the video shows \"This is the second caption.\""
      ],
      "marks": [
-      "<track"
+      "<track",
+      ".play();"
      ]
     },
     {
@@ -2926,10 +2924,7 @@
      ]
     }
    ],
-   "tested": "The `<track>` element with `kind=\"captions\"`",
-   "depends": [
-    "video"
-   ],
+   "tested": "The `<track>` element with `kind=\"captions\"`, on a video that a button in the page starts",
    "related": [
     "video",
     "hbbtv-subtitles",

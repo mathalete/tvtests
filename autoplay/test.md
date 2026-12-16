@@ -7,7 +7,6 @@ technique: Media
 kind: look
 browser_check: [idl autoplay on video, canPlay mp4]
 related: [video, captions, audio-description, progressbar]
-depends_on: [video]
 ---
 
 ## Test case 1: a muted video
