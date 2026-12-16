@@ -1,0 +1,16 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "heard": "Unable to play media. Video, disabled. Video.",
+   "note": "Voice Guide was on; the test case is written for the screen reader off. The muted video played when the test opened, with no button pressed, and focus went to the video. After the test was opened again, Voice Guide said only \"Video.\"",
+   "seen": "The video played with no sound."
+  }
+ ]
+}

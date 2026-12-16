@@ -149,7 +149,8 @@
     "alt-text-focusable",
     "svg",
     "role-img"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "alt-text-standalone",
@@ -373,7 +374,8 @@
     "display-none",
     "visibility-hidden",
     "inert"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "aria-invalid",
@@ -404,7 +406,8 @@
     "input-type-text",
     "label",
     "role-alert"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "aria-label",
@@ -808,7 +811,8 @@
     "captions",
     "audio-description",
     "progressbar"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "blur",
@@ -1066,7 +1070,8 @@
     "hidden-attribute",
     "visibility-hidden",
     "inert"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "fieldset-legend",
@@ -1774,7 +1779,8 @@
     "display-none",
     "visibility-hidden",
     "inert"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "inert",
@@ -2638,7 +2644,8 @@
     "polite",
     "role-status",
     "output"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "role-img",
@@ -2705,7 +2712,8 @@
     "polite",
     "role-alert",
     "output"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "role-tab",
@@ -2962,7 +2970,8 @@
     "landmarks",
     "aria-owns",
     "role-tab"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "video",
@@ -3058,7 +3067,8 @@
     "hidden-attribute",
     "display-none",
     "inert"
-   ]
+   ],
+   "results": true
   },
   {
    "slug": "visually-hidden",
