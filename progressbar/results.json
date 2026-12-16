@@ -2,6 +2,26 @@
  "records": [
   {
    "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "x",
+   "note": "The progress element cannot get keyboard focus, and Voice Guide reads only the item with keyboard focus. So \"Programme position\" and its value were not said."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "x",
+   "note": "The progress element cannot get keyboard focus, and Voice Guide reads only the item with keyboard focus. So \"Programme position\" and its value were not said."
+  },
+  {
+   "device": "samsung",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
@@ -9,7 +29,7 @@
    "case": 3,
    "result": "x",
    "heard": "Skip forward 5 minutes, button.",
-   "note": "Voice Guide reads only the item with keyboard focus, and this item cannot get keyboard focus, so it was not reached. \"Playback position\" was not heard."
+   "note": "The progress bar cannot get keyboard focus, and Voice Guide reads only the item with keyboard focus. So \"Playback position\" and its value were not said."
   },
   {
    "device": "samsung",
@@ -20,7 +40,7 @@
    "case": 4,
    "result": "x",
    "heard": "Skip forward 5 minutes, button.",
-   "note": "Nothing was said about the new position, and the bar could not be reached to read it.",
+   "note": "Nothing was said about the new position. The progress bar cannot get keyboard focus.",
    "seen": "The bar moved when the button was selected."
   }
  ]

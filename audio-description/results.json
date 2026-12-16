@@ -7,21 +7,9 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
-   "result": "p",
-   "heard": "Ask the television again, button.",
-   "note": "Audio description was on in the menu of the television. The television says that it does not have the HbbTV 2.0.4 setting for audio description (notSupported). So one of the two ways gives the setting. The page has since been changed to show \"the television does not give this setting here\" for that answer.",
-   "showed": "Television setting. Basic: on. Accessibility framework: the television gave error -23, Invalid accessibility settings query."
-  },
-  {
-   "device": "samsung",
-   "date": "2026-12-15",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
-   "case": 3,
    "result": "s",
    "heard": "Audio description in this page: On, button.",
-   "note": "The switch started at On, from the older HbbTV setting, and the video played.",
+   "note": "Audio description was on in the menu of the television. When the test opened, the setting in the app was On, and the video played with the described sound. On that day the button read \"Audio description in this page\".",
    "sound": "Sound with audio description."
   },
   {
@@ -31,19 +19,8 @@
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 2,
-   "result": "p",
-   "note": "Voice Guide was off. Audio description was turned off in the menu of the television. That was possible only while a live channel was on the screen; inside the app the setting was disabled. After the app was loaded again, the switch of the page started at Off.",
-   "showed": "Television setting. Basic: off. Accessibility framework: the television gave error -23, Invalid accessibility settings query."
-  },
-  {
-   "device": "samsung",
-   "date": "2026-12-15",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
-   "case": 4,
    "result": "s",
-   "note": "Voice Guide was off. While the video played, the switch of the page changed the sound each time. The setting of the television stayed on. Run again with the setting of the television off: the switch of the page started at Off, and changed the sound to the described version and back.",
+   "note": "Voice Guide was off. Each press of the setting in the app changed the sound of the video between the described version and the main version. The setting of the television did not change. With the setting of the television off, the setting in the app started at Off, and changed the sound in the same way.",
    "sound": "Sound with audio description. Main sound. There is no audio description. Sound with audio description."
   }
  ]

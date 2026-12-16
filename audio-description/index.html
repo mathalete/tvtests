@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
-  <title>Audio description, read and switch</title>
+  <title>Audio description setting in the app</title>
   <link rel="stylesheet" href="../tests.css">
 </head>
 <body>
-  <h1>Audio description, read and switch</h1>
-  <p class="about">An application can read whether audio description is on in the television, and then play a described version of a programme. This page reads the setting in two ways: the older HbbTV setting, <code>configuration.audioDescriptionEnabled</code>, and the HbbTV 2.0.4 setting, with <code>org.hbbtv.af.featureSettingsQuery</code>. Its own switch then changes the sound of a short video between the main sound and a described version. Nothing in HbbTV 2.0.4 lets an application change the setting of the television, so the switch works in this page only. Outside an HbbTV application, the two settings read "not available" and the switch still works.</p>
+  <h1>Audio description setting in the app</h1>
+  <p class="about">An app can have its own setting for audio description, and play a described version of a programme when that setting is on. This page starts its setting in the same state as the setting of the television, which it reads in two ways: the HbbTV 2.0.4 setting, and the older HbbTV setting that was in HbbTV before 2.0.4. The setting in the app then changes the sound of a short video between the main sound and a described version. Nothing in HbbTV 2.0.4 lets an app change the setting of the television, so the setting in the app changes this page only. Outside an HbbTV application, the page gets no setting from the television, and its own setting still works.</p>
 
   <div class="test-case">
     <video id="ad-video" loop preload="metadata" src="../media/ad-main.mp4"></video>
@@ -18,7 +18,7 @@
     <button id="ad-again">Ask the television again</button>
 
     <p><strong>Sound now:</strong> <span id="ad-now">main sound</span>. <span id="ad-why"></span></p>
-    <button id="ad-switch">Audio description in this page: Off</button>
+    <button id="ad-switch">Audio description in the app: Off</button>
     <button id="ad-play">Play the video</button>
 
     <script>
@@ -31,7 +31,7 @@
 
         function show(id, text) { document.getElementById(id).textContent = text; }
 
-        // The switch of the page: which version plays.
+        // The app's own setting: which version plays.
         function setSound(next, why) {
           var playing = !video.paused;
           on = next;
@@ -39,10 +39,10 @@
           if (playing) { video.play(); }
           show("ad-now", on ? "with audio description" : "main sound");
           show("ad-why", why);
-          show("ad-switch", "Audio description in this page: " + (on ? "On" : "Off"));
+          show("ad-switch", "Audio description in the app: " + (on ? "On" : "Off"));
         }
 
-        // The first answer from the television sets the switch. After
+        // The first answer from the television sets the app's setting. After
         // that, only the viewer changes it.
         function follow(value, source) {
           if (started || typeof value !== "boolean") { return; }
@@ -155,7 +155,7 @@
         document.getElementById("ad-again").onclick = ask;
         document.getElementById("ad-switch").onclick = function () {
           started = true;
-          setSound(!on, "The viewer changed it in this page.");
+          setSound(!on, "The viewer changed it in the app.");
           // Ask again, to show that the setting of the television is the same.
           ask();
         };
@@ -172,8 +172,8 @@
   <ul id="criteria-list">
     <li id="auto-mp4">Browser says it can play MP4 video (H.264 and AAC)</li>
     <li>The "Television setting" line matches the audio description setting in the television's menu</li>
-    <li>The switch starts in the same state as the television's setting</li>
-    <li>The switch changes the sound of the video, and the "Television setting" line stays the same</li>
+    <li>The setting in the app starts in the same state as the television's setting</li>
+    <li>The setting in the app changes the sound of the video, and the "Television setting" line stays the same</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

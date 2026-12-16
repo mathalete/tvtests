@@ -20,7 +20,7 @@
    "case": 2,
    "result": "x",
    "heard": "Filter, button.",
-   "note": "Nothing was said about a list or a position in it. The lists test will show if Voice Guide says list information at all."
+   "note": "Nothing was said about a list or a position in it."
   }
  ]
 }

@@ -6,7 +6,7 @@ needs: [10, 7]
 technique: Platform
 kind: setting
 browser_check: [api WebSocket]
-related: [hbbtv-subtitles, hbbtv-high-contrast, hbbtv-magnification, audio-description]
+related: [hbbtv-subtitles, hbbtv-high-contrast, hbbtv-magnification, hbbtv-audio-description]
 ---
 
 ## Test case 1: the television has the setting

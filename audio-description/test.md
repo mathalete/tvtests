@@ -1,45 +1,29 @@
 ---
-name: Audio description, read and switch
-line: The app reads the audio description setting of the television, and its own switch changes the sound.
-tested: The audio description setting, from the older HbbTV setting `configuration.audioDescriptionEnabled` and the HbbTV 2.0.4 message `org.hbbtv.af.featureSettingsQuery`, and a switch in the page that changes the `src` of a `<video>`
+name: Audio description setting in the app
+line: The app has its own setting for audio description, and the setting changes the sound.
+tested: A setting in the page that changes the `src` of a `<video>` between the main sound and a described version, and starts in the same state as the setting of the television
 needs: [4, 10]
 technique: Platform
 kind: setting
 browser_check: [api WebSocket, canPlay mp4]
-related: [hbbtv-subtitles, hbbtv-screen-reader, hbbtv-dialogue-enhancement, video]
+related: [hbbtv-audio-description, hbbtv-subtitles, video, captions]
 ---
 
-## Test case 1: the page reads the setting when it is on
-
-Code: `audioDescriptionEnabled` `"audioDescription"`
-
-- Given audio description is on in the menu of the television
-- When I select "Ask the television again"
-- Then the "Television setting" line shows "on"
-
-## Test case 2: the page reads the setting when it is off
-
-Code: `audioDescriptionEnabled` `"audioDescription"`
-
-- Given audio description is off in the menu of the television
-- When I select "Ask the television again"
-- Then the "Television setting" line shows "off"
-
-## Test case 3: the switch of the page starts with the setting of the television
+## Test case 1: the setting in the app starts with the setting of the television
 
 Code: `follow(value, "HbbTV 2.0.4 setting");` `follow(basic, "older HbbTV setting");`
 
 - Given audio description is on in the menu of the television
 - When I open the test and select "Play the video"
-- Then the switch shows "Audio description in this page: On"
+- Then the button shows "Audio description in the app: On"
 - And I hear "Sound with audio description"
 
-## Test case 4: the switch changes the sound in the page only
+## Test case 2: the setting in the app changes the sound in the app only
 
-Code: `setSound(!on, "The viewer changed it in this page.");`
+Code: `setSound(!on, "The viewer changed it in the app.");`
 
 - Given the video plays
-- When I select the "Audio description in this page" switch
-- Then the switch changes between "On" and "Off"
+- When I select the "Audio description in the app" button
+- Then the button changes between "On" and "Off"
 - And the sound changes between "Main sound. There is no audio description." and "Sound with audio description."
 - And the "Television setting" line does not change

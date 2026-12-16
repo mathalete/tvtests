@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From an earlier page of this test, in BBC iPlayer. The page used different words on that day. The answers of the television are the same.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "result": "p",
+   "case": 1,
+   "showed": "The older HbbTV setting: On. The HbbTV 2.0.4 setting: no answer. The television says that it does not have this setting.",
+   "note": "Audio description was on in the menu of the television. An app can ask the television in two ways. The older HbbTV setting gave the correct answer: on. The HbbTV 2.0.4 setting gave no answer, because the television says that it has no audio description setting. So an app can get the setting, but only from the older HbbTV setting."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-15",
+   "source": "From an earlier page of this test, in BBC iPlayer. The page used different words on that day. The answers of the television are the same.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "result": "p",
+   "case": 2,
+   "showed": "The older HbbTV setting: Off. The HbbTV 2.0.4 setting: no answer. The television says that it does not have this setting.",
+   "note": "Audio description was off in the menu of the television. The older HbbTV setting gave the correct answer: off. The HbbTV 2.0.4 setting gave no answer. The television lets you change this setting only while a live channel is on the screen. Inside BBC iPlayer the setting cannot be changed."
+  }
+ ]
+}

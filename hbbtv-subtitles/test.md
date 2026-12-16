@@ -6,7 +6,7 @@ needs: [10]
 technique: Platform
 kind: setting
 browser_check: [api WebSocket]
-related: [captions, hbbtv-screen-reader, audio-description, hbbtv-signing]
+related: [captions, hbbtv-screen-reader, hbbtv-audio-description, hbbtv-signing]
 ---
 
 ## Test case 1: the television has the setting

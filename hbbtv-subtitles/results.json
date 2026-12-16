@@ -3,13 +3,34 @@
   {
    "device": "samsung",
    "date": "2026-12-15",
-   "source": "From the page that showed all eight settings, in BBC iPlayer. That page asked the same questions. It was divided into one test for each setting on 16 December 2026.",
+   "source": "From an earlier page of this test, in BBC iPlayer. The page used different words on that day. The answers of the television are the same.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "showed": "Subtitles: Off. The setting has an effect in HbbTV apps (tvosAndHbbTV). Reported values: subtitles: false.",
-   "note": "The setting in the menu of the television was not recorded, so test cases 2 and 3 have no result."
+   "showed": "Does the television have this setting? Yes. Is it on? Off. The older HbbTV setting: Off. Where it has an effect: in the television's own screens and in HbbTV apps."
+  },
+  {
+   "device": "samsung",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "showed": "Does the television have this setting? Yes. Is it on? On. Other details: language en. The older HbbTV setting: On. The answers as the television sent them: tvosAndHbbTV {\"enabled\":true,\"language\":\"en\"}",
+   "note": "Subtitles were turned on in the menu of the television while a live channel was on the screen."
+  },
+  {
+   "device": "samsung",
+   "case": 3,
+   "result": "s",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "showed": "Is it on? Off.",
+   "note": "Subtitles were turned off in the menu of the television."
   }
  ]
 }

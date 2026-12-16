@@ -3,23 +3,34 @@
   {
    "device": "samsung",
    "date": "2026-12-15",
-   "source": "From the page that showed all eight settings, in BBC iPlayer. That page asked the same questions. It was divided into one test for each setting on 16 December 2026.",
+   "source": "From an earlier page of this test, in BBC iPlayer. The page used different words on that day. The answers of the television are the same.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "showed": "Screen reader: On. speed: 100. The setting has an effect in HbbTV apps (tvosAndHbbTV)."
+   "showed": "Does the television have this setting? Yes. Is it on? On. Other details: speed 100. Where it has an effect: in the television's own screens and in HbbTV apps."
   },
   {
    "device": "samsung",
    "date": "2026-12-15",
-   "source": "From the page that showed all eight settings, in BBC iPlayer. That page asked the same questions. It was divided into one test for each setting on 16 December 2026.",
+   "source": "From an earlier page of this test, in BBC iPlayer. The page used different words on that day. The answers of the television are the same.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 2,
    "result": "s",
-   "showed": "Screen reader: On. speed: 100.",
+   "showed": "Is it on? On. Other details: speed 100.",
    "note": "Voice Guide was on."
+  },
+  {
+   "device": "samsung",
+   "case": 3,
+   "result": "s",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "showed": "Is it on? Off.",
+   "note": "Voice Guide was off."
   }
  ]
 }

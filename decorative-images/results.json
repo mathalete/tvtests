@@ -6,6 +6,16 @@
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
+   "case": 1,
+   "result": "s",
+   "note": "Voice Guide reads only the item with keyboard focus, and the picture cannot get keyboard focus. So nothing was said for the picture."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
    "case": 2,
    "result": "s",
    "heard": "Favourite, button."

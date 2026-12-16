@@ -705,8 +705,8 @@
   },
   {
    "slug": "audio-description",
-   "name": "Audio description, read and switch",
-   "line": "The app reads the audio description setting of the television, and its own switch changes the sound.",
+   "name": "Audio description setting in the app",
+   "line": "The app has its own setting for audio description, and the setting changes the sound.",
    "need": 4,
    "also": [
     10
@@ -719,35 +719,11 @@
    ],
    "cases": [
     {
-     "title": "Test case 1: the page reads the setting when it is on",
-     "steps": [
-      "Given audio description is on in the menu of the television",
-      "When I select \"Ask the television again\"",
-      "Then the \"Television setting\" line shows \"on\""
-     ],
-     "marks": [
-      "audioDescriptionEnabled",
-      "\"audioDescription\""
-     ]
-    },
-    {
-     "title": "Test case 2: the page reads the setting when it is off",
-     "steps": [
-      "Given audio description is off in the menu of the television",
-      "When I select \"Ask the television again\"",
-      "Then the \"Television setting\" line shows \"off\""
-     ],
-     "marks": [
-      "audioDescriptionEnabled",
-      "\"audioDescription\""
-     ]
-    },
-    {
-     "title": "Test case 3: the switch of the page starts with the setting of the television",
+     "title": "Test case 1: the setting in the app starts with the setting of the television",
      "steps": [
       "Given audio description is on in the menu of the television",
       "When I open the test and select \"Play the video\"",
-      "Then the switch shows \"Audio description in this page: On\"",
+      "Then the button shows \"Audio description in the app: On\"",
       "And I hear \"Sound with audio description\""
      ],
      "marks": [
@@ -756,25 +732,25 @@
      ]
     },
     {
-     "title": "Test case 4: the switch changes the sound in the page only",
+     "title": "Test case 2: the setting in the app changes the sound in the app only",
      "steps": [
       "Given the video plays",
-      "When I select the \"Audio description in this page\" switch",
-      "Then the switch changes between \"On\" and \"Off\"",
+      "When I select the \"Audio description in the app\" button",
+      "Then the button changes between \"On\" and \"Off\"",
       "And the sound changes between \"Main sound. There is no audio description.\" and \"Sound with audio description.\"",
       "And the \"Television setting\" line does not change"
      ],
      "marks": [
-      "setSound(!on, \"The viewer changed it in this page.\");"
+      "setSound(!on, \"The viewer changed it in the app.\");"
      ]
     }
    ],
-   "tested": "The audio description setting, from the older HbbTV setting `configuration.audioDescriptionEnabled` and the HbbTV 2.0.4 message `org.hbbtv.af.featureSettingsQuery`, and a switch in the page that changes the `src` of a `<video>`",
+   "tested": "A setting in the page that changes the `src` of a `<video>` between the main sound and a described version, and starts in the same state as the setting of the television",
    "related": [
+    "hbbtv-audio-description",
     "hbbtv-subtitles",
-    "hbbtv-screen-reader",
-    "hbbtv-dialogue-enhancement",
-    "video"
+    "video",
+    "captions"
    ],
    "results": true
   },
@@ -1337,6 +1313,56 @@
    "results": true
   },
   {
+   "slug": "hbbtv-audio-description",
+   "name": "HbbTV setting: audio description",
+   "line": "The app gets the setting for audio description from the television.",
+   "need": 4,
+   "also": [
+    10
+   ],
+   "cat": "Platform",
+   "kind": "setting",
+   "checks": [
+    "api WebSocket"
+   ],
+   "cases": [
+    {
+     "title": "Test case 1: the setting is on",
+     "steps": [
+      "Given audio description is on in the menu of the television",
+      "When I select \"Ask the television again\"",
+      "Then the line \"Is it on?\" shows \"On\"",
+      "And the line \"The older HbbTV setting\" shows \"On\""
+     ],
+     "marks": [
+      "org.hbbtv.af.featureSettingsQuery",
+      "audioDescriptionEnabled"
+     ]
+    },
+    {
+     "title": "Test case 2: the setting is off",
+     "steps": [
+      "Given audio description is off in the menu of the television",
+      "When I select \"Ask the television again\"",
+      "Then the line \"Is it on?\" shows \"Off\"",
+      "And the line \"The older HbbTV setting\" shows \"Off\""
+     ],
+     "marks": [
+      "org.hbbtv.af.featureSettingsQuery",
+      "audioDescriptionEnabled"
+     ]
+    }
+   ],
+   "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"audioDescription\"`, and the older setting `configuration.audioDescriptionEnabled`",
+   "related": [
+    "audio-description",
+    "hbbtv-subtitles",
+    "hbbtv-screen-reader",
+    "hbbtv-dialogue-enhancement"
+   ],
+   "results": true
+  },
+  {
    "slug": "hbbtv-dialogue-enhancement",
    "name": "HbbTV setting: dialogue enhancement",
    "line": "The app gets the setting for dialogue enhancement from the television.",
@@ -1385,7 +1411,7 @@
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"dialogueEnhancement\"`",
    "related": [
-    "audio-description",
+    "hbbtv-audio-description",
     "hbbtv-subtitles",
     "hbbtv-signing"
    ],
@@ -1616,7 +1642,7 @@
     "hbbtv-subtitles",
     "hbbtv-high-contrast",
     "hbbtv-magnification",
-    "audio-description"
+    "hbbtv-audio-description"
    ],
    "results": true
   },
@@ -1670,7 +1696,7 @@
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"inVisionSigning\"`",
    "related": [
     "hbbtv-subtitles",
-    "audio-description",
+    "hbbtv-audio-description",
     "hbbtv-dialogue-enhancement"
    ],
    "results": true
@@ -1728,7 +1754,7 @@
    "related": [
     "captions",
     "hbbtv-screen-reader",
-    "audio-description",
+    "hbbtv-audio-description",
     "hbbtv-signing"
    ],
    "results": true
