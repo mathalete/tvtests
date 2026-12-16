@@ -20,6 +20,30 @@
    "case": 2,
    "result": "s",
    "note": "The hidden button and the hidden paragraph were not said. Voice Guide reads only the item with keyboard focus."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "Visible button. Another visible button.",
+   "note": "The same with TalkBack off: focus did not go to the hidden button.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "heard": "This paragraph is visible.",
+   "note": "TalkBack did not say the hidden button or the hidden paragraph.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }
