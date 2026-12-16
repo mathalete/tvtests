@@ -1110,11 +1110,13 @@ li.app-row-static {
 	stroke: none;
 }
 
-#app-menu.is-open .app-logo {
+#app-menu.is-open .app-logo,
+#app-menu.is-pointer .app-logo {
 	left: 1rem;
 }
 
-#app-menu.is-open .app-logo svg {
+#app-menu.is-open .app-logo svg,
+#app-menu.is-pointer .app-logo svg {
 	width: 8rem;
 }
 
