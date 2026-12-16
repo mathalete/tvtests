@@ -21,6 +21,27 @@
    "browser": "Chrome 130",
    "showed": "Browser check: the prefers-color-scheme media query: Supported.",
    "note": "No setting on the television. The Accessibility menu has no setting for a dark or a light appearance."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "o",
+   "date": "2026-12-16",
+   "note": "No setting for a light or dark appearance was found in the Accessibility menu of Google TV.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-16",
+   "showed": "Current preference: Dark.",
+   "note": "No setting was changed. No setting for a light or dark appearance was found in the Accessibility menu of Google TV, and the page showed Dark.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)"
   }
  ]
 }

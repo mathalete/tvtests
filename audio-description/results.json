@@ -40,11 +40,12 @@
    "case": 1,
    "result": "h",
    "date": "2026-12-16",
-   "showed": "Sound now: Main sound. The television gave no setting, so the page started with Off.",
+   "showed": "Audio description in the app: Off. The television gave no setting, so the page started with Off.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
-   "verbosity": "High"
+   "verbosity": "High",
+   "note": "Audio description was on in the Accessibility menu of Google TV. The test asks the television through HbbTV only."
   }
  ]
 }

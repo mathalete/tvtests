@@ -23,22 +23,21 @@
   },
   {
    "device": "googletv",
-   "case": 2,
-   "result": "o",
-   "date": "2026-12-16",
-   "note": "No setting for forced colours or high contrast was found in the accessibility settings of Google TV. The browser check for the forced-colors media query showed Supported.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
-   "verbosity": "High"
-  },
-  {
-   "device": "googletv",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "showed": "Current preference: Not active.",
-   "note": "Google TV has no setting for forced colours or high contrast.",
+   "note": "\"High-contrast text (Experimental)\" was off in the Accessibility menu of Google TV.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "note": "\"High-contrast text (Experimental)\" was on in the Accessibility menu of Google TV. The page showed no change.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)"

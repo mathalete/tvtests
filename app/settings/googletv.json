@@ -1,0 +1,204 @@
+{
+ "from": "The Accessibility menu of Google TV on a Chromecast HD, Android TV OS 14, on 16 Dec 2026.",
+ "groups": [
+  {
+   "name": "Screen readers",
+   "settings": [
+    {
+     "name": "TalkBack (screen reader)",
+     "says": "TalkBack is a screen reader accessibility feature that assists visually impaired users by reading aloud on-screen text, menu items and other elements. It can also be set up to use with accessibility shortcut.",
+     "answer": "untested",
+     "parts": [
+      {
+       "name": "Speech rate",
+       "says": "Speed at which the text is spoken"
+      },
+      {
+       "name": "Speak usage hints",
+       "says": "After describing content, suggest how to use"
+      },
+      {
+       "name": "Speak container info",
+       "says": "Includes info while entering and exiting lists, grids and other containers"
+      },
+      {
+       "name": "Always speak number of list items",
+       "says": "Speak count for all scrolling methods"
+      },
+      {
+       "name": "Speak element type",
+       "says": "For focused items"
+      }
+     ]
+    },
+    {
+     "name": "Text to speech",
+     "says": null,
+     "answer": "untested",
+     "parts": [
+      {
+       "name": "Speech rate",
+       "says": "Speed at which the text is spoken"
+      },
+      {
+       "name": "Listen to an example",
+       "says": "Play a short demonstration of speech synthesis"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Display",
+   "settings": [
+    {
+     "name": "Text scaling",
+     "says": null,
+     "answer": "untested",
+     "parts": [
+      {
+       "name": "Small",
+       "says": "Scale to 85%"
+      },
+      {
+       "name": "Default",
+       "says": "Scale to 100%"
+      },
+      {
+       "name": "Large",
+       "says": "Scale to 115%"
+      },
+      {
+       "name": "Largest",
+       "says": "Scale to 130%"
+      }
+     ]
+    },
+    {
+     "name": "Bold text",
+     "says": null,
+     "answer": "untested"
+    },
+    {
+     "name": "Colour correction",
+     "says": null,
+     "answer": "untested",
+     "parts": [
+      {
+       "name": "Deuteranomaly",
+       "says": "Red-green"
+      },
+      {
+       "name": "Protanomaly",
+       "says": "Red-green"
+      },
+      {
+       "name": "Tritanomaly",
+       "says": "Blue-yellow"
+      },
+      {
+       "name": "Greyscale",
+       "says": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Interaction controls",
+   "settings": [
+    {
+     "name": "Accessibility shortcut",
+     "says": null,
+     "answer": "apart"
+    },
+    {
+     "name": "Time to take action (accessibility timeout)",
+     "says": "Choose how long to show temporary messages that ask you to take action",
+     "answer": "untested"
+    },
+    {
+     "name": "Key repeat delay",
+     "says": "Configure the delay before repeated characters appear when a key is held down",
+     "answer": "untested",
+     "tests": [
+      "key-repeat"
+     ]
+    },
+    {
+     "name": "Switch Access",
+     "says": null,
+     "answer": "untested",
+     "parts": [
+      {
+       "name": "Assign switches for scanning",
+       "says": "Scanning lets you move highlight and select highlighted items"
+      },
+      {
+       "name": "Assign switches to global actions",
+       "says": "Global actions can be performed at any time"
+      },
+      {
+       "name": "Release to perform action",
+       "says": "Perform action when switch is released"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Audio and on-screen text",
+   "settings": [
+    {
+     "name": "Audio description",
+     "says": "Hear a description of what's happening on screen in supported films and TV shows",
+     "answer": "no",
+     "tests": [
+      "audio-description",
+      "hbbtv-audio-description"
+     ],
+     "observed": "With Audio description on, the test page got no setting from the television, and the setting in the app started with Off. The test page asks through HbbTV only."
+    },
+    {
+     "name": "Captions",
+     "says": null,
+     "answer": "untested",
+     "tests": [
+      "captions"
+     ],
+     "parts": [
+      {
+       "name": "Easy reader",
+       "says": "Simpler captions for easier understanding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Experimental",
+   "settings": [
+    {
+     "name": "High-contrast text (Experimental)",
+     "says": null,
+     "answer": "no",
+     "tests": [
+      "forced-colors",
+      "prefers-contrast"
+     ],
+     "observed": "With High-contrast text on, the media queries `forced-colors` and `prefers-contrast` did not change."
+    }
+   ]
+  },
+  {
+   "name": "Services",
+   "settings": [
+    {
+     "name": "Buttons remapper",
+     "says": null,
+     "answer": "untested"
+    }
+   ]
+  }
+ ]
+}
