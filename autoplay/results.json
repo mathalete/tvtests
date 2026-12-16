@@ -11,6 +11,17 @@
    "heard": "Video.",
    "note": "Voice Guide was on. The muted video played when the test opened, with no button pressed, and focus went to the video.",
    "seen": "The video played with no sound."
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "note": "TalkBack was on. The video played when the test opened, with no button pressed. TalkBack moved to the controls inside the video, and the Select button worked on them, for example to turn the sound on and off.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }

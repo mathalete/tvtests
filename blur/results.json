@@ -22,6 +22,29 @@
    "heard": "Focus me first, button. Then focus me, button.",
    "note": "Shown when focus moved from the first button to the second.",
    "showed": "blur event fired. Count: 1"
+  },
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "note": "TalkBack was off. The page showed \"blur event fired\" when focus moved between the two buttons.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
+  },
+  {
+   "device": "googletv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-16",
+   "heard": "Focus me first, button. Press select to activate. Then focus me, button. Press select to activate.",
+   "note": "TalkBack moved between the two buttons, and the page did not show \"blur event fired\".",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High"
   }
  ]
 }

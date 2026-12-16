@@ -31,8 +31,8 @@
   var device = recognise(navigator.userAgent);
 
   var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
-  var WORDS = { s: "Supported", n: "Supported, with a note", p: "Partly supported", x: "Not supported", u: "Not tested", o: "No setting on the television" };
-  var COLOURS = { s: "#6fd08c", n: "#6fd08c", p: "#ffc857", x: "#ff8a80", u: "#8a8a96", o: "#8a8a96" };
+  var WORDS = { s: "Supported", n: "Supported, with a note", p: "Partly supported", x: "Not supported", u: "Not tested", o: "No setting on the television", h: "No HbbTV on this platform", a: "Not available" };
+  var COLOURS = { s: "#6fd08c", n: "#6fd08c", p: "#ffc857", x: "#ff8a80", u: "#8a8a96", o: "#8a8a96", h: "#8a8a96", a: "#8a8a96" };
 
   /* ---------- Small helpers ---------- */
 
@@ -173,6 +173,9 @@
     // "o": the television has no setting for this test case, so it cannot
     // be run there. It is done, and it does not count in the result of
     // the test.
+    // "h": the platform has no HbbTV, and the test case needs it. The same
+    // rules apply.
+    if (found.length && combine(found) === "u" && found.indexOf("h") > -1) { return "h"; }
     if (found.length && combine(found) === "u" && found.indexOf("o") > -1) { return "o"; }
     return combine(found);
   }
@@ -198,14 +201,14 @@
   // The result of a whole test on one device: the weakest result of the
   // test cases that count and have been run.
   function testResult(slug, deviceId) {
-    var test = testBySlug(slug), numbers = countingCases(test), found = [], none = 0, i, result;
+    var test = testBySlug(slug), numbers = countingCases(test), found = [], none = 0, noHbbtv = false, i, result;
     for (i = 0; i < numbers.length; i += 1) {
       result = caseResult(slug, deviceId, numbers[i]);
-      if (result === "o") { none += 1; }
-      if (result !== "u" && result !== "o") { found.push(result); }
+      if (result === "o" || result === "h") { none += 1; if (result === "h") { noHbbtv = true; } }
+      if (result !== "u" && result !== "o" && result !== "h") { found.push(result); }
     }
     // Every test case that was done has no setting on the television.
-    if (!found.length && none) { return "o"; }
+    if (!found.length && none) { return noHbbtv ? "h" : "o"; }
     return combine(found);
   }
 
@@ -231,6 +234,7 @@
     svg.setAttribute("class", "app-sym");
     shape.setAttribute("cx", "12");
     shape.setAttribute("cy", "12");
+    if (result === "h" || result === "a") { result = "o"; }
     if (result === "u" || result === "p" || result === "o") {
       shape.setAttribute("r", "9");
       shape.setAttribute("fill", "none");
@@ -266,7 +270,7 @@
     var node = el("span", "app-chip");
     if (before) { node.appendChild(el("span", "app-hidden app-device", before + ": ")); }
     node.appendChild(symbol(result));
-    node.appendChild(document.createTextNode((short && result === "n" ? "Supported, note" : (short && result === "o" ? "No setting" : WORDS[result])) + (after || "")));
+    node.appendChild(document.createTextNode((short && result === "n" ? "Supported, note" : (short && result === "o" ? "No setting" : (short && result === "h" ? "No HbbTV" : WORDS[result]))) + (after || "")));
     // A full stop for the screen reader, so results in a row do not run on.
     node.appendChild(el("span", "app-hidden", ". "));
     return node;
@@ -284,6 +288,7 @@
     for (i = 0; i < tests.length; i += 1) {
       result = testResult(tests[i].slug, deviceId);
       if (result === "n") { result = "s"; }
+      if (result === "h") { result = "o"; }
       counts[result] += 1;
       if (result !== "u") { counts.run += 1; }
     }
@@ -317,7 +322,7 @@
 
   // The counts in words.
   function countWords(counts) {
-    var names = [["s", "supported"], ["p", "partly supported"], ["x", "not supported"], ["o", "no setting"], ["u", "not tested"]], parts = [], i;
+    var names = [["s", "supported"], ["p", "partly supported"], ["x", "not supported"], ["o", "not available"], ["u", "not tested"]], parts = [], i;
     for (i = 0; i < names.length; i += 1) { if (counts[names[i][0]]) { parts.push(counts[names[i][0]] + " " + names[i][1]); } }
     return parts.join(", ");
   }
@@ -486,7 +491,7 @@
     var list = el("ul", "app-counts");
     var actions = el("div", "app-actions");
     var next = nextUntested();
-    var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["o", "", "No setting"], ["u", "", "Not tested"]];
+    var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["o", "", "Not available"], ["u", "", "Not tested"]];
     var i, j, item, carry;
 
     add(main,
@@ -629,7 +634,7 @@
   /* ---------- Results for every need ---------- */
 
   function drawResults() {
-    var legend = el("p", "app-small"), order = ["s", "p", "x", "o", "u"], list = [], i;
+    var legend = el("p", "app-small"), order = ["s", "p", "x", "a", "u"], list = [], i;
 
     function needRows(box, devices, wide) {
       var rows = el("ul", "app-list"), n, j, item, row, cell, tests, counts;
@@ -662,6 +667,7 @@
       var rows = el("ul", "app-list"), found = 0, t, item, row, got;
       for (t = 0; t < data.tests.length; t += 1) {
         got = testResult(data.tests[t].slug, tv.id);
+        if (got === "h") { got = "o"; }
         if (got === result) {
           found += 1;
           item = el("li");
@@ -679,7 +685,7 @@
     function platformPart(tv, index) {
       return { label: tv.name, build: function (box) {
         var counts = tally(data.tests, tv.id), date = lastTested(tv.id), boxes = el("ul", "app-counts");
-        var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["o", "", "No setting"], ["u", "", "Not tested"]], k, item;
+        var kinds = [["s", "app-s", "Supported"], ["p", "app-p-res", "Partly supported"], ["x", "app-x", "Not supported"], ["o", "", "Not available"], ["u", "", "Not tested"]], k, item;
         box.appendChild(el("h2", "app-h2", tv.name + ", " + platformLine(tv, true)));
         box.appendChild(el("p", "app-small", (date ? "Newest result: " + formatDate(date) + ". " : "No results are recorded for this platform. ") + "A result is for this platform with the software it had on the day."));
         for (k = 0; k < kinds.length; k += 1) {
@@ -698,7 +704,7 @@
         needRows(box, [tv], true);
         testsWith(box, tv, "x", "Not supported");
         testsWith(box, tv, "p", "Partly supported");
-        testsWith(box, tv, "o", "No setting on the television");
+        testsWith(box, tv, "o", "Not available on this platform");
       } };
     }
 
@@ -1672,13 +1678,14 @@
         box.appendChild(list);
       } },
       { label: "Results", build: function (box) {
-        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "o", "u"], i, item;
+        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "o", "h", "u"], i, item;
         var meanings = {
           s: ". The viewer is told all the expected information.",
           n: ". As above, with a problem, such as a long pause or a missing line with “should”.",
           p: ". The technique gives some of its information, for example one of the two parts of a name.",
           x: ". The viewer is not told what the user need depends on.",
           o: ". The television does not have the setting, so the test cannot be run there.",
+          h: ". The test needs HbbTV, and the platform does not have it.",
           u: ". No result yet, or not done because a test it depends on is not supported."
         };
         box.appendChild(el("h2", "app-h2", "What the results mean"));
