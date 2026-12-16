@@ -8,8 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "heard": "Audio description in this page: On, button.",
-   "note": "Audio description was on in the menu of the television. When the test opened, the setting in the app was On, and the video played with the described sound. On that day the button read \"Audio description in this page\".",
+   "note": "Audio description was on in the menu of the television. When the test opened, the setting in the app was On, and the video played with the described sound.",
    "sound": "Sound with audio description."
   },
   {

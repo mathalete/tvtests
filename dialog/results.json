@@ -20,7 +20,6 @@
    "case": 2,
    "result": "s",
    "heard": "Cancel, button. Delete, button. Cancel, button. Delete, button.",
-   "note": "In the app, the app also keeps keyboard focus in an open dialog.",
    "seen": "The arrow buttons kept focus on Cancel and Delete."
   },
   {

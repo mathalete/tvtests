@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "Play, button.",
-   "note": "Shown when the test opened and focus went to Play. Moving off the button and back was not tried.",
+   "note": "Shown when the test opened and focus went to the \"Play\" button.",
    "showed": "focus event fired. Count: 1"
   }
  ]

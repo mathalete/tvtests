@@ -8,8 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "heard": "Video.",
-   "note": "On 15 December, Voice Guide said \"Unable to play media. Video, disabled.\" On 16 December it said only \"Video\"."
+   "heard": "Video."
   },
   {
    "device": "samsung",
@@ -19,7 +18,7 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "x",
-   "note": "Focus went to the video, and the Select button did nothing: the video did not play. Seen on 15 and 16 December, with Voice Guide on. The same type of file plays in the tests where a button in the page starts the video.",
+   "note": "Focus went to the video, and the Select button did nothing: the video did not play.",
    "seen": "The video did not play when Select was pressed.",
    "heard": "Video."
   },

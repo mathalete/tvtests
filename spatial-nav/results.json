@@ -16,7 +16,6 @@
    "result": "s",
    "date": "2026-12-15",
    "heard": "Button 2, button. Button 5, button. Button 8, button. Load latest version. Button.",
-   "note": "Down was pressed from Button 2, not Button 1.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",

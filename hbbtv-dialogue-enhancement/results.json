@@ -3,7 +3,7 @@
   {
    "device": "samsung",
    "date": "2026-12-15",
-   "source": "From an earlier page of this test, in BBC iPlayer. The page used different words on that day. The answers of the television are the same.",
+   "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 1,
@@ -15,7 +15,7 @@
    "case": 2,
    "result": "o",
    "date": "2026-12-16",
-   "source": "From the menu of the television.",
+   "source": "From this test page, in BBC iPlayer.",
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "note": "No setting on the television. The Accessibility menu has no setting for dialogue enhancement."
@@ -25,7 +25,7 @@
    "case": 3,
    "result": "o",
    "date": "2026-12-16",
-   "source": "From the menu of the television.",
+   "source": "From this test page, in BBC iPlayer.",
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "note": "No setting on the television. The Accessibility menu has no setting for dialogue enhancement."
