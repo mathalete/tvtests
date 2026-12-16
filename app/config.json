@@ -29,7 +29,11 @@
    "setup": "VoiceView has a verbosity setting. The level is not recorded.",
    "kind": "Streaming device",
    "connected": "Samsung S90F television",
-   "where": "No tests were done."
+   "where": "In BBC iPlayer. No tests were done.",
+   "model": "Fire TV Cube, 3rd generation",
+   "osName": "Fire OS 7.7.1.8",
+   "os": "Fire OS 7.7.1.8 (PS7718/5826), Fire TV Home version 7330553.1",
+   "browser": "Chromium 138 (138.0.7204.244)"
   },
   {
    "id": "googletv",
@@ -38,9 +42,12 @@
    "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so.",
    "kind": "Streaming device",
    "connected": "Samsung S90F television",
-   "browser": "Chrome 83",
+   "browser": "The platform string says Chrome 83. The engine is newer: it knows the :where() selector, which came in Chrome 88.",
    "readerVersion": "TalkBack 14.2",
-   "where": "In BBC iPlayer."
+   "where": "In BBC iPlayer.",
+   "model": "Chromecast HD, with Google TV",
+   "osName": "Android TV OS 14",
+   "os": "Android TV OS 14, build UTTA.260813.002, security patch of 1 August 2026"
   }
  ],
  "needs": [

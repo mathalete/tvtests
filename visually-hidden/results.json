@@ -1,0 +1,16 @@
+{
+ "records": [
+  {
+   "device": "googletv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-16",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Android TV OS 14, build UTTA.260813.002",
+   "browser": "Platform string: Chrome 83. Engine: newer, version not known",
+   "seen": "The button showed only the word \"Play\".",
+   "showed": "Browser check: the .visually-hidden:where(:not(:active)) selector: Supported.",
+   "note": "From a photo of the screen."
+  }
+ ]
+}

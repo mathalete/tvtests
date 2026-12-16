@@ -1352,10 +1352,11 @@
   function drawDevice() {
     var agent = navigator.userAgent, hbbtv = /HbbTV\/([\d.]+)/.exec(agent);
     var versions = { "1.2.1": "HbbTV 1.5", "1.3.1": "HbbTV 2.0", "1.4.1": "HbbTV 2.0.1", "1.5.1": "HbbTV 2.0.2", "1.6.1": "HbbTV 2.0.3", "1.7.1": "HbbTV 2.0.4" };
-    var list = el("dl", "app-facts");
+    var list = el("dl", "app-facts app-facts-two");
     var facts = [
       ["Recognised as", device ? deviceById(device).name : "This device is not a television in these tests"],
       ["Platform string", agent],
+      ["Browser versions, from the browser", brandsText()],
       ["Screen", window.screen.width + " by " + window.screen.height + ", page " + window.innerWidth + " by " + window.innerHeight],
       ["HbbTV", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "No version in the platform string"],
       ["Last remote button pressed", lastKey],
@@ -1364,9 +1365,23 @@
     add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "Device details"),
       el("p", "app-p", "Record these details with each result. The television, its software and the verbosity setting of the screen reader can change the result."));
     for (i = 0; i < facts.length; i += 1) {
-      add(list, el("dt", "", facts[i][0]), el("dd", "", facts[i][1]));
+      // Each name and its value in one block, so the two columns do not
+      // divide them.
+      list.appendChild(add(el("div"), el("dt", "", facts[i][0]), el("dd", "", facts[i][1])));
     }
     main.appendChild(list);
+  }
+
+  // A newer browser gives its name and version apart from the platform
+  // string, which an app can set to something else.
+  function brandsText() {
+    var data = navigator.userAgentData, brands = data && data.brands, words = [], i;
+    if (!brands || !brands.length) { return "The browser does not give them. Use the platform string."; }
+    for (i = 0; i < brands.length; i += 1) {
+      // Browsers add a made-up brand, such as "Not A Brand", on purpose.
+      if (!/not.?a.?brand/i.test(brands[i].brand)) { words.push(brands[i].brand + " " + brands[i].version); }
+    }
+    return words.length ? words.join(", ") : "The browser does not give them. Use the platform string.";
   }
 
   /* ---------- Platforms tested ---------- */
