@@ -1441,7 +1441,7 @@
     var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
     add(main, pageTop(test.name, true), el("h1", "app-h1", "What was recorded"),
       el("p", "app-p", "This is the record of each test case: the words of the screen reader, and the things that the page showed."));
-    for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i)); }
+    for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i, list)); }
     parts(shown);
   }
 
@@ -1451,16 +1451,36 @@
     return add(el("div", "app-said"), el("p", "app-small", label), el("blockquote", "app-quote", text));
   }
 
-  function heardPart(record, index) {
-    var tv = deviceById(record.device);
+  // The mode of the screen reader for a record, in a few words, where the
+  // platform has records with more than one mode for the test. The words
+  // that all the modes start with are left out, and so is a part in
+  // brackets: "Default settings, Review Mode" gives "Review Mode".
+  function modeOf(record, list) {
+    var modes = [], i, same, text;
+    if (!record.verbosity) { return ""; }
+    for (i = 0; i < list.length; i += 1) {
+      if (list[i].device === record.device && list[i].verbosity && modes.indexOf(list[i].verbosity) === -1) { modes.push(list[i].verbosity); }
+    }
+    if (modes.length < 2) { return ""; }
+    same = modes[0];
+    for (i = 1; i < modes.length; i += 1) {
+      while (same && modes[i].indexOf(same) !== 0) { same = same.slice(0, -1); }
+    }
+    same = same.slice(0, same.lastIndexOf(", ") + 1 ? same.lastIndexOf(", ") + 2 : 0);
+    text = record.verbosity.slice(same.length).replace(/\s*\([^)]*\)\s*$/, "");
+    return text || record.verbosity;
+  }
+
+  function heardPart(record, index, list) {
+    var tv = deviceById(record.device), mode = modeOf(record, list || []);
     return {
-      label: (index + 1) + ". " + tv.name + ", case " + record.case,
+      label: (index + 1) + ". " + tv.name + ", case " + record.case + (mode ? ", " + mode : ""),
       build: function (box) {
         var facts = [formatDate(record.date), record.browser];
         if (record.verbosity) { facts.push("verbosity " + record.verbosity); }
         if (record.software && record.software !== "Not recorded") { facts.push(record.software); }
         add(box,
-          el("h2", "app-h2", "Test case " + record.case + ", " + tv.name + " with " + tv.reader),
+          el("h2", "app-h2", "Test case " + record.case + ", " + tv.name + " with " + tv.reader + (mode ? ", " + mode : "")),
           add(el("p", "app-small"), chip(record.result), document.createTextNode(facts.join(", ") + ".")),
           said(record.heard, "The screen reader said:"),
           said(record.sound, "The sound of the video:"),
