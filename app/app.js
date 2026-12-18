@@ -1806,7 +1806,7 @@
      Left opens the menu. It does this when the button is released, so the
      keydown and the keyup of the press still go to the item in the test
      case. */
-  var leaving = null, leavingTimer = null;
+  var leaving = null, leavingTimer = null, leavingFrom = null;
 
   function arrowsOffCase(node) {
     while (node && node !== main) {
@@ -1831,7 +1831,7 @@
   }
 
   function leaveCase() {
-    var code = leaving, first;
+    var code = leaving, first, all, i;
     leaving = null;
     window.clearTimeout(leavingTimer);
     if (code === 40) {
@@ -1841,12 +1841,18 @@
       first = main.querySelector("[data-key='back']");
       if (first) { first.focus(); }
     } else if (code === 37) {
-      openMenu();
+      // A test case to the left comes before the menu.
+      all = main.querySelectorAll(".app-case");
+      first = null;
+      for (i = 1; i < all.length; i += 1) {
+        if (leavingFrom && all[i].contains(leavingFrom)) { first = all[i - 1].querySelector("button, a[href], [tabindex='0']"); }
+      }
+      if (first) { first.focus(); } else { openMenu(); }
     }
   }
 
   function onKeyUp(event) {
-    if (leaving !== null && event.keyCode === leaving) { leaveCase(); }
+    if (leaving !== null && keyNumber(event) === leaving) { leaveCase(); }
   }
 
   function openMenu() {
@@ -1866,8 +1872,23 @@
     return tag === "input" || tag === "textarea" || tag === "select" || (node && node.isContentEditable);
   }
 
+  // The number for a button. A device gives it in keyCode. A device that
+  // has no keyCode gives a name in key, and the name is changed to the number.
+  var KEY_NAMES = {
+    "ArrowLeft": 37, "Left": 37, "ArrowUp": 38, "Up": 38,
+    "ArrowRight": 39, "Right": 39, "ArrowDown": 40, "Down": 40,
+    "Enter": 13, " ": 32, "Spacebar": 32,
+    "Backspace": 8, "Escape": 27, "Esc": 27,
+    "GoBack": 461, "BrowserBack": 461, "XF86Back": 10009
+  };
+
+  function keyNumber(event) {
+    if (event.keyCode) { return event.keyCode; }
+    return KEY_NAMES[event.key] || 0;
+  }
+
   function onKey(event) {
-    var code = event.keyCode, active = document.activeElement, buttons, i, at = -1, open, box;
+    var code = keyNumber(event), active = document.activeElement, buttons, i, at = -1, open, box;
     lastKey = String(code);
 
     // In the menu: Up and Down stay inside it and stop at the ends, Right
@@ -1922,6 +1943,7 @@
       event.preventDefault();
       if (code !== 39 && leaving === null) {
         leaving = code;
+        leavingFrom = arrowsOffCase(active);
         // A television that sends no keyup for the button.
         leavingTimer = window.setTimeout(leaveCase, 500);
       }
@@ -1974,7 +1996,7 @@
     // so moving around a test case is the same in both places. Left with
     // nothing further left opens the menu.
     window.SpatialNavigation.clear();
-    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a, #app-main input, #app-main select, #app-main textarea, #app-main video[controls], #app-main .app-code", navigableFilter: function (node) { return !isInert(node) && window.getComputedStyle(node).visibility !== "hidden"; } });
+    window.SpatialNavigation.add({ selector: "#app-main button, #app-main a[href], #app-main [tabindex=\"0\"], #app-main input, #app-main select, #app-main textarea, #app-main video[controls], #app-main .app-code", navigableFilter: function (node) { return !isInert(node) && window.getComputedStyle(node).visibility !== "hidden"; } });
     // Some tests are about what the television does with the arrow buttons
     // when a page has no script for them. While focus is in the test case
     // of such a test, the arrow script of the app is off.

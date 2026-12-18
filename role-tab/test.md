@@ -1,7 +1,7 @@
 ---
 name: `role="tablist"` and `role="tab"`
 line: The screen reader says which tab is selected.
-tested: The `role="tab"` and `aria-selected` attributes
+tested: The `role="tab"`, `aria-selected` and `role="tabpanel"` attributes
 needs: [2, 6]
 technique: Semantics
 kind: listen
@@ -31,3 +31,13 @@ Code: `id="tab-privacy"`
 - When I move focus to the "Privacy" tab
 - Then the screen reader says "Privacy"
 - And the screen reader does not say that it is selected
+
+## Test case 3: the panel of the selected tab
+
+Code: `role="tabpanel"`
+
+- Given the screen reader is on
+- When I press the Down arrow button on the "General" tab
+- Then focus moves to the panel
+- And the screen reader says "General" as the name of the panel
+- And the screen reader says that it is a tab panel or a panel

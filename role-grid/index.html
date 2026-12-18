@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>role="grid"</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>role="grid"</code></h1>
+  <p class="about">The <code>role="grid"</code> attribute, with <code>role="row"</code> and <code>role="gridcell"</code>, describes items in rows and columns, such as rows of programmes. A screen reader can say the place of an item in the grid. This page has three grids. In the first, focus moves from button to button. In the second, focus stays on the grid and the <code>aria-activedescendant</code> attribute names the active cell. In the third, the page has no script for the arrow buttons.</p>
+
+  <p>Test case 1: focus moves to a button in each cell.</p>
+  <div class="test-case">
+    <div role="grid" aria-label="Most Popular">
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell"><button>News</button></span>
+        <span role="gridcell"><button>Sport</button></span>
+        <span role="gridcell"><button>Drama</button></span>
+      </div>
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell"><button>Films</button></span>
+        <span role="gridcell"><button>Music</button></span>
+        <span role="gridcell"><button>Arts</button></span>
+      </div>
+    </div>
+  </div>
+
+  <p>Test case 2: focus stays on the grid, with <code>aria-activedescendant</code>.</p>
+  <div class="test-case">
+    <div role="grid" id="rg-active" tabindex="0" aria-label="New and Trending" aria-activedescendant="rg-active-1-1">
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell" id="rg-active-1-1" style="display: inline-block; padding: 0.5rem 1rem;">Comedy</span>
+        <span role="gridcell" id="rg-active-1-2" style="display: inline-block; padding: 0.5rem 1rem;">History</span>
+        <span role="gridcell" id="rg-active-1-3" style="display: inline-block; padding: 0.5rem 1rem;">Science</span>
+      </div>
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell" id="rg-active-2-1" style="display: inline-block; padding: 0.5rem 1rem;">Nature</span>
+        <span role="gridcell" id="rg-active-2-2" style="display: inline-block; padding: 0.5rem 1rem;">Food</span>
+        <span role="gridcell" id="rg-active-2-3" style="display: inline-block; padding: 0.5rem 1rem;">Travel</span>
+      </div>
+    </div>
+    <p id="rg-active-out">Active cell: Comedy, row 1, column 1.</p>
+    <script>
+      (function () {
+        var grid = document.getElementById('rg-active');
+        var out = document.getElementById('rg-active-out');
+        var row = 1, col = 1, ROWS = 2, COLS = 3;
+        var NAMES = { 'ArrowLeft': 37, 'Left': 37, 'ArrowUp': 38, 'Up': 38, 'ArrowRight': 39, 'Right': 39, 'ArrowDown': 40, 'Down': 40 };
+        function cell(r, c) { return document.getElementById('rg-active-' + r + '-' + c); }
+        function show() {
+          var r, c;
+          for (r = 1; r <= ROWS; r += 1) {
+            for (c = 1; c <= COLS; c += 1) { cell(r, c).style.outline = (r === row && c === col) ? '4px solid' : 'none'; }
+          }
+          grid.setAttribute('aria-activedescendant', 'rg-active-' + row + '-' + col);
+          out.textContent = 'Active cell: ' + cell(row, col).textContent + ', row ' + row + ', column ' + col + '.';
+        }
+        grid.addEventListener('keydown', function (e) {
+          var code = e.keyCode || NAMES[e.key] || 0, r = row, c = col;
+          if (code === 37) { c -= 1; }
+          if (code === 39) { c += 1; }
+          if (code === 38) { r -= 1; }
+          if (code === 40) { r += 1; }
+          // At an edge of the grid the event goes on, so focus can leave.
+          if ((r === row && c === col) || r < 1 || r > ROWS || c < 1 || c > COLS) { return; }
+          row = r; col = c;
+          e.preventDefault();
+          e.stopPropagation();
+          show();
+        });
+        show();
+      })();
+    </script>
+  </div>
+
+  <p>Test case 3: no script for the arrow buttons.</p>
+  <div class="test-case" data-arrows="off">
+    <div role="grid" aria-label="More sport">
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell"><button>Golf</button></span>
+        <span role="gridcell"><button>Darts</button></span>
+        <span role="gridcell"><button>Rugby</button></span>
+      </div>
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell"><button>Judo</button></span>
+        <span role="gridcell"><button>Polo</button></span>
+        <span role="gridcell"><button>Bowls</button></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: The screen reader says the name of the button and its place in the grid</li>
+    <li>Screen reader: With focus on the second grid, the screen reader says the active cell when an arrow button is pressed</li>
+    <li>Screen reader: In the third grid, the Down arrow button moves focus to the button below</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>aria-disabled attribute</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>aria-disabled</code> attribute</h1>
+  <p class="about">The <code>aria-disabled</code> attribute tells a screen reader that a control is not available. The control still takes focus, so a viewer can move to it and hear that it is there. The <code>disabled</code> attribute is different: a button with <code>disabled</code> does not take focus.</p>
+
+  <p>Test case 1: a button with <code>aria-disabled="true"</code>.</p>
+  <div class="test-case">
+    <button aria-disabled="true">Play episode</button>
+  </div>
+
+  <p>Test case 2: a button without the attribute.</p>
+  <div class="test-case">
+    <button>Add to Watchlist</button>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: The screen reader says "Play episode" and says that the button is disabled, dimmed or not available</li>
+    <li>Screen reader: The screen reader does not say that "Add to Watchlist" is disabled</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

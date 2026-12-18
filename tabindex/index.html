@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>tabindex attribute</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>tabindex</code> attribute</h1>
+  <p class="about">The <code>tabindex</code> attribute lets an element take focus when it is not a control. With <code>tabindex="0"</code> the viewer can move to the element. With <code>tabindex="-1"</code> the viewer cannot move to it, but the page can put focus on it with <code>focus()</code>. An app does this to move the viewer to a heading when a screen changes.</p>
+
+  <p>Test case 1: <code>tabindex="0"</code>.</p>
+  <div class="test-case">
+    <button>Play</button>
+    <div tabindex="0">Series 14, 8 episodes</div>
+  </div>
+
+  <p>Test case 2: <code>tabindex="-1"</code> and <code>focus()</code>.</p>
+  <div class="test-case">
+    <button onclick="document.getElementById('ti-heading').focus()">Go to Drama</button>
+    <h3 id="ti-heading" tabindex="-1">Drama</h3>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: Focus goes to "Series 14, 8 episodes" and the screen reader says it</li>
+    <li>Screen reader: When "Go to Drama" is selected, focus moves to the heading "Drama" and the screen reader says it</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

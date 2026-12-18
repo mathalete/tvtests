@@ -47,6 +47,17 @@
 		'40': 'down'
 	};
 
+	// Changed for tvtests: a device with no keyCode gives a name in key.
+	var KEYNAMES = {
+		'ArrowLeft': 37, 'Left': 37, 'ArrowUp': 38, 'Up': 38,
+		'ArrowRight': 39, 'Right': 39, 'ArrowDown': 40, 'Down': 40,
+		'Enter': 13
+	};
+
+	function keyNumber(evt) {
+		return evt.keyCode || KEYNAMES[evt.key] || 0;
+	}
+
 	var REVERSE = {
 		'left': 'right',
 		'up': 'down',
@@ -859,9 +870,9 @@
 			return false;
 		};
 
-		var direction = KEYMAPPING[evt.keyCode];
+		var direction = KEYMAPPING[keyNumber(evt)];
 		if (!direction) {
-			if (evt.keyCode == 13) {
+			if (keyNumber(evt) == 13) {
 				currentFocusedElement = getCurrentFocusedElement();
 				if (currentFocusedElement && getSectionId(currentFocusedElement)) {
 					if (!fireEvent(currentFocusedElement, 'enter-down')) {
@@ -886,7 +897,13 @@
 
 		var currentSectionId = getSectionId(currentFocusedElement);
 		if (!currentSectionId) {
-			return;
+			// Changed for tvtests: focus is on an item that the arrow buttons
+			// cannot reach, such as one with tabindex="-1" that the page put
+			// focus on. Move from it as from any other item.
+			currentSectionId = _lastSectionId || Object.keys(_sections)[0];
+			if (!currentSectionId) {
+				return;
+			}
 		}
 
 		var willmoveProperties = {
@@ -906,7 +923,7 @@
 		if (evt.altKey || evt.ctrlKey || evt.metaKey || evt.shiftKey) {
 			return;
 		}
-		if (!_pause && _sectionCount && evt.keyCode == 13) {
+		if (!_pause && _sectionCount && keyNumber(evt) == 13) {
 			var currentFocusedElement = getCurrentFocusedElement();
 			if (currentFocusedElement && getSectionId(currentFocusedElement)) {
 				if (!fireEvent(currentFocusedElement, 'enter-up')) {
@@ -1279,7 +1296,9 @@ SpatialNavigation.init();
 SpatialNavigation.add({
 	// video[controls] takes focus too. Without it in the list, the arrow
 	// buttons could not move focus off a video.
-	selector: 'button, a, input, select, textarea, video[controls]',
+	// A link takes focus only with href. An element with tabindex="0" takes
+	// focus too.
+	selector: 'button, a[href], input, select, textarea, video[controls], [tabindex="0"]',
 	// Leave out an item that the browser will not put focus on: one behind
 	// an open dialog, one in an inert part of the page where the browser
 	// knows inert, and one that is not shown. Without this, focus is lost
@@ -1295,4 +1314,16 @@ SpatialNavigation.add({
 		}
 		return window.getComputedStyle(elem).visibility !== 'hidden';
 	}
+});
+
+// A test case marked data-arrows="off" is about what the television does
+// with the arrow buttons when a page has no script for them. While focus
+// is in such a test case, this script does nothing.
+document.addEventListener('focusin', function (evt) {
+	var node = evt.target, off = false;
+	while (node && node !== document) {
+		if (node.getAttribute && node.getAttribute('data-arrows') === 'off') { off = true; }
+		node = node.parentNode;
+	}
+	if (off) { SpatialNavigation.pause(); } else { SpatialNavigation.resume(); }
 });

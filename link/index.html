@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title><a> element</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>&lt;a&gt;</code> element</h1>
+  <p class="about">The <code>&lt;a&gt;</code> element with an <code>href</code> attribute is a link. A screen reader says its name and that it is a link. A link can hold a heading and a sentence, as a programme card does. An <code>&lt;a&gt;</code> element without <code>href</code> is not a link and does not take focus. The links on this page do not load a new address.</p>
+
+  <p>Test case 1: a link.</p>
+  <div class="test-case">
+    <a href="#" onclick="return false">All drama programmes</a>
+  </div>
+
+  <p>Test case 2: a link with a heading in it.</p>
+  <div class="test-case">
+    <a href="#" onclick="return false" style="display: block;">
+      <h3>Doctor Who</h3>
+      <p>A traveller in time and space.</p>
+    </a>
+  </div>
+
+  <p>Test case 3: an <code>&lt;a&gt;</code> element without <code>href</code>.</p>
+  <div class="test-case">
+    <button>Play</button>
+    <a>Series 14</a>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: The screen reader says "All drama programmes" and says that it is a link</li>
+    <li>Screen reader: The screen reader says "Doctor Who" and "A traveller in time and space" for the second link</li>
+    <li>Screen reader: Focus does not go to "Series 14"</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

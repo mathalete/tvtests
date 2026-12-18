@@ -18,7 +18,7 @@
     <p id="range-output">Value: 50</p>
     <script>
       document.getElementById('volume').addEventListener('keydown', function(e) {
-        if (e.keyCode === 37 || e.keyCode === 39) {
+        if (e.keyCode === 37 || e.keyCode === 39 || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.stopPropagation();
         }
       });

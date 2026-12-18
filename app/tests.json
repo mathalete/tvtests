@@ -493,6 +493,64 @@
  ],
  "tests": [
   {
+   "slug": "link",
+   "name": "`<a>` element",
+   "line": "The screen reader says the name of a link and says that it is a link.",
+   "need": 3,
+   "also": [
+    5
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a link",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to \"All drama programmes\"",
+      "Then the screen reader says \"All drama programmes\"",
+      "And the screen reader says that it is a link"
+     ],
+     "marks": [
+      "<a href=\"#\" onclick=\"return false\">All drama programmes</a>"
+     ]
+    },
+    {
+     "title": "Test case 2: a link with a heading in it",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the link \"Doctor Who\"",
+      "Then the screen reader says \"Doctor Who\"",
+      "And the screen reader says \"A traveller in time and space\"",
+      "And the screen reader should say that it is a link"
+     ],
+     "marks": [
+      "<h3>Doctor Who</h3>"
+     ]
+    },
+    {
+     "title": "Test case 3: an `<a>` element without `href`",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move through the test case with the arrow buttons",
+      "Then focus goes to the \"Play\" button",
+      "And focus does not go to \"Series 14\""
+     ],
+     "marks": [
+      "<a>Series 14</a>"
+     ]
+    }
+   ],
+   "tested": "The `<a>` element, with `href` and without it",
+   "related": [
+    "button",
+    "alt-text-focusable",
+    "aria-current"
+   ],
+   "results": true
+  },
+  {
    "slug": "decorative-images",
    "name": "`alt=\"\"` attribute",
    "line": "The screen reader does not say a picture that has an empty alt attribute.",
@@ -686,6 +744,53 @@
     "aria-labelledby",
     "aria-label-on-focus",
     "visually-hidden"
+   ],
+   "results": true
+  },
+  {
+   "slug": "aria-disabled",
+   "name": "`aria-disabled` attribute",
+   "line": "The screen reader says that a button is not available, and the viewer can move to the button.",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a button with `aria-disabled=\"true\"`",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Play episode\" button",
+      "Then the screen reader says \"Play episode\"",
+      "And the screen reader says that it is disabled, dimmed or not available"
+     ],
+     "marks": [
+      "aria-disabled=\"true\""
+     ]
+    },
+    {
+     "title": "Test case 2: a button without the attribute",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Add to Watchlist\" button",
+      "Then the screen reader says \"Add to Watchlist\"",
+      "And the screen reader does not say that it is disabled, dimmed or not available"
+     ],
+     "control": true,
+     "marks": [
+      "Add to Watchlist"
+     ]
+    }
+   ],
+   "tested": "The `aria-disabled` attribute on a `<button>`",
+   "related": [
+    "disabled-state",
+    "aria-pressed",
+    "aria-expanded",
+    "button"
    ],
    "results": true
   },
@@ -3106,6 +3211,120 @@
    "results": true
   },
   {
+   "slug": "role-application",
+   "name": "`role=\"application\"`",
+   "line": "The page gets the arrow buttons of the remote while the screen reader is on.",
+   "need": 1,
+   "also": [],
+   "cat": "Interaction",
+   "kind": "report",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: buttons outside `role=\"application\"`",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Rewind\" button",
+      "When I press and release the Right arrow button",
+      "Then the screen reader says \"Pause\"",
+      "And the page shows the events that it got"
+     ],
+     "control": true,
+     "marks": [
+      "id=\"ra-plain\""
+     ]
+    },
+    {
+     "title": "Test case 2: buttons inside `role=\"application\"`",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Slower\" button",
+      "When I press and release the Right arrow button",
+      "Then the page shows \"keydown: ArrowRight\"",
+      "And the page shows \"focus: Play\"",
+      "And the screen reader says \"Play\""
+     ],
+     "marks": [
+      "role=\"application\""
+     ]
+    }
+   ],
+   "tested": "The `role=\"application\"` attribute, with the `keydown` and `focusin` events",
+   "method": "The page listens for the `keydown` and `focusin` events with JavaScript, on three buttons outside an element with `role=\"application\"` and on three buttons inside one, and shows what it gets.",
+   "related": [
+    "keydown",
+    "focus",
+    "spatial-nav",
+    "remote-keys"
+   ],
+   "results": true
+  },
+  {
+   "slug": "role-grid",
+   "name": "`role=\"grid\"`",
+   "line": "The screen reader says the place of an item in rows and columns.",
+   "need": 6,
+   "also": [
+    2
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: focus moves to a button in each cell",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Sport\" button",
+      "Then the screen reader says \"Sport\"",
+      "And the screen reader says its place in the grid, such as \"column 2\" or \"2 of 3\"",
+      "And the screen reader should say the name of the grid, \"Most Popular\"",
+      "And the screen reader should say that it is a grid or a table"
+     ],
+     "marks": [
+      "role=\"grid\" aria-label=\"Most Popular\""
+     ]
+    },
+    {
+     "title": "Test case 2: focus stays on the grid, with `aria-activedescendant`",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"New and Trending\" grid",
+      "When I press the Right arrow button",
+      "Then the page shows \"Active cell: History, row 1, column 2.\"",
+      "And the screen reader says \"History\"",
+      "And the screen reader says its place in the grid, such as \"column 2\" or \"2 of 3\""
+     ],
+     "marks": [
+      "aria-activedescendant"
+     ]
+    },
+    {
+     "title": "Test case 3: no script for the arrow buttons",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Darts\" button",
+      "When I press the Down arrow button",
+      "Then focus moves to the \"Polo\" button",
+      "And the screen reader says \"Polo\"",
+      "And the screen reader says its place in the grid, such as \"row 2\" or \"2 of 3\""
+     ],
+     "marks": [
+      "role=\"grid\" aria-label=\"More sport\""
+     ]
+    }
+   ],
+   "tested": "The `role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"` attributes, and `aria-activedescendant`",
+   "method": "The page has three grids. In the first and the third, the page has only the markup. In the second, a script changes `aria-activedescendant` when an arrow button is pressed, and focus stays on the grid. The tester listens to the screen reader.",
+   "related": [
+    "role-tab",
+    "lists",
+    "aria-owns",
+    "spatial-nav"
+   ],
+   "results": true
+  },
+  {
    "slug": "role-img",
    "name": "`role=\"img\"`",
    "line": "The screen reader says the name of an item with role=img.",
@@ -3212,9 +3431,22 @@
      "marks": [
       "id=\"tab-privacy\""
      ]
+    },
+    {
+     "title": "Test case 3: the panel of the selected tab",
+     "steps": [
+      "Given the screen reader is on",
+      "When I press the Down arrow button on the \"General\" tab",
+      "Then focus moves to the panel",
+      "And the screen reader says \"General\" as the name of the panel",
+      "And the screen reader says that it is a tab panel or a panel"
+     ],
+     "marks": [
+      "role=\"tabpanel\""
+     ]
     }
    ],
-   "tested": "The `role=\"tab\"` and `aria-selected` attributes",
+   "tested": "The `role=\"tab\"`, `aria-selected` and `role=\"tabpanel\"` attributes",
    "related": [
     "headings",
     "landmarks",
@@ -3295,6 +3527,54 @@
     "alt-text-focusable",
     "decorative-images",
     "role-img"
+   ],
+   "results": true
+  },
+  {
+   "slug": "tabindex",
+   "name": "`tabindex` attribute",
+   "line": "An item that is not a control takes focus, from the remote or from the page.",
+   "need": 1,
+   "also": [
+    2
+   ],
+   "cat": "Interaction",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: `tabindex=\"0\"`",
+     "steps": [
+      "Given the screen reader is on",
+      "When I press the Down arrow button on the \"Play\" button",
+      "Then focus moves to \"Series 14, 8 episodes\"",
+      "And the screen reader says \"Series 14, 8 episodes\""
+     ],
+     "marks": [
+      "tabindex=\"0\""
+     ]
+    },
+    {
+     "title": "Test case 2: `tabindex=\"-1\"` and `focus()`",
+     "steps": [
+      "Given the screen reader is on",
+      "When I select the \"Go to Drama\" button",
+      "Then focus moves to the heading \"Drama\"",
+      "And the screen reader says \"Drama\"",
+      "And the screen reader should say that it is a heading"
+     ],
+     "marks": [
+      "tabindex=\"-1\"",
+      "focus()"
+     ]
+    }
+   ],
+   "tested": "The `tabindex` attribute with the values `0` and `-1`, and `focus()`",
+   "method": "The page has only the markup of the test. In test case 2, the button calls `focus()` on the heading. The tester listens to the screen reader.",
+   "related": [
+    "focus",
+    "headings",
+    "button"
    ],
    "results": true
   },

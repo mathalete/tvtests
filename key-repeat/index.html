@@ -20,7 +20,7 @@
         var out = document.getElementById('kr-output');
         var start = 0, first = 0, last = 0, repeats = 0;
 
-        function isSelect(e) { return e.keyCode === 13 || e.keyCode === 32; }
+        function isSelect(e) { return e.keyCode === 13 || e.keyCode === 32 || e.key === 'Enter' || e.key === ' '; }
 
         btn.addEventListener('keydown', function (e) {
           var now = new Date().getTime();
