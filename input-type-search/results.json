@@ -21,6 +21,30 @@
    "result": "s",
    "heard": "On screen, A, B, B, C, C. Recommended text. List 1 item, AB.",
    "note": "Typed with the on-screen keyboard of the television: the letters were said and shown in the field. The television offered recommended text, and delete removed the text. The field shows its own clear button, but the button cannot get focus. Typing also works with Voice Guide off."
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Search, text field. Search, Find a show. Alphanumeric layout, A.",
+   "note": "VoiceView said the name \"Search\", that it is a text field, and the placeholder \"Find a show\". After Select was pressed on the field, Fire TV opened its own on-screen keyboard, which showed \"Find a show\", a QR code to type with a phone, and a prompt to speak the text. VoiceView then said how the keyboard is set out.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)"
+  },
+  {
+   "device": "firetv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "News. Search, text field.",
+   "note": "VoiceView said each key of the on-screen keyboard as focus moved to it, with a word for some letters, such as \"M, Mike\". It did not say the text in the field after each letter. VoiceView was at its default settings. A setting that makes VoiceView say the text as it is typed was not looked for. The \"Next\" key of the keyboard did nothing. The \"Previous\" key closed the keyboard, and focus went back to the field, which showed \"news\". VoiceView then said \"news\" with the name of the field.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)"
   }
  ]
 }
