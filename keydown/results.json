@@ -33,6 +33,16 @@
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
    "verbosity": "Default settings, standard mode (not Review Mode)"
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-18",
+   "note": "VoiceView was off. The page showed the keydown event.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138"
   }
  ]
 }

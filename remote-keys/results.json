@@ -10,6 +10,17 @@
    "result": "s",
    "note": "Tried with Voice Guide on and with it off, and with both Samsung remotes, the short one and the full one. Mute also changed the sound of the television.",
    "showed": "A keydown line and a keyup line for every button tried: red, green, yellow and blue, play, rewind, pause, fast forward, the number buttons, and mute."
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-18",
+   "showed": "A keydown line and a keyup line for these buttons: left, right, up and down, fast forward (keyCode 228), rewind (keyCode 227), and play or pause (keyCode 179).",
+   "note": "VoiceView was off. The page showed no line for the volume up, volume down and mute buttons.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138"
   }
  ]
 }
