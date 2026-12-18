@@ -44,6 +44,30 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "x",
+   "date": "2026-12-18",
+   "heard": "News, button. Sport, button. Weather, button.",
+   "note": "VoiceView did not say that it is a list, the number of items or the position of each item.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default"
+  },
+  {
+   "device": "firetv",
+   "case": 2,
+   "result": "x",
+   "date": "2026-12-18",
+   "heard": "Drama and soaps, button. Films, button. Comedy, button.",
+   "note": "VoiceView did not say that it is a list, the number of items or the position of each item.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default"
   }
  ]
 }

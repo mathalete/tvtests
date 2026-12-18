@@ -969,12 +969,10 @@
       all = actions.querySelectorAll("[data-key]");
       for (i = 0; i < all.length; i += 1) { if (all[i].getAttribute("data-key") === wanted) { target = all[i]; } }
     }
-    if (!target) {
-      all = holder.querySelectorAll(".test-case button, .test-case a[href], .test-case input, .test-case select, .test-case textarea, .test-case video[controls]");
-      for (i = 0; i < all.length && !target; i += 1) { if (!isInert(all[i]) && !all[i].disabled && !all[i].hidden) { target = all[i]; } }
-    }
-    // A test case with nothing that takes focus: focus goes to Back, at the
-    // top, so the test case is on the screen and not above it.
+    // A test opens with focus on Back, and not on an item in a test case.
+    // The tester moves focus into the test case, as each test case says.
+    // So a screen reader does not speak an item while the page still
+    // loads, and no focus event fires on an item before the tester moves.
     target = target || main.querySelector("[data-key='back']") || actions.querySelector("button");
     if (target) { target.focus(); }
   }

@@ -45,6 +45,18 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Most Popular, button.",
+   "note": "VoiceView said \"Most Popular\" and not \"Play\". The first time focus went to the button, the speech was too quick to make out. The words were clear when focus went to the button a second time.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default"
   }
  ]
 }
