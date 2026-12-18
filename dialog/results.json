@@ -68,6 +68,42 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
+  },
+  {
+   "device": "firetv",
+   "case": 3,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Open dialog, button.",
+   "note": "The dialog closed, and focus went back to the \"Open dialog\" button.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)"
+  },
+  {
+   "device": "firetv",
+   "case": 1,
+   "result": "p",
+   "date": "2026-12-18",
+   "heard": "Confirm deletion.",
+   "note": "VoiceView said \"Confirm deletion\" when the dialog opened. It did not say that it is a dialog. Focus went to the first button of the dialog, and the name of that button was too quick to make out. The name was clear after focus moved to the second button and back.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)"
+  },
+  {
+   "device": "firetv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Delete, button. Cancel, button. Delete, button. Cancel, button.",
+   "note": "Focus stayed on the two buttons of the dialog and did not move to \"Open dialog\" or to the items behind the dialog. VoiceView was in its standard mode, which moves only to items that take focus, so it did not move to the text of the dialog. Review Mode was not used.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)"
   }
  ]
 }

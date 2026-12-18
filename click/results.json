@@ -55,7 +55,7 @@
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
-   "verbosity": "Default"
+   "verbosity": "Default settings, standard mode (not Review Mode)"
   }
  ]
 }
