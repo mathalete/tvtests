@@ -44,6 +44,18 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
+  },
+  {
+   "device": "firetv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Play, button.",
+   "note": "VoiceView was on. The page showed \"click event fired\" and the count went up by 1 on each press, to 3.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default"
   }
  ]
 }

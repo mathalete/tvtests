@@ -44,6 +44,18 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
+  },
+  {
+   "device": "firetv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Home, button. Settings, button. Exit, button.",
+   "note": "VoiceView was on. The page showed the event for each button that focus moved to, and the count went up each time, to 3.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default"
   }
  ]
 }

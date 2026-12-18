@@ -57,6 +57,17 @@
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
    "verbosity": "Default"
+  },
+  {
+   "device": "firetv",
+   "case": 2,
+   "result": "s",
+   "date": "2026-12-18",
+   "heard": "Play New and Trending, button.",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default"
   }
  ]
 }
