@@ -26,7 +26,7 @@
    "id": "firetv",
    "name": "Fire TV",
    "reader": "VoiceView",
-   "setup": "VoiceView with its settings at their defaults, in its standard mode. In this mode VoiceView moves only to items that take focus. Review Mode, which also moves to text and headings, was not used.",
+   "setup": "VoiceView with its default settings, in standard mode. This mode moves only to items that take focus. Review Mode was not used.",
    "kind": "Streaming device",
    "connected": "Samsung S90F television",
    "where": "In BBC iPlayer.",
@@ -1132,6 +1132,7 @@
     }
    ],
    "tested": "A setting in the page that changes the `src` of a `<video>` between the main sound and a described version, and starts in the same state as the setting of the television",
+   "method": "The page asks the television for its audio description setting, with the older HbbTV setting and the HbbTV 2.0.4 setting, to set its own button. The button changes the video between a file with audio description and a file without.",
    "related": [
     "hbbtv-audio-description",
     "hbbtv-subtitles",
@@ -1788,6 +1789,7 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"audioDescription\"`, and the older setting `configuration.audioDescriptionEnabled`",
+   "method": "The page asks the television in two ways. The HbbTV 2.0.4 setting: accessibility messages through a WebSocket. The older HbbTV setting: `audioDescriptionEnabled` in the Configuration object, from HbbTV 2.0.1 (2016).",
    "related": [
     "audio-description",
     "hbbtv-subtitles",
@@ -2185,6 +2187,7 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"subtitles\"`, and the older setting `configuration.subtitlesEnabled`",
+   "method": "The page asks the television in two ways. The HbbTV 2.0.4 setting: accessibility messages through a WebSocket. The older HbbTV setting: `subtitlesEnabled` in the Configuration object, from HbbTV 2.0 (2015).",
    "related": [
     "captions",
     "hbbtv-screen-reader",

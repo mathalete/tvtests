@@ -757,7 +757,7 @@
 
     var related = el("div", "app-related");
 
-    add(main, pageTop(where, true), heading, testedLine(test), browserLine(test), holder, after, actions, related);
+    add(main, pageTop(where, true), heading, testedLine(test), methodLine(test), browserLine(test), holder, after, actions, related);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -909,6 +909,28 @@
     if (!test.tested) { return document.createTextNode(""); }
     line.appendChild(el("strong", "", "Tested: "));
     return rich(line, test.tested);
+  }
+
+  // How the test works, for a technical reader. From "method" in test.md,
+  // or from the kind of test and its browser check.
+  function methodLine(test) {
+    var line = el("p", "app-small app-method"), words = test.method, i, parts;
+    if (!words) {
+      for (i = 0; i < (test.checks || []).length; i += 1) {
+        parts = test.checks[i].split(" ");
+        if (parts[0] === "mediaQuery") { words = "The page asks the browser with the media query `" + parts[1] + "`, and shows the answer."; }
+        if (parts[0] === "api" && parts[1] === "WebSocket") { words = "The page asks the television with the HbbTV 2.0.4 accessibility messages, through a WebSocket, and shows the answers. The older HbbTV method has no setting for this."; }
+      }
+    }
+    words = words || {
+      listen: "The page has only the markup of the test. No script speaks or moves focus. The tester listens to the screen reader.",
+      look: "The page has only the markup and the style of the test. The tester looks at the screen.",
+      report: "The page listens for the event with JavaScript and shows what it gets.",
+      setting: "The page shows what the browser or the television tells it about the setting."
+    }[test.kind] || "";
+    if (!words) { return document.createTextNode(""); }
+    line.appendChild(el("strong", "", "How the test works: "));
+    return rich(line, words);
   }
 
   function browserLine(test) {
@@ -1620,10 +1642,16 @@
     parts([
       { label: "Overview", build: function (box) {
         text(box, "What this is", [
-          "These tests show which web features a television supports. Television apps such as BBC iPlayer use HTML pages. An HbbTV app also uses HTML pages. The screen reader of the television says the content of those pages.",
+          "BBC iPlayer on a television is a web app. Each platform runs it in a different way, with a different screen reader. These tests show what a web app can rely on from each platform: what the screen reader says, and which of the viewer's settings reach the app.",
           "Each test is for one feature. You can compare the results for different platforms. A platform is a television, or a streaming device that is connected to a television. A result shows what the platform supports. It does not describe iPlayer.",
-          "A result shows that a television supports one technique. It does not show that an app supplies a user need. The example app “What good looks like” shows how the techniques help with user needs.",
           "The method comes from the HTML5 accessibility tests by Steve Faulkner."
+        ]);
+      } },
+      { label: "Where tests run", build: function (box) {
+        text(box, "Where the tests run", [
+          "The tests run inside BBC iPlayer on each platform.",
+          "On a television with HbbTV, an app starts from a broadcast signal that a broadcaster controls. A web server alone cannot start an HbbTV app. So these results come from a broadcaster's own app, on televisions in a home.",
+          "On Fire TV and Google TV the tests run in the web view of iPlayer, without HbbTV."
         ]);
       } },
       { label: "What is tested", build: function (box) {
@@ -1668,10 +1696,10 @@
         ]);
       } },
       { label: "Settings", build: function (box) {
-        var list = el("dl", "app-facts"), i;
+        var list = el("dl", "app-facts app-facts-two"), i;
         text(box, "Settings used", ["The words that a screen reader says change with its settings. The verbosity setting has the largest effect. The results in this app used these settings."]);
         for (i = 0; i < data.devices.length; i += 1) {
-          add(list, el("dt", "", data.devices[i].name + " with " + data.devices[i].reader), el("dd", "", data.devices[i].setup || "The settings are not in the record."));
+          list.appendChild(add(el("div"), el("dt", "", data.devices[i].name + " with " + data.devices[i].reader), el("dd", "", data.devices[i].setup || "The settings are not in the record.")));
         }
         box.appendChild(list);
       } },
@@ -1693,7 +1721,14 @@
           list.appendChild(item);
         }
         box.appendChild(list);
-        box.appendChild(el("p", "app-p", "A result is for the full television, the browser and the screen reader together. It is not approval or criticism of a manufacturer or a product."));
+
+      } },
+      { label: "What a result means", build: function (box) {
+        text(box, "What a result means", [
+          "A result is for the full television, the browser and the screen reader together. It is not approval or criticism of a manufacturer or a product.",
+          "The expected result of each test comes from the HTML and ARIA specifications. “Not supported” means that the expected result was not seen or heard. It does not say how a platform should work.",
+          "A result shows that a television supports one technique. It does not show that an app supplies a user need. The example app “What good looks like” shows how the techniques help with user needs."
+        ]);
       } },
       { label: "Result of a test", build: function (box) {
         text(box, "The result of a test", [

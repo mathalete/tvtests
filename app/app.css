@@ -380,8 +380,16 @@ li.app-row-static {
 	max-width: none;
 }
 
-.app-tested + .app-browser {
+.app-tested + .app-browser,
+.app-tested + .app-method,
+.app-method + .app-browser {
 	margin-top: 0;
+}
+
+/* How the test works, under what is tested. */
+.app-method {
+	margin-bottom: 0.4rem;
+	max-width: none;
 }
 
 .app-name {

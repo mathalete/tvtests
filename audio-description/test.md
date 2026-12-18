@@ -2,6 +2,7 @@
 name: Audio description setting in the app
 line: The app has its own setting for audio description, and the setting changes the sound.
 tested: A setting in the page that changes the `src` of a `<video>` between the main sound and a described version, and starts in the same state as the setting of the television
+method: The page asks the television for its audio description setting, with the older HbbTV setting and the HbbTV 2.0.4 setting, to set its own button. The button changes the video between a file with audio description and a file without.
 needs: [4, 10]
 technique: Platform
 kind: setting

@@ -2,6 +2,7 @@
 name: HbbTV setting: audio description
 line: The app gets the setting for audio description from the television.
 tested: The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `"audioDescription"`, and the older setting `configuration.audioDescriptionEnabled`
+method: The page asks the television in two ways. The HbbTV 2.0.4 setting: accessibility messages through a WebSocket. The older HbbTV setting: `audioDescriptionEnabled` in the Configuration object, from HbbTV 2.0.1 (2016).
 needs: [4, 10]
 technique: Platform
 kind: setting

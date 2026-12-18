@@ -26,7 +26,7 @@
    "id": "firetv",
    "name": "Fire TV",
    "reader": "VoiceView",
-   "setup": "VoiceView with its settings at their defaults, in its standard mode. In this mode VoiceView moves only to items that take focus. Review Mode, which also moves to text and headings, was not used.",
+   "setup": "VoiceView with its default settings, in standard mode. This mode moves only to items that take focus. Review Mode was not used.",
    "kind": "Streaming device",
    "connected": "Samsung S90F television",
    "where": "In BBC iPlayer.",

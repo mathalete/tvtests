@@ -107,6 +107,7 @@ function build() {
       cases: readCases(read.body)
     };
     if (front.tested) { test.tested = front.tested; }
+    if (front.method) { test.method = front.method; }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
     // Tests about a like technique. The app shows a button for each.
     if (front.related && front.related !== "none") { test.related = [].concat(front.related); }

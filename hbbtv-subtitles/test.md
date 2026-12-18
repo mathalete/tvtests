@@ -2,6 +2,7 @@
 name: HbbTV setting: subtitles
 line: The app gets the setting for subtitles from the television.
 tested: The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `"subtitles"`, and the older setting `configuration.subtitlesEnabled`
+method: The page asks the television in two ways. The HbbTV 2.0.4 setting: accessibility messages through a WebSocket. The older HbbTV setting: `subtitlesEnabled` in the Configuration object, from HbbTV 2.0 (2015).
 needs: [10]
 technique: Platform
 kind: setting
