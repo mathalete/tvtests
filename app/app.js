@@ -24,6 +24,7 @@
 
   var data = null;        // tests.json
   var records = {};       // slug -> array of result records
+  var summaries = {};     // slug -> { platform id: a short note on the result }
   var codeOf = {};        // slug -> the code of the test, as it is in its file
   var stack = [];         // where the viewer has been: {view, param, focus}
   var lastInPage = null;  // the item focus was on before it went to the menu
@@ -1054,6 +1055,10 @@
     for (j = 0; j < devices.length; j += 1) {
       text = softwareOf(test.slug, devices[j].id);
       if (text) { after.appendChild(el("p", "app-small", devices[j].name + ": " + text)); }
+      // A short note on the result for this platform, where the results
+      // file has one.
+      text = (summaries[test.slug] || {})[devices[j].id];
+      if (text) { after.appendChild(el("p", "app-p", devices[j].name + ": " + text)); }
     }
     waiting(after, test);
   }
@@ -2031,7 +2036,7 @@
     function one(slug) {
       waiting += 1;
       get("../" + slug + "/results.json" + stamp, function (body) {
-        if (body) { records[slug] = JSON.parse(body).records; }
+        if (body) { body = JSON.parse(body); records[slug] = body.records; summaries[slug] = body.summary || {}; }
         waiting -= 1;
         if (!waiting) { start(); }
       });

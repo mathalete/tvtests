@@ -1,3 +1,46 @@
 {
- "records": []
+ "summary": {
+  "firetv": "In standard mode, the page got the key events and the focus events, inside the element and outside it. In Review Mode, VoiceView said \"Player controls, application\", and the page got no key event and no focus event, inside the element or outside it. The role did not change what the page got in either mode."
+ },
+ "records": [
+  {
+   "device": "firetv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)",
+   "case": 1,
+   "result": "s",
+   "heard": "Rewind, button. Pause, button. Forward, button.",
+   "showed": "The count of keydown events and the count of focus events went up with each press.",
+   "note": "Outside the element, the page got the key events and the focus events."
+  },
+  {
+   "device": "firetv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, standard mode (not Review Mode)",
+   "case": 2,
+   "result": "s",
+   "heard": "Play, button.",
+   "showed": "The count of keydown events and the count of focus events went up with each press.",
+   "note": "Inside the element, the page got the key events and the focus events, as it did outside the element. VoiceView did not say \"Player controls\" or \"application\"."
+  },
+  {
+   "device": "firetv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, Review Mode",
+   "case": 2,
+   "result": "x",
+   "heard": "Player controls, application. Slower, button. Play, button. Faster, button.",
+   "showed": "The count of keydown events and the count of focus events did not go up.",
+   "note": "VoiceView was in Review Mode. It said the name of the element and that it is an application, then moved through the three buttons. The page got no key event and no focus event. The same happened with the buttons outside the element, so the role did not change what the page got."
+  }
+ ]
 }
