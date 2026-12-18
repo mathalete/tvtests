@@ -1060,7 +1060,7 @@
 
   // The software and the date of the newest result of a test on a device.
   function softwareOf(slug, deviceId) {
-    var list = records[slug] || [], newest = null, i, parts;
+    var list = records[slug] || [], newest = null, modes = [], found = [], text, i, parts;
     for (i = 0; i < list.length; i += 1) {
       if (list[i].device === deviceId && (!newest || list[i].date >= newest.date)) { newest = list[i]; }
     }
@@ -1068,9 +1068,22 @@
     parts = [];
     if (newest.software && newest.software !== "Not recorded") { parts.push(newest.software); }
     if (newest.browser) { parts.push(newest.browser); }
-    if (newest.verbosity) { parts.push("verbosity " + newest.verbosity); }
+    // Results with more than one setting or mode of the screen reader, for
+    // example the two modes of VoiceView: say the result with each.
+    for (i = 0; i < list.length; i += 1) {
+      if (list[i].device === deviceId && list[i].verbosity) {
+        if (modes.indexOf(list[i].verbosity) === -1) { modes.push(list[i].verbosity); found.push([]); }
+        if (list[i].result !== "o" && list[i].result !== "h") { found[modes.indexOf(list[i].verbosity)].push(list[i].result); }
+      }
+    }
+    if (modes.length < 2 && newest.verbosity) { parts.push("verbosity " + newest.verbosity); }
     parts.push("tested " + formatDate(newest.date));
-    return parts.join(", ") + ".";
+    text = parts.join(", ") + ".";
+    if (modes.length > 1) {
+      for (i = 0; i < modes.length; i += 1) { text += " " + modes[i] + ": " + WORDS[combine(found[i])] + "."; }
+      text += " The result above is the weakest of these.";
+    }
+    return text;
   }
 
   // A test that depends on another is not worth running on a television

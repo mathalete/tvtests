@@ -68,6 +68,30 @@
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
    "verbosity": "Default settings, standard mode (not Review Mode)"
+  },
+  {
+   "device": "firetv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, Review Mode",
+   "case": 1,
+   "result": "p",
+   "heard": "Dot. News, button. Dot. Sport, button. Dot. Weather, button.",
+   "note": "VoiceView was in Review Mode. It moved through the page by list item, and by list, where it said the three items of a list together. It said \"dot\" for each bullet. So a viewer can use the structure of the list. VoiceView did not say the number of items, the position of an item, or that it is a list."
+  },
+  {
+   "device": "firetv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
+   "browser": "Android WebView 138",
+   "verbosity": "Default settings, Review Mode",
+   "case": 2,
+   "result": "p",
+   "heard": "Drama and soaps, button. Films, button. Comedy, button.",
+   "note": "VoiceView was in Review Mode. It moved through the page by list item, and by list. So a viewer can use the structure of the list. VoiceView did not say the number of items, the position of an item, or that it is a list."
   }
  ]
 }
