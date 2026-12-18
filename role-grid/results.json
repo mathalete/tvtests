@@ -1,3 +1,41 @@
 {
- "records": []
+ "records": [
+  {
+   "device": "googletv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High",
+   "case": 1,
+   "result": "s",
+   "heard": "In grid Most Popular, 2 rows, 3 columns. Row 1, column 1, News. Column 2, Sport, button. Column 3, Drama, button. Row 2, column 1, Films. Column 2, Music. Column 3, Arts, button. Press Select to activate.",
+   "note": "TalkBack said the name of the grid, that it is a grid, the number of rows and columns, and the row and column of each button."
+  },
+  {
+   "device": "googletv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High",
+   "case": 2,
+   "result": "x",
+   "heard": "In New and Trending, grid. In grid New and Trending, 2 rows, 3 columns. Row 1, column 1, Comedy. Column 2, History. Column 3, Science. Column 2, Food. Column 3, Travel.",
+   "showed": "Active cell: Comedy, row 1, column 1.",
+   "note": "TalkBack moved through the cells and said the row and column of each. The active cell on the page did not change: the line stayed on \"Comedy, row 1, column 1\". So the page did not get the arrow buttons, and `aria-activedescendant` did not change."
+  },
+  {
+   "device": "googletv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High",
+   "case": 3,
+   "result": "x",
+   "heard": "Golf, button. Press Select to activate. Column 2. Darts, button. Press Select to activate. Column 3. Rugby, button. Press Select to activate. Column 3. Bowls, button. Press Select to activate.",
+   "note": "The Down arrow button did not move TalkBack to the button below. The Right arrow button moved TalkBack through the buttons in the sequence of the page, and TalkBack said the column of each. \"Judo\" and \"Polo\" were passed and their words were not recorded."
+  }
+ ]
 }

@@ -41,6 +41,19 @@
    "heard": "Player controls, application. Slower, button. Play, button. Faster, button.",
    "showed": "The count of keydown events and the count of focus events did not go up.",
    "note": "VoiceView was in Review Mode. It said the name of the element and that it is an application, then the name of each button that it moved to. The page got no key event and no focus event. The same happened with the buttons outside the element, so the role did not change what the page got."
+  },
+  {
+   "device": "googletv",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High",
+   "date": "2026-12-18",
+   "case": 2,
+   "result": "x",
+   "heard": "Application. Slower, button. Press Select to activate. Play, button. Press Select to activate. Faster, button. Press Select. Faster, button. Restart, button.",
+   "showed": "No event yet.",
+   "note": "TalkBack said \"application\" and moved through the buttons. The Down arrow button on \"Faster\" moved TalkBack to \"Restart\", the next button in the page, and not to \"Next\", the button below. The page got no key event and no focus event."
   }
  ]
 }
