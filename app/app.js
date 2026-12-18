@@ -1642,15 +1642,15 @@
     parts([
       { label: "Overview", build: function (box) {
         text(box, "What this is", [
-          "BBC iPlayer on a television is a web app. Each platform runs it in a different way, with a different screen reader. These tests show what a web app can rely on from each platform: what the screen reader says, and which of the viewer's settings reach the app.",
-          "Each test is for one feature. You can compare the results for different platforms. A platform is a television, or a streaming device that is connected to a television. A result shows what the platform supports. It does not describe iPlayer.",
+          "BBC iPlayer on a television is a web app. Each platform has its own browser and its own accessibility features. These tests show what each platform supports: what its screen reader says, and which of the viewer's settings reach the app.",
+          "Each test is for one feature. You can compare the results for different platforms. A platform is a television, or a streaming device that is connected to a television. A result is about the platform in the test. It is not about iPlayer.",
           "The method comes from the HTML5 accessibility tests by Steve Faulkner."
         ]);
       } },
       { label: "Where tests run", build: function (box) {
         text(box, "Where the tests run", [
-          "The tests run inside BBC iPlayer on each platform.",
-          "On a television with HbbTV, an app starts from a broadcast signal that a broadcaster controls. A web server alone cannot start an HbbTV app. So these results come from a broadcaster's own app, on televisions in a home.",
+          "The results in this app are from tests inside BBC iPlayer on each platform.",
+          "On a television with HbbTV, an app starts from a broadcast signal that a broadcaster controls. A web server alone cannot start an HbbTV app. So the tests ran inside the app of a broadcaster, on televisions in a home.",
           "On Fire TV and Google TV the tests run in the web view of iPlayer, without HbbTV."
         ]);
       } },
@@ -1671,33 +1671,32 @@
         box.appendChild(el("h2", "app-h2", "How to do a test"));
         box.appendChild(listOf("ol", [
           "Open this app on the television. The results in this app are from BBC iPlayer. If you use the browser of the television, record that.",
-          "Turn on the screen reader. Record the verbosity setting.",
-          "Select a test. Focus starts in the test case.",
-          "Read the browser check below the name of the test.",
-          "Do the steps in the test case. Listen to the screen reader.",
-          "Compare the words that you hear with the lines that start with “Then” and “And”.",
-          "Record the words that you hear. Record the details from the Device details page."
+          "Turn on the screen reader. Record its settings.",
+          "Select a test. Focus starts on Back. Move down into the test case.",
+          "Read “How the test works” and the browser check below the name of the test.",
+          "Do the steps in the test case. Listen to the screen reader, or look at the screen, as the test case says.",
+          "Compare the result with the lines that start with “Then” and “And”.",
+          "Record the result, with the words that you hear. Record the details from “This device” in About."
         ]));
       } },
       { label: "Two steps", build: function (box) {
         text(box, "The two steps", [
           "Each test has two steps.",
-          "Step 1 is the browser check. The page uses JavaScript to ask the browser if it recognises the feature. The answer shows only what the browser claims. It does not show what the screen reader gets. A page cannot ask about most WAI-ARIA attributes.",
+          "Step 1 is the browser check. The page uses JavaScript to ask the browser if it recognises the feature. The answer shows only what the browser says about itself. It does not show what the screen reader gets or says. A page cannot ask about most WAI-ARIA attributes.",
           "Step 2 is the test case. In most tests, you listen to the screen reader. In some tests, you look at the screen, change a setting on the television, or read a report on the page.",
-          "If the answer in step 1 is “No”, step 2 does not give a useful result."
+          "If the answer in step 1 is “No”, do step 2 also. The browser did not show support in that check, and the test case can give a different result."
         ]);
       } },
       { label: "Screen readers", build: function (box) {
         text(box, "How screen readers move", [
-          "A television has two types of focus. Keyboard focus moves when you use the remote. Only controls can get keyboard focus, for example buttons, links and fields.",
-          "Some screen readers also have their own focus. This focus can move to all the items on a page. TalkBack on Google TV and VoiceView on Fire TV work this way.",
-          "Voice Guide on Samsung and Audio Guidance on LG say only the item that has keyboard focus.",
-          "Thus the screen reader on those televisions does not say a heading or a picture, although the markup is correct."
+          "A television can have two types of focus. Keyboard focus moves when you use the remote. It moves to items that take focus, which are usually controls such as buttons, links and fields.",
+          "Some screen readers also have their own focus, which can move to other items, such as headings and pictures. TalkBack on Google TV did this in these tests. VoiceView on Fire TV has two modes: standard mode moves only to items that take focus, and Review Mode moves to other items also.",
+          "Voice Guide on the Samsung said only the item that had keyboard focus. With a screen reader that works this way, a viewer does not hear a heading or a picture on its own, although the markup is correct. Audio Guidance on LG is not tested."
         ]);
       } },
       { label: "Settings", build: function (box) {
         var list = el("dl", "app-facts app-facts-two"), i;
-        text(box, "Settings used", ["The words that a screen reader says change with its settings. The verbosity setting has the largest effect. The results in this app used these settings."]);
+        text(box, "Settings used", ["The words that a screen reader says can change with its settings, for example its verbosity setting. The results in this app used these settings. They are a record, not advice."]);
         for (i = 0; i < data.devices.length; i += 1) {
           list.appendChild(add(el("div"), el("dt", "", data.devices[i].name + " with " + data.devices[i].reader), el("dd", "", data.devices[i].setup || "The settings are not in the record.")));
         }
@@ -1706,10 +1705,10 @@
       { label: "Results", build: function (box) {
         var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "o", "h", "u"], i, item;
         var meanings = {
-          s: ". The viewer is told all the expected information.",
-          n: ". As above, with a problem, such as a long pause or a missing line with “should”.",
-          p: ". The technique gives some of its information, for example one of the two parts of a name.",
-          x: ". The viewer is not told what the user need depends on.",
+          s: ". The expected result was heard or seen in full.",
+          n: ". The necessary part was heard or seen, with something to note, such as a long pause or a missing line with “should”.",
+          p: ". Only some of the necessary part was heard or seen, for example one of the two parts of a name.",
+          x: ". The necessary part of the expected result was not heard or seen.",
           o: ". The television does not have the setting, so the test cannot be run there.",
           h: ". The test needs HbbTV, and the platform does not have it.",
           u: ". No result yet, or not done because a test it depends on is not supported."
@@ -1725,17 +1724,17 @@
       } },
       { label: "What a result means", build: function (box) {
         text(box, "What a result means", [
-          "A result is for the full television, the browser and the screen reader together. It is not approval or criticism of a manufacturer or a product.",
-          "The expected result of each test comes from the HTML and ARIA specifications. “Not supported” means that the expected result was not seen or heard. It does not say how a platform should work.",
-          "A result shows that a television supports one technique. It does not show that an app supplies a user need. The example app “What good looks like” shows how the techniques help with user needs."
+          "A result is for the television, the browser and the screen reader together. It is not approval or criticism of a manufacturer or a product.",
+          "The expected result of each test comes from the specification for its feature, such as HTML, WAI-ARIA, CSS or HbbTV, and from the purpose of the test. “Not supported” means that the expected result was not seen or heard. It does not show which part of the platform gave the result. It does not say how a platform should work.",
+          "A result shows that a platform supports one technique in the conditions of the test. It does not show that an app supplies a user need. The example app “What good looks like” shows how the techniques help with user needs."
         ]);
       } },
       { label: "Result of a test", build: function (box) {
         text(box, "The result of a test", [
-          "Each test case has its own result. The result of a test is the weakest result of its test cases: one “Not supported” makes the test “Not supported”.",
-          "A check makes sure that the screen reader does not say something. It does not count in the result of the test.",
-          "A line with “should” helps the viewer and is not the point of the test. If it is not said, the result is “Supported, with a note”. If the information that the user need depends on is not said, the result is “Not supported”.",
-          "“Supported (1 of 2 run)” means that only some test cases have a result. Each result is for one television with the software it had on the day. The page of the test shows that software."
+          "Each test case has its own result. The result of a test is the weakest result of the test cases that have a result. From weakest to strongest: Not supported, Partly supported, Supported with a note, Supported.",
+          "Some test cases are checks, for example that a link that is not current is not said as current. A check has its own result. It does not count in the result of the test.",
+          "A line with “should” helps the viewer and is not necessary for the technique. If it is not said, the result is “Supported, with a note”.",
+          "“Supported (1 of 2 run)” means that one of the two test cases has a result. Each result is for one platform with the software it had on the day. The page of the test shows that software."
         ]);
       } },
       { label: "This device", build: deviceFacts }
