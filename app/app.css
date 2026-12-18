@@ -211,8 +211,19 @@ body {
 
 /* A page in parts: the buttons that choose the part. The part on show has
    a line under its name, and says "selected" to a screen reader. */
-.app-parts .is-selected {
+.app-parts .is-selected,
+.app-sorts .is-selected {
 	box-shadow: inset 0 -0.25rem 0 #9db8ff;
+}
+
+/* The buttons that set the sequence of the "All tests" list. */
+.app-sorts {
+	margin-bottom: 0.8rem;
+}
+
+.app-sorts-label {
+	display: inline-block;
+	margin-right: 0.8rem;
 }
 
 .app-parts + div .app-h2 {

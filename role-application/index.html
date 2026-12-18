@@ -9,29 +9,41 @@
 </head>
 <body>
   <h1><code>role="application"</code></h1>
-  <p class="about">The <code>role="application"</code> attribute tells a screen reader that the page deals with the buttons of the remote itself. Some screen readers use the arrow buttons to move by themselves, and the page then gets no <code>keydown</code> event and no <code>focus</code> event. This page shows the events it gets from three buttons outside an element with the role, and from three buttons inside one.</p>
+  <p class="about">The <code>role="application"</code> attribute tells a screen reader that the page deals with the buttons of the remote itself. Some screen readers use the arrow buttons to move by themselves, and the page then gets no <code>keydown</code> event and no <code>focus</code> event. This page has two rows of three buttons outside an element with the role, and two rows of three buttons inside one. It shows the events that it gets from each. Where the page gets the events, its script moves focus left, right, up and down.</p>
 
   <p>Test case 1: buttons outside <code>role="application"</code>.</p>
   <div class="test-case">
     <div id="ra-plain">
-      <button>Rewind</button>
-      <button>Pause</button>
-      <button>Forward</button>
+      <div style="white-space: nowrap;">
+        <button>Rewind</button>
+        <button>Pause</button>
+        <button>Forward</button>
+      </div>
+      <div style="white-space: nowrap;">
+        <button>Subtitles</button>
+        <button>Sound</button>
+        <button>More</button>
+      </div>
     </div>
     <p id="ra-plain-out">No event yet.</p>
     <script>
       (function () {
         var wrap = document.getElementById('ra-plain');
         var out = document.getElementById('ra-plain-out');
-        var keys = 0, moves = 0;
-        function show(text) { out.textContent = text + ' Count of keydown events: ' + keys + '. Count of focus events: ' + moves + '.'; }
+        var keys = 0, moves = 0, lastKey = 'none', lastFocus = 'none';
+        function show() {
+          out.textContent = 'Last keydown: ' + lastKey + '. Last focus: ' + lastFocus +
+            '. Count of keydown events: ' + keys + '. Count of focus events: ' + moves + '.';
+        }
         wrap.addEventListener('keydown', function (e) {
           keys += 1;
-          show('keydown: ' + (e.key || e.keyCode) + '.');
+          lastKey = e.key || e.keyCode;
+          show();
         });
         wrap.addEventListener('focusin', function (e) {
           moves += 1;
-          show('focus: ' + e.target.textContent + '.');
+          lastFocus = e.target.textContent;
+          show();
         });
       })();
     </script>
@@ -40,24 +52,36 @@
   <p>Test case 2: buttons inside <code>role="application"</code>.</p>
   <div class="test-case">
     <div id="ra-app" role="application" aria-label="Player controls">
-      <button>Slower</button>
-      <button>Play</button>
-      <button>Faster</button>
+      <div style="white-space: nowrap;">
+        <button>Slower</button>
+        <button>Play</button>
+        <button>Faster</button>
+      </div>
+      <div style="white-space: nowrap;">
+        <button>Restart</button>
+        <button>Stop</button>
+        <button>Next</button>
+      </div>
     </div>
     <p id="ra-app-out">No event yet.</p>
     <script>
       (function () {
         var wrap = document.getElementById('ra-app');
         var out = document.getElementById('ra-app-out');
-        var keys = 0, moves = 0;
-        function show(text) { out.textContent = text + ' Count of keydown events: ' + keys + '. Count of focus events: ' + moves + '.'; }
+        var keys = 0, moves = 0, lastKey = 'none', lastFocus = 'none';
+        function show() {
+          out.textContent = 'Last keydown: ' + lastKey + '. Last focus: ' + lastFocus +
+            '. Count of keydown events: ' + keys + '. Count of focus events: ' + moves + '.';
+        }
         wrap.addEventListener('keydown', function (e) {
           keys += 1;
-          show('keydown: ' + (e.key || e.keyCode) + '.');
+          lastKey = e.key || e.keyCode;
+          show();
         });
         wrap.addEventListener('focusin', function (e) {
           moves += 1;
-          show('focus: ' + e.target.textContent + '.');
+          lastFocus = e.target.textContent;
+          show();
         });
       })();
     </script>

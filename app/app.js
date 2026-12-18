@@ -24,6 +24,7 @@
 
   var data = null;        // tests.json
   var records = {};       // slug -> array of result records
+  var allSort = "az";     // the sequence of the "All tests" list: az, za or todo
   var summaries = {};     // slug -> { platform id: a short note on the result }
   var codeOf = {};        // slug -> the code of the test, as it is in its file
   var stack = [];         // where the viewer has been: {view, param, focus}
@@ -139,7 +140,15 @@
       first = data.tests.slice();
       first.sort(function (a, b) {
         var x = a.name.replace(/^[^a-z0-9]+/i, "").toLowerCase(), y = b.name.replace(/^[^a-z0-9]+/i, "").toLowerCase();
-        return x < y ? -1 : (x > y ? 1 : 0);
+        var order = x < y ? -1 : (x > y ? 1 : 0), p, q;
+        if (allSort === "za") { return -order; }
+        if (allSort === "todo") {
+          // Tests with no result on the platform come first.
+          p = testResult(a.slug, shownDevice()) === "u" ? 0 : 1;
+          q = testResult(b.slug, shownDevice()) === "u" ? 0 : 1;
+          if (p !== q) { return p - q; }
+        }
+        return order;
       });
       return first;
     }
@@ -563,8 +572,27 @@
       { label: "All tests", build: function (box) {
         var words = [], j;
         for (j = 0; j < data.devices.length; j += 1) { words.push(data.devices[j].name + " " + tally(data.tests, data.devices[j].id).run); }
+        var sorts = [["az", "A to Z"], ["za", "Z to A"], ["todo", "Not tested on " + deviceById(shownDevice()).name + " first"]];
+        var row = el("div", "app-actions app-sorts"), rows = el("div"), buttons = [];
+        function show() {
+          var k;
+          while (rows.firstChild) { rows.removeChild(rows.firstChild); }
+          testRows(rows, "all", null, testsIn("all"));
+          for (k = 0; k < sorts.length; k += 1) {
+            buttons[k].className = sorts[k][0] === allSort ? "app-btn is-selected" : "app-btn";
+            buttons[k].lastChild.textContent = sorts[k][0] === allSort ? ", selected" : "";
+          }
+        }
+        function sorter(name) { return function () { allSort = name; show(); }; }
         box.appendChild(el("p", "app-p", "Tests with a result on each platform, of " + data.tests.length + ": " + words.join(", ") + "."));
-        testRows(box, "all", null, testsIn("all"));
+        row.appendChild(el("span", "app-small app-sorts-label", "Sequence of the list:"));
+        for (j = 0; j < sorts.length; j += 1) {
+          buttons[j] = button("app-btn", sorts[j][1], "sort-" + sorts[j][0], sorter(sorts[j][0]));
+          buttons[j].appendChild(el("span", "app-hidden", ""));
+          row.appendChild(buttons[j]);
+        }
+        add(box, row, rows);
+        show();
       } }
     ]);
   }
