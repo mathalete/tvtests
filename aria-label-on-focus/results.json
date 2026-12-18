@@ -13,13 +13,14 @@
   {
    "device": "googletv",
    "case": 1,
-   "result": "s",
-   "date": "2026-12-16",
-   "heard": "On Featured programme. Watch now, The Listeners. 1 of 2. Button. Press select to activate.",
+   "result": "x",
+   "date": "2026-12-18",
+   "heard": "Watch now, button. Trailer, button. Watch now, button.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
-   "verbosity": "High"
+   "verbosity": "High",
+   "note": "TalkBack said \"Watch now\" without the other words. The name that the page sets when focus arrives, \"On Featured programme, Watch now, The Listeners, 1 of 2\", was not said."
   },
   {
    "device": "firetv",
