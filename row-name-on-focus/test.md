@@ -1,13 +1,13 @@
 ---
-name: Row name and position, set on focus
-line: The screen reader says the row when focus comes into it, and the place of each item.
+name: Row name and position, built on focus
+line: The screen reader says the row when focus comes into it, and the place of each item. The page builds the name from its own heading and list.
 tested: The `aria-label` attribute, set on `focusin` from the heading of the row and the list of its items, and removed on `focusout`
 needs: [2, 6]
 technique: Semantics
 kind: listen
 browser_check: none
-method: The page has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script puts the name of the row and the place of the button in its `aria-label`. The name of the row is put first only when focus has just come into the row. The page shows the name that the script set. The tester listens to the screen reader.
-related: [aria-label-on-focus, lists, headings, role-grid, focus]
+method: The page has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script puts the name of the row and the place of the button in its `aria-label`. The name of the row is put first only when focus has just come into the row. The page shows the name that the script set. No words are written for the script, which is the difference from the test "`aria-label` set on focus". The tester listens to the screen reader.
+related: [menu-name-on-focus, aria-label-on-focus, lists, headings, focus]
 ---
 
 ## Test case 1: focus comes into a row

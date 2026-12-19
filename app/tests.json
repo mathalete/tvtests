@@ -935,7 +935,7 @@
   {
    "slug": "aria-label-on-focus",
    "name": "`aria-label` set on focus",
-   "line": "The screen reader says a name that changes when focus arrives.",
+   "line": "The screen reader says a name that changes when focus arrives. The words of the name are written in the page.",
    "need": 5,
    "also": [
     2
@@ -957,6 +957,8 @@
    ],
    "tested": "The `aria-label` attribute, set by `onfocus` and removed by `onblur`",
    "related": [
+    "row-name-on-focus",
+    "menu-name-on-focus",
     "aria-label",
     "aria-labelledby",
     "aria-describedby",
@@ -2858,6 +2860,75 @@
    "results": true
   },
   {
+   "slug": "menu-name-on-focus",
+   "name": "Menu name and position, built on focus",
+   "line": "The screen reader says the menu when focus comes into it, the place of each link, and which link is the current page. The page builds the name from its own `<nav>` element and list.",
+   "need": 2,
+   "also": [
+    6
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: focus comes into the menu",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Home\" link from outside the menu",
+      "Then the screen reader says \"Main menu\" before \"Home\"",
+      "And the screen reader says \"Home\"",
+      "And the screen reader says \"current page\"",
+      "And the screen reader says \"1 of 5\"",
+      "And the page shows \"Name set by the page: Main menu. Home, current page, 1 of 5\""
+     ],
+     "marks": [
+      "<nav aria-label=\"Main menu\""
+     ]
+    },
+    {
+     "title": "Test case 2: focus moves down the menu",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Home\" link",
+      "When I press the Down arrow button",
+      "Then the screen reader says \"Channels\"",
+      "And the screen reader says \"2 of 5\"",
+      "And the screen reader does not say \"Main menu\"",
+      "And the screen reader does not say \"current page\"",
+      "And the page shows \"Name set by the page: Channels, 2 of 5\""
+     ],
+     "marks": [
+      "<li><a href=\"#\" onclick=\"return false\">Channels</a></li>"
+     ]
+    },
+    {
+     "title": "Test case 3: focus moves from the menu to the page",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on a link in the menu",
+      "When I press the Right arrow button",
+      "Then the screen reader says \"Home page\" before the name of the button",
+      "And the screen reader says the place of the button, such as \"1 of 2\"",
+      "And the page shows \"Name set by the page: Home page.\" and the name of the button"
+     ],
+     "marks": [
+      "<h3 id=\"mn-page\">Home page</h3>"
+     ]
+    }
+   ],
+   "tested": "The `aria-label` attribute, set on `focusin` from the name of the `<nav>` element, the list of its links and `aria-current`, and removed on `focusout`",
+   "method": "The page has a menu and a part of a page beside it. The menu is a `<nav>` element with a name and a list of links. When a link or a button takes focus, a script puts the name of its part, its place and, for the current page, the words \"current page\" in its `aria-label`. The name of the part is put first only when focus has just come into it. The page shows the name that the script set. No words are written for the script, which is the difference from the test \"`aria-label` set on focus\". The tester listens to the screen reader.",
+   "related": [
+    "row-name-on-focus",
+    "aria-label-on-focus",
+    "landmarks",
+    "aria-current",
+    "link"
+   ],
+   "results": true
+  },
+  {
    "slug": "landmarks",
    "name": "`<nav>` element",
    "line": "The screen reader says the name of a navigation area.",
@@ -3465,8 +3536,8 @@
   },
   {
    "slug": "row-name-on-focus",
-   "name": "Row name and position, set on focus",
-   "line": "The screen reader says the row when focus comes into it, and the place of each item.",
+   "name": "Row name and position, built on focus",
+   "line": "The screen reader says the row when focus comes into it, and the place of each item. The page builds the name from its own heading and list.",
    "need": 2,
    "also": [
     6
@@ -3520,12 +3591,12 @@
     }
    ],
    "tested": "The `aria-label` attribute, set on `focusin` from the heading of the row and the list of its items, and removed on `focusout`",
-   "method": "The page has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script puts the name of the row and the place of the button in its `aria-label`. The name of the row is put first only when focus has just come into the row. The page shows the name that the script set. The tester listens to the screen reader.",
+   "method": "The page has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script puts the name of the row and the place of the button in its `aria-label`. The name of the row is put first only when focus has just come into the row. The page shows the name that the script set. No words are written for the script, which is the difference from the test \"`aria-label` set on focus\". The tester listens to the screen reader.",
    "related": [
+    "menu-name-on-focus",
     "aria-label-on-focus",
     "lists",
     "headings",
-    "role-grid",
     "focus"
    ],
    "results": true
