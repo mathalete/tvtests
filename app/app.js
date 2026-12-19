@@ -46,6 +46,7 @@
     return names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join("");
   }
 
+  var compareGroup = "differ"; // the group on show in "Compare platforms"
   var allSort = "az";     // the sequence of the "All tests" list: az, za or todo
   var summaries = {};     // slug -> { platform id: a short note on the result }
   var codeOf = {};        // slug -> the code of the test, as it is in its file
@@ -695,7 +696,7 @@
     var legend = el("p", "app-small"), order = ["s", "p", "x", "a", "u"], list = [], i;
 
     function needRows(box, devices, wide) {
-      var rows = el("ul", "app-list"), n, j, item, row, cell, tests, counts;
+      var rows = el("ul", "app-list"), n, j, item, row, cell, tests, counts, done;
       for (n = 0; n < data.needs.length; n += 1) {
         tests = testsIn("need", data.needs[n].id);
         item = el("li");
@@ -703,11 +704,22 @@
         row.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", data.needs[n].title), el("span", "app-hidden", "."))));
         for (j = 0; j < devices.length; j += 1) {
           cell = el("span", wide ? "app-cell app-cell-wide" : "app-cell");
-          if (tests.length) {
+          if (tests.length && wide) {
             counts = tally(tests, devices[j].id);
             add(cell, el("span", "app-hidden app-device", devices[j].name + ": "), bar(counts),
-              wide ? add(el("span", "", countWords(counts)), el("span", "app-hidden", ". ")) : marks(counts));
-            if (!wide) { cell.appendChild(el("span", "app-hidden", summary(counts))); }
+              add(el("span", "", countWords(counts)), el("span", "app-hidden", ". ")));
+          } else if (tests.length) {
+            // One fact for each platform: the tests that are supported, of
+            // the tests that have a result of supported, partly supported
+            // or not supported.
+            counts = tally(tests, devices[j].id);
+            done = counts.s + counts.p + counts.x;
+            cell.appendChild(el("span", "app-hidden app-device", devices[j].name + ": "));
+            if (done) {
+              add(cell, document.createTextNode(counts.s + " of " + done + " supported"), el("span", "app-hidden", ". "), fraction(counts.s, done));
+            } else {
+              add(cell, document.createTextNode("Not tested"), el("span", "app-hidden", ". "));
+            }
           } else if (j === 0) {
             cell.appendChild(document.createTextNode("No tests"));
           }
@@ -738,6 +750,89 @@
         }
       }
       if (found) { add(box, el("h2", "app-h2", heading + ": " + found + (found === 1 ? " test" : " tests")), rows); }
+    }
+
+    // The same test on each platform that has results: where the result
+    // is the same and where it is different.
+    function comparePart(box) {
+      var tvs = [], out = [], groups = { s: [], x: [], p: [], differ: [], u: [] }, kinds, buttons = [], picks = el("div", "app-picks"), rows = el("div");
+      var t, j, k, values, value, same, names;
+      for (j = 0; j < data.devices.length; j += 1) {
+        if (tally(data.tests, data.devices[j].id).run) { tvs.push(data.devices[j]); } else { out.push(data.devices[j].name); }
+      }
+      box.appendChild(el("h2", "app-h2", "The same test on each platform"));
+      if (tvs.length < 2) {
+        box.appendChild(el("p", "app-p", "This part needs results on two platforms or more."));
+        return;
+      }
+      for (t = 0; t < data.tests.length; t += 1) {
+        values = [];
+        same = true;
+        for (j = 0; j < tvs.length; j += 1) {
+          value = testResult(data.tests[t].slug, tvs[j].id);
+          if (value === "n") { value = "s"; }
+          if (value === "h") { value = "o"; }
+          values.push(value);
+          if (value !== values[0]) { same = false; }
+        }
+        if (values.indexOf("u") !== -1) {
+          groups.u.push(data.tests[t]);
+        } else if (same && groups[values[0]] && values[0] !== "u") {
+          groups[values[0]].push(data.tests[t]);
+        } else {
+          groups.differ.push(data.tests[t]);
+        }
+      }
+      kinds = [["s", "Supported on every platform"], ["x", "Not supported on any platform"], ["p", "Partly supported on every platform"], ["differ", "Different results"], ["u", "Not done on every platform"]];
+      names = [];
+      for (j = 0; j < tvs.length; j += 1) { names.push(tvs[j].name); }
+      box.appendChild(el("p", "app-p", "Platforms with results: " + names.join(", ") + "." + (out.length ? " " + out.join(", ") + (out.length === 1 ? " has" : " have") + " no results and " + (out.length === 1 ? "is" : "are") + " not in the comparison." : "") + " Select a group to see its tests."));
+
+      function show() {
+        var list = groups[compareGroup], head, ul, i, n, item, row, cell, label = "";
+        for (i = 0; i < kinds.length; i += 1) {
+          if (kinds[i][0] === compareGroup) { label = kinds[i][1]; }
+          if (buttons[i]) {
+            buttons[i].className = kinds[i][0] === compareGroup ? "app-btn app-pick is-selected" : "app-btn app-pick";
+            buttons[i].lastChild.textContent = kinds[i][0] === compareGroup ? ", selected" : "";
+          }
+        }
+        while (rows.firstChild) { rows.removeChild(rows.firstChild); }
+        rows.appendChild(el("h2", "app-h2", label + ": " + list.length + (list.length === 1 ? " test" : " tests")));
+        if (!list.length) { return; }
+        head = el("div", "app-cols app-cols-go");
+        head.setAttribute("aria-hidden", "true");
+        head.appendChild(el("span", "", "Test"));
+        for (n = 0; n < tvs.length; n += 1) { head.appendChild(el("span", "app-cell", tvs[n].name)); }
+        ul = el("ul", "app-list");
+        for (i = 0; i < list.length; i += 1) {
+          item = el("li");
+          row = button("app-row", null, "test-" + list[i].slug, opener("need", list[i].need, list[i].slug));
+          row.appendChild(add(el("span", "app-row-main"), add(elRich("span", "app-row-name", list[i].name), el("span", "app-hidden", "."))));
+          for (n = 0; n < tvs.length; n += 1) {
+            cell = el("span", "app-cell");
+            cell.appendChild(chip(testResult(list[i].slug, tvs[n].id), tvs[n].name, null, true));
+            row.appendChild(cell);
+          }
+          row.appendChild(arrow());
+          item.appendChild(row);
+          ul.appendChild(item);
+        }
+        add(rows, head, ul);
+      }
+      function picker(name) { return function () { compareGroup = name; show(); }; }
+
+      for (k = 0; k < kinds.length; k += 1) {
+        // "Partly supported on every platform" shows only when it has tests.
+        if (kinds[k][0] === "p" && !groups.p.length) { continue; }
+        buttons[k] = button("app-btn app-pick", null, "pick-" + kinds[k][0], picker(kinds[k][0]));
+        add(buttons[k], el("span", "app-pick-number", String(groups[kinds[k][0]].length)), el("span", "app-hidden", " tests. "),
+          el("span", "app-pick-name", kinds[k][1]), el("span", "app-hidden", ""));
+        picks.appendChild(buttons[k]);
+      }
+      if (!groups[compareGroup].length && compareGroup === "p") { compareGroup = "differ"; }
+      add(box, picks, rows);
+      show();
     }
 
     function platformPart(tv, index) {
@@ -772,11 +867,23 @@
     main.appendChild(legend);
 
     list.push({ label: "All platforms", build: function (box) {
+      box.appendChild(el("p", "app-p", "Each line shows the tests that are supported, of the tests done on the platform for the user need. Select a user need to see its tests."));
       box.appendChild(columns("User need", true));
       needRows(box, data.devices, false);
     } });
+    list.push({ label: "Compare platforms", build: comparePart });
     for (i = 0; i < data.devices.length; i += 1) { list.push(platformPart(data.devices[i], i)); }
     parts(list);
+  }
+
+  // A thin line that shows a part of a whole, such as 7 of 16.
+  function fraction(part, whole) {
+    var node = el("span", "app-frac"), fill = el("span");
+    node.setAttribute("aria-hidden", "true");
+    fill.style.width = (100 * part / whole) + "%";
+    fill.style.backgroundColor = COLOURS.s;
+    node.appendChild(fill);
+    return node;
   }
 
   // What the coloured bar shows, in words for a screen reader.
