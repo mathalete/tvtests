@@ -438,6 +438,7 @@
  },
  "cats": [
   "Adaptability",
+  "Custom techniques",
   "Forms",
   "Hiding",
   "Images",
@@ -940,7 +941,7 @@
    "also": [
     2
    ],
-   "cat": "Semantics",
+   "cat": "Custom techniques",
    "kind": "listen",
    "checks": [],
    "cases": [
@@ -1394,7 +1395,7 @@
    "line": "The browser has no long press. This is a custom long press, from the `keydown` and `keyup` events and a timer.",
    "need": 3,
    "also": [],
-   "cat": "Interaction",
+   "cat": "Custom techniques",
    "kind": "report",
    "checks": [],
    "cases": [
@@ -2867,7 +2868,7 @@
    "also": [
     6
    ],
-   "cat": "Semantics",
+   "cat": "Custom techniques",
    "kind": "listen",
    "checks": [],
    "cases": [
@@ -3542,7 +3543,7 @@
    "also": [
     6
    ],
-   "cat": "Semantics",
+   "cat": "Custom techniques",
    "kind": "listen",
    "checks": [],
    "cases": [

@@ -3,7 +3,7 @@ name: Custom long press
 line: The browser has no long press. This is a custom long press, from the `keydown` and `keyup` events and a timer.
 tested: A custom long press, from the `keydown` and `keyup` events and a timer of 500 milliseconds
 needs: [3]
-technique: Interaction
+technique: Custom techniques
 kind: report
 browser_check: none
 related: [keydown, keyup, key-repeat, click, remote-keys]

@@ -3,7 +3,7 @@ name: Menu name and position, built on focus
 line: The screen reader says the menu when focus comes into it, the place of each link, and which link is the current page. The page builds the name from its own `<nav>` element and list.
 tested: The `aria-label` attribute, set on `focusin` from the name of the `<nav>` element, the list of its links and `aria-current`, and removed on `focusout`
 needs: [2, 6]
-technique: Semantics
+technique: Custom techniques
 kind: listen
 browser_check: none
 method: The page has a menu and a part of a page beside it. The menu is a `<nav>` element with a name and a list of links. When a link or a button takes focus, a script puts the name of its part, its place and, for the current page, the words "current page" in its `aria-label`. The name of the part is put first only when focus has just come into it. The page shows the name that the script set. No words are written for the script, which is the difference from the test "`aria-label` set on focus". The tester listens to the screen reader.

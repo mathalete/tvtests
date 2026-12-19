@@ -3,7 +3,7 @@ name: `aria-label` set on focus
 line: The screen reader says a name that changes when focus arrives. The words of the name are written in the page.
 tested: The `aria-label` attribute, set by `onfocus` and removed by `onblur`
 needs: [5, 2]
-technique: Semantics
+technique: Custom techniques
 kind: listen
 browser_check: none
 related: [row-name-on-focus, menu-name-on-focus, aria-label, aria-labelledby, aria-describedby, visually-hidden]

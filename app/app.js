@@ -1721,8 +1721,9 @@
         ]);
       } },
       { label: "What is tested", build: function (box) {
+        var features;
         text(box, "What is tested", ["The tests are for these features:"]);
-        box.appendChild(listOf("ul", [
+        box.appendChild(features = listOf("ul", [
           "HTML semantics, for example headings, lists and landmarks",
           "WAI-ARIA roles, properties and states",
           "Focus and movement on a page",
@@ -1732,6 +1733,8 @@
           "The settings for reduced motion, contrast and dark mode",
           "The settings that an HbbTV television gives to an app"
         ]));
+        features.className += " app-bullets-two";
+        box.appendChild(el("p", "app-p", "Most tests are about a feature of HTML or WAI-ARIA that a television is expected to support. The tests in the category \"Custom techniques\" are about something that an app makes with its own script. A result there shows that the technique worked on the television. It does not show that the television obeys a standard."));
       } },
       { label: "Running a test", build: function (box) {
         box.appendChild(el("h2", "app-h2", "How to do a test"));
