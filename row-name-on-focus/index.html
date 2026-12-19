@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>Row name and position, set on focus</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1>Row name and position, set on focus</h1>
+  <p class="about">Many television screen readers say the name of the button that has focus and nothing about the row it is in. This page has two rows of buttons. Each row is a named section that holds a list. When a button takes focus, a script reads the row's name from its heading and the button's place from the list, and puts them in the button's <code>aria-label</code>. The row's name is put first only when focus has just come into the row. The label is removed when focus leaves the button. The line under the rows shows the name that the script set.</p>
+
+  <div class="test-case">
+    <div id="rn-rows">
+      <section aria-labelledby="rn-popular">
+        <h3 id="rn-popular">Most Popular</h3>
+        <ul style="list-style: none; margin: 0; padding: 0; white-space: nowrap;">
+          <li style="display: inline-block;"><button>News</button></li>
+          <li style="display: inline-block;"><button>Sport</button></li>
+          <li style="display: inline-block;"><button>Drama</button></li>
+        </ul>
+      </section>
+      <section aria-labelledby="rn-continue">
+        <h3 id="rn-continue">Continue watching</h3>
+        <ul style="list-style: none; margin: 0; padding: 0; white-space: nowrap;">
+          <li style="display: inline-block;"><button>Films</button></li>
+          <li style="display: inline-block;"><button>Music</button></li>
+          <li style="display: inline-block;"><button>Arts</button></li>
+        </ul>
+      </section>
+    </div>
+    <p id="rn-out">No name set yet.</p>
+    <script>
+      (function () {
+        var rows = document.getElementById('rn-rows');
+        var out = document.getElementById('rn-out');
+        var lastRow = null;
+        function rowOf(node) {
+          while (node && node !== rows) {
+            if (node.nodeName === 'SECTION') { return node; }
+            node = node.parentNode;
+          }
+          return null;
+        }
+        rows.addEventListener('focusin', function (e) {
+          var button = e.target, row = rowOf(button), items, i, place = 0, name, label;
+          if (!row || button.nodeName !== 'BUTTON') { return; }
+          items = row.getElementsByTagName('button');
+          for (i = 0; i < items.length; i += 1) {
+            if (items[i] === button) { place = i + 1; }
+          }
+          name = document.getElementById(row.getAttribute('aria-labelledby')).textContent;
+          label = (row !== lastRow ? name + '. ' : '') + button.textContent + ', ' + place + ' of ' + items.length;
+          lastRow = row;
+          button.setAttribute('aria-label', label);
+          out.textContent = 'Name set by the page: ' + label;
+        });
+        rows.addEventListener('focusout', function (e) {
+          e.target.removeAttribute('aria-label');
+          // When focus has left both rows, the next row's name is said again.
+          window.setTimeout(function () {
+            if (!rows.contains(document.activeElement)) { lastRow = null; }
+          }, 0);
+        });
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Manually test are checked by listening to the screen reader.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: When focus comes into a row, the screen reader says the name of the row, then the name of the button, then its place</li>
+    <li>Screen reader: When focus moves along the row, the screen reader says the name of the button and its place, and does not say the name of the row</li>
+    <li>Screen reader: When focus moves to the other row, the screen reader says the name of that row first</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>
