@@ -52,7 +52,7 @@
   var codeOf = {};        // slug -> the code of the test, as it is in its file
   var stack = [];         // where the viewer has been: {view, param, focus}
   var lastInPage = null;  // the item focus was on before it went to the menu
-  var lastKey = "None yet";
+  var lastKey = "No input detected yet";
   var device = recognise(navigator.userAgent);
 
   var BACK_KEYS = { 10009: 1, 461: 1, 27: 1, 8: 1 };
@@ -1678,16 +1678,16 @@
     var versions = { "1.2.1": "HbbTV 1.5", "1.3.1": "HbbTV 2.0", "1.4.1": "HbbTV 2.0.1", "1.5.1": "HbbTV 2.0.2", "1.6.1": "HbbTV 2.0.3", "1.7.1": "HbbTV 2.0.4" };
     var list = el("dl", "app-facts app-facts-two");
     var facts = [
-      ["Recognised as", device ? deviceById(device).name : "This device is not one of the platforms tested"],
+      ["Detected platform", device ? deviceById(device).name : "Device not recognised"],
       ["User agent string", agent],
-      ["Browser versions reported by the browser", brandsText()],
-      ["Screen", window.screen.width + " by " + window.screen.height + ", page " + window.innerWidth + " by " + window.innerHeight],
-      ["HbbTV", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "No version in the user agent string"],
-      ["Last remote button pressed", lastKey],
-      ["Build", buildLabel]
+      ["Reported browser versions", brandsText()],
+      ["Screen and viewport dimensions", "Screen " + window.screen.width + " by " + window.screen.height + ", viewport " + window.innerWidth + " by " + window.innerHeight],
+      ["Detected HbbTV version", hbbtv ? hbbtv[1] + (versions[hbbtv[1]] ? ", which is " + versions[hbbtv[1]] : "") : "No HbbTV version reported in the user agent string"],
+      ["Last remote control input", lastKey],
+      ["Application build", buildLabel]
     ], i;
-    add(box, el("h2", "app-h2", "This device"),
-      el("p", "app-p", "Record these details with each result. The device, its software version and the screen reader's verbosity setting can all affect a result."));
+    add(box, el("h2", "app-h2", "Current device details"),
+      el("p", "app-p", "Record these details with each result. A missing value does not show that a feature is unsupported."));
     for (i = 0; i < facts.length; i += 1) {
       // Each name and its value in one block, so the two columns do not
       // divide them.
@@ -1845,119 +1845,166 @@
   /* ---------- About ---------- */
 
   function drawAbout() {
-    function text(box, heading, paragraphs) {
-      var i;
+    // A part of About: a heading, then blocks in two columns. A block is
+    // ["h", words] for a small heading, ["p", words], ["strong", words],
+    // ["ul", items] or ["ol", items]. Words can hold `code`.
+    function cols(box, heading, blocks) {
+      var wrap = el("div", "app-two"), i, j, list;
       box.appendChild(el("h2", "app-h2", heading));
-      for (i = 0; i < paragraphs.length; i += 1) { box.appendChild(el("p", "app-p", paragraphs[i])); }
-    }
-    function listOf(tag, items) {
-      var list = el(tag, tag === "ol" ? "app-steps" : "app-bullets"), i;
-      for (i = 0; i < items.length; i += 1) { list.appendChild(el("li", "", items[i])); }
-      return list;
+      for (i = 0; i < blocks.length; i += 1) {
+        if (blocks[i][0] === "h") {
+          wrap.appendChild(el("h3", "app-h3", blocks[i][1]));
+        } else if (blocks[i][0] === "p") {
+          wrap.appendChild(elRich("p", "app-p", blocks[i][1]));
+        } else if (blocks[i][0] === "strong") {
+          wrap.appendChild(add(el("p", "app-p"), el("strong", "", blocks[i][1])));
+        } else {
+          list = el(blocks[i][0], blocks[i][0] === "ol" ? "app-steps" : "app-bullets");
+          for (j = 0; j < blocks[i][1].length; j += 1) { list.appendChild(elRich("li", "", blocks[i][1][j])); }
+          wrap.appendChild(list);
+        }
+      }
+      box.appendChild(wrap);
+      return wrap;
     }
     add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "About these tests"));
     parts([
       { label: "Overview", build: function (box) {
-        text(box, "Why these tests exist", [
-          "BBC iPlayer on a TV is a web app. Each TV and streaming device has its own browser, its own screen reader and its own accessibility settings, and they do not all support the same web features. These tests record what each platform supports: what its screen reader announces, how the remote control works with a page, and which of the viewer's accessibility settings an app can read.",
-          "Each test covers one feature, so the results for different platforms can be compared. A platform is a TV, or a streaming device connected to a TV. A result describes the platform tested. It does not assess the accessibility of BBC iPlayer itself.",
-          "The method is based on the HTML5 accessibility tests by Steve Faulkner."
+        cols(box, "Why these tests exist", [
+          ["p", "Accessibility support varies across TVs and streaming devices. A technique that works on one device may behave differently on another."],
+          ["p", "These tests help product teams understand which web accessibility features and techniques work on each platform tested, and where a different approach may be needed."],
+          ["p", "They cover screen reader behaviour, remote control interaction and access to device accessibility settings. Each test relates to one or more viewer needs, which helps teams see how technical support may affect the experience of using a TV app."],
+          ["p", "BBC iPlayer on a TV is a web app, so the tests use web technologies. They examine the environment that iPlayer runs in. They do not assess iPlayer's own interface."],
+          ["p", "The format is adapted from Steve Faulkner's HTML5 accessibility tests (html5accessibility.com). The test cases, the link to viewer needs and the focus on TV platforms were added for this project."]
         ]);
       } },
       { label: "Test environment", build: function (box) {
-        text(box, "Where the tests were run", [
-          "The results in this app come from test pages run inside BBC iPlayer on each platform. They show what the browser and screen reader that iPlayer runs on can do. They are not results for iPlayer's own pages.",
-          "On a TV with HbbTV, an app is launched from a broadcast signal that a broadcaster controls. A web server alone cannot launch an HbbTV app, so the tests were run inside a broadcaster's app, on TVs in a home.",
-          "On Fire TV and Google TV, the tests were run in iPlayer's web view, without HbbTV."
+        cols(box, "Where and how the tests were run", [
+          ["h", "Where were the tests run?"],
+          ["p", "The test pages were run inside BBC iPlayer on physical devices in a home. Platform details, under Results, lists each model and its software versions."],
+          ["h", "How were the tests delivered?"],
+          ["p", "HbbTV (Hybrid Broadcast Broadband TV) is a standard that lets broadcasters run web apps on a TV. An HbbTV app is normally started from signalling carried with a broadcast channel. On the Samsung TV, the test pages were opened from inside iPlayer, where the TV's HbbTV interfaces were available to them."],
+          ["p", "On Fire TV and Google TV, the test pages ran in the embedded web view that iPlayer uses, which does not use HbbTV."],
+          ["h", "Why does the environment matter?"],
+          ["p", "A result reflects the combination of hardware, operating system, browser or web runtime, screen reader and settings used. A device's separate web browser app can be a different runtime, so it is not a substitute."]
         ]);
       } },
       { label: "Features tested", build: function (box) {
-        var features;
-        text(box, "Features tested", ["The tests cover these features:"]);
-        box.appendChild(features = listOf("ul", [
-          "HTML semantics, such as headings, lists and landmarks",
-          "WAI-ARIA roles, properties and states",
-          "Focus and navigation within a page",
-          "Remote control buttons",
-          "Forms and controls",
-          "Video, captions and autoplay",
-          "Reduced motion, contrast and dark mode",
-          "TV accessibility settings, read through HbbTV"
-        ]));
-        features.className += " app-bullets-two";
-        box.appendChild(el("p", "app-p", "Most tests cover a feature of HTML or WAI-ARIA that a platform is expected to support. The “Custom techniques” tests cover something an app builds with its own script. A result there shows that the technique worked on the platform, not that the platform conforms to a standard."));
+        var wrap = cols(box, "Features tested", [
+          ["ul", [
+            "HTML structure, semantics and text alternatives",
+            "WAI-ARIA roles, states and properties",
+            "Live regions and hidden content",
+            "Focus management and navigation",
+            "Remote control interaction",
+            "Forms and interactive controls",
+            "Media playback, captions and autoplay",
+            "Display and motion preferences",
+            "Device accessibility settings through HbbTV"
+          ]],
+          ["p", "Not every feature tested is a formal requirement for every platform."],
+          ["p", "Most tests cover a feature of a web standard, such as the `<button>` element or `aria-label`. Some cover information the device exposes to an app, such as whether subtitles are on."],
+          ["p", "The “Custom techniques” tests cover behaviour an app builds with its own script, such as adding a row's name to an item's accessible name when it takes focus."],
+          ["p", "A custom technique that works shows the approach is viable on that platform. It does not establish conformance with a standard."]
+        ]);
+        wrap.className += " app-two-tight";
       } },
-      { label: "Running a test", build: function (box) {
-        box.appendChild(el("h2", "app-h2", "How to run a test"));
-        box.appendChild(listOf("ol", [
-          "Open this app on the TV or streaming device. The results in this app come from BBC iPlayer. If you use the device's own browser instead, record that.",
-          "Turn on the screen reader and record its settings.",
-          "Select a test. Focus starts on Back. Move down into the test case.",
-          "Read “How it works” and the browser support check below the test name.",
-          "Follow the steps in the test case. Listen to the screen reader or look at the screen, as the test case says.",
-          "Compare what happens with the lines that start with “Then” and “And”.",
-          "Record the result, with the exact words you hear, and the details from “This device” in About."
-        ]));
-      } },
-      { label: "Two-step method", build: function (box) {
-        text(box, "Browser support and screen reader behaviour", [
-          "Each test has two steps, because a browser can support a feature without the screen reader announcing it.",
-          "Step 1 is the browser support check. The page uses JavaScript to detect whether the browser recognises the feature. The answer shows only what the browser reports about itself. It does not show what the screen reader announces. A page cannot detect support for most WAI-ARIA attributes.",
-          "Step 2 is the test case. In most tests you listen to the screen reader. In some you look at the screen, change a setting on the TV, or read what the page reports.",
-          "If step 1 shows “Not supported”, still run step 2. The check did not detect support, but the test case can give a different result."
+      { label: "How to run a test", build: function (box) {
+        cols(box, "Checking accessibility support", [
+          ["h", "Before you start"],
+          ["p", "Open this app on the device, turn on the screen reader and select a test. Focus starts on Back, so move down into the test case."],
+          ["h", "Step 1. Check browser support"],
+          ["p", "Where possible, the test uses JavaScript to check whether the browser recognises a feature. This gives an initial indication of support. It cannot establish whether a screen reader announces the information or whether a viewer can use the feature. Most WAI-ARIA attributes cannot be detected from a page, so those tests have no check."],
+          ["h", "Step 2. Run the test cases"],
+          ["p", "Each test case gives a starting condition (Given), an action (When) and the expected result (Then, And). Depending on the test, you listen to the screen reader, use the remote, change a device setting or read what the page reports."],
+          ["strong", "Always run the test cases, even when the browser check reports no support or is unavailable."],
+          ["h", "Recording a result"],
+          ["p", "Record the result with the exact words announced, the screen reader settings and the Device details."]
         ]);
       } },
-      { label: "Types of focus", build: function (box) {
-        text(box, "Keyboard focus and screen reader focus", [
-          "A platform can have two kinds of focus. Keyboard focus moves when you press the arrow buttons on the remote. It moves only to focusable elements, which are usually controls such as buttons, links and form fields.",
-          "Some screen readers also have their own focus, which can move to other content, such as headings and images. TalkBack on Google TV did this in these tests. VoiceView on Fire TV has two modes: standard mode moves only to focusable elements, and Review Mode also moves to other content.",
-          "Voice Guide on the Samsung announced only the element with keyboard focus, so a viewer does not hear a heading or an image by itself, even when the markup is correct. Audio Guidance on LG has not been tested."
+      { label: "Focus and navigation", build: function (box) {
+        cols(box, "Keyboard and screen reader focus", [
+          ["h", "Keyboard focus"],
+          ["p", "Keyboard focus marks the element that receives input from the remote, usually a control such as a button or link. The browser or the app's own script moves it."],
+          ["h", "Screen reader focus"],
+          ["p", "Some screen readers can also move through content that cannot take keyboard focus, such as headings and images."],
+          ["h", "Differences observed during testing"],
+          ["ul", [
+            "On the Samsung TV tested, Voice Guide announced only the element with keyboard focus.",
+            "On Fire TV, VoiceView in standard mode moved only to focusable elements. Review Mode, used for a few tests, also moved to other content.",
+            "On Google TV, TalkBack also moved to content that cannot take keyboard focus.",
+            "Audio Guidance on LG has not been tested."
+          ]],
+          ["p", "Where the screen reader followed keyboard focus only, headings and images were not announced by themselves."]
         ]);
       } },
-      { label: "Screen reader settings", build: function (box) {
-        var list = el("dl", "app-facts app-facts-two"), i;
-        text(box, "Screen reader settings used", ["What a screen reader announces can change with its settings, such as verbosity. The results in this app were recorded with the settings below. They are a record of what was used, not a recommendation."]);
+      { label: "Settings used", build: function (box) {
+        var blocks = [["p", "Screen reader settings can affect what viewers hear. These configurations were used during testing. They document the test conditions and are not recommended settings for viewers."]], i;
         for (i = 0; i < data.devices.length; i += 1) {
-          list.appendChild(add(el("div"), el("dt", "", data.devices[i].name + " with " + data.devices[i].reader), el("dd", "", data.devices[i].setup || "The settings were not recorded.")));
+          blocks.push(["h", data.devices[i].name + ", " + data.devices[i].reader]);
+          blocks.push(["ul", data.devices[i].setupItems || [data.devices[i].setup || "Settings not recorded"]]);
         }
-        box.appendChild(list);
+        cols(box, "Screen reader settings used", blocks);
+      } },
+      { label: "Interpreting results", build: function (box) {
+        cols(box, "What the results mean", [
+          ["h", "What does a result tell you?"],
+          ["p", "A result records the behaviour observed under specific test conditions: the device, its software version, the browser or web runtime, the screen reader and its settings."],
+          ["h", "Where do expected results come from?"],
+          ["p", "Expected results are informed by the relevant specifications, such as HTML, WAI-ARIA, CSS and HbbTV, and by the purpose of each test. Specifications define roles, names and states. They generally do not prescribe the exact words a screen reader announces, so the detailed expectations in a test case are set by the test author."],
+          ["h", "What does a result say about the viewer experience?"],
+          ["p", "A supported technique gives product teams evidence that it can work under the conditions tested. Whether it meets a viewer's needs also depends on how it is implemented and how it works alongside the rest of the experience. Testing with disabled viewers helps establish this."],
+          ["p", "For example, a screen reader announcing the state of an audio description control is evidence about one part of the experience. It does not establish whether viewers can find audio-described programmes, locate the control or turn audio description on."]
+        ]);
+      } },
+      { label: "Limitations", build: function (box) {
+        cols(box, "What the results cannot establish", [
+          ["p", "By themselves, the results cannot establish:"],
+          ["ul", [
+            "the accessibility of an entire product",
+            "whether a viewer need has been met",
+            "which component of the platform caused an unexpected behaviour",
+            "whether the same behaviour occurs on other devices or software versions",
+            "overall conformance with an accessibility standard"
+          ]],
+          ["h", "The example app"],
+          ["p", "The example app “What good looks like” complements these tests. Each test isolates one technique. The example app combines techniques in a prototype TV app, to show how they can work together to meet viewer needs."]
+        ]);
       } },
       { label: "Result definitions", build: function (box) {
-        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "o", "h", "u"], i, item;
+        var list = el("ul", "app-plain"), order = ["s", "n", "p", "x", "o", "h", "u"], i, item, wrap = el("div", "app-two");
         var meanings = {
           s: ". The expected result was heard or seen in full.",
-          n: ". The required part was heard or seen, with something worth noting, such as a long pause or a “should” line that was not met.",
-          p: ". Only some of the required part was heard or seen, for example one of the two parts of a name.",
-          x: ". The required part of the expected result was not heard or seen.",
-          o: ". The TV does not have the setting, so the test cannot be run there.",
-          h: ". The test needs HbbTV, and the platform does not use it.",
-          u: ". No result yet, or not run because a test it depends on is not supported."
+          n: ". The required behaviour was heard or seen, with something to note, such as a long pause or an unmet “should” line. A “should” line describes helpful behaviour that is not essential.",
+          p: ". Only part of the required behaviour was heard or seen.",
+          x: ". The required behaviour was not heard or seen.",
+          o: ". The TV has no such setting, so the case cannot be run.",
+          h: ". The case needs HbbTV, which the platform does not use.",
+          u: ". No result has been recorded."
         };
-        box.appendChild(el("h2", "app-h2", "What each result means"));
+        box.appendChild(el("h2", "app-h2", "Result definitions"));
         for (i = 0; i < order.length; i += 1) {
           item = el("li");
           add(item, symbol(order[i]), el("strong", "", WORDS[order[i]]), document.createTextNode(meanings[order[i]]));
           list.appendChild(item);
         }
-        box.appendChild(list);
-
+        wrap.appendChild(list);
+        wrap.appendChild(el("h3", "app-h3", "Labels on summary pages"));
+        wrap.appendChild(el("p", "app-p", "A tester records one of the first six results for each test case. On summary pages, “Not available” covers both “No setting” and “No HbbTV”, and “Supported” includes “Supported, with a note”. “Supported so far” is shown, not recorded, when the cases run are supported and others remain."));
+        box.appendChild(wrap);
       } },
-      { label: "Interpreting results", build: function (box) {
-        text(box, "Interpreting results", [
-          "Each result describes what happened on a specific device, using the software and settings recorded at the time of testing. It is not an endorsement or criticism of a manufacturer or product.",
-          "Expected results come from the specification for each feature, such as HTML, WAI-ARIA, CSS or HbbTV, and the purpose of the test. “Not supported” means the expected result was not seen or heard. A result cannot identify which part of the platform caused the behaviour or say how a platform should work.",
-          "A supported technique may help an app meet a viewer's needs. Further testing with disabled viewers is needed to establish whether the experience meets those needs in practice. The example app “What good looks like” shows the techniques used together."
+      { label: "Scoring", build: function (box) {
+        cols(box, "How results are calculated", [
+          ["h", "Overall test results"],
+          ["p", "Each test case has its own result. The overall result for a test is the lowest result among its cases, in this order: Not supported, Partly supported, Supported with a note, Supported. If two cases are supported and a third is partly supported, the overall result is Partly supported."],
+          ["p", "Cases not yet run are left out. So are cases recorded as “No setting” or “No HbbTV”, unless no other case has a result."],
+          ["h", "Control cases"],
+          ["p", "A control case checks that something is not announced when it should not be, such as a link that is not the current page in the `aria-current` test. A platform that ignored the attribute would pass it, so it is shown but does not count."],
+          ["h", "Incomplete testing"],
+          ["p", "“Supported so far (1 of 2 run)” gives the support observed and the number of counting cases run. The result can change as testing continues. Summaries and comparisons count a test under its current result."]
         ]);
       } },
-      { label: "Calculating results", build: function (box) {
-        text(box, "How results are calculated", [
-          "Each test case has its own result. The overall result of a test is the weakest result among the test cases that have been run. From weakest to strongest: Not supported, Partly supported, Supported with a note, Supported.",
-          "Some test cases are control cases, such as checking that a link is not announced as the current page when it is not. A control case has its own result but does not count towards the overall result.",
-          "A line with “should” describes something that helps the viewer but is not essential to the technique. If it is not announced, the result is “Supported, with a note”.",
-          "“Supported so far (1 of 2 run)” means one of two test cases was run and was supported. The overall result can change when the rest are run."
-        ]);
-      } },
-      { label: "This device", build: deviceFacts }
+      { label: "Device details", build: deviceFacts }
     ]);
   }
 

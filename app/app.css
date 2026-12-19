@@ -1242,3 +1242,50 @@ li.app-row-static {
 .app-pick-name {
 	display: block;
 }
+
+/* About: reading text in two columns, so a part fits one screen without a
+   smaller font. */
+.app-two {
+	-webkit-column-count: 2;
+	column-count: 2;
+	-webkit-column-gap: 2.4rem;
+	column-gap: 2.4rem;
+	max-width: 62rem;
+}
+
+.app-two .app-p,
+.app-two .app-bullets,
+.app-two .app-steps,
+.app-two .app-plain {
+	max-width: none;
+}
+
+.app-two p,
+.app-two li {
+	-webkit-column-break-inside: avoid;
+	break-inside: avoid;
+}
+
+.app-h3 {
+	margin: 0 0 0.2rem;
+	font-size: 1rem;
+	line-height: 1.4;
+	-webkit-column-break-after: avoid;
+	break-after: avoid;
+}
+
+.app-two .app-p + .app-h3,
+.app-two ul + .app-h3 {
+	margin-top: 0.8rem;
+}
+
+.app-two-tight li {
+	margin-bottom: 0.1rem;
+}
+
+@media (max-width: 50rem) {
+	.app-two {
+		-webkit-column-count: 1;
+		column-count: 1;
+	}
+}

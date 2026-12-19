@@ -2,6 +2,7 @@
  "devices": [
   {
    "id": "samsung",
+   "setupItems": ["Voice Guide on", "Speed recorded as 100", "Other settings not recorded"],
    "hbbtv": true,
    "name": "Samsung",
    "reader": "Voice Guide",
@@ -17,6 +18,7 @@
   },
   {
    "id": "lg",
+   "setupItems": ["No tests run yet"],
    "name": "LG",
    "reader": "Audio Guidance",
    "setup": "No tests run yet.",
@@ -25,10 +27,11 @@
   },
   {
    "id": "firetv",
+   "setupItems": ["Default settings", "Standard mode for most tests", "Review Mode for a few repeated tests, recorded separately"],
    "hbbtv": false,
    "name": "Fire TV",
    "reader": "VoiceView",
-   "setup": "VoiceView with its default settings, in standard mode. This mode moves only to focusable elements. Review Mode was not used.",
+   "setup": "VoiceView with its default settings, in standard mode. This mode moves only to focusable elements. A few tests were repeated in Review Mode, and those results are recorded separately.",
    "kind": "Streaming device",
    "connected": "Samsung S90F TV",
    "where": "In BBC iPlayer.",
@@ -39,6 +42,7 @@
   },
   {
    "id": "googletv",
+   "setupItems": ["TalkBack on", "Verbosity set to High", "Where a test used a different setting, the result says so"],
    "hbbtv": false,
    "name": "Google TV",
    "reader": "TalkBack",
