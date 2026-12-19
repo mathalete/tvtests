@@ -1,9 +1,9 @@
 ---
 name: `focusin` event
-line: The full page gets the signal when focus arrives.
+line: The browser fires a `focusin` event, which bubbles, when an element takes focus.
 tested: The `focusin` event, with `onfocusin`
 needs: [2]
-technique: Interaction
+technique: Focus and interaction
 kind: report
 browser_check: none
 related: [focus, blur, focusout, focus-visible]
@@ -14,11 +14,11 @@ related: [focus, blur, focusout, focus-visible]
 - Given the screen reader is off
 - When I move focus to the "Settings" button
 - Then the page shows "focusin event fired on: Settings"
-- And the count on the page goes up by 1
+- And the count on the page increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I move focus to the "Settings" button
 - Then the page shows "focusin event fired on: Settings"
-- And the count on the page goes up by 1
+- And the count on the page increases by 1

@@ -1,6 +1,6 @@
 ---
 name: `<svg>` element
-line: The screen reader says the name of an SVG picture.
+line: The screen reader announces the accessible name of an SVG image.
 tested: An `<svg>` with `role="img"` and a `<title>`
 needs: [5]
 technique: Images
@@ -11,7 +11,7 @@ related: [alt-text-standalone, alt-text-focusable, decorative-images, role-img]
 
 ## Test case 1
 
-- Given the screen reader can move to items that cannot get keyboard focus
+- Given the screen reader can move to items that cannot take keyboard focus
 - When I move to the star
-- Then the screen reader says "Five star rating" one time
-- And the screen reader should say that it is a picture
+- Then the screen reader announces "Five star rating" once
+- And the screen reader should announce that it is an image

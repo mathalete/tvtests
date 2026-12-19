@@ -1,6 +1,6 @@
 ---
 name: `<label>` element
-line: The screen reader says the label of a field.
+line: The screen reader announces the field's label.
 tested: The `<label>` element with the `for` attribute
 needs: [3]
 technique: Forms
@@ -14,4 +14,4 @@ depends_on: [input-type-text]
 
 - Given the screen reader is on
 - When I move focus to the field
-- Then the screen reader says "Search programmes"
+- Then the screen reader announces "Search programmes"

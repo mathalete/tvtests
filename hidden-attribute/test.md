@@ -1,9 +1,9 @@
 ---
 name: `hidden` attribute
-line: The screen reader does not say hidden content.
+line: The screen reader ignores content with the `hidden` attribute.
 tested: The `hidden` attribute
 needs: [7]
-technique: Hiding
+technique: Hidden content
 kind: listen
 browser_check: [idl hidden on div]
 related: [aria-hidden, display-none, visibility-hidden, inert]
@@ -17,13 +17,13 @@ Code: `<button hidden>`
 - And focus is on "Visible button"
 - When I press the Down arrow button
 - Then focus moves to "Another visible button"
-- And the screen reader does not say "Hidden button"
+- And the screen reader does not announce "Hidden button"
 
-## Test case 2: the focus of the screen reader
+## Test case 2: screen reader focus
 
 Code: `<p hidden>`
 
-- Given the screen reader can move to items that cannot get keyboard focus
+- Given the screen reader can move to items that cannot take keyboard focus
 - When I move through the test case
-- Then the screen reader does not say "Hidden button"
-- And the screen reader does not say "This paragraph should not be announced."
+- Then the screen reader does not announce "Hidden button"
+- And the screen reader does not announce "This paragraph should not be announced."

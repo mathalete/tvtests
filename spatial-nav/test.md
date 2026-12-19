@@ -1,6 +1,6 @@
 ---
 name: Arrow buttons without JavaScript
-line: The television moves focus between items without JavaScript.
+line: The TV moves focus between elements with the arrow buttons, without JavaScript.
 tested: The arrow buttons on a grid of `<button>` elements, with no script
 needs: [1]
 technique: Navigation

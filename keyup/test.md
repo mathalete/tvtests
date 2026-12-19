@@ -1,9 +1,9 @@
 ---
 name: `keyup` event
-line: The page gets a signal when the viewer releases a remote button.
+line: The app receives a `keyup` event when a remote control button is released.
 tested: The `keyup` event, with `onkeyup`
 needs: [1]
-technique: Interaction
+technique: Focus and interaction
 kind: report
 browser_check: none
 related: [keydown, click, remote-keys, long-press]
@@ -16,7 +16,7 @@ arrow_script: off
 - And focus is on the "Press and release any key" button
 - When I press and release the Down arrow button
 - Then the page shows "keyup fired: ArrowDown (40)"
-- And the count on the page goes up by 1
+- And the count on the page increases by 1
 
 ## Test case 2: the screen reader is on
 
@@ -24,4 +24,4 @@ arrow_script: off
 - And focus is on the "Press and release any key" button
 - When I press and release the Down arrow button
 - Then the page shows "keyup fired: ArrowDown (40)"
-- And the count on the page goes up by 1
+- And the count on the page increases by 1

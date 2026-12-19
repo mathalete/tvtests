@@ -1,9 +1,9 @@
 ---
 name: `<video>` element
 line: The viewer can play and stop a video with the remote.
-tested: The `<video>` element with the `controls` attribute, which shows the play and pause controls of the browser
+tested: The `<video>` element with the `controls` attribute, which shows the browser's own play and pause controls
 needs: [3, 10]
-technique: Media
+technique: Audio and video
 kind: listen
 browser_check: [element video, canPlay mp4]
 related: [autoplay, captions, audio-description, progressbar]
@@ -13,7 +13,7 @@ related: [autoplay, captions, audio-description, progressbar]
 
 - Given the screen reader is on
 - When I move focus to the video
-- Then the screen reader says that it is a video, or says how to play it
+- Then the screen reader announces that it is a video, or how to play it
 
 ## Test case 2: play
 

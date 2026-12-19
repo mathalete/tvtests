@@ -1,9 +1,9 @@
 ---
 name: `focusout` event
-line: The full page gets the signal when focus goes.
+line: The browser fires a `focusout` event, which bubbles, when an element loses focus.
 tested: The `focusout` event, with `onfocusout`
 needs: [2]
-technique: Interaction
+technique: Focus and interaction
 kind: report
 browser_check: none
 related: [focus, blur, focusin, focus-visible]
@@ -14,11 +14,11 @@ related: [focus, blur, focusin, focus-visible]
 - Given the screen reader is off
 - When I move focus from the "Home" button to the "Settings" button
 - Then the page shows "focusout event fired on: Home"
-- And the count on the page goes up by 1
+- And the count on the page increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I move focus from the "Home" button to the "Settings" button
 - Then the page shows "focusout event fired on: Home"
-- And the count on the page goes up by 1
+- And the count on the page increases by 1

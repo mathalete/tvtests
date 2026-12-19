@@ -1,9 +1,9 @@
 ---
 name: `:focus` and `:focus-visible` selectors
-line: The screen shows which item has focus.
+line: The focused element shows a visible focus indicator.
 tested: The `:focus` and `:focus-visible` selectors
 needs: [9, 2]
-technique: Interaction
+technique: Focus and interaction
 kind: look
 browser_check: [selector :focus-visible]
 related: [focus, blur, focusin, focusout]

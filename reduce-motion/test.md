@@ -1,9 +1,9 @@
 ---
 name: `prefers-reduced-motion` media query
-line: The page gets the setting for less motion.
+line: The app can detect the viewer's preference for reduced motion.
 tested: The `prefers-reduced-motion` media query
 needs: [9]
-technique: Adaptability
+technique: Display preferences
 kind: setting
 browser_check: [mediaQuery prefers-reduced-motion]
 related: [forced-colors, prefers-contrast, dark-mode, inverted-colors]
@@ -11,7 +11,7 @@ related: [forced-colors, prefers-contrast, dark-mode, inverted-colors]
 
 ## Test case 1: the setting is off
 
-- Given the setting for less motion is off, or the television has no setting for it
+- Given the setting for less motion is off, or the TV has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Reduce motion off"
 - And the box moves from side to side

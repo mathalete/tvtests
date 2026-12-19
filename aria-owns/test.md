@@ -1,6 +1,6 @@
 ---
 name: `aria-owns` attribute
-line: The screen reader says separate items as one list.
+line: The screen reader treats separate elements as one list.
 tested: The `aria-owns` attribute on a `<ul>`
 needs: [2]
 technique: Semantics
@@ -15,8 +15,8 @@ Code: `<li><button>Sort</button></li>` `aria-owns="owned-item"`
 
 - Given the screen reader is on
 - When I move focus to the "Sort" button
-- Then the screen reader says "Sort"
-- And the screen reader says that the list has 2 items
+- Then the screen reader announces "Sort"
+- And the screen reader announces that the list has 2 items
 
 ## Test case 2: an item that the list owns
 
@@ -24,5 +24,5 @@ Code: `id="owned-item"`
 
 - Given the screen reader is on
 - When I move focus to the "Filter" button
-- Then the screen reader says "Filter"
-- And the screen reader says that it is in the list, or that it is item 2 of 2
+- Then the screen reader announces "Filter"
+- And the screen reader announces that it is in the list, or that it is item 2 of 2

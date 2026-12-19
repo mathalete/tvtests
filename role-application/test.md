@@ -1,12 +1,12 @@
 ---
 name: `role="application"`
-line: The page gets the arrow buttons of the remote while the screen reader is on, so its script can move focus up, down, left and right.
+line: With the screen reader on, the app still receives the remote's arrow buttons, so its own script can move focus in any direction.
 tested: The `role="application"` attribute, with the `keydown` and `focusin` events
 needs: [1]
-technique: Interaction
+technique: Focus and interaction
 kind: report
 browser_check: none
-method: The page listens for the `keydown` and `focusin` events with JavaScript, on two rows of buttons outside an element with `role="application"` and on two rows of buttons inside one, and shows what it gets. The arrow-button script of the app moves focus when it gets a `keydown` event.
+method: The page listens for `keydown` and `focusin` events on two rows of buttons outside an element with `role="application"` and on two rows inside one, and shows the events it receives. The app's own arrow-button script moves focus when it receives a `keydown` event.
 related: [keydown, focus, spatial-nav, remote-keys]
 ---
 
@@ -19,11 +19,11 @@ Code: `id="ra-plain"`
 - Given the screen reader is on
 - And focus is on the "Rewind" button
 - When I press and release the Right arrow button
-- Then the screen reader says "Pause"
-- And the page shows the events that it got
+- Then the screen reader announces "Pause"
+- And the page shows the events that it received
 - When I press and release the Down arrow button
-- Then the page shows the events that it got
-- And I record the button that the screen reader moved to
+- Then the page shows the events that it received
+- And I record which button the screen reader moved to
 
 ## Test case 2: buttons inside `role="application"`
 
@@ -34,9 +34,9 @@ Code: `role="application"`
 - When I press and release the Right arrow button
 - Then the page shows "Last keydown: ArrowRight"
 - And the page shows "Last focus: Play"
-- And the screen reader says "Play"
+- And the screen reader announces "Play"
 - When I press and release the Down arrow button
 - Then focus moves to the button below, "Stop"
 - And the page shows "Last keydown: ArrowDown"
 - And the page shows "Last focus: Stop"
-- And the screen reader says "Stop"
+- And the screen reader announces "Stop"

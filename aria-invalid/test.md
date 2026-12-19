@@ -1,6 +1,6 @@
 ---
 name: `aria-invalid` attribute
-line: The screen reader says that a field has an error.
+line: The screen reader announces that the field contains an error.
 tested: The `aria-invalid="true"` attribute on an `<input type="text">`
 needs: [7]
 technique: Forms
@@ -14,6 +14,6 @@ depends_on: [input-type-text]
 
 - Given the screen reader is on
 - When I move focus to the field
-- Then the screen reader says "Email address"
-- And the screen reader says that the field is invalid, or has an error
-- And the screen reader should say "Enter a valid email address."
+- Then the screen reader announces "Email address"
+- And the screen reader announces that the field is invalid, or has an error
+- And the screen reader should announce "Enter a valid email address."

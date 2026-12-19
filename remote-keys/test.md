@@ -1,9 +1,9 @@
 ---
 name: Remote buttons
-line: The page shows which remote buttons it gets.
+line: The page lists the remote control buttons that reach it.
 tested: The `keydown` and `keyup` events on `document`
 needs: [1]
-technique: Interaction
+technique: Focus and interaction
 kind: report
 browser_check: none
 related: [keydown, keyup, click, long-press]

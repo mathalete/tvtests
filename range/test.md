@@ -1,6 +1,6 @@
 ---
 name: `<input type="range">`
-line: The screen reader says the value of the slider.
+line: The screen reader announces the slider's value.
 tested: The `<input type="range">` element
 needs: [3, 7]
 technique: Forms
@@ -13,9 +13,9 @@ related: [progressbar, select, checkbox]
 
 - Given the screen reader is on
 - When I move focus to the slider
-- Then the screen reader says "Volume"
-- And the screen reader says "50"
-- And the screen reader says that it is a slider
+- Then the screen reader announces "Volume"
+- And the screen reader announces "50"
+- And the screen reader announces that it is a slider
 
 ## Test case 2: the value changes
 
@@ -25,4 +25,4 @@ Code: `oninput`
 - And focus is on the slider
 - When I press the Right arrow button
 - Then the page shows "Value: 51"
-- And the screen reader says "51"
+- And the screen reader announces "51"

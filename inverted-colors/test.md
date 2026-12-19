@@ -1,9 +1,9 @@
 ---
 name: `inverted-colors` media query
-line: The page gets the setting for colour inversion.
+line: The app can detect the TV's colour inversion setting.
 tested: The `inverted-colors` media query
 needs: [9]
-technique: Adaptability
+technique: Display preferences
 kind: setting
 browser_check: [mediaQuery inverted-colors]
 related: [forced-colors, prefers-contrast, dark-mode, hbbtv-high-contrast]
@@ -11,7 +11,7 @@ related: [forced-colors, prefers-contrast, dark-mode, hbbtv-high-contrast]
 
 ## Test case 1: the setting is off
 
-- Given the setting for colour inversion is off, or the television has no setting for it
+- Given the setting for colour inversion is off, or the TV has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Not inverted"
 - And the panel has a thin border

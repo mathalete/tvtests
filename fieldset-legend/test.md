@@ -1,6 +1,6 @@
 ---
 name: `<fieldset>` and `<legend>` elements
-line: The screen reader says the name of a group of fields.
+line: The screen reader announces the name of a group of form controls.
 tested: The `<fieldset>` and `<legend>` elements
 needs: [2]
 technique: Forms
@@ -13,7 +13,7 @@ related: [radio, checkbox, label]
 
 - Given the screen reader is on
 - When I move focus to the "On" radio button
-- Then the screen reader says the group name "Subtitles"
-- And the screen reader says "On"
-- And the screen reader should say that it is a radio button, and that it is selected
-- And the screen reader should say that it is a group
+- Then the screen reader announces the group name "Subtitles"
+- And the screen reader announces "On"
+- And the screen reader should announce that it is a radio button, and that it is selected
+- And the screen reader should announce that it is a group

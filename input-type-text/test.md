@@ -1,6 +1,6 @@
 ---
 name: `<input type="text">`
-line: The viewer can type text in the field.
+line: The viewer can enter text in the field.
 tested: The `<input type="text">` element
 needs: [3]
 technique: Forms
@@ -13,18 +13,18 @@ related: [input-type-search, input-type-password, textarea, label]
 
 - Given the screen reader is on
 - When I move focus to the field
-- Then the screen reader says "Programme name"
-- And the screen reader says that it is a text field, or says how to type in it
+- Then the screen reader announces "Programme name"
+- And the screen reader announces that it is a text field, or how to type in it
 
 ## Test case 2: the keyboard opens
 
 - Given the screen reader is on
 - When I select the field
-- Then the keyboard of the television opens
+- Then the TV's on-screen keyboard opens
 
 ## Test case 3: text in the field
 
 - Given the screen reader is on
-- When I type "news" in the field with the keyboard of the television
+- When I type "news" in the field with the TV's on-screen keyboard
 - Then the field shows "news"
-- And the screen reader says the letters, or says "news"
+- And the screen reader announces the letters, or "news"

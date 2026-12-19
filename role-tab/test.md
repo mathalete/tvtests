@@ -1,6 +1,6 @@
 ---
 name: `role="tablist"` and `role="tab"`
-line: The screen reader says which tab is selected.
+line: The screen reader announces which tab is selected.
 tested: The `role="tab"`, `aria-selected` and `role="tabpanel"` attributes
 needs: [2, 6]
 technique: Semantics
@@ -8,7 +8,7 @@ kind: listen
 browser_check: none
 related: [headings, landmarks, lists, aria-owns]
 hbbtv: feature
-hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. A television that has HbbTV and a screen reader must give a spoken description for a tab, a tab list and a tab panel, and say the state of `aria-selected`.
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a tab, a tab list and a tab panel, and convey the state of `aria-selected`.
 ---
 
 ## Test case 1: the selected tab
@@ -17,11 +17,11 @@ Code: `aria-selected="true"`
 
 - Given the screen reader is on
 - When I move focus to the "General" tab
-- Then the screen reader says "General"
-- And the screen reader says that it is selected
-- And the screen reader says that it is a tab
-- And the screen reader should say that it is 1 of 3
-- And the screen reader says the name of the tab list, "Settings"
+- Then the screen reader announces "General"
+- And the screen reader announces that it is selected
+- And the screen reader announces that it is a tab
+- And the screen reader should announce that it is 1 of 3
+- And the screen reader announces the name of the tab list, "Settings"
 
 ## Test case 2: a tab that is not selected
 
@@ -31,8 +31,8 @@ Code: `id="tab-privacy"`
 
 - Given the screen reader is on
 - When I move focus to the "Privacy" tab
-- Then the screen reader says "Privacy"
-- And the screen reader does not say that it is selected
+- Then the screen reader announces "Privacy"
+- And the screen reader does not announce that it is selected
 
 ## Test case 3: the panel of the selected tab
 
@@ -41,5 +41,5 @@ Code: `role="tabpanel"`
 - Given the screen reader is on
 - When I press the Down arrow button on the "General" tab
 - Then focus moves to the panel
-- And the screen reader says "General" as the name of the panel
-- And the screen reader says that it is a tab panel or a panel
+- And the screen reader announces "General" as the name of the panel
+- And the screen reader announces that it is a tab panel or a panel

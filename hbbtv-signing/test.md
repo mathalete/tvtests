@@ -1,21 +1,21 @@
 ---
 name: HbbTV setting: signing
-line: The app gets the setting for signing from the television.
+line: The app can read the TV's signing setting.
 tested: The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `"inVisionSigning"`
 needs: [10]
-technique: Platform
+technique: Device accessibility settings
 kind: setting
 browser_check: [api WebSocket]
 related: [hbbtv-subtitles, hbbtv-audio-description, hbbtv-dialogue-enhancement]
 hbbtv: every
-hbbtv_text: HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers "notSupported" for a feature that it does not have.
+hbbtv_text: HbbTV 2.0.4, clause 15.2. Mandatory requirement: every TV with HbbTV 2.0.4 must respond to the messages of the accessibility framework. A TV that does not have the feature responds "notSupported".
 ---
 
-## Test case 1: the television has the setting
+## Test case 1: the TV has the setting
 
 Code: `"inVisionSigning"` `org.hbbtv.af.featureSupportInfo`
 
-- Given the app is open on a television that has HbbTV 2.0.4
+- Given the app is open on a TV with HbbTV 2.0.4
 - When I open the test
 - Then the line "Does the television have this setting?" shows "Yes"
 
@@ -23,7 +23,7 @@ Code: `"inVisionSigning"` `org.hbbtv.af.featureSupportInfo`
 
 Code: `org.hbbtv.af.featureSettingsQuery`
 
-- Given signing is on in the menu of the television
+- Given signing is on in the TV's menu
 - When I select "Ask the television again"
 - Then the line "Is it on?" shows "On"
 
@@ -31,6 +31,6 @@ Code: `org.hbbtv.af.featureSettingsQuery`
 
 Code: `org.hbbtv.af.featureSettingsQuery`
 
-- Given signing is off in the menu of the television
+- Given signing is off in the TV's menu
 - When I select "Ask the television again"
 - Then the line "Is it on?" shows "Off"

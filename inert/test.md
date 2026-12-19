@@ -1,9 +1,9 @@
 ---
 name: `inert` attribute
-line: The viewer cannot move to a part of the page that is inert.
+line: Neither keyboard focus nor the screen reader can reach content inside an `inert` element.
 tested: The `inert` attribute
 needs: [7, 2]
-technique: Hiding
+technique: Hidden content
 kind: listen
 browser_check: [idl inert on div]
 related: [aria-hidden, hidden-attribute, disabled-state, dialog]
@@ -16,10 +16,10 @@ related: [aria-hidden, hidden-attribute, disabled-state, dialog]
 - When I press the Up arrow button
 - Then focus does not move to "Background button (should be unreachable)"
 
-## Test case 2: the focus of the screen reader
+## Test case 2: screen reader focus
 
-- Given the screen reader can move to items that cannot get keyboard focus
+- Given the screen reader can move to items that cannot take keyboard focus
 - When I move through the test case
-- Then the screen reader does not say "Background button (should be unreachable)"
-- And the screen reader does not say "Background content that should not be announced."
-- And the screen reader says "Dialog button (should be reachable)"
+- Then the screen reader does not announce "Background button (should be unreachable)"
+- And the screen reader does not announce "Background content that should not be announced."
+- And the screen reader announces "Dialog button (should be reachable)"

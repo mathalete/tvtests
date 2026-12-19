@@ -1,9 +1,9 @@
 ---
 name: `autoplay` attribute
-line: A muted video starts when the page opens.
+line: A muted video starts playing when the page loads.
 tested: The `autoplay` attribute on a `<video>` that has `muted`
 needs: [7, 10]
-technique: Media
+technique: Audio and video
 kind: look
 browser_check: [idl autoplay on video, canPlay mp4]
 related: [video, captions, audio-description, progressbar]

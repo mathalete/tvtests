@@ -1,6 +1,6 @@
 ---
 name: `aria-label` set on focus
-line: The screen reader says a name that changes when focus arrives. The words of the name are written in the page.
+line: The screen reader announces a name that the page changes when the element takes focus. The wording of the name is written into the page.
 tested: The `aria-label` attribute, set by `onfocus` and removed by `onblur`
 needs: [5, 2]
 technique: Custom techniques
@@ -13,6 +13,6 @@ related: [row-name-on-focus, menu-name-on-focus, aria-label, aria-labelledby, ar
 
 - Given the screen reader is on
 - When I move focus to "Trailer" and then to "Watch now"
-- Then the screen reader says "On Featured programme", "Watch now, The Listeners" and "1 of 2"
-- And the screen reader does not say "Watch now" without the other words
-- And the screen reader should say that it is a button, or say how to select it
+- Then the screen reader announces "On Featured programme", "Watch now, The Listeners" and "1 of 2"
+- And the screen reader does not announce "Watch now" by itself
+- And the screen reader should announce that it is a button, or how to select it

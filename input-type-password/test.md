@@ -1,6 +1,6 @@
 ---
 name: `<input type="password">`
-line: The field hides the text that the viewer types.
+line: The field masks the text that the viewer enters.
 tested: The `<input type="password">` element
 needs: [3]
 technique: Forms
@@ -13,12 +13,12 @@ related: [input-type-text, input-type-search, textarea, label]
 
 - Given the screen reader is on
 - When I move focus to the field
-- Then the screen reader says "PIN"
-- And the screen reader should say that it is a password field, or that the text is hidden
+- Then the screen reader announces "PIN"
+- And the screen reader should announce that it is a password field, or that the text is hidden
 
 ## Test case 2: text in the field
 
 - Given the screen reader is on
-- When I type "1234" in the field with the keyboard of the television
+- When I type "1234" in the field with the TV's on-screen keyboard
 - Then the field shows 4 dots
-- And the screen reader does not say "1234"
+- And the screen reader does not announce "1234"

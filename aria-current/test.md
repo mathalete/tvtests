@@ -1,6 +1,6 @@
 ---
 name: `aria-current` attribute
-line: The screen reader says which menu item is the current page.
+line: The screen reader identifies the current page in a navigation menu.
 tested: The `aria-current="page"` attribute on a link
 needs: [2]
 technique: Semantics
@@ -15,9 +15,9 @@ Code: `aria-current="page"`
 
 - Given the screen reader is on
 - When I move focus to the "Home" link
-- Then the screen reader says "Home"
-- And the screen reader says that it is the current page
-- And the screen reader should say that it is a link, or say how to select it
+- Then the screen reader announces "Home"
+- And the screen reader announces that it is the current page
+- And the screen reader should announce that it is a link, or how to select it
 
 ## Test case 2: a link for a different page
 
@@ -27,5 +27,5 @@ Code: `>About<`
 
 - Given the screen reader is on
 - When I move focus to the "About" link
-- Then the screen reader says "About"
-- And the screen reader does not say that it is the current page
+- Then the screen reader announces "About"
+- And the screen reader does not announce that it is the current page

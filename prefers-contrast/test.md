@@ -1,9 +1,9 @@
 ---
 name: `prefers-contrast` media query
-line: The page gets the setting for more contrast.
+line: The app can detect the viewer's preference for more contrast.
 tested: The `prefers-contrast` media query
 needs: [9]
-technique: Adaptability
+technique: Display preferences
 kind: setting
 browser_check: [mediaQuery prefers-contrast]
 related: [forced-colors, dark-mode, reduce-motion, inverted-colors]
@@ -11,7 +11,7 @@ related: [forced-colors, dark-mode, reduce-motion, inverted-colors]
 
 ## Test case 1: the setting is off
 
-- Given the setting for more contrast is off, or the television has no setting for it
+- Given the setting for more contrast is off, or the TV has no setting for it
 - When I open the test
 - Then the page shows "Current preference: Default"
 - And the panel has a thin grey border
