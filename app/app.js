@@ -572,13 +572,28 @@
   }
 
   // A panel on Home that opens something: what it opens, and a line of
-  // supporting facts.
-  function homeTile(name, line, key, action) {
-    var item = el("li"), node = button("app-tile", null, key, action);
-    add(node, add(el("span", "app-row-main"),
-      add(elRich("span", "app-tile-name", name), el("span", "app-hidden", ".")), elRich("span", "app-tile-line", line)), arrow());
+  // supporting facts. "extra" is a node that goes under the line.
+  function homeTile(name, line, key, action, extra) {
+    var item = el("li"), node = button("app-tile app-home-tile", null, key, action), words = el("span", "app-row-main");
+    add(words, add(elRich("span", "app-tile-name", name), el("span", "app-hidden", ".")), elRich("span", "app-tile-line", line));
+    if (extra) { words.appendChild(extra); }
+    add(node, words, arrow());
     item.appendChild(node);
     return item;
+  }
+
+  // The results of a platform as a bar: supported, partly supported and
+  // not supported, as parts of all the tests.
+  function homeBar(counts) {
+    var node = el("span", "app-home-bar"), order = ["s", "p", "x"], i, part;
+    node.setAttribute("aria-hidden", "true");
+    for (i = 0; i < order.length; i += 1) {
+      part = el("span");
+      part.style.width = (100 * counts[order[i]] / counts.all) + "%";
+      part.style.backgroundColor = COLOURS[order[i]];
+      node.appendChild(part);
+    }
+    return node;
   }
 
   // Opens a page that is in parts at one of its parts.
@@ -598,74 +613,103 @@
 
   function drawHome() {
     var tv = deviceById(shownDevice());
-    var tiles = el("ul", "app-tiles");
-    var i, counts, newest = "", date, compare, required = 0, custom, next, left, whole = 0, line, place = 0;
+    var first = el("ul", "app-home-row app-home-primary"), second = el("ul", "app-home-row app-home-secondary");
+    var i, counts, newest = "", date, compare, required = 0, custom, next, left, whole = 0, line, place = 0, hero, top, words, progress, fill, plats, item;
 
-    main.appendChild(el("h1", "app-h1", HOME_NAME));
+    main.appendChild(el("h1", "app-h1 app-home-title", HOME_NAME));
 
     if (device) {
       // On a TV or streaming device the app recognises: the next test to
-      // run, progress, and the results for that platform.
+      // run with the progress, then the other things to do there.
       counts = tally(data.tests, tv.id);
       for (i = 0; i < data.tests.length; i += 1) { if (isComplete(data.tests[i].slug, tv.id) || testResult(data.tests[i].slug, tv.id) === "o" || testResult(data.tests[i].slug, tv.id) === "h") { whole += 1; } }
       for (i = 0; i < data.devices.length; i += 1) { if (data.devices[i].id === tv.id) { place = i; } }
       left = testsIn("todo");
       next = nextUntested();
-      main.appendChild(el("p", "app-p app-home-platform", [tv.name, tv.osName, tv.reader].join(" \u00b7 ").replace(" \u00b7  \u00b7 ", " \u00b7 ")));
-      main.appendChild(el("p", "app-p", counts.run ?
+      words = [tv.name];
+      if (tv.osName) { words.push(tv.osName); }
+      words.push(tv.reader);
+      main.appendChild(el("p", "app-home-context", words.join(" \u00b7 ")));
+
+      line = counts.run ?
         "Results recorded for " + counts.run + " of " + counts.all + " tests." + (counts.run > whole ? " " + (counts.run - whole) + (counts.run - whole === 1 ? " of them has" : " of them have") + " test cases still to run." : "") :
-        "No tests run yet."));
+        "No tests run yet.";
+      progress = el("span", "app-home-progress");
+      fill = el("span", "app-home-fill");
+      fill.style.width = (100 * counts.run / counts.all) + "%";
+      add(progress, add(el("span", "app-home-track"), fill), el("span", "app-home-ptext", line));
+      progress.firstChild.setAttribute("aria-hidden", "true");
       if (next) {
-        tiles.appendChild(homeTile("Next test", testBySlug(next.slug).name, "carry", function () {
+        hero = button("app-tile app-home-tile app-home-hero", null, "carry", function () {
           remember();
           stack.push({ view: next.kind, param: next.id, focus: "test-" + next.slug });
           stack.push({ view: "test", param: { kind: next.kind, id: next.id, slug: next.slug }, focus: null });
           draw();
-        }));
+        });
+        top = el("span", "app-home-top");
+        add(top, add(el("span", "app-row-main"),
+          add(el("span", "app-home-label", "Next test"), el("span", "app-hidden", ".")),
+          add(elRich("span", "app-tile-name", testBySlug(next.slug).name), el("span", "app-hidden", ".")),
+          add(elRich("span", "app-tile-line", testBySlug(next.slug).line), el("span", "app-hidden", " "))), arrow());
+        add(hero, top, progress);
+        hero.setAttribute("data-first", "");
+        main.appendChild(add(el("ul", "app-home-row"), add(el("li"), hero)));
+      } else {
+        main.appendChild(add(el("p", "app-home-done"), progress));
       }
       if (left.length) {
-        line = (counts.all - counts.run) + " not started" + (counts.run > whole ? ", " + (counts.run - whole) + " partly run" : "");
-        tiles.appendChild(homeTile(left.length + (left.length === 1 ? " test remaining" : " tests remaining"), line, "todo", function () { go("todo"); }));
+        second.appendChild(homeTile("Remaining tests", left.length + (left.length === 1 ? " test" : " tests") + (counts.run > whole ? ", " + (counts.run - whole) + " partly run" : ""), "todo", function () { go("todo"); }));
       }
-      tiles.appendChild(homeTile("View results for this platform", counts.run ? countWords(counts) : "No tests run yet", "platform", function () { openPart("results", PART.firstPlatform + place); }));
-      tiles.appendChild(homeTile("How to run a test", "The browser check and the test cases", "howto", function () { openPart("about", PART.howToRun); }));
-    } else {
-      // On a computer, or a device the app does not recognise: what the
-      // app is, and ways in.
-      main.appendChild(el("p", "app-p app-lede", "Understand which web accessibility features work across TVs and streaming devices, and how they can help meet the needs of viewers with sight loss."));
-      compare = compareCounts();
-      for (i = 0; i < data.tests.length; i += 1) { if (data.tests[i].hbbtv === "every" || data.tests[i].hbbtv === "feature") { required += 1; } }
-      custom = testsIn("cat", "Custom techniques");
-      tiles.appendChild(homeTile("Results by user need", data.needs.length + " viewer needs", "byneed", function () { openPart("results", PART.byNeed); }));
-      if (compare.names.length > 1) {
-        tiles.appendChild(homeTile("Compare platforms", compare.differ + (compare.differ === 1 ? " test where support varies" : " tests where support varies"), "compare", function () { compareGroup = "differ"; openPart("results", PART.compare); }));
-      }
-      tiles.appendChild(homeTile("HbbTV requirements", required + (required === 1 ? " test" : " tests"), "hbbtv", function () { openPart("tests", PART.hbbtv); }));
-      tiles.appendChild(homeTile("Browse all tests", data.tests.length + " accessibility tests", "alltests", function () { openPart("tests", PART.allTests); }));
-      if (custom.length) {
-        tiles.appendChild(homeTile("Custom techniques", custom.length + (custom.length === 1 ? " test" : " tests"), "custom", function () { go("cat", "Custom techniques"); }));
-      }
-      tiles.appendChild(homeTile("Understanding the results", "How support is assessed", "understand", function () { openPart("about", PART.interpreting); }));
+      second.appendChild(homeTile("Platform results", tv.name, "platform", function () { openPart("results", PART.firstPlatform + place); }, counts.run ? add(el("span"), homeBar(counts), el("span", "app-hidden", " " + countWords(counts) + ".")) : null));
+      second.appendChild(homeTile("How to run a test", "Testing instructions", "howto", function () { openPart("about", PART.howToRun); }));
+      second.className = "app-home-row app-home-actions";
+      main.appendChild(second);
+      if (!next) { second.firstChild.firstChild.setAttribute("data-first", ""); }
+      return;
     }
-    tiles.firstChild.firstChild.setAttribute("data-first", "");
-    main.appendChild(tiles);
 
-    if (!device) {
-      // One finding, shown only while every test in it has all of its
-      // test cases run on every platform in the comparison.
-      if (compare.names.length > 1 && compare.run && compare.complete) {
-        main.appendChild(el("p", "app-p", "Of the " + compare.run + " tests run on all " + compare.names.length + " platforms, " + compare.differ + " showed differences in accessibility support."));
-      }
-      for (i = 0; i < data.devices.length; i += 1) {
-        date = lastTested(data.devices[i].id);
-        if (date > newest) { newest = date; }
-      }
-      line = el("p", "app-small");
-      add(line, el("strong", "", "Platforms tested "), document.createTextNode(listWords(compareCounts().names) + ". "));
-      if (newest) { add(line, el("strong", "", "Last tested "), document.createTextNode(formatDateLong(newest) + ". ")); }
-      line.appendChild(document.createTextNode("Results reflect the devices, software versions and settings tested. They do not assess the accessibility of BBC iPlayer itself."));
-      main.appendChild(line);
+    // On a computer, or a device the app does not recognise: what the app
+    // is, and ways in. Three main ways in, then three smaller ones.
+    main.appendChild(el("p", "app-home-intro", "Understand which web accessibility features work across TVs and streaming devices, and how they can help meet the needs of viewers with sight loss."));
+    compare = compareCounts();
+    for (i = 0; i < data.tests.length; i += 1) { if (data.tests[i].hbbtv === "every" || data.tests[i].hbbtv === "feature") { required += 1; } }
+    custom = testsIn("cat", "Custom techniques");
+    first.appendChild(homeTile("Results by user need", data.needs.length + " viewer needs", "byneed", function () { openPart("results", PART.byNeed); }));
+    if (compare.names.length > 1) {
+      first.appendChild(homeTile("Compare platforms", compare.differ + (compare.differ === 1 ? " test where support varies" : " tests where support varies"), "compare", function () { compareGroup = "differ"; openPart("results", PART.compare); }));
     }
+    first.appendChild(homeTile("Browse all tests", data.tests.length + " accessibility tests", "alltests", function () { openPart("tests", PART.allTests); }));
+    second.appendChild(homeTile("HbbTV requirements", required + (required === 1 ? " test" : " tests"), "hbbtv", function () { openPart("tests", PART.hbbtv); }));
+    if (custom.length) {
+      second.appendChild(homeTile("Custom techniques", custom.length + (custom.length === 1 ? " test" : " tests"), "custom", function () { go("cat", "Custom techniques"); }));
+    }
+    second.appendChild(homeTile("Understanding the results", "How support is assessed", "understand", function () { openPart("about", PART.interpreting); }));
+    first.firstChild.firstChild.setAttribute("data-first", "");
+    add(main, first, second);
+
+    // One finding, shown only while every test in it has all of its test
+    // cases run on every platform in the comparison.
+    if (compare.names.length > 1 && compare.run && compare.complete) {
+      main.appendChild(el("p", "app-home-finding", "Of the " + compare.run + " tests run on all " + compare.names.length + " platforms, " + compare.differ + " showed differences in accessibility support."));
+    }
+    // The platforms that have results, each with a bar and its counts.
+    plats = el("ul", "app-home-plats");
+    for (i = 0; i < data.devices.length; i += 1) {
+      counts = tally(data.tests, data.devices[i].id);
+      date = lastTested(data.devices[i].id);
+      if (date > newest) { newest = date; }
+      if (counts.run) {
+        item = el("li");
+        add(item, el("strong", "", data.devices[i].name), el("span", "app-hidden", ". "), homeBar(counts),
+          document.createTextNode(counts.s + " supported, " + counts.p + " partly, " + counts.x + " not supported"));
+        plats.appendChild(item);
+      }
+    }
+    if (plats.firstChild) { main.appendChild(plats); }
+    line = el("p", "app-home-foot");
+    if (newest) { add(line, el("strong", "", "Last tested "), document.createTextNode(formatDateLong(newest) + ". ")); }
+    line.appendChild(document.createTextNode("Results reflect the devices, software versions and settings tested. They do not assess the accessibility of BBC iPlayer itself."));
+    main.appendChild(line);
   }
 
   // The tests left to do on this platform.
