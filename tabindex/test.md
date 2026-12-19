@@ -8,6 +8,8 @@ kind: listen
 browser_check: none
 method: The page has only the markup of the test. In test case 2, the button calls `focus()` on the heading. The tester listens to the screen reader.
 related: [focus, headings, button]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.4. A television that has HbbTV and a screen reader must support `tabindex`, so that any item can take focus, and say the item that takes focus.
 ---
 
 ## Test case 1: `tabindex="0"`

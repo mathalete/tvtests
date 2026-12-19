@@ -8,6 +8,8 @@ technique: Platform
 kind: setting
 browser_check: [api WebSocket, canPlay mp4]
 related: [hbbtv-audio-description, hbbtv-subtitles, video, captions]
+hbbtv: every
+hbbtv_text: HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers "notSupported" for a feature that it does not have. The property `audioDescriptionEnabled` is older: HbbTV 2.0.1, clause A.2.20.3.
 ---
 
 ## Test case 1: the setting in the app starts with the setting of the television

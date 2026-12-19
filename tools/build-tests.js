@@ -108,6 +108,17 @@ function build() {
     };
     if (front.tested) { test.tested = front.tested; }
     if (front.method) { test.method = front.method; }
+    // What HbbTV says about the feature in the test, and a line of text
+    // with the version and the clause. "every": every television with
+    // HbbTV must do it. "feature": a television that has the feature, such
+    // as a screen reader, must do it. "recommended": HbbTV recommends it.
+    // A test with no link to HbbTV has neither line.
+    if (front.hbbtv) {
+      if (["every", "feature", "recommended"].indexOf(front.hbbtv) === -1) { problems.push(folder + "/test.md: hbbtv must be every, feature or recommended."); }
+      if (!front.hbbtv_text) { problems.push(folder + "/test.md: a test with hbbtv needs hbbtv_text."); }
+      test.hbbtv = front.hbbtv;
+      test.hbbtvText = front.hbbtv_text;
+    }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
     // Tests about a like technique. The app shows a button for each.
     if (front.related && front.related !== "none") { test.related = [].concat(front.related); }

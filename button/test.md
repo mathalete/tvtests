@@ -7,6 +7,8 @@ technique: Forms
 kind: listen
 browser_check: [element button]
 related: [click, disabled-state, aria-pressed, aria-expanded]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a button.
 ---
 
 ## Test case 1: a button with text

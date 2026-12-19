@@ -7,6 +7,8 @@ technique: Semantics
 kind: listen
 browser_check: none
 related: [aria-label, aria-labelledby, aria-label-on-focus, visually-hidden]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must give the description that `aria-describedby` points to.
 ---
 
 ## Test case 1

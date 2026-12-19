@@ -7,6 +7,8 @@ technique: Structure
 kind: listen
 browser_check: [element nav]
 related: [aria-label, headings, lists, aria-owns]
+hbbtv: recommended
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.5. A television that has HbbTV and a screen reader should let the viewer move by the structure of the page. A television that does this must include the `<nav>` element.
 ---
 
 ## Test case 1: a navigation area with a name

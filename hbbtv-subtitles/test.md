@@ -8,6 +8,8 @@ technique: Platform
 kind: setting
 browser_check: [api WebSocket]
 related: [captions, hbbtv-screen-reader, hbbtv-audio-description, hbbtv-signing]
+hbbtv: every
+hbbtv_text: HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers "notSupported" for a feature that it does not have. The property `subtitlesEnabled` is older: HbbTV 2.0, clause A.2.20.1.
 ---
 
 ## Test case 1: the television has the setting

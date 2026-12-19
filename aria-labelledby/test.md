@@ -7,6 +7,8 @@ technique: Semantics
 kind: listen
 browser_check: none
 related: [aria-label, aria-describedby, aria-label-on-focus, visually-hidden]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must use the items that `aria-labelledby` points to as the name.
 ---
 
 ## Test case 1: the button points only at the heading

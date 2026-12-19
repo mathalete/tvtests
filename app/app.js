@@ -24,6 +24,28 @@
 
   var data = null;        // tests.json
   var records = {};       // slug -> array of result records
+  // What HbbTV says about the feature in a test. A test has one of these
+  // in "hbbtv" in its test.md, or none.
+  var HBBTV = [
+    { id: "every", title: "Required by HbbTV 2.0.4 for every television" },
+    { id: "feature", title: "Required by HbbTV 2.0.4 for a television that has the feature" },
+    { id: "recommended", title: "Recommended by HbbTV 2.0.4" },
+    { id: "none", title: "Not in HbbTV" }
+  ];
+
+  function hbbtvById(id) {
+    var i;
+    for (i = 0; i < HBBTV.length; i += 1) { if (HBBTV[i].id === id) { return HBBTV[i]; } }
+    return HBBTV[HBBTV.length - 1];
+  }
+
+  // The platforms that do not have HbbTV, as words: "Fire TV and Google TV".
+  function withoutHbbtv() {
+    var names = [], i;
+    for (i = 0; i < data.devices.length; i += 1) { if (data.devices[i].hbbtv === false) { names.push(data.devices[i].name); } }
+    return names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join("");
+  }
+
   var allSort = "az";     // the sequence of the "All tests" list: az, za or todo
   var summaries = {};     // slug -> { platform id: a short note on the result }
   var codeOf = {};        // slug -> the code of the test, as it is in its file
@@ -156,6 +178,8 @@
       test = data.tests[i];
       if (kind === "cat") {
         if (test.cat === id) { first.push(test); }
+      } else if (kind === "hbbtv") {
+        if ((test.hbbtv || "none") === id) { first.push(test); }
       } else if (test.need === id) {
         first.push(test);
       } else if (test.also.indexOf(id) !== -1) {
@@ -389,7 +413,7 @@
 
   function setCurrent(view) {
     var buttons = menu.getElementsByTagName("button"), i, owner;
-    owner = { home: "home", tests: "tests", need: "tests", cat: "tests", results: "results", platforms: "results", settings: "results", setting: "results", about: "about" }[view];
+    owner = { home: "home", tests: "tests", need: "tests", cat: "tests", hbbtv: "tests", results: "results", platforms: "results", settings: "results", setting: "results", about: "about" }[view];
     for (i = 0; i < buttons.length; i += 1) {
       if (owner && buttons[i].getAttribute("data-view") === owner) {
         buttons[i].setAttribute("aria-current", "page");
@@ -401,7 +425,7 @@
 
   function draw() {
     var state = top(), leftovers, i;
-    var views = { home: drawHome, tests: drawTests, need: drawList, cat: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, platforms: drawPlatforms, settings: drawSettings, setting: drawSetting, about: drawAbout };
+    var views = { home: drawHome, tests: drawTests, need: drawList, cat: drawList, hbbtv: drawList, code: drawCode, results: drawResults, test: drawTest, heard: drawHeard, platforms: drawPlatforms, settings: drawSettings, setting: drawSetting, about: drawAbout };
     while (main.firstChild) { main.removeChild(main.firstChild); }
     // The script of a test can put an object at the end of the page to ask
     // the television a question. It goes when the page changes.
@@ -561,7 +585,7 @@
       return function (box) {
         var list = el("ul", "app-tiles"), i;
         box.appendChild(el("p", "app-p", words));
-        for (i = 0; i < items.length; i += 1) { list.appendChild(tile(kind, kind === "need" ? items[i].id : items[i], kind === "need" ? items[i].title : items[i])); }
+        for (i = 0; i < items.length; i += 1) { list.appendChild(tile(kind, items[i].id !== undefined ? items[i].id : items[i], items[i].title !== undefined ? items[i].title : items[i])); }
         box.appendChild(list);
       };
     }
@@ -569,6 +593,11 @@
     parts([
       { label: "User needs", build: tiles("need", data.needs, "Each test is in a group for a user need. Select a user need to see its tests.") },
       { label: "Categories", build: tiles("cat", data.cats, "The categories make a test easier to find. Select a category to see its tests.") },
+      { label: "HbbTV", build: function (box) {
+        var none = withoutHbbtv();
+        tiles("hbbtv", HBBTV, "HbbTV is a standard for televisions. The groups show what HbbTV says about the feature in each test. HbbTV does not make a television have a screen reader or any other accessibility feature. It says what a television must tell an app, and what a feature must do where the television has it." +
+          (none ? " HbbTV does not apply to " + none + ", which do not have it. A test in these groups can be done there, and its result shows what that platform does." : ""))(box);
+      } },
       { label: "All tests", build: function (box) {
         var words = [], j;
         for (j = 0; j < data.devices.length; j += 1) { words.push(data.devices[j].name + " " + tally(data.tests, data.devices[j].id).run); }
@@ -612,9 +641,9 @@
   function drawList(id) {
     var kind = top().view;
     var tests = testsIn(kind, id);
-    var title = kind === "need" ? needById(id).title : id;
+    var title = kind === "need" ? needById(id).title : (kind === "hbbtv" ? hbbtvById(id).title : id);
 
-    add(main, pageTop(kind === "need" ? "Tests, user needs" : "Tests, categories", true), el("h1", "app-h1", title));
+    add(main, pageTop(kind === "need" ? "Tests, user needs" : (kind === "hbbtv" ? "Tests, HbbTV" : "Tests, categories"), true), el("h1", "app-h1", title));
     if (kind === "need" && tests.length) {
       main.appendChild(el("p", "app-p", "These tests are for common techniques that can help with this user need. The list is not complete."));
     }
@@ -778,7 +807,7 @@
     var place = 0, i;
     for (i = 0; i < list.length; i += 1) { if (list[i].slug === param.slug) { place = i; } }
 
-    var where = (param.kind === "need" ? needById(param.id).title : (param.kind === "all" ? "All tests" : param.id)) + ", test " + (place + 1) + " of " + list.length;
+    var where = (param.kind === "need" ? needById(param.id).title : (param.kind === "all" ? "All tests" : (param.kind === "hbbtv" ? hbbtvById(param.id).title : param.id))) + ", test " + (place + 1) + " of " + list.length;
     var heading = elRich("h1", "app-h1", test.name);
     var holder = el("div", "app-cases");
     var after = el("div");
@@ -786,7 +815,7 @@
 
     var related = el("div", "app-related");
 
-    add(main, pageTop(where, true), heading, testedLine(test), methodLine(test), browserLine(test), holder, after, actions, related);
+    add(main, pageTop(where, true), heading, testedLine(test), methodLine(test), hbbtvLine(test), browserLine(test), holder, after, actions, related);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -938,6 +967,15 @@
     if (!test.tested) { return document.createTextNode(""); }
     line.appendChild(el("strong", "", "Tested: "));
     return rich(line, test.tested);
+  }
+
+  // What HbbTV says about the feature in the test, where it says something.
+  function hbbtvLine(test) {
+    var line = el("p", "app-small app-method"), none;
+    if (!test.hbbtv) { return document.createTextNode(""); }
+    none = withoutHbbtv();
+    line.appendChild(el("strong", "", "What HbbTV says: "));
+    return rich(line, test.hbbtvText + (none ? " This does not apply to " + none + ", which do not have HbbTV." : ""));
   }
 
   // How the test works, for a technical reader. From "method" in test.md,

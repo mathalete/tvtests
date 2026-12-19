@@ -2,6 +2,7 @@
  "devices": [
   {
    "id": "samsung",
+   "hbbtv": true,
    "name": "Samsung",
    "reader": "Voice Guide",
    "setup": "Voice Guide is on. The speed is 100. The other settings are not recorded.",
@@ -24,6 +25,7 @@
   },
   {
    "id": "firetv",
+   "hbbtv": false,
    "name": "Fire TV",
    "reader": "VoiceView",
    "setup": "VoiceView with its default settings, in standard mode. This mode moves only to items that take focus. Review Mode was not used.",
@@ -37,6 +39,7 @@
   },
   {
    "id": "googletv",
+   "hbbtv": false,
    "name": "Google TV",
    "reader": "TalkBack",
    "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so.",

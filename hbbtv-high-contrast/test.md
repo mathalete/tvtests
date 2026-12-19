@@ -7,6 +7,8 @@ technique: Platform
 kind: setting
 browser_check: [api WebSocket]
 related: [prefers-contrast, forced-colors, inverted-colors, hbbtv-magnification]
+hbbtv: every
+hbbtv_text: HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers "notSupported" for a feature that it does not have.
 ---
 
 ## Test case 1: the television has the setting

@@ -7,6 +7,8 @@ technique: Structure
 kind: listen
 browser_check: [element h3]
 related: [landmarks, lists, aria-owns, role-tab]
+hbbtv: recommended
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.5. A television that has HbbTV and a screen reader should let the viewer move by the structure of the page. A television that does this must include headings.
 ---
 
 ## Test case 1: a level 3 heading

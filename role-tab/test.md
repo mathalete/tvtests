@@ -7,6 +7,8 @@ technique: Semantics
 kind: listen
 browser_check: none
 related: [headings, landmarks, lists, aria-owns]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. A television that has HbbTV and a screen reader must give a spoken description for a tab, a tab list and a tab panel, and say the state of `aria-selected`.
 ---
 
 ## Test case 1: the selected tab

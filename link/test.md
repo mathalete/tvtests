@@ -7,6 +7,8 @@ technique: Semantics
 kind: listen
 browser_check: none
 related: [button, alt-text-focusable, aria-current]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a link.
 ---
 
 ## Test case 1: a link

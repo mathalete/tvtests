@@ -7,6 +7,8 @@ technique: Hiding
 kind: listen
 browser_check: none
 related: [hidden-attribute, display-none, visibility-hidden, inert]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must leave out an item that has `aria-hidden="true"`.
 ---
 
 ## Test case 1: text with `aria-hidden` in a button

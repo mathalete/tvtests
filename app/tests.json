@@ -2,6 +2,7 @@
  "devices": [
   {
    "id": "samsung",
+   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
    "name": "Samsung",
    "reader": "Voice Guide",
    "setup": "Voice Guide is on. The speed is 100. The other settings are not recorded.",
@@ -10,7 +11,6 @@
    "osName": "Tizen 10.0",
    "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130, from the platform string. The browser does not give its version in a different way.",
-   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
    "readerVersion": "Voice Guide. It is part of the software of the television.",
    "where": "In BBC iPlayer."
   },
@@ -24,6 +24,7 @@
   },
   {
    "id": "firetv",
+   "hbbtv": false,
    "name": "Fire TV",
    "reader": "VoiceView",
    "setup": "VoiceView with its default settings, in standard mode. This mode moves only to items that take focus. Review Mode was not used.",
@@ -37,6 +38,7 @@
   },
   {
    "id": "googletv",
+   "hbbtv": false,
    "name": "Google TV",
    "reader": "TalkBack",
    "setup": "TalkBack is on. The verbosity setting is High. If a test used Low, the result says so.",
@@ -544,6 +546,8 @@
     }
    ],
    "tested": "The `<a>` element, with `href` and without it",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a link.",
    "related": [
     "button",
     "alt-text-focusable",
@@ -740,6 +744,8 @@
     }
    ],
    "tested": "The `aria-describedby` attribute",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must give the description that `aria-describedby` points to.",
    "related": [
     "aria-label",
     "aria-labelledby",
@@ -787,6 +793,8 @@
     }
    ],
    "tested": "The `aria-disabled` attribute on a `<button>`",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must say the state of `aria-disabled`.",
    "related": [
     "disabled-state",
     "aria-pressed",
@@ -861,6 +869,8 @@
     }
    ],
    "tested": "The `aria-hidden=\"true\"` attribute",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must leave out an item that has `aria-hidden=\"true\"`.",
    "related": [
     "hidden-attribute",
     "display-none",
@@ -925,6 +935,8 @@
     }
    ],
    "tested": "The `aria-label` attribute on a `<button>` that has no text",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must use `aria-label` as the name of the item.",
    "related": [
     "landmarks",
     "aria-labelledby",
@@ -1000,6 +1012,8 @@
     }
    ],
    "tested": "The `aria-labelledby` attribute",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must use the items that `aria-labelledby` points to as the name.",
    "related": [
     "aria-label",
     "aria-describedby",
@@ -1030,6 +1044,8 @@
     }
    ],
    "tested": "The `aria-live=\"assertive\"` attribute, with no `role`",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must read an `aria-live` region when its content changes.",
    "related": [
     "polite",
     "role-alert",
@@ -1060,6 +1076,8 @@
     }
    ],
    "tested": "The `aria-live=\"polite\"` attribute, with no `role`",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must read an `aria-live` region when its content changes.",
    "related": [
     "assertive",
     "role-alert",
@@ -1152,6 +1170,8 @@
     }
    ],
    "tested": "The `aria-pressed` attribute on a `<button>`",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must say the state of `aria-pressed` on a button.",
    "related": [
     "aria-expanded",
     "aria-current",
@@ -1241,6 +1261,8 @@
    ],
    "tested": "A setting in the page that changes the `src` of a `<video>` between the main sound and a described version, and starts in the same state as the setting of the television",
    "method": "The page asks the television for its audio description setting, with the older HbbTV setting and the HbbTV 2.0.4 setting, to set its own button. The button changes the video between a file with audio description and a file without.",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have. The property `audioDescriptionEnabled` is older: HbbTV 2.0.1, clause A.2.20.3.",
    "related": [
     "hbbtv-audio-description",
     "hbbtv-subtitles",
@@ -1343,6 +1365,8 @@
     }
    ],
    "tested": "The `<button>` element",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a button.",
    "related": [
     "click",
     "disabled-state",
@@ -1496,6 +1520,8 @@
     }
    ],
    "tested": "The `<dialog>` element, opened with `showModal()`",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a dialog.",
    "related": [
     "inert",
     "button",
@@ -1847,6 +1873,8 @@
     }
    ],
    "tested": "The `<h3>` element",
+   "hbbtv": "recommended",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.5. A television that has HbbTV and a screen reader should let the viewer move by the structure of the page. A television that does this must include headings.",
    "related": [
     "landmarks",
     "lists",
@@ -1898,6 +1926,8 @@
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"audioDescription\"`, and the older setting `configuration.audioDescriptionEnabled`",
    "method": "The page asks the television in two ways. The HbbTV 2.0.4 setting: accessibility messages through a WebSocket. The older HbbTV setting: `audioDescriptionEnabled` in the Configuration object, from HbbTV 2.0.1 (2016).",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have. The property `audioDescriptionEnabled` is older: HbbTV 2.0.1, clause A.2.20.3.",
    "related": [
     "audio-description",
     "hbbtv-subtitles",
@@ -1954,6 +1984,8 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"dialogueEnhancement\"`",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have.",
    "related": [
     "hbbtv-audio-description",
     "hbbtv-subtitles",
@@ -2011,6 +2043,8 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"highContrastUI\"`",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have.",
    "related": [
     "prefers-contrast",
     "forced-colors",
@@ -2069,6 +2103,8 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"uiMagnifier\"`",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have.",
    "related": [
     "hbbtv-high-contrast",
     "prefers-contrast",
@@ -2126,6 +2162,8 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"responseToUserAction\"`",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have.",
    "related": [
     "hbbtv-screen-reader",
     "remote-keys"
@@ -2182,6 +2220,8 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"screenReader\"`",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have.",
    "related": [
     "hbbtv-subtitles",
     "hbbtv-high-contrast",
@@ -2238,6 +2278,8 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"inVisionSigning\"`",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have.",
    "related": [
     "hbbtv-subtitles",
     "hbbtv-audio-description",
@@ -2296,6 +2338,8 @@
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"subtitles\"`, and the older setting `configuration.subtitlesEnabled`",
    "method": "The page asks the television in two ways. The HbbTV 2.0.4 setting: accessibility messages through a WebSocket. The older HbbTV setting: `subtitlesEnabled` in the Configuration object, from HbbTV 2.0 (2015).",
+   "hbbtv": "every",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.2. A television that has HbbTV must answer the messages of the accessibility framework. It answers \"notSupported\" for a feature that it does not have. The property `subtitlesEnabled` is older: HbbTV 2.0, clause A.2.20.1.",
    "related": [
     "captions",
     "hbbtv-screen-reader",
@@ -2953,6 +2997,8 @@
     }
    ],
    "tested": "The `<nav>` element with `aria-label`",
+   "hbbtv": "recommended",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.5. A television that has HbbTV and a screen reader should let the viewer move by the structure of the page. A television that does this must include the `<nav>` element.",
    "related": [
     "aria-label",
     "headings",
@@ -3396,6 +3442,8 @@
    ],
    "tested": "The `role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"` attributes, and `aria-activedescendant`",
    "method": "The page has three grids. In the first and the third, the page has only the markup. In the second, a script changes `aria-activedescendant` when an arrow button is pressed, and focus stays on the grid. The tester listens to the screen reader.",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a grid, a row and a grid cell. HbbTV says nothing about `aria-activedescendant`, which is in test case 2.",
    "related": [
     "role-tab",
     "lists",
@@ -3527,6 +3575,8 @@
     }
    ],
    "tested": "The `role=\"tab\"`, `aria-selected` and `role=\"tabpanel\"` attributes",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. A television that has HbbTV and a screen reader must give a spoken description for a tab, a tab list and a tab panel, and say the state of `aria-selected`.",
    "related": [
     "headings",
     "landmarks",
@@ -3718,6 +3768,8 @@
    ],
    "tested": "The `tabindex` attribute with the values `0` and `-1`, and `focus()`",
    "method": "The page has only the markup of the test. In test case 2, the button calls `focus()` on the heading. The tester listens to the screen reader.",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.4. A television that has HbbTV and a screen reader must support `tabindex`, so that any item can take focus, and say the item that takes focus.",
    "related": [
     "focus",
     "headings",
@@ -3835,6 +3887,8 @@
     }
    ],
    "tested": "The `<ul>` and `<li>` elements",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a list and a list item.",
    "related": [
     "headings",
     "landmarks",

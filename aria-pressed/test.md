@@ -7,6 +7,8 @@ technique: Semantics
 kind: listen
 browser_check: none
 related: [aria-expanded, aria-current, disabled-state, button]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. A television that has HbbTV and a screen reader must say the state of `aria-pressed` on a button.
 ---
 
 ## Test case 1: the button is not pressed

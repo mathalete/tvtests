@@ -7,6 +7,8 @@ technique: Structure
 kind: listen
 browser_check: [element ul, element li]
 related: [headings, landmarks, aria-owns, role-tab]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a list and a list item.
 ---
 
 ## Test case 1: a plain list

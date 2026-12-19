@@ -8,6 +8,8 @@ kind: listen
 browser_check: none
 method: The page has three grids. In the first and the third, the page has only the markup. In the second, a script changes `aria-activedescendant` when an arrow button is pressed, and focus stays on the grid. The tester listens to the screen reader.
 related: [role-tab, lists, aria-owns, spatial-nav]
+hbbtv: feature
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. A television that has HbbTV and a screen reader must give a spoken description for a grid, a row and a grid cell. HbbTV says nothing about `aria-activedescendant`, which is in test case 2.
 ---
 
 ## Test case 1: focus moves to a button in each cell
