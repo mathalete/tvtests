@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
-  <title>Menu name and position, built on focus</title>
+  <title>Menu name and link position on focus</title>
   <link rel="stylesheet" href="../tests.css">
 </head>
 <body>
-  <h1>Menu name and position, built on focus</h1>
+  <h1>Menu name and link position on focus</h1>
   <p class="about">Many television screen readers say the name of the link that has focus and nothing about the menu it is in. This page has a menu of five links and, beside it, a part of a page with two buttons. The menu is a <code>&lt;nav&gt;</code> element with a name and a list. When a link or a button takes focus, a script reads the name of the menu or the part of the page that holds it, its place in that part, and whether it is the current page, and puts them in its <code>aria-label</code>. The name of the menu is put first only when focus has just come into the menu. The label is removed when focus leaves. The line under the menu shows the name that the script set. This is different from the test "<code>aria-label</code> set on focus", where the words of the name are written in the page. Here no words are written for the script: it reads them from the page. The links on this page do not load a new address.</p>
 
   <div class="test-case">

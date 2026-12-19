@@ -2924,7 +2924,7 @@
   },
   {
    "slug": "menu-name-on-focus",
-   "name": "Menu name and position, built on focus",
+   "name": "Menu name and link position on focus",
    "line": "The screen reader announces the menu's name when focus enters it, each link's position, and the current page. The page builds the name from its own `<nav>` element and list.",
    "need": 2,
    "also": [
@@ -3605,7 +3605,7 @@
   },
   {
    "slug": "row-name-on-focus",
-   "name": "Row name and position, built on focus",
+   "name": "Row name and item position on focus",
    "line": "The screen reader announces the row's name when focus enters it, and each item's position. The page builds the name from its own heading and list.",
    "need": 2,
    "also": [

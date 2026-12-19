@@ -1,5 +1,5 @@
 ---
-name: Row name and position, built on focus
+name: Row name and item position on focus
 line: The screen reader announces the row's name when focus enters it, and each item's position. The page builds the name from its own heading and list.
 tested: The `aria-label` attribute, set on `focusin` from the row's heading and its list of items, and removed on `focusout`
 needs: [2, 6]

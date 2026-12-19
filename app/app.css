@@ -1289,3 +1289,9 @@ li.app-row-static {
 		column-count: 1;
 	}
 }
+
+/* Home: the platform this device was recognised as. */
+.app-home-platform {
+	font-weight: bold;
+	margin-bottom: 0.2rem;
+}

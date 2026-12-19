@@ -1,5 +1,5 @@
 ---
-name: Menu name and position, built on focus
+name: Menu name and link position on focus
 line: The screen reader announces the menu's name when focus enters it, each link's position, and the current page. The page builds the name from its own `<nav>` element and list.
 tested: The `aria-label` attribute, set on `focusin` from the name of the `<nav>` element, its list of links and `aria-current`, and removed on `focusout`
 needs: [2, 6]
