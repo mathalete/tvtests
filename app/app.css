@@ -1629,3 +1629,58 @@ button.app-tile {
 .app-list + .app-h3 {
 	margin-top: 1.6rem;
 }
+
+/* Compare platforms: the groups to choose from. Each is a panel with a
+   coloured edge, its count, and its name. The edge takes the result
+   colour where the group is one result, the accent where support varies,
+   and grey where the comparison is incomplete. The group on show has a
+   lighter panel and an accent border. */
+.app-picks {
+	flex-wrap: nowrap;
+	margin-bottom: 1.2rem;
+}
+.app-btn.app-pick {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0 0.6rem 0 0;
+	padding: 0.7rem 0.9rem 0.8rem;
+	border: 0.1rem solid transparent;
+	border-left: 0.3rem solid #8a8a96;
+	border-radius: 0.3rem;
+	background-color: #1a2038;
+	box-shadow: none;
+}
+.app-btn.app-pick:last-child {
+	margin-right: 0;
+}
+.app-btn.app-pick-s { border-left-color: #6fd08c; }
+.app-btn.app-pick-p { border-left-color: #ffc857; }
+.app-btn.app-pick-x { border-left-color: #ff8a80; }
+.app-btn.app-pick-differ { border-left-color: #9db8ff; }
+.app-pick-number {
+	font-size: 2rem;
+	line-height: 1.1;
+}
+.app-pick-name {
+	margin-top: 0.2rem;
+	font-size: 0.85rem;
+	line-height: 1.35;
+	color: #c8c8d2;
+}
+.app-btn.app-pick.is-selected {
+	border-top-color: #9db8ff;
+	border-right-color: #9db8ff;
+	border-bottom-color: #9db8ff;
+	background-color: #28315a;
+	box-shadow: none;
+}
+.app-btn.app-pick.is-selected .app-pick-name {
+	color: #f2f2f2;
+}
+.app-btn.app-pick:focus {
+	background-color: #f2f2f2;
+	color: #0f0f14;
+}
+.app-btn.app-pick:focus .app-pick-name {
+	color: #0f0f14;
+}

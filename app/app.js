@@ -984,7 +984,7 @@
         for (i = 0; i < kinds.length; i += 1) {
           if (kinds[i][0] === compareGroup) { label = kinds[i][1]; }
           if (buttons[i]) {
-            buttons[i].className = kinds[i][0] === compareGroup ? "app-btn app-pick is-selected" : "app-btn app-pick";
+            buttons[i].className = "app-btn app-pick app-pick-" + kinds[i][0] + (kinds[i][0] === compareGroup ? " is-selected" : "");
             buttons[i].lastChild.textContent = kinds[i][0] === compareGroup ? ", selected" : "";
           }
         }
@@ -1016,7 +1016,7 @@
       for (k = 0; k < kinds.length; k += 1) {
         // "Partly supported on every platform" shows only when it has tests.
         if (kinds[k][0] === "p" && !groups.p.length) { continue; }
-        buttons[k] = button("app-btn app-pick", null, "pick-" + kinds[k][0], picker(kinds[k][0]));
+        buttons[k] = button("app-btn app-pick app-pick-" + kinds[k][0], null, "pick-" + kinds[k][0], picker(kinds[k][0]));
         add(buttons[k], el("span", "app-pick-number", String(groups[kinds[k][0]].length)), el("span", "app-hidden", " tests. "),
           el("span", "app-pick-name", kinds[k][1]), el("span", "app-hidden", ""));
         picks.appendChild(buttons[k]);
