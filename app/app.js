@@ -1857,12 +1857,93 @@
 
   /* ---------- What was heard ---------- */
 
+  // Recorded observations for one test. Two selectors, platform and test
+  // case, choose the record on show. Platforms are in the same order as
+  // everywhere else. A platform with two modes of its screen reader shows
+  // a record for each mode, one under the other.
   function drawHeard(slug) {
-    var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
-    add(main, pageTop(test.name, true), el("h1", "app-h1", "Recorded observations"),
-      el("p", "app-p", "The record for each test case: what the screen reader announced and what the test displayed."));
-    for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i, list)); }
-    parts(shown);
+    var test = testBySlug(slug), list = records[slug] || [], state = top(), box = el("div"), tvButtons = [], caseButtons = [], i;
+    function has(deviceId, number) {
+      var n;
+      for (n = 0; n < list.length; n += 1) {
+        if (list[n].device === deviceId && (!number || list[n].case === number)) { return true; }
+      }
+      return false;
+    }
+    function mark(buttons, chosen) {
+      var n;
+      for (n = 0; n < buttons.length; n += 1) {
+        buttons[n].className = n === chosen ? "app-btn is-selected" : "app-btn";
+        buttons[n].lastChild.textContent = n === chosen ? ", selected" : "";
+      }
+    }
+    function show() {
+      var tv = data.devices[state.heardTv], number = state.heardCase + 1, found = [], n;
+      mark(tvButtons, state.heardTv);
+      mark(caseButtons, state.heardCase);
+      while (box.firstChild) { box.removeChild(box.firstChild); }
+      box.appendChild(elRich("h2", "app-h2", (test.cases[state.heardCase] ? test.cases[state.heardCase].title : "Test case " + number) + ", " + tv.name));
+      for (n = 0; n < list.length; n += 1) { if (list[n].device === tv.id && list[n].case === number) { found.push(list[n]); } }
+      if (!found.length) {
+        box.appendChild(el("p", "app-p", has(tv.id) ? "This test case has no record on " + tv.name + "." : "This test has no record on " + tv.name + "."));
+        return;
+      }
+      for (n = 0; n < found.length; n += 1) { heardRecord(box, test, found[n], modeOf(found[n], list), state.heardCase); }
+    }
+    function selector(name, labels, buttons, key, pick) {
+      var row = el("div", "app-parts app-select"), n;
+      row.appendChild(el("span", "app-select-name", name));
+      for (n = 0; n < labels.length; n += 1) {
+        buttons[n] = button("app-btn", labels[n], key + n, pick(n));
+        buttons[n].appendChild(el("span", "app-hidden", ""));
+        row.appendChild(buttons[n]);
+      }
+      main.appendChild(row);
+    }
+    add(main, pageTop(test.name, true), el("h1", "app-h1", "Recorded observations"));
+    // Start on the platform in use, or the first platform with a record.
+    if (state.heardTv === undefined) {
+      state.heardTv = 0;
+      for (i = data.devices.length - 1; i >= 0; i -= 1) { if (has(data.devices[i].id)) { state.heardTv = i; } }
+      for (i = 0; i < data.devices.length; i += 1) { if (data.devices[i].id === shownDevice() && has(data.devices[i].id)) { state.heardTv = i; } }
+      state.heardCase = 0;
+      for (i = test.cases.length - 1; i >= 0; i -= 1) { if (has(data.devices[state.heardTv].id, i + 1)) { state.heardCase = i; } }
+    }
+    selector("Platform", data.devices.map(function (tv) { return tv.name; }), tvButtons, "heard-tv-", function (n) {
+      return function () { state.heardTv = n; show(); };
+    });
+    selector("Test case", test.cases.map(function (one, n) { return "Test case " + (n + 1); }), caseButtons, "heard-case-", function (n) {
+      return function () { state.heardCase = n; show(); };
+    });
+    if (tvButtons.length) { tvButtons[0].setAttribute("data-first", ""); }
+    main.appendChild(box);
+    show();
+  }
+
+  // One record: the result, what the test case expects beside what was
+  // observed, a note, and the details of the record.
+  function heardRecord(box, test, record, mode, index) {
+    var tv = deviceById(record.device), steps = (test.cases[index] || {}).steps || [], want = el("ul", "app-plain"), pair = el("div", "app-pair"), left = el("div", "app-pair-side"), right = el("div", "app-pair-side"), facts = el("dl", "app-facts app-facts-row"), rows, started = false, n;
+    if (mode) { box.appendChild(el("h3", "app-h3", mode)); }
+    box.appendChild(add(el("p", "app-status"), chip(record.result)));
+    for (n = 0; n < steps.length; n += 1) {
+      if (steps[n].indexOf("Then ") === 0) { started = true; }
+      if (started && steps[n].indexOf("When ") !== 0) { want.appendChild(elRich("li", "", steps[n].replace(/^(Then|And) /, "").replace(/^./, function (c) { return c.toUpperCase(); }))); }
+      if (started && steps[n].indexOf("When ") === 0) { started = false; }
+    }
+    add(left, el("h3", "app-pair-name", "Expected"), want);
+    add(right, el("h3", "app-pair-name", "Observed"),
+      said(record.heard, "The screen reader announced:"),
+      said(record.sound, "Audio from the video:"),
+      said(record.showed, "The test displayed:"),
+      said(record.seen, "Seen on screen:"));
+    if (!record.heard && !record.sound && !record.showed && !record.seen) { right.appendChild(el("p", "app-small", "Nothing was written down for this record. See the note.")); }
+    box.appendChild(add(pair, left, right));
+    if (record.note) { box.appendChild(noteBox("Note", record.note)); }
+    rows = [["Date", formatDate(record.date)], ["Screen reader", tv.reader + (record.verbosity ? ", " + record.verbosity : "")], ["Browser", record.browser || "Not recorded"],
+      ["Software", record.software && record.software !== "Not recorded" ? record.software : "Not recorded"], ["Where", record.source || "Not recorded"]];
+    for (n = 0; n < rows.length; n += 1) { facts.appendChild(add(el("div"), el("dt", "", rows[n][0]), el("dd", "", rows[n][1]))); }
+    box.appendChild(facts);
   }
 
   // One part of a record, with a label that says what kind of thing it is.
@@ -1920,26 +2001,6 @@
     return text || record.verbosity;
   }
 
-  function heardPart(record, index, list) {
-    var tv = deviceById(record.device), mode = modeOf(record, list || []);
-    return {
-      label: (index + 1) + ". " + tv.name + ", case " + record.case + (mode ? ", " + mode : ""),
-      build: function (box) {
-        var facts = [formatDate(record.date), record.browser];
-        if (record.verbosity) { facts.push("verbosity " + record.verbosity); }
-        if (record.software && record.software !== "Not recorded") { facts.push(record.software); }
-        add(box,
-          el("h2", "app-h2", "Test case " + record.case + ", " + tv.name + " with " + tv.reader + (mode ? ", " + mode : "")),
-          add(el("p", "app-small"), chip(record.result), document.createTextNode(facts.join(", ") + ".")),
-          said(record.heard, "The screen reader announced:"),
-          said(record.sound, "Audio from the video:"),
-          said(record.showed, "The test displayed:"),
-          said(record.seen, "Seen on screen:"),
-          record.note ? noteBox("Note", record.note) : null,
-          el("p", "app-small", record.source));
-      }
-    };
-  }
 
   /* ---------- Device details ---------- */
 
