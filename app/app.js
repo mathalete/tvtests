@@ -357,7 +357,7 @@
     var node = el("span", "app-chip");
     if (before) { node.appendChild(el("span", "app-hidden app-device", before + ": ")); }
     node.appendChild(symbol(result));
-    node.appendChild(document.createTextNode((short && result === "n" ? "Supported, note" : (short && result === "o" ? "No setting" : (short && result === "h" ? "No HbbTV" : WORDS[result]))) + (after || "")));
+    node.appendChild(document.createTextNode((short && result === "n" ? "Supported with a note" : (short && result === "o" ? "No setting" : (short && result === "h" ? "No HbbTV" : WORDS[result]))) + (after || "")));
     // A full stop for the screen reader, so results in a row do not run on.
     node.appendChild(el("span", "app-hidden", ". "));
     return node;
@@ -1129,18 +1129,23 @@
     var after = el("div");
     var foot = el("div");
     var evidence = el("ul", "app-tiles app-evidence");
+    // The buttons that choose a test case, where test cases share one
+    // example. They are above the example and not beside it, so that an
+    // arrow button pressed inside the example cannot move focus to them
+    // in place of an item in the example.
+    var chooser = el("div");
     var actions = el("div", "app-actions app-test-nav");
     var related = el("div", "app-related");
     var background = el("div", "app-background");
-    var lines = [hbbtvLine(test), settingLine(test), browserLine(test)], item;
+    var lines = [methodLine(test), hbbtvLine(test), settingLine(test), browserLine(test)], item;
 
     // The page, from the top: what the test is, the test cases, the
     // results, the evidence behind them, the way to the next test, and
     // last the reference material.
-    add(main, pageTop(where, true), heading, elRich("p", "app-lede", test.line), methodLine(test), holder, after, add(foot, evidence, actions, related, background));
+    add(main, pageTop(where, true), heading, elRich("p", "app-lede", test.line), chooser, holder, after, add(foot, evidence, background, related, actions));
     for (i = 0; i < lines.length; i += 1) {
       if (lines[i].nodeType === 1) {
-        if (!background.firstChild) { background.appendChild(el("h2", "app-h2", "Background")); }
+        if (!background.firstChild) { background.appendChild(el("h2", "app-h2", "Technical background")); }
         background.appendChild(lines[i]);
       }
     }
@@ -1193,7 +1198,7 @@
     }
 
     get("../" + test.slug + "/index.html" + stamp, function (text) {
-      var page, cases, styles, i, j, wrap, label, copy, scripts, found, count = 0;
+      var page, cases, styles, i, j, wrap, label, copy, scripts, found, count = 0, row, left, right;
       // The viewer may have moved on while the test was loading.
       if (top().view !== "test" || top().param.slug !== param.slug) { return; }
       if (!text) {
@@ -1208,13 +1213,14 @@
       for (i = 0; i < styles.length; i += 1) { holder.appendChild(document.importNode(styles[i], true)); }
       cases = page.querySelectorAll(".test-case");
       for (i = 0; i < cases.length; i += 1) {
-        wrap = el("div", test.plainFocus ? "app-case app-case-plainfocus" : "app-case");
+        // One row for each example: the example on the left, drawn as a
+        // screen, and its test case or test cases on the right.
+        row = el("div", "app-test-row");
+        left = el("div", "app-test-left");
+        right = el("div", "app-test-right");
+        wrap = el("div", (test.plainFocus ? "app-case app-case-plainfocus" : "app-case") + " app-stage");
         if (test.arrows === false) { wrap.setAttribute("data-arrows", "off"); }
         label = cases[i].previousElementSibling;
-        // The name of the test case, as a label and a heading.
-        if (cases.length > 1 || test.cases.length === 1) {
-          caseName(wrap, test.cases[i] ? test.cases[i].title : (label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1)));
-        }
         copy = document.importNode(cases[i], true);
         // A script that comes with the markup does not run when it is put
         // in the page this way. Take each one out; it is run below.
@@ -1225,21 +1231,20 @@
           found[0].parentNode.removeChild(found[0]);
         }
         wrap.appendChild(copy);
+        add(left, el("p", "app-stage-tag", "Example"), wrap);
         if (test.arrows === false) {
-          wrap.appendChild(el("p", "app-small", "The app's arrow-button script is switched off while focus is in this test case, as it is on the test's own page. Press Back to leave the test case."));
+          left.appendChild(el("p", "app-small", "The app's arrow-button script is switched off while focus is in this test case, as it is on the test's own page. Press Back to leave the test case."));
         }
-        // Its Given, When, Then sits straight under the test case.
         if (cases.length === 1 && test.cases.length > 1) {
-          // One piece of markup with more than one test case: each set of
-          // criteria has its own label.
-          for (j = 0; j < test.cases.length; j += 1) {
-            caseName(wrap, test.cases[j].title);
-            wrap.appendChild(criteria(test.cases[j].steps));
-          }
+          // One example with more than one test case: buttons choose the
+          // test case whose steps are shown. The example stays in place.
+          caseChooser(chooser, right, test);
         } else if (test.cases[i]) {
-          wrap.appendChild(criteria(test.cases[i].steps));
+          caseSteps(right, test.cases[i]);
+        } else if (label && /^Test case/.test(label.textContent)) {
+          right.appendChild(el("h2", "app-case-title", label.textContent));
         }
-        holder.appendChild(wrap);
+        holder.appendChild(add(row, left, right));
         // The scripts of the test case, now that its markup is in the page.
         // The same text as in the file of the test, run without change.
         for (j = 0; j < scripts.length; j += 1) {
@@ -1395,17 +1400,27 @@
 
   // The Given, When, Then of a test case, from its test.md, as a list with
   // the first word of each line in bold.
+  // The steps of a test case: Given, When and Then, each with its lines.
+  // A line that starts with And or But belongs to the keyword before it.
+  // A keyword with more than one line shows them as a list. Every line
+  // keeps its words.
   function criteria(steps) {
-    var list = el("ul", "app-plain app-criteria"), i, parts, item;
+    var list = el("dl", "app-steps"), groups = [], i, parts, lines, n, ul;
     for (i = 0; i < steps.length; i += 1) {
       parts = /^(Given|When|Then|And|But)\s+(.*)$/.exec(steps[i]);
-      item = el("li");
-      if (parts) {
-        add(item, el("strong", "app-word", parts[1]), document.createTextNode(" " + parts[2]));
-      } else {
-        item.appendChild(document.createTextNode(steps[i]));
+      if (!parts) { groups.push(["", [steps[i]]]); }
+      else if ((parts[1] === "And" || parts[1] === "But") && groups.length) { groups[groups.length - 1][1].push((parts[1] === "But" ? "but " : "") + parts[2]); }
+      else { groups.push([parts[1], [parts[2]]]); }
+    }
+    for (i = 0; i < groups.length; i += 1) {
+      lines = groups[i][1];
+      list.appendChild(el("dt", "", groups[i][0]));
+      if (lines.length === 1) { list.appendChild(elRich("dd", "", lines[0])); }
+      else {
+        ul = el("ul", "");
+        for (n = 0; n < lines.length; n += 1) { ul.appendChild(elRich("li", "", lines[n])); }
+        list.appendChild(add(el("dd", ""), ul));
       }
-      list.appendChild(item);
     }
     return list;
   }
@@ -1428,12 +1443,38 @@
     return false;
   }
 
-  // The name of a test case: "Test case 1" as a small label, and the rest
-  // of the name as a heading.
-  function caseName(wrap, title) {
-    var at = title.indexOf(": "), name = at === -1 ? "" : title.slice(at + 2);
-    wrap.appendChild(el("p", "app-case-label", at === -1 ? title : title.slice(0, at)));
-    if (name) { wrap.appendChild(elRich("h2", "app-case-title", name.charAt(0) === "`" ? name : name.charAt(0).toUpperCase() + name.slice(1))); }
+  // The name and the steps of one test case.
+  function caseSteps(box, one) {
+    var at = one.title.indexOf(": "), name = at === -1 ? "" : one.title.slice(at + 2);
+    if (name && name.charAt(0) !== "`") { name = name.charAt(0).toUpperCase() + name.slice(1); }
+    box.appendChild(elRich("h2", "app-case-title", at === -1 ? one.title : one.title.slice(0, at) + ": " + name));
+    box.appendChild(criteria(one.steps));
+  }
+
+  // The test cases of one example: a button for each, and the steps of
+  // the test case that is chosen. Choosing changes the steps only.
+  function caseChooser(slot, box, test) {
+    var rowOf = el("div", "app-parts app-select app-select-inline"), body = el("div", "app-case-body"), buttons = [], n;
+    function show(index) {
+      var k;
+      top().caseShown = index;
+      for (k = 0; k < buttons.length; k += 1) {
+        buttons[k].className = k === index ? "app-btn is-selected" : "app-btn";
+        buttons[k].lastChild.textContent = k === index ? ", selected" : "";
+      }
+      while (body.firstChild) { body.removeChild(body.firstChild); }
+      caseSteps(body, test.cases[index]);
+    }
+    function picker(index) { return function () { show(index); }; }
+    rowOf.appendChild(el("span", "app-select-name", "Test cases"));
+    for (n = 0; n < test.cases.length; n += 1) {
+      buttons[n] = button("app-btn", "Test case " + (n + 1), "case-" + n, picker(n));
+      buttons[n].appendChild(el("span", "app-hidden", ""));
+      rowOf.appendChild(buttons[n]);
+    }
+    slot.appendChild(rowOf);
+    box.appendChild(body);
+    show(top().caseShown && top().caseShown < test.cases.length ? top().caseShown : 0);
   }
 
   function focusTest(holder, actions) {
@@ -1478,7 +1519,7 @@
     if (caseCount > 1) {
       // The result of the test: the weakest result of its test cases.
       line = el("li", "app-row app-row-static app-row-total");
-      line.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", "Overall result"), el("span", "app-row-line", "The weakest result among the test cases"), el("span", "app-hidden", "."))));
+      line.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", "Overall result"), el("span", "app-row-line", "Based on the lowest level of support recorded"), el("span", "app-hidden", "."))));
       for (j = 0; j < devices.length; j += 1) {
         text = el("span", "app-cell");
         text.appendChild(chip(testResult(test.slug, devices[j].id), devices[j].name, partRun(test.slug, devices[j].id), true));

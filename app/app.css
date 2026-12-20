@@ -2088,3 +2088,144 @@ button.app-tile.app-tile-strong:focus {
 	border-color: #f2f2f2;
 	color: #0f0f14;
 }
+
+/* ---------- The test page, reworked (20 Dec 2026) ---------- */
+
+/* An example and its test cases: the example on the left, the steps on
+   the right. On a narrow screen the steps go under the example. */
+.app-cases {
+	display: block;
+	margin: 1.2rem 0 0;
+}
+.app-test-row {
+	display: flex;
+	align-items: flex-start;
+	margin: 0 0 2rem;
+}
+.app-test-left {
+	flex: 0 0 47%;
+	min-width: 0;
+	margin-right: 3%;
+	box-sizing: border-box;
+}
+.app-test-right {
+	flex: 1 1 0;
+	min-width: 0;
+}
+@media (max-width: 60rem) {
+	.app-test-row { display: block; }
+	.app-test-left { margin: 0 0 1.2rem; }
+}
+
+/* The example is drawn as a screen: a black panel in a white frame, with
+   a tag. Nothing else in the app has this look. The app adds nothing
+   inside the example. */
+.app-stage-tag {
+	display: inline-block;
+	margin: 0;
+	padding: 0.15rem 0.6rem;
+	border-radius: 0.3rem 0.3rem 0 0;
+	background-color: #f2f2f2;
+	color: #0f0f14;
+	font-size: 0.75rem;
+	font-weight: bold;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+.app-case.app-stage {
+	flex: none;
+	margin: 0;
+	padding: 1rem 1.1rem;
+	border: 0.12rem solid #f2f2f2;
+	border-radius: 0 0.4rem 0.4rem 0.4rem;
+	background-color: #000;
+}
+.app-stage .test-case {
+	border: 0;
+	padding: 0;
+	background-color: transparent;
+}
+.app-stage + .app-small {
+	margin-top: 0.6rem;
+}
+/* A line that a test writes to show what its script did. */
+.app-stage [id$="-output"],
+.app-stage #mn-out,
+.app-stage #rn-out,
+.app-stage #rg-active-out,
+.app-stage #ra-plain-out,
+.app-stage #ra-app-out {
+	margin: 1rem 0 0;
+	padding: 0.55rem 0.8rem;
+	border: 0.06rem dashed #8a8a96;
+	border-radius: 0.3rem;
+	background-color: #17171f;
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	font-size: 0.9rem;
+	color: #d8d8e0;
+}
+
+/* The name of a test case, and its steps. The keywords are white: blue
+   is kept for focus and selection. */
+.app-test-right .app-case-title {
+	margin: 0 0 0.8rem;
+	font-size: 1.3rem;
+	font-weight: bold;
+	line-height: 1.25;
+}
+.app-case-body {
+	margin-top: 0.4rem;
+	padding-top: 0.9rem;
+	border-top: 0.06rem solid #5a5a66;
+}
+.app-steps {
+	margin: 0;
+}
+.app-steps dt {
+	float: left;
+	clear: left;
+	width: 4.2rem;
+	font-weight: bold;
+}
+.app-steps dd {
+	margin: 0 0 0.55rem 4.4rem;
+	min-height: 1.5em;
+}
+.app-steps ul {
+	margin: 0;
+	padding-left: 1.1rem;
+}
+.app-steps li {
+	margin: 0 0 0.2rem;
+}
+
+/* The overall result stands out from the rows for each test case. */
+.app-row-total {
+	background-color: #1c1c26;
+}
+.app-background .app-h2 + p {
+	margin-top: 0.8rem;
+}
+.app-background p {
+	margin-bottom: 0.9rem;
+}
+.app-test-nav {
+	margin-top: 2.4rem;
+}
+
+/* The test case buttons, in one line with their name. */
+.app-select-inline {
+	margin: 1rem 0 0;
+}
+.app-select-inline .app-select-name {
+	display: inline-block;
+	margin: 0 0.8rem 0 0;
+}
+.app-case-body {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+dl.app-steps {
+	padding: 0;
+}
