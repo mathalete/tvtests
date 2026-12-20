@@ -1,5 +1,5 @@
 ---
-name: `role="img"`
+name: `role="img"` with `aria-label`
 line: The screen reader announces the accessible name of an element with `role="img"`.
 tested: The `role="img"` attribute with `aria-label`
 needs: [5]

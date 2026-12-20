@@ -1,5 +1,5 @@
 ---
-name: `role="grid"`
+name: `role="grid"`, `role="row"` and `role="gridcell"`
 line: The screen reader announces a cell's position in rows and columns.
 tested: The `role="grid"`, `role="row"` and `role="gridcell"` attributes
 needs: [6, 2]

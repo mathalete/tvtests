@@ -7,7 +7,7 @@ technique: Custom techniques
 kind: listen
 browser_check: none
 method: The page has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script writes the row's name and the button's position into its `aria-label`. The row's name comes first only when focus has just entered the row. The page shows the name that the script set. Unlike the test "`aria-label` set on focus", no wording is written into the page for the script to use. The tester listens to the screen reader.
-related: [menu-name-on-focus, aria-label-on-focus, lists, headings, focus]
+related: [menu-name-on-focus, aria-label-on-focus, lists, headings, focus, role-grid]
 ---
 
 ## Test case 1: focus enters a row

@@ -1,5 +1,5 @@
 ---
-name: `<video>` element
+name: `<video>` element with `controls`
 line: The viewer can play and stop a video with the remote.
 tested: The `<video>` element with the `controls` attribute, which shows the browser's own play and pause controls
 needs: [3, 10]

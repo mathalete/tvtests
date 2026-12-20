@@ -1,5 +1,5 @@
 ---
-name: `<nav>` element
+name: `<nav>` element with `aria-label`
 line: The screen reader announces the name of a navigation landmark.
 tested: The `<nav>` element with `aria-label`
 needs: [2]

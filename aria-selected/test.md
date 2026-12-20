@@ -1,5 +1,5 @@
 ---
-name: `aria-selected` on a grid cell
+name: `aria-selected` on a `role="gridcell"`
 line: The screen reader announces that a grid cell is selected.
 tested: The `aria-selected` attribute on a `role="gridcell"` element that takes focus
 needs: [3, 7]

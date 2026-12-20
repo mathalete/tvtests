@@ -1,5 +1,5 @@
 ---
-name: `<label>` element
+name: `<label>` element with `for`
 line: The screen reader announces the field's label.
 tested: The `<label>` element with the `for` attribute
 needs: [3]

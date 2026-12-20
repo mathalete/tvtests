@@ -1,5 +1,5 @@
 ---
-name: `<svg>` element
+name: `<svg>` element with `role="img"` and `<title>`
 line: The screen reader announces the accessible name of an SVG image.
 tested: An `<svg>` with `role="img"` and a `<title>`
 needs: [5]

@@ -1,5 +1,5 @@
 ---
-name: `<track>` element
+name: `<track>` element with `kind="captions"`
 line: The video displays captions from a `<track>` element.
 tested: The `<track>` element with `kind="captions"`, on a video started by a button in the page
 needs: [10]

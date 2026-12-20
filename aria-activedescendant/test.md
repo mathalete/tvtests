@@ -1,5 +1,5 @@
 ---
-name: `aria-activedescendant` attribute
+name: `aria-activedescendant` and `aria-selected` in a `role="grid"`
 line: The screen reader announces the active cell while focus stays on the grid, and whether that cell is selected.
 tested: The `aria-activedescendant` attribute on a `role="grid"` element, with `aria-selected` on the active cell
 needs: [2, 3]

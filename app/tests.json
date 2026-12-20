@@ -515,7 +515,7 @@
  "tests": [
   {
    "slug": "link",
-   "name": "`<a>` element",
+   "name": "`<a>` element, with and without `href`",
    "line": "The screen reader announces the link's name and identifies it as a link.",
    "need": 3,
    "also": [
@@ -694,7 +694,7 @@
   },
   {
    "slug": "aria-activedescendant",
-   "name": "`aria-activedescendant` attribute",
+   "name": "`aria-activedescendant` and `aria-selected` in a `role=\"grid\"`",
    "line": "The screen reader announces the active cell while focus stays on the grid, and whether that cell is selected.",
    "need": 2,
    "also": [
@@ -774,7 +774,8 @@
     "aria-expanded",
     "aria-pressed",
     "disabled-state",
-    "button"
+    "button",
+    "aria-selected"
    ],
    "results": true
   },
@@ -1234,13 +1235,14 @@
     "aria-expanded",
     "aria-current",
     "disabled-state",
-    "button"
+    "button",
+    "aria-selected"
    ],
    "results": true
   },
   {
    "slug": "aria-selected",
-   "name": "`aria-selected` on a grid cell",
+   "name": "`aria-selected` on a `role=\"gridcell\"`",
    "line": "The screen reader announces that a grid cell is selected.",
    "need": 3,
    "also": [
@@ -1312,7 +1314,9 @@
    "related": [
     "remote-keys",
     "focus-visible",
-    "keydown"
+    "keydown",
+    "role-grid",
+    "roving-tabindex"
    ],
    "arrows": false,
    "results": true
@@ -1373,7 +1377,7 @@
   },
   {
    "slug": "autoplay",
-   "name": "`autoplay` attribute",
+   "name": "`autoplay` and `muted` attributes on a `<video>`",
    "line": "A muted video starts playing when the page loads.",
    "need": 7,
    "also": [
@@ -3001,7 +3005,7 @@
   },
   {
    "slug": "label",
-   "name": "`<label>` element",
+   "name": "`<label>` element with `for`",
    "line": "The screen reader announces the field's label.",
    "need": 3,
    "also": [],
@@ -3104,7 +3108,7 @@
   },
   {
    "slug": "landmarks",
-   "name": "`<nav>` element",
+   "name": "`<nav>` element with `aria-label`",
    "line": "The screen reader announces the name of a navigation landmark.",
    "need": 2,
    "also": [],
@@ -3329,7 +3333,7 @@
   },
   {
    "slug": "progressbar",
-   "name": "`<progress>` element and `role=\"progressbar\"`",
+   "name": "`<progress>` element, and `role=\"progressbar\"` with `aria-valuetext`",
    "line": "The screen reader announces progress through a programme.",
    "need": 2,
    "also": [
@@ -3510,13 +3514,15 @@
     "keydown",
     "focus",
     "spatial-nav",
-    "remote-keys"
+    "remote-keys",
+    "roving-tabindex",
+    "aria-activedescendant"
    ],
    "results": true
   },
   {
    "slug": "role-grid",
-   "name": "`role=\"grid\"`",
+   "name": "`role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"`",
    "line": "The screen reader announces a cell's position in rows and columns.",
    "need": 6,
    "also": [
@@ -3571,7 +3577,7 @@
   },
   {
    "slug": "role-img",
-   "name": "`role=\"img\"`",
+   "name": "`role=\"img\"` with `aria-label`",
    "line": "The screen reader announces the accessible name of an element with `role=\"img\"`.",
    "need": 5,
    "also": [],
@@ -3639,7 +3645,7 @@
   },
   {
    "slug": "role-tab",
-   "name": "`role=\"tablist\"`, `role=\"tab\"` and `role=\"tabpanel\"`",
+   "name": "`role=\"tablist\"`, `role=\"tab\"`, `role=\"tabpanel\"` and `aria-selected`",
    "line": "The screen reader announces which tab is selected, and the name of its panel.",
    "need": 2,
    "also": [
@@ -3698,13 +3704,15 @@
     "headings",
     "landmarks",
     "lists",
-    "aria-owns"
+    "aria-owns",
+    "aria-selected",
+    "role-grid"
    ],
    "results": true
   },
   {
    "slug": "roving-tabindex",
-   "name": "Roving `tabindex`",
+   "name": "Roving `tabindex` and `aria-selected` on a `role=\"gridcell\"`",
    "line": "The page's script moves focus between grid cells, and the screen reader announces each cell and whether it is selected.",
    "need": 2,
    "also": [
@@ -3807,7 +3815,8 @@
     "aria-label-on-focus",
     "lists",
     "headings",
-    "focus"
+    "focus",
+    "role-grid"
    ],
    "results": true
   },
@@ -3857,7 +3866,7 @@
   },
   {
    "slug": "svg",
-   "name": "`<svg>` element",
+   "name": "`<svg>` element with `role=\"img\"` and `<title>`",
    "line": "The screen reader announces the accessible name of an SVG image.",
    "need": 5,
    "also": [],
@@ -3888,7 +3897,7 @@
   },
   {
    "slug": "tabindex",
-   "name": "`tabindex` attribute",
+   "name": "`tabindex=\"0\"` and `tabindex=\"-1\"`",
    "line": "An element that is not a control can take focus, from the remote or when the page moves focus to it.",
    "need": 1,
    "also": [
@@ -3932,7 +3941,9 @@
    "related": [
     "focus",
     "headings",
-    "button"
+    "button",
+    "roving-tabindex",
+    "aria-activedescendant"
    ],
    "results": true
   },
@@ -3978,7 +3989,7 @@
   },
   {
    "slug": "captions",
-   "name": "`<track>` element",
+   "name": "`<track>` element with `kind=\"captions\"`",
    "line": "The video displays captions from a `<track>` element.",
    "need": 10,
    "also": [],
@@ -4052,13 +4063,14 @@
     "headings",
     "landmarks",
     "aria-owns",
-    "role-tab"
+    "role-tab",
+    "role-grid"
    ],
    "results": true
   },
   {
    "slug": "video",
-   "name": "`<video>` element",
+   "name": "`<video>` element with `controls`",
    "line": "The viewer can play and stop a video with the remote.",
    "need": 3,
    "also": [

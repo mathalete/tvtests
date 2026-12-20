@@ -7,7 +7,7 @@ technique: Focus and interaction
 kind: report
 browser_check: none
 method: The page listens for `keydown` and `focusin` events on two rows of buttons outside an element with `role="application"` and on two rows inside one, and shows the events it receives. The app's own arrow-button script moves focus when it receives a `keydown` event.
-related: [keydown, focus, spatial-nav, remote-keys]
+related: [keydown, focus, spatial-nav, remote-keys, roving-tabindex, aria-activedescendant]
 ---
 
 ## Test case 1: buttons outside `role="application"`

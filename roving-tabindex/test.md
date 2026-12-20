@@ -1,5 +1,5 @@
 ---
-name: Roving `tabindex`
+name: Roving `tabindex` and `aria-selected` on a `role="gridcell"`
 line: The page's script moves focus between grid cells, and the screen reader announces each cell and whether it is selected.
 tested: A roving `tabindex` on `role="gridcell"` elements, with `aria-selected` on the cell
 needs: [2, 3]

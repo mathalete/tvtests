@@ -49,7 +49,7 @@
     <li><a href="input-type-password/"><code>&lt;input type="password"&gt;</code></a></li>
     <li><a href="input-type-search/"><code>&lt;input type="search"&gt;</code></a></li>
     <li><a href="input-type-text/"><code>&lt;input type="text"&gt;</code></a></li>
-    <li><a href="label/"><code>&lt;label&gt;</code> element</a></li>
+    <li><a href="label/"><code>&lt;label&gt;</code> element with <code>for</code></a></li>
     <li><a href="radio/"><code>&lt;input type="radio"&gt;</code></a></li>
     <li><a href="range/"><code>&lt;input type="range"&gt;</code></a></li>
     <li><a href="select/"><code>&lt;select&gt;</code> element</a></li>
@@ -72,7 +72,7 @@
     <li><a href="alt-text-focusable/"><code>alt</code> attribute on an <code>&lt;img&gt;</code> in a button or link</a></li>
     <li><a href="alt-text-standalone/"><code>alt</code> attribute on an <code>&lt;img&gt;</code></a></li>
     <li><a href="decorative-images/"><code>alt=""</code> attribute</a></li>
-    <li><a href="svg/"><code>&lt;svg&gt;</code> element</a></li>
+    <li><a href="svg/"><code>&lt;svg&gt;</code> element with <code>role="img"</code> and <code>&lt;title&gt;</code></a></li>
   </ul>
   <p class="top-link"><a href="#top">Back to top</a></p>
   <h2>Interaction</h2>
@@ -80,7 +80,7 @@
     <li><a href="blur/"><code>blur</code> event</a></li>
     <li><a href="click/"><code>click</code> event</a></li>
     <li><a href="focus/"><code>focus</code> event</a></li>
-    <li><a href="tabindex/"><code>tabindex</code> attribute</a></li>
+    <li><a href="tabindex/"><code>tabindex="0"</code> and <code>tabindex="-1"</code></a></li>
     <li><a href="role-application/"><code>role="application"</code></a></li>
     <li><a href="focus-visible/"><code>:focus</code> and <code>:focus-visible</code> selectors</a></li>
     <li><a href="focusin/"><code>focusin</code> event</a></li>
@@ -93,10 +93,10 @@
   <p class="top-link"><a href="#top">Back to top</a></p>
   <h2>Media</h2>
   <ul>
-    <li><a href="autoplay/"><code>autoplay</code> attribute</a></li>
-    <li><a href="captions/"><code>&lt;track&gt;</code> element</a></li>
-    <li><a href="progressbar/"><code>&lt;progress&gt;</code> element and <code>role="progressbar"</code></a></li>
-    <li><a href="video/"><code>&lt;video&gt;</code> element</a></li>
+    <li><a href="autoplay/"><code>autoplay</code> and <code>muted</code> attributes on a <code>&lt;video&gt;</code></a></li>
+    <li><a href="captions/"><code>&lt;track&gt;</code> element with <code>kind="captions"</code></a></li>
+    <li><a href="progressbar/"><code>&lt;progress&gt;</code> element, and <code>role="progressbar"</code> with <code>aria-valuetext</code></a></li>
+    <li><a href="video/"><code>&lt;video&gt;</code> element with <code>controls</code></a></li>
   </ul>
   <p class="top-link"><a href="#top">Back to top</a></p>
   <h2>Navigation</h2>
@@ -129,12 +129,12 @@
   <h2>Semantics</h2>
   <ul>
     <li><a href="dialog/"><code>&lt;dialog&gt;</code> element</a></li>
-    <li><a href="role-tab/"><code>role="tablist"</code>, <code>role="tab"</code> and <code>role="tabpanel"</code></a></li>
-    <li><a href="role-grid/"><code>role="grid"</code></a></li>
-    <li><a href="aria-activedescendant/"><code>aria-activedescendant</code> attribute</a></li>
-    <li><a href="aria-selected/"><code>aria-selected</code> on a grid cell</a></li>
-    <li><a href="roving-tabindex/">Roving <code>tabindex</code></a></li>
-    <li><a href="link/"><code>&lt;a&gt;</code> element</a></li>
+    <li><a href="role-tab/"><code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code> and <code>aria-selected</code></a></li>
+    <li><a href="role-grid/"><code>role="grid"</code>, <code>role="row"</code> and <code>role="gridcell"</code></a></li>
+    <li><a href="aria-activedescendant/"><code>aria-activedescendant</code> and <code>aria-selected</code> in a <code>role="grid"</code></a></li>
+    <li><a href="aria-selected/"><code>aria-selected</code> on a <code>role="gridcell"</code></a></li>
+    <li><a href="roving-tabindex/">Roving <code>tabindex</code> and <code>aria-selected</code> on a <code>role="gridcell"</code></a></li>
+    <li><a href="link/"><code>&lt;a&gt;</code> element, with and without <code>href</code></a></li>
     <li><a href="aria-disabled/"><code>aria-disabled</code> attribute</a></li>
     <li><a href="aria-current/"><code>aria-current</code> attribute</a></li>
     <li><a href="aria-describedby/"><code>aria-describedby</code> attribute</a></li>
@@ -143,13 +143,13 @@
     <li><a href="aria-labelledby/"><code>aria-labelledby</code> attribute</a></li>
     <li><a href="aria-owns/"><code>aria-owns</code> attribute</a></li>
     <li><a href="aria-pressed/"><code>aria-pressed</code> attribute</a></li>
-    <li><a href="role-img/"><code>role="img"</code></a></li>
+    <li><a href="role-img/"><code>role="img"</code> with <code>aria-label</code></a></li>
   </ul>
   <p class="top-link"><a href="#top">Back to top</a></p>
   <h2>Structure</h2>
   <ul>
     <li><a href="headings/"><code>&lt;h3&gt;</code> element</a></li>
-    <li><a href="landmarks/"><code>&lt;nav&gt;</code> element</a></li>
+    <li><a href="landmarks/"><code>&lt;nav&gt;</code> element with <code>aria-label</code></a></li>
     <li><a href="lists/"><code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> elements</a></li>
   </ul>
   <p class="top-link"><a href="#top">Back to top</a></p>

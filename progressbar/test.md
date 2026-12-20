@@ -1,5 +1,5 @@
 ---
-name: `<progress>` element and `role="progressbar"`
+name: `<progress>` element, and `role="progressbar"` with `aria-valuetext`
 line: The screen reader announces progress through a programme.
 tested: The `<progress>` element with a `<label>`, and the `role="progressbar"` attribute with `aria-valuetext`
 needs: [2, 3]
