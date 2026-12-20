@@ -559,12 +559,23 @@
   }
 
   function nextUntested() {
-    var i, j, list;
+    var i, j, list, value;
     for (i = 0; i < data.needs.length; i += 1) {
       list = testsIn("need", data.needs[i].id);
       for (j = 0; j < list.length; j += 1) {
         if (list[j].need === data.needs[i].id && testResult(list[j].slug, shownDevice()) === "u") {
           return { kind: "need", id: data.needs[i].id, slug: list[j].slug };
+        }
+      }
+    }
+    // No test is without a result: the first that has test cases still
+    // to run.
+    for (i = 0; i < data.needs.length; i += 1) {
+      list = testsIn("need", data.needs[i].id);
+      for (j = 0; j < list.length; j += 1) {
+        value = testResult(list[j].slug, shownDevice());
+        if (list[j].need === data.needs[i].id && value !== "o" && value !== "h" && !isComplete(list[j].slug, shownDevice())) {
+          return { kind: "need", id: data.needs[i].id, slug: list[j].slug, partly: true };
         }
       }
     }
@@ -611,6 +622,23 @@
     return names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join("");
   }
 
+  // The six ways in to the tests and results of every platform: three in
+  // one list and three in another.
+  function waysIn(first, second) {
+    var compare = compareCounts(), required = 0, custom = testsIn("cat", "Custom techniques"), i;
+    for (i = 0; i < data.tests.length; i += 1) { if (data.tests[i].hbbtv === "every" || data.tests[i].hbbtv === "feature") { required += 1; } }
+    first.appendChild(homeTile("Results by user need", data.needs.length + " viewer needs", "byneed", function () { openPart("results", PART.byNeed); }));
+    if (compare.names.length > 1) {
+      first.appendChild(homeTile("Compare platforms", compare.differ + (compare.differ === 1 ? " test where support varies" : " tests where support varies"), "compare", function () { compareGroup = "differ"; openPart("results", PART.compare); }));
+    }
+    first.appendChild(homeTile("Browse all tests", data.tests.length + " accessibility tests", "alltests", function () { openPart("tests", PART.allTests); }));
+    second.appendChild(homeTile("HbbTV requirements", required + (required === 1 ? " test" : " tests"), "hbbtv", function () { openPart("tests", PART.hbbtv); }));
+    if (custom.length) {
+      second.appendChild(homeTile("Custom techniques", custom.length + (custom.length === 1 ? " test" : " tests"), "custom", function () { go("cat", "Custom techniques"); }));
+    }
+    second.appendChild(homeTile("Understanding the results", "How support is assessed", "understand", function () { openPart("about", PART.interpreting); }));
+  }
+
   function drawHome() {
     var tv = deviceById(shownDevice());
     var first = el("ul", "app-home-row app-home-primary"), second = el("ul", "app-home-row app-home-secondary");
@@ -648,14 +676,14 @@
         });
         top = el("span", "app-home-top");
         add(top, add(el("span", "app-row-main"),
-          add(el("span", "app-home-label", "Next test"), el("span", "app-hidden", ".")),
+          add(el("span", "app-home-label", "Next test"), el("span", "app-home-why", next.partly ? " \u00b7 the first with test cases still to run" : " \u00b7 the first with no result, in the order of the user needs"), el("span", "app-hidden", ".")),
           add(elRich("span", "app-tile-name", testBySlug(next.slug).name), el("span", "app-hidden", ".")),
           add(elRich("span", "app-tile-line", testBySlug(next.slug).line), el("span", "app-hidden", " "))), arrow());
         add(hero, top, progress);
         hero.setAttribute("data-first", "");
         main.appendChild(add(el("ul", "app-home-row"), add(el("li"), hero)));
       } else {
-        main.appendChild(add(el("p", "app-home-done"), progress));
+        main.appendChild(add(el("p", "app-home-done"), el("strong", "", "Every test has a result for all of its test cases on " + tv.name + "."), progress));
       }
       if (left.length) {
         second.appendChild(homeTile("Remaining tests", left.length + (left.length === 1 ? " test" : " tests") + (counts.run > whole ? ", " + (counts.run - whole) + " partly run" : ""), "todo", function () { go("todo"); }));
@@ -665,6 +693,11 @@
       second.className = "app-home-row app-home-actions";
       main.appendChild(second);
       if (!next) { second.firstChild.firstChild.setAttribute("data-first", ""); }
+      // The ways in that are not about this platform.
+      first.className = "app-home-row app-home-secondary app-home-compact";
+      second = el("ul", "app-home-row app-home-secondary app-home-compact");
+      waysIn(first, second);
+      add(main, first, second);
       return;
     }
 
@@ -672,18 +705,7 @@
     // is, and ways in. Three main ways in, then three smaller ones.
     main.appendChild(el("p", "app-home-intro", "Understand which web accessibility features work across TVs and streaming devices, and how they can help meet the needs of viewers with sight loss."));
     compare = compareCounts();
-    for (i = 0; i < data.tests.length; i += 1) { if (data.tests[i].hbbtv === "every" || data.tests[i].hbbtv === "feature") { required += 1; } }
-    custom = testsIn("cat", "Custom techniques");
-    first.appendChild(homeTile("Results by user need", data.needs.length + " viewer needs", "byneed", function () { openPart("results", PART.byNeed); }));
-    if (compare.names.length > 1) {
-      first.appendChild(homeTile("Compare platforms", compare.differ + (compare.differ === 1 ? " test where support varies" : " tests where support varies"), "compare", function () { compareGroup = "differ"; openPart("results", PART.compare); }));
-    }
-    first.appendChild(homeTile("Browse all tests", data.tests.length + " accessibility tests", "alltests", function () { openPart("tests", PART.allTests); }));
-    second.appendChild(homeTile("HbbTV requirements", required + (required === 1 ? " test" : " tests"), "hbbtv", function () { openPart("tests", PART.hbbtv); }));
-    if (custom.length) {
-      second.appendChild(homeTile("Custom techniques", custom.length + (custom.length === 1 ? " test" : " tests"), "custom", function () { go("cat", "Custom techniques"); }));
-    }
-    second.appendChild(homeTile("Understanding the results", "How support is assessed", "understand", function () { openPart("about", PART.interpreting); }));
+    waysIn(first, second);
     first.firstChild.firstChild.setAttribute("data-first", "");
     add(main, first, second);
 

@@ -43,12 +43,12 @@
           if (!isSelect(e) || !start) return;
           held = new Date().getTime() - start;
           if (!repeats) {
-            out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: 0';
+            out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: 0. Repeats in each second: 0.';
           } else {
             rate = repeats > 1 ? Math.round(10 * (repeats - 1) * 1000 / (last - first)) / 10 : 0;
             out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: ' + repeats +
               '. Time before the first repeat: ' + (first - start) + ' milliseconds.' +
-              (rate ? ' Repeats in each second: ' + rate + '.' : '');
+              ' Repeats in each second: ' + rate + '.';
           }
           start = 0;
         });
