@@ -2049,3 +2049,33 @@ button.app-tile.app-tile-strong {
 	max-width: 52rem;
 	font-size: 0.9rem;
 }
+
+/* The selected choice has a line under it as well as its colour, so the
+   state does not depend on colour alone. The line is a border on a
+   pseudo-element: a box shadow or a background is removed in forced
+   colours, and a border is kept. left, right and bottom are used, not
+   inset, which older TV browsers do not have. */
+.app-parts .app-btn,
+.app-sorts .app-btn,
+.app-picks .app-btn {
+	position: relative;
+}
+.app-parts .is-selected::after,
+.app-sorts .is-selected::after,
+.app-picks .is-selected::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	border-bottom: 0.25rem solid #9db8ff;
+}
+.app-parts .app-btn.is-selected:focus,
+.app-sorts .app-btn.is-selected:focus {
+	box-shadow: none;
+}
+.app-parts .is-selected:focus::after,
+.app-sorts .is-selected:focus::after,
+.app-picks .is-selected:focus::after {
+	border-bottom-color: #2f55c4;
+}

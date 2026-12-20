@@ -1979,8 +1979,11 @@
   // One part of a record, with a label that says what kind of thing it is.
   // A table of text. A cell that is a pair of strings shows the first as
   // its main text and the second as a smaller line under it.
-  function table(heads, rows) {
+  function table(heads, rows, caption) {
     var node = el("table", "app-table"), head = el("tr"), body = el("tbody"), r, c, row, cell;
+    // The caption names the table for a screen reader. The heading above
+    // the table names it on screen.
+    if (caption) { node.appendChild(el("caption", "app-hidden", caption)); }
     for (c = 0; c < heads.length; c += 1) { cell = el("th", "", heads[c]); cell.setAttribute("scope", "col"); head.appendChild(cell); }
     node.appendChild(add(el("thead"), head));
     for (r = 0; r < rows.length; r += 1) {
@@ -2255,7 +2258,7 @@
       for (i = 0; i < setting.parts.length; i += 1) {
         rows.push([[setting.parts[i].name, setting.parts[i].says], setting.parts[i].options || "Not recorded", setting.parts[i].used || "Not recorded"]);
       }
-      main.appendChild(table(["Setting", "Available options", "Used during testing"], rows));
+      main.appendChild(table(["Setting", "Available options", "Used during testing"], rows, "The options of " + setting.name + ", and the value used during testing"));
       if (setting.used) { main.appendChild(elRich("p", "app-small", setting.used)); }
     } else if (setting.options || setting.used) {
       main.appendChild(el("h2", "app-h2", "Options"));
