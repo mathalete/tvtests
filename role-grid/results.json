@@ -36,6 +36,40 @@
    "result": "x",
    "heard": "Golf, button. Press Select to activate. Column 2. Darts, button. Press Select to activate. Column 3. Rugby, button. Press Select to activate. Column 3. Bowls, button. Press Select to activate.",
    "note": "The Down arrow button did not move TalkBack to the button below. The Right arrow button moved TalkBack through the buttons in the sequence of the page, and TalkBack said the column of each. \"Judo\" and \"Polo\" were passed and their words were not recorded."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "p",
+   "heard": "News, button. Films, button. Sport. Drama. Arts. Music. Sport. Drama, button.",
+   "note": "Voice Guide announced the name of each button. It did not announce a position in the grid, the name of the grid, or that it is a grid or a table."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 2,
+   "result": "p",
+   "heard": "Comedy, table cell. History, table cell. Science, table cell. Travel, table cell. Nature, table cell.",
+   "note": "Voice Guide announced the name of the active cell and \"table cell\" each time the active cell changed. It did not announce the row or the column.",
+   "showed": "Active cell: History, row 1, column 2. The line changed with each press of an arrow button. The grid had a focus outline, and so did the active cell."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 3,
+   "result": "p",
+   "heard": "Golf, button. Darts, button. Polo, button. Judo, button. Rugby, button.",
+   "note": "The Down arrow button moved focus from \"Darts\" to \"Polo\", the button below it. Voice Guide announced the name of each button and \"button\". It did not announce a position in the grid."
   }
  ]
 }
