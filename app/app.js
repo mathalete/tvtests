@@ -2001,25 +2001,30 @@
     var list = [], i;
     function partFor(tv) {
       return { label: tv.name, build: function (box) {
-        var facts = el("dl", "app-facts app-facts-two"), counts = tally(data.tests, tv.id), date = lastTested(tv.id), rows, j, pair, all, g;
+        var counts = tally(data.tests, tv.id), date = lastTested(tv.id), groups, wrap, block, facts, rows, n, j, all, g, head;
         var none = "Not recorded";
-        rows = [["Type", tv.kind || none], ["Model", tv.model || none]];
-        if (tv.connected) { rows.push(["Connected to", tv.connected]); }
-        rows.push(["Operating system", tv.os || none], ["Browser", tv.browser || none]);
-        if (tv.hbbtv) { rows.push(["HbbTV", tv.hbbtv]); }
-        rows.push(
-          ["Screen reader", tv.readerVersion || tv.reader + ". The version is not recorded."],
-          ["Screen reader settings", tv.setup || none],
-          ["Test environment", tv.where || none],
-          ["Tests with results", counts.run + " of " + counts.all],
-          ["Last tested", date ? formatDate(date) : "No tests run yet"]);
+        // The details of the platform, in three groups.
+        groups = [
+          ["Device", [["Type", tv.kind || none], ["Model", tv.model || none]]],
+          ["Software", [["Operating system", tv.os || none], ["Browser", tv.browser || none]]],
+          ["Testing", [["Screen reader settings", tv.setup || none], ["Test environment", tv.where || none],
+            ["Tests with results", counts.run + " of " + counts.all], ["Last tested", date ? formatDate(date) : "No tests run yet"]]]
+        ];
+        if (tv.connected) { groups[0][1].push(["Connected to", tv.connected]); }
+        if (tv.hbbtv) { groups[1][1].push(["HbbTV", tv.hbbtv]); }
+        groups[1][1].push(["Screen reader", tv.readerVersion || tv.reader + ". The version is not recorded."]);
         box.appendChild(el("h2", "app-hidden", tv.name));
-        for (j = 0; j < rows.length; j += 1) {
-          pair = el("div");
-          add(pair, el("dt", "", rows[j][0]), el("dd", "", rows[j][1]));
-          facts.appendChild(pair);
+        wrap = el("div", "app-groups");
+        for (n = 0; n < groups.length; n += 1) {
+          block = el("div", "app-group");
+          block.appendChild(el("h3", "app-group-name", groups[n][0]));
+          facts = el("dl", "app-facts");
+          rows = groups[n][1];
+          for (j = 0; j < rows.length; j += 1) { facts.appendChild(add(el("div"), el("dt", "", rows[j][0]), el("dd", "", rows[j][1]))); }
+          block.appendChild(facts);
+          wrap.appendChild(block);
         }
-        box.appendChild(facts);
+        box.appendChild(wrap);
         // The accessibility settings of the platform, a group at a time.
         box.appendChild(el("h2", "app-h2", "Accessibility settings"));
         all = (data.settings || {})[tv.id];
@@ -2028,9 +2033,14 @@
           return;
         }
         box.appendChild(el("p", "app-small", "From: " + all.from + " The line under each name is the description shown on the TV. Select a setting to see whether an app can detect it, and the tests that use it."));
+        // One line of column names for every group of settings.
+        head = el("div", "app-cols app-cols-go");
+        head.setAttribute("aria-hidden", "true");
+        add(head, el("span", "", "Setting"), el("span", "app-cell app-cell-answer", "Can an app detect that it is on?"));
+        box.appendChild(head);
         for (g = 0; g < all.groups.length; g += 1) {
-          box.appendChild(el("h3", "app-h3", all.groups[g].name));
-          settingRows(box, tv.id, all.groups[g], g);
+          box.appendChild(el("h3", "app-set-group", all.groups[g].name));
+          settingRows(box, tv.id, all.groups[g], g, true);
         }
       } };
     }
@@ -2062,15 +2072,19 @@
 
   // The rows for one group of settings: the name, the description shown
   // on the TV, and whether an app can detect that the setting is on.
-  function settingRows(box, id, group, index) {
+  function settingRows(box, id, group, index, plain) {
     var rows = el("ul", "app-list"), head = el("div", "app-cols app-cols-go"), i, item, row, cell;
-    head.setAttribute("aria-hidden", "true");
-    add(head, el("span", "", group.settings.length + (group.settings.length === 1 ? " setting" : " settings")),
-      el("span", "app-cell app-cell-answer", "Can an app detect that it is on?"));
-    box.appendChild(head);
+    // On a page that lists every group, the column names are shown once
+    // above the groups, and the rows have a neutral surface.
+    if (!plain) {
+      head.setAttribute("aria-hidden", "true");
+      add(head, el("span", "", group.settings.length + (group.settings.length === 1 ? " setting" : " settings")),
+        el("span", "app-cell app-cell-answer", "Can an app detect that it is on?"));
+      box.appendChild(head);
+    }
     for (i = 0; i < group.settings.length; i += 1) {
       item = el("li");
-      row = button("app-row", null, "setting-" + index + "-" + i, (function (place) {
+      row = button(plain ? "app-row app-row-plain" : "app-row", null, "setting-" + index + "-" + i, (function (place) {
         return function () { go("setting", { device: id, group: index, place: place }); };
       }(i)));
       cell = el("span", "app-cell app-cell-answer");
