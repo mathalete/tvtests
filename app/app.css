@@ -1594,3 +1594,33 @@ button.app-tile {
 	display: block;
 	font-size: 1.2rem;
 }
+
+/* The user needs that a category's tests mainly support: a quiet line
+   under the summary, with the accent colour on its left edge. Each need
+   is a small button with no border until it has focus. */
+.app-supports {
+	margin: 0 0 1.2rem;
+	padding: 0.15rem 0 0.15rem 0.9rem;
+	border-left: 0.2rem solid #9db8ff;
+}
+.app-supports-label {
+	display: block;
+	margin-bottom: 0.3rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #c8c8d2;
+}
+.app-btn.app-supports-need {
+	margin: 0 0.5rem 0.3rem 0;
+	padding: 0.2rem 0.7rem;
+	border-color: transparent;
+	border-radius: 1rem;
+	background-color: #1a2038;
+	font-size: 0.9rem;
+	color: #f2f2f2;
+}
+.app-btn.app-supports-need:focus {
+	background-color: #f2f2f2;
+	color: #0f0f14;
+}

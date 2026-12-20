@@ -827,16 +827,16 @@
   // its tests mainly support. A need is listed when it is the main need of
   // at least half as many tests as the most common need in the category.
   function catTop(box, name, tests) {
-    var counts = {}, most = 0, row = el("div", "app-actions"), i, id;
+    var counts = {}, most = 0, row = el("div", "app-supports"), i, id;
     if (data.catSummaries && data.catSummaries[name]) { box.appendChild(el("p", "app-p", data.catSummaries[name])); }
     for (i = 0; i < tests.length; i += 1) {
       counts[tests[i].need] = (counts[tests[i].need] || 0) + 1;
       if (counts[tests[i].need] > most) { most = counts[tests[i].need]; }
     }
-    row.appendChild(el("span", "app-small app-sorts-label", "Mainly supports:"));
+    row.appendChild(el("span", "app-supports-label", "Mainly supports"));
     for (i = 0; i < data.needs.length; i += 1) {
       id = data.needs[i].id;
-      if (counts[id] && counts[id] * 2 >= most) { row.appendChild(button("app-btn", data.needs[i].title, "catneed-" + id, needOpener(id))); }
+      if (counts[id] && counts[id] * 2 >= most) { row.appendChild(button("app-btn app-supports-need", data.needs[i].title, "catneed-" + id, needOpener(id))); }
     }
     box.appendChild(row);
   }
