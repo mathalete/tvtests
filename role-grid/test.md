@@ -1,15 +1,15 @@
 ---
 name: `role="grid"`
 line: The screen reader announces a cell's position in rows and columns, and whether a cell is selected.
-tested: The `role="grid"`, `role="row"` and `role="gridcell"` attributes, `aria-activedescendant` and `aria-selected`
+tested: The `role="grid"`, `role="row"` and `role="gridcell"` attributes, `aria-activedescendant`, `aria-selected` and a roving `tabindex`
 needs: [6, 2]
 technique: Semantics
 kind: listen
 browser_check: none
-method: The page has four grids. The first and third contain only markup. In the second, a script updates `aria-activedescendant` when an arrow button is pressed, and focus stays on the grid. In the fourth, each cell takes focus, and a script changes `aria-selected` on a cell when the Select button is pressed. The tester listens to the screen reader.
+method: The page has five grids. The first and third contain only markup. In the second, a script updates `aria-activedescendant` when an arrow button is pressed, and focus stays on the grid. In the fourth, each cell takes focus, and a script changes `aria-selected` on a cell when the Select button is pressed. In the fifth, one cell at a time has `tabindex="0"`, and a script moves focus and the `tabindex="0"` when the Left or Right arrow button is pressed, as in the grid pattern of the ARIA Authoring Practices Guide. The tester listens to the screen reader.
 related: [role-tab, lists, aria-owns, spatial-nav]
 hbbtv: feature
-hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell. Clause 15.3.6.7 requires it to convey the state of `aria-selected`, which test case 4 uses. The specification does not mention `aria-activedescendant`, which test case 2 uses.
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell. Clause 15.3.6.7 requires it to convey the state of `aria-selected`, which test cases 4 and 5 use. The specification does not mention `aria-activedescendant`, which test case 2 uses.
 ---
 
 ## Test case 1: focus moves to a button in each cell
@@ -56,3 +56,19 @@ Code: `aria-selected="true"`
 - When I move focus to the "Quiz" cell and press the Select button
 - Then the page shows "Selected: Crime, Quiz."
 - And the screen reader announces that "Quiz" is selected
+
+## Test case 5: a roving `tabindex`, with `aria-selected` on the cell
+
+Code: `tabindex="-1"`
+
+- Given the screen reader is on
+- When I move focus into the "Choose genre" grid
+- Then focus is on the "Opera" cell
+- And the screen reader announces "Opera"
+- And the screen reader announces that it is selected
+- When I press the Right arrow button
+- Then focus moves to the "Jazz" cell
+- And the screen reader announces "Jazz"
+- When I press the Select button
+- Then the page shows "Selected: Jazz."
+- And the screen reader announces that "Jazz" is selected

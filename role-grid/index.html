@@ -132,6 +132,72 @@
     </script>
   </div>
 
+  <p>Test case 5: a roving <code>tabindex</code>, with <code>aria-selected</code> on the cell.</p>
+  <div class="test-case">
+    <div role="grid" id="rg-rove" aria-label="Choose genre">
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell" tabindex="0" aria-selected="true" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid currentColor;">Opera</span>
+        <span role="gridcell" tabindex="-1" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px dashed currentColor;">Jazz</span>
+        <span role="gridcell" tabindex="-1" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px dashed currentColor;">Folk</span>
+      </div>
+    </div>
+    <p id="rg-rove-output">Selected: Opera.</p>
+    <script>
+      (function () {
+        var grid = document.getElementById('rg-rove');
+        var out = document.getElementById('rg-rove-output');
+        var cells = grid.querySelectorAll('[role="gridcell"]');
+
+        function placeOf(cell) {
+          var i;
+          for (i = 0; i < cells.length; i += 1) { if (cells[i] === cell) { return i; } }
+          return -1;
+        }
+
+        // The Select button selects the cell. One cell is selected at a
+        // time: the cell gets aria-selected="true" and the others get
+        // aria-selected="false". The selected cell has a solid border.
+        function select(cell) {
+          var i;
+          for (i = 0; i < cells.length; i += 1) {
+            cells[i].setAttribute('aria-selected', cells[i] === cell ? 'true' : 'false');
+            cells[i].style.borderStyle = cells[i] === cell ? 'solid' : 'dashed';
+          }
+          out.textContent = 'Selected: ' + cell.textContent + '.';
+        }
+
+        // A roving tabindex, as in the grid pattern of the ARIA Authoring
+        // Practices Guide: one cell in the grid has tabindex="0" and can
+        // take focus from outside. The others have tabindex="-1". The
+        // Left and Right arrow buttons move focus with this script, which
+        // also moves the tabindex="0" to the cell that has focus.
+        grid.addEventListener('keydown', function (e) {
+          var at = placeOf(e.target), to = at;
+          if (at < 0) { return; }
+          if (e.keyCode === 13 || e.keyCode === 32 || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select(e.target);
+            return;
+          }
+          if (e.keyCode === 39 || e.key === 'ArrowRight' || e.key === 'Right') { to = at + 1; }
+          if (e.keyCode === 37 || e.key === 'ArrowLeft' || e.key === 'Left') { to = at - 1; }
+          // At an end of the row the press is left alone, so focus can
+          // leave the grid.
+          if (to === at || to < 0 || to >= cells.length) { return; }
+          e.preventDefault();
+          e.stopPropagation();
+          cells[at].setAttribute('tabindex', '-1');
+          cells[to].setAttribute('tabindex', '0');
+          cells[to].focus();
+        });
+
+        grid.addEventListener('click', function (e) {
+          if (placeOf(e.target) > -1) { select(e.target); }
+        });
+      })();
+    </script>
+  </div>
+
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
@@ -139,6 +205,7 @@
     <li>Screen reader: With focus on the second grid, the screen reader says the active cell when an arrow button is pressed</li>
     <li>Screen reader: In the third grid, the Down arrow button moves focus to the button below</li>
     <li>Screen reader: In the fourth grid, the screen reader says that a cell is selected</li>
+    <li>Screen reader: In the fifth grid, the arrow buttons move focus between the cells, and the screen reader says that a cell is selected</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>
