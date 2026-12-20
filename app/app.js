@@ -2343,14 +2343,56 @@
       box.appendChild(wrap);
       return wrap;
     }
+    // About is the documentation of the app: a contents menu in groups on
+    // the left, and one topic to read on the right. The topic on show is
+    // marked in the menu. The reading pane takes focus as a whole, so
+    // that the Up and Down buttons can scroll a topic that has nothing
+    // to select in it.
+    function docs(list) {
+      var groups = [["About the tests", [0, 1, 2]], ["Running tests", [3, 4, 5]], ["Understanding results", [6, 8, 9, 7]], ["Device information", [10]]];
+      var wrap = el("div", "app-doc"), toc = el("nav", "app-toc"), pane = el("div", "app-doc-pane"), buttons = [], g, n, at;
+      function show(index) {
+        var k;
+        top().part = index;
+        while (pane.firstChild) { pane.removeChild(pane.firstChild); }
+        list[index].build(pane);
+        pane.setAttribute("aria-label", list[index].label);
+        for (k = 0; k < buttons.length; k += 1) {
+          if (!buttons[k]) { continue; }
+          buttons[k].className = k === index ? "app-toc-item is-selected" : "app-toc-item";
+          buttons[k].lastChild.textContent = k === index ? ", selected" : "";
+          if (k === index) { buttons[k].setAttribute("data-first", ""); } else { buttons[k].removeAttribute("data-first"); }
+        }
+        window.scrollTo(0, 0);
+      }
+      function opener(index) { return function () { show(index); }; }
+      toc.setAttribute("aria-label", "About these tests, contents");
+      pane.setAttribute("tabindex", "0");
+      pane.setAttribute("role", "region");
+      for (g = 0; g < groups.length; g += 1) {
+        toc.appendChild(el("p", "app-toc-group", groups[g][0]));
+        for (n = 0; n < groups[g][1].length; n += 1) {
+          at = groups[g][1][n];
+          if (!list[at]) { continue; }
+          buttons[at] = button("app-toc-item", list[at].label, "toc-" + at, opener(at));
+          buttons[at].appendChild(el("span", "app-hidden", ""));
+          toc.appendChild(buttons[at]);
+        }
+      }
+      main.appendChild(add(wrap, toc, pane));
+      show(top().part && top().part < list.length ? top().part : 0);
+    }
     add(main, pageTop(HOME_NAME, true), el("h1", "app-h1", "About these tests"));
-    parts([
+    docs([
       { label: "Overview", build: function (box) {
         cols(box, "Why these tests exist", [
           ["p", "Accessibility support varies across TVs and streaming devices. A technique that works on one device may behave differently on another."],
           ["p", "These tests help product teams understand which web accessibility features and techniques work on each platform tested, and where a different approach may be needed."],
+          ["h", "What the tests cover"],
           ["p", "They cover screen reader behaviour, remote control interaction and access to device accessibility settings. Each test relates to one or more viewer needs, which helps teams see how technical support may affect the experience of using a TV app."],
+          ["h", "The relationship with BBC iPlayer"],
           ["p", "BBC iPlayer on a TV is a web app, so the tests use web technologies. They examine the environment that iPlayer runs in. They do not assess iPlayer's own interface."],
+          ["h", "Methodology"],
           ["p", "The format is adapted from Steve Faulkner's HTML5 accessibility tests (html5accessibility.com). The test cases, the link to viewer needs and the focus on TV platforms were added for this project."]
         ]);
       } },
@@ -2521,10 +2563,29 @@
 
   // The menu is open while focus is in it, or while a mouse pointer moves
   // over it.
-  var menuFocus = false, menuPointer = false;
+  var menuFocus = false, menuPointer = false, menuTip = null;
   function menuClass() {
-    menu.className = (menuFocus ? "is-open" : "") + (menuPointer ? (menuFocus ? " " : "") + "is-pointer" : "");
+    menu.className = menuFocus ? "is-open" : "";
+    if (menuFocus || !menuPointer) { hideTip(); }
   }
+  // Under a mouse pointer the menu stays closed, so that it does not
+  // cover the page. A label beside the icon gives the name of the item.
+  // The label is for sight only: the name is already in the button.
+  function showTip(node) {
+    var box;
+    if (menuFocus || !node) { hideTip(); return; }
+    if (!menuTip) {
+      menuTip = el("div", "app-tip");
+      menuTip.setAttribute("aria-hidden", "true");
+      document.body.appendChild(menuTip);
+    }
+    box = node.getBoundingClientRect();
+    menuTip.textContent = node.textContent.replace(/\s+/g, " ").replace(/^\s|\s$/g, "");
+    menuTip.style.top = Math.round(box.top + box.height / 2) + "px";
+    menuTip.style.left = Math.round(menu.getBoundingClientRect().right + 6) + "px";
+    menuTip.style.display = "block";
+  }
+  function hideTip() { if (menuTip) { menuTip.style.display = "none"; } }
 
   /* A test case where the arrow script of the app is off. Inside it, the
      television moves focus with the arrow buttons by itself: that is what
@@ -2629,6 +2690,26 @@
   function onKey(event) {
     var code = keyNumber(event), active = document.activeElement, buttons, i, at = -1, open, box;
     lastKey = String(code);
+
+    // Left from the reading pane of About goes to the topic on show in
+    // the contents menu, not to the topic nearest in line.
+    if (active && code === 37 && String(active.className).indexOf("app-doc-pane") !== -1) {
+      i = main.querySelector(".app-toc-item.is-selected");
+      if (i) { event.preventDefault(); event.stopPropagation(); i.focus(); return; }
+    }
+
+    // In the reading pane of About, Up and Down scroll the topic. At the
+    // top or the foot, the press is left to move focus.
+    if (active && (code === 38 || code === 40) && String(active.className).indexOf("app-doc-pane") !== -1) {
+      i = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      at = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if ((code === 40 && at < i - 2) || (code === 38 && at > 0)) {
+        event.preventDefault(); event.stopPropagation();
+        window.scrollBy(0, (code === 40 ? 1 : -1) * Math.round(window.innerHeight / 2));
+        return;
+      }
+      at = -1;
+    }
 
     // On a test, Down from Back goes to the first item in the test cases.
     // The arrow script moves only to an item that is straight below, and
@@ -2736,10 +2817,15 @@
     // The menu shows icons until focus is inside it.
     menu.addEventListener("focusin", function () { menuFocus = true; menuClass(); });
     menu.addEventListener("focusout", function () { menuFocus = false; menuClass(); });
-    menu.addEventListener("mousemove", function () { if (!menuPointer) { menuPointer = true; menuClass(); } });
-    menu.addEventListener("mouseleave", function () { menuPointer = false; menuClass(); });
+    menu.addEventListener("mousemove", function (event) {
+      var node = event.target;
+      while (node && node !== menu && node.tagName !== "BUTTON") { node = node.parentNode; }
+      menuPointer = true;
+      showTip(node && node.tagName === "BUTTON" ? node : null);
+    });
+    menu.addEventListener("mouseleave", function () { menuPointer = false; hideTip(); });
     // A remote button ends the pointer's hold on the menu.
-    document.addEventListener("keydown", function () { if (menuPointer) { menuPointer = false; menuClass(); } }, true);
+    document.addEventListener("keydown", function () { if (menuPointer) { menuPointer = false; hideTip(); } }, true);
     document.addEventListener("keyup", onKeyUp, true);
     main.addEventListener("focusin", function (event) { lastInPage = event.target; });
 

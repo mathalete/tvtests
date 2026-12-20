@@ -2229,3 +2229,145 @@ button.app-tile.app-tile-strong:focus {
 dl.app-steps {
 	padding: 0;
 }
+
+/* ---------- The main menu under a mouse pointer ---------- */
+
+/* The menu no longer opens under a pointer. A label beside the icon
+   gives the name of the item, and covers nothing that takes focus. */
+#app-menu.is-pointer {
+	width: 4rem;
+}
+.app-tip {
+	display: none;
+	position: fixed;
+	z-index: 6;
+	margin-top: -1rem;
+	padding: 0.25rem 0.7rem;
+	border-radius: 0.3rem;
+	background-color: #f2f2f2;
+	color: #0f0f14;
+	font-size: 0.9rem;
+	line-height: 1.5rem;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* ---------- About: a contents menu and a reading pane ---------- */
+
+.app-doc {
+	display: flex;
+	align-items: flex-start;
+}
+.app-toc {
+	flex: 0 0 27%;
+	margin-right: 4%;
+	box-sizing: border-box;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 1rem;
+}
+.app-toc-group {
+	margin: 0.65rem 0 0.15rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #c8c8d2;
+}
+.app-toc-group:first-child {
+	margin-top: 0;
+}
+/* A topic: plain text. The topic on show has a tinted background and a
+   bar on its left, which stay while focus is in the reading pane. Focus
+   has the outline that every other control has. */
+.app-toc-item {
+	font: inherit;
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0.2rem 0.7rem;
+	border: 0;
+	border-left: 0.25rem solid transparent;
+	border-radius: 0.2rem;
+	background-color: transparent;
+	color: #f2f2f2;
+	text-align: left;
+	cursor: pointer;
+}
+.app-toc-item.is-selected {
+	border-left-color: #9db8ff;
+	background-color: #1c2140;
+	font-weight: bold;
+}
+.app-toc-item:focus {
+	background-color: #f2f2f2;
+	color: #0f0f14;
+}
+.app-toc-item.is-selected:focus {
+	border-left-color: #2f55c4;
+}
+.app-doc-pane {
+	flex: 1 1 0;
+	min-width: 0;
+	max-width: 44rem;
+	padding: 0.2rem 0.6rem 1rem;
+	border-radius: 0.3rem;
+}
+.app-doc-pane:focus {
+	outline: 0.2rem solid #f2f2f2;
+	outline-offset: 0.4rem;
+}
+/* One reading column, with a plain heading and a larger first paragraph. */
+.app-doc-pane .app-h2 {
+	margin: 0 0 0.8rem;
+	padding-left: 0;
+	box-shadow: none;
+	font-size: 1.5rem;
+}
+.app-doc-pane .app-two {
+	-webkit-column-count: 1;
+	column-count: 1;
+}
+.app-doc-pane .app-two > p:first-child {
+	font-size: 1.15rem;
+	line-height: 1.5;
+}
+.app-doc-pane .app-h3 {
+	margin: 1.4rem 0 0.4rem;
+	font-size: 1.1rem;
+}
+.app-doc-pane .app-two > .app-h3:first-child {
+	margin-top: 0;
+}
+.app-doc-pane .app-p {
+	max-width: 40rem;
+}
+/* Definitions and details as rows. */
+.app-doc-pane ul.app-plain li {
+	padding: 0.7rem 0;
+	border-bottom: 0.06rem solid #3a3a48;
+}
+.app-doc-pane dl.app-facts {
+	-webkit-column-count: 1;
+	column-count: 1;
+	max-width: none;
+}
+.app-doc-pane dl.app-facts div {
+	display: flex;
+	padding: 0.55rem 0;
+	border-bottom: 0.06rem solid #3a3a48;
+}
+.app-doc-pane dl.app-facts dt {
+	flex: 0 0 15rem;
+	font-size: 0.9rem;
+	color: #c8c8d2;
+}
+.app-doc-pane dl.app-facts dd {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0;
+}
+@media (max-width: 60rem) {
+	.app-doc { display: block; }
+	.app-toc { position: static; margin: 0 0 1.2rem; }
+}
