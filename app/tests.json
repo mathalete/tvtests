@@ -132,7 +132,7 @@
        "name": "High Contrast",
        "says": "Increase the contrast between the text and background for Smart Hub and the Settings menu.",
        "answer": "hbbtv",
-       "observed": "The HbbTV 2.0.4 setting reported On with High Contrast on, and Off with it off. The media queries `forced-colors` and `prefers-contrast` did not change.",
+       "observed": "The HbbTV 2.0.4 setting reported On with High Contrast on, and Off with it off. With High Contrast on, the `forced-colors` media query still reported \"Not active\" and the `prefers-contrast` media query still reported \"Default\", the same as with it off.",
        "tests": [
         "hbbtv-high-contrast",
         "forced-colors",
@@ -157,7 +157,7 @@
        "name": "Colour Inversion",
        "says": "Inverts all the colours on screen, so light colours become dark and dark colours become light.",
        "answer": "no",
-       "observed": "The colours on the screen inverted. The media query `inverted-colors` did not change.",
+       "observed": "The colours on the screen inverted. The `inverted-colors` media query still reported \"Not inverted\", the same as with Colour Inversion off.",
        "tests": [
         "inverted-colors"
        ]
@@ -171,7 +171,7 @@
        "name": "Moving Text and Image",
        "says": null,
        "answer": "no",
-       "observed": "With Moving Text and Image off, the media query `prefers-reduced-motion` did not change.",
+       "observed": "With Moving Text and Image off, the `prefers-reduced-motion` media query still reported \"Reduce motion off\", the same as with it on.",
        "tests": [
         "reduce-motion"
        ]
@@ -439,7 +439,7 @@
         "forced-colors",
         "prefers-contrast"
        ],
-       "observed": "With High-contrast text on, the media queries `forced-colors` and `prefers-contrast` did not change."
+       "observed": "With High-contrast text on, the `prefers-contrast` media query still reported \"Default\", the same as with it off. The test displayed no change for the `forced-colors` media query."
       }
      ]
     },

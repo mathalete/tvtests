@@ -186,7 +186,7 @@
       "forced-colors",
       "prefers-contrast"
      ],
-     "observed": "With High-contrast text on, the media queries `forced-colors` and `prefers-contrast` did not change."
+     "observed": "With High-contrast text on, the `prefers-contrast` media query still reported \"Default\", the same as with it off. The test displayed no change for the `forced-colors` media query."
     }
    ]
   },
