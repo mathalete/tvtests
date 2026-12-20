@@ -16,25 +16,29 @@
       {
        "name": "Volume",
        "says": "Adjust the Voice Guide volume.",
-       "options": "Soft, Medium, Loud"
+       "options": "Soft, Medium, Loud",
+       "used": "Medium"
       },
       {
        "name": "Speed",
        "says": "Adjust the Voice Guide speed.",
-       "options": "Very slow, Slow, Normal, Fast, Very fast"
+       "options": "Very slow, Slow, Normal, Fast, Very fast",
+       "used": "Normal"
       },
       {
        "name": "Pitch",
        "says": "Adjust the Voice Guide pitch.",
-       "options": "Low, Medium, High"
+       "options": "Low, Medium, High",
+       "used": "Medium"
       },
       {
        "name": "TV Background Volume",
        "says": "Choose the TV volume level when Voice Guide is speaking.",
-       "options": "Very soft, Soft, Medium, Loud, Very loud"
+       "options": "Very soft, Soft, Medium, Loud, Very loud",
+       "used": "Medium"
       }
      ],
-     "used": "All tests used the default for each: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium."
+     "used": "All tests used the default for each setting."
     }
    ]
   },

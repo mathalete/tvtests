@@ -4,13 +4,15 @@
    "id": "samsung",
    "setupItems": [
     "Voice Guide on",
-    "Speed recorded as 100",
-    "Other settings not recorded"
+    "Volume: Medium",
+    "Speed: Normal",
+    "Pitch: Medium",
+    "TV Background Volume: Medium"
    ],
    "hbbtv": "1.7.1, which is HbbTV 2.0.4",
    "name": "Samsung",
    "reader": "Voice Guide",
-   "setup": "Voice Guide is on. The speed is 100. The other settings were not recorded.",
+   "setup": "Voice Guide is on, with its default settings: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium.",
    "kind": "TV",
    "model": "Samsung S90F, a 2025 model",
    "osName": "Tizen 10.0",

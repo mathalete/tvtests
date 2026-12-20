@@ -1866,6 +1866,27 @@
   }
 
   // One part of a record, with a label that says what kind of thing it is.
+  // A table of text. A cell that is a pair of strings shows the first as
+  // its main text and the second as a smaller line under it.
+  function table(heads, rows) {
+    var node = el("table", "app-table"), head = el("tr"), body = el("tbody"), r, c, row, cell;
+    for (c = 0; c < heads.length; c += 1) { cell = el("th", "", heads[c]); cell.setAttribute("scope", "col"); head.appendChild(cell); }
+    node.appendChild(add(el("thead"), head));
+    for (r = 0; r < rows.length; r += 1) {
+      row = el("tr");
+      for (c = 0; c < rows[r].length; c += 1) {
+        cell = el(c === 0 ? "th" : "td");
+        if (c === 0) { cell.setAttribute("scope", "row"); }
+        if (typeof rows[r][c] === "string") { cell.appendChild(document.createTextNode(rows[r][c])); }
+        else { add(cell, document.createTextNode(rows[r][c][0]), rows[r][c][1] ? el("span", "app-table-line", rows[r][c][1]) : null); }
+        row.appendChild(cell);
+      }
+      body.appendChild(row);
+    }
+    node.appendChild(body);
+    return node;
+  }
+
   // A note: a panel with an icon and a label, so that a note stands apart
   // from what was recorded and from the rest of the page.
   function noteBox(label, text) {
@@ -2024,11 +2045,11 @@
   // Can an app find out that a setting is on? The result symbol and the
   // words for each answer in app/settings/<id>.json.
   var ANSWERS = {
-    hbbtv: ["s", "Yes, with the HbbTV 2.0.4 setting"],
-    older: ["p", "Yes, with the older HbbTV setting only"],
-    query: ["s", "Yes, with a media query"],
-    no: ["x", "No"],
-    none: ["o", "No way for an app to detect it"],
+    hbbtv: ["s", "Yes, through HbbTV 2.0.4"],
+    older: ["p", "Yes, through the older HbbTV property"],
+    query: ["s", "Yes, through a media query"],
+    no: ["x", "Not detected"],
+    none: ["o", "No known way to detect"],
     apart: ["o", "Does not apply to apps"],
     untested: ["u", "Not tested"]
   };
@@ -2110,25 +2131,34 @@
 
   function drawSetting(param) {
     var tv = deviceById(param.device), group = data.settings[param.device].groups[param.group], setting = group.settings[param.place];
-    var tests = setting.tests || [], facts, row, i;
+    var tests = setting.tests || [], facts, row, rows, i;
     add(main, pageTop("Accessibility settings: " + tv.name + ", " + group.name.toLowerCase(), true), el("h1", "app-h1", setting.name));
+    // First: whether an app can detect the setting, and what was observed.
+    main.appendChild(el("h2", "app-h2", "Can an app detect that it is on?"));
+    main.appendChild(add(el("p", "app-status"), answer(setting)));
+    if (setting.observed) { main.appendChild(elRich("p", "app-p app-measure", setting.observed)); }
+    if (setting.answer === "none") { main.appendChild(el("p", "app-p app-measure", "HbbTV 2.0.4 does not cover this setting, and no media query exists for it.")); }
+    if (setting.answer === "apart") { main.appendChild(el("p", "app-p app-measure", "This setting affects the TV and its remote control only. It does not apply to apps.")); }
+
     main.appendChild(el("h2", "app-h2", "Description shown on the TV"));
     main.appendChild(setting.says ? el("blockquote", "app-quote", setting.says) : el("p", "app-p", "The description shown on the TV has not been recorded."));
+
+    // The values the setting can have, and the value used in the tests.
     if (setting.parts) {
-      facts = el("dl", "app-facts app-facts-two");
+      main.appendChild(el("h2", "app-h2", "Options"));
+      rows = [];
       for (i = 0; i < setting.parts.length; i += 1) {
-        facts.appendChild(add(el("div"), el("dt", "", setting.parts[i].name), el("dd", "", setting.parts[i].says + (setting.parts[i].options ? " Options: " + setting.parts[i].options + "." : ""))));
+        rows.push([[setting.parts[i].name, setting.parts[i].says], setting.parts[i].options || "Not recorded", setting.parts[i].used || "Not recorded"]);
       }
+      main.appendChild(table(["Setting", "Available options", "Used during testing"], rows));
+      if (setting.used) { main.appendChild(elRich("p", "app-small", setting.used)); }
+    } else if (setting.options || setting.used) {
+      main.appendChild(el("h2", "app-h2", "Options"));
+      facts = el("dl", "app-facts");
+      if (setting.options) { facts.appendChild(add(el("div"), el("dt", "", "Available options"), el("dd", "", setting.options))); }
+      if (setting.used) { facts.appendChild(add(el("div"), el("dt", "", "Used during testing"), elRich("dd", "", setting.used))); }
       main.appendChild(facts);
     }
-    // The values the setting can have, and the value used in the tests.
-    if (setting.options) { main.appendChild(el("p", "app-p", "Options: " + setting.options + ".")); }
-    if (setting.used) { main.appendChild(add(el("h2", "app-h2", "Setting used in the tests"), document.createTextNode(""))); main.appendChild(elRich("p", "app-p", setting.used)); }
-    main.appendChild(el("h2", "app-h2", "Can an app detect that it is on?"));
-    main.appendChild(add(el("p", "app-p"), answer(setting)));
-    if (setting.observed) { main.appendChild(elRich("p", "app-p", setting.observed)); }
-    if (setting.answer === "none") { main.appendChild(el("p", "app-p", "HbbTV 2.0.4 does not cover this setting, and no media query exists for it.")); }
-    if (setting.answer === "apart") { main.appendChild(el("p", "app-p", "This setting affects the TV and its remote control only. It does not apply to apps.")); }
     main.appendChild(el("h2", "app-h2", tests.length === 1 ? "Test" : "Tests"));
     if (tests.length) {
       row = el("div", "app-actions");

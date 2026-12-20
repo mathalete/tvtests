@@ -1743,3 +1743,69 @@ button.app-tile {
 	margin: 0;
 	color: #f2f2f2;
 }
+
+/* ---------- Shared patterns (20 Dec 2026) ---------- */
+
+/* Explanatory text is kept to a readable line length. */
+.app-measure {
+	max-width: 46rem;
+}
+
+/* A status that is the main finding of a page: larger than body text. */
+.app-status {
+	margin: 0.2rem 0 0.6rem;
+	font-size: 1.25rem;
+	font-weight: bold;
+	line-height: 1.3;
+}
+
+/* A table of text: neutral, with a line between rows and no fill. */
+.app-table {
+	border-collapse: collapse;
+	margin: 0.2rem 0 0.8rem;
+	max-width: 62rem;
+	width: 100%;
+}
+.app-table th,
+.app-table td {
+	padding: 0.55rem 1.2rem 0.55rem 0;
+	border-bottom: 0.06rem solid #3a3a48;
+	text-align: left;
+	vertical-align: top;
+	font-weight: normal;
+}
+.app-table thead th {
+	font-size: 0.8rem;
+	color: #b0b0b0;
+	border-bottom-color: #8a8a96;
+}
+.app-table tbody th {
+	font-weight: bold;
+}
+.app-table-line {
+	display: block;
+	font-size: 0.8rem;
+	font-weight: normal;
+	line-height: 1.4;
+	color: #b0b0b0;
+}
+
+/* Text quoted from a TV or a screen reader is evidence: it has more
+   weight than a note. */
+.app-quote {
+	border-left-color: #f2f2f2;
+	font-size: 1.1rem;
+	max-width: 46rem;
+}
+
+/* A note is supporting information. A neutral surface, with the accent
+   colour only on its edge and icon. */
+.app-note {
+	background-color: #17171f;
+	border-left-width: 0.2rem;
+	padding-top: 0.6rem;
+	padding-bottom: 0.6rem;
+}
+.app-note-text {
+	color: #d8d8e0;
+}
