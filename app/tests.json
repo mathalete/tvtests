@@ -3556,11 +3556,13 @@
       "When I move focus to the \"Slower\" button",
       "Then the screen reader should announce \"Player controls\" or that it is an application",
       "When I press the Right arrow button",
-      "Then the test displays \"Last keydown: ArrowRight\" and \"Last focus: Play\"",
+      "Then the test displays \"Last keydown: ArrowRight\"",
+      "And the test should display \"Last focus: Play\"",
       "And the screen reader announces \"Play\"",
       "When I press the Down arrow button",
       "Then focus moves to \"Stop\", the button below",
-      "And the test displays \"Last keydown: ArrowDown\" and \"Last focus: Stop\"",
+      "And the test displays \"Last keydown: ArrowDown\"",
+      "And the test should display \"Last focus: Stop\"",
       "And the screen reader announces \"Stop\""
      ],
      "marks": [

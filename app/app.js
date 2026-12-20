@@ -465,7 +465,7 @@
 
   function setCurrent(view) {
     var buttons = menu.getElementsByTagName("button"), i, owner;
-    owner = { home: "home", tests: "tests", todo: "tests", need: "tests", cat: "tests", hbbtv: "tests", results: "results", platforms: "results", settings: "results", setting: "results", about: "about" }[view];
+    owner = { home: "home", tests: "tests", todo: "tests", need: "tests", cat: "tests", hbbtv: "tests", results: "results", platforms: "platforms", settings: "platforms", setting: "platforms", about: "about" }[view];
     for (i = 0; i < buttons.length; i += 1) {
       if (owner && buttons[i].getAttribute("data-view") === owner) {
         buttons[i].setAttribute("aria-current", "page");
@@ -1038,11 +1038,11 @@
           boxes.appendChild(item);
         }
         box.appendChild(boxes);
-        box.appendChild(add(el("div", "app-actions"), button("app-btn", "Platform details", "details-" + tv.id, function () {
+        box.appendChild(add(el("div", "app-actions"), button("app-btn", "Platform details and accessibility settings", "details-" + tv.id, function () {
           remember();
           stack.push({ view: "platforms", param: null, focus: null, part: index });
           draw();
-        }), button("app-btn", "Accessibility settings", "settings-" + tv.id, function () { go("settings", tv.id); })));
+        })));
         if (!counts.run) { return; }
         box.appendChild(el("h2", "app-h2", "Results by user need"));
         groupRows(box, [tv], true, "need");
@@ -1110,7 +1110,7 @@
   function drawTest(param) {
     var test = testBySlug(param.slug);
     var list = testsIn(param.kind, param.id);
-    var place = 0, i;
+    var place = 0, i, linked;
     for (i = 0; i < list.length; i += 1) { if (list[i].slug === param.slug) { place = i; } }
 
     var where = (param.kind === "need" ? needById(param.id).title : (param.kind === "all" ? "All tests" : (param.kind === "todo" ? "Tests remaining" : (param.kind === "hbbtv" ? hbbtvById(param.id).title : param.id)))) + ", test " + (place + 1) + " of " + list.length;
@@ -1121,7 +1121,7 @@
 
     var related = el("div", "app-related");
 
-    add(main, pageTop(where, true), heading, testedLine(test), methodLine(test), hbbtvLine(test), browserLine(test), holder, after, actions, related);
+    add(main, pageTop(where, true), heading, testedLine(test), methodLine(test), hbbtvLine(test), settingLine(test), browserLine(test), holder, after, actions, related);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -1146,6 +1146,18 @@
       related.appendChild(el("div", "app-actions"));
       for (i = 0; i < test.related.length; i += 1) {
         related.lastChild.appendChild(relatedButton(testBySlug(test.related[i])));
+      }
+    }
+
+    // The TV settings that this test depends on. Each opens the setting.
+    linked = settingsFor(test.slug);
+    if (linked.length) {
+      related.appendChild(el("h2", "app-h2", "TV settings for this test"));
+      related.appendChild(el("div", "app-actions"));
+      for (i = 0; i < linked.length; i += 1) {
+        related.lastChild.appendChild(button("app-btn", linked[i].tv.name + ": " + linked[i].setting.name, "tvsetting-" + linked[i].tv.id + "-" + linked[i].group + "-" + linked[i].place, (function (one) {
+          return function () { go("setting", { device: one.tv.id, group: one.group, place: one.place }); };
+        }(linked[i]))));
       }
     }
 
@@ -1924,7 +1936,7 @@
     var list = [], i;
     function partFor(tv) {
       return { label: tv.name, build: function (box) {
-        var facts = el("dl", "app-facts app-facts-two"), counts = tally(data.tests, tv.id), date = lastTested(tv.id), rows, j, pair;
+        var facts = el("dl", "app-facts app-facts-two"), counts = tally(data.tests, tv.id), date = lastTested(tv.id), rows, j, pair, all, g;
         var none = "Not recorded";
         rows = [["Type", tv.kind || none], ["Model", tv.model || none]];
         if (tv.connected) { rows.push(["Connected to", tv.connected]); }
@@ -1943,9 +1955,21 @@
           facts.appendChild(pair);
         }
         box.appendChild(facts);
+        // The accessibility settings of the platform, a group at a time.
+        box.appendChild(el("h2", "app-h2", "Accessibility settings"));
+        all = (data.settings || {})[tv.id];
+        if (!all) {
+          box.appendChild(el("p", "app-p", "The accessibility settings of this platform have not been recorded."));
+          return;
+        }
+        box.appendChild(el("p", "app-small", "From: " + all.from + " The line under each name is the description shown on the TV. Select a setting to see whether an app can detect it, and the tests that use it."));
+        for (g = 0; g < all.groups.length; g += 1) {
+          box.appendChild(el("h3", "app-h3", all.groups[g].name));
+          settingRows(box, tv.id, all.groups[g], g);
+        }
       } };
     }
-    add(main, pageTop("Results", true), el("h1", "app-h1", "Platforms tested"),
+    add(main, pageTop(stack.length > 1 && stack[stack.length - 2].view === "results" ? "Results" : HOME_NAME, true), el("h1", "app-h1", "Platforms tested"),
       el("p", "app-p", "Each result applies to the platform and the software versions listed here. A software update can change a result."));
     for (i = 0; i < data.devices.length; i += 1) { list.push(partFor(data.devices[i])); }
     parts(list);
@@ -1971,31 +1995,64 @@
     return node;
   }
 
+  // The rows for one group of settings: the name, the description shown
+  // on the TV, and whether an app can detect that the setting is on.
+  function settingRows(box, id, group, index) {
+    var rows = el("ul", "app-list"), head = el("div", "app-cols app-cols-go"), i, item, row, cell;
+    head.setAttribute("aria-hidden", "true");
+    add(head, el("span", "", group.settings.length + (group.settings.length === 1 ? " setting" : " settings")),
+      el("span", "app-cell app-cell-answer", "Can an app detect that it is on?"));
+    box.appendChild(head);
+    for (i = 0; i < group.settings.length; i += 1) {
+      item = el("li");
+      row = button("app-row", null, "setting-" + index + "-" + i, (function (place) {
+        return function () { go("setting", { device: id, group: index, place: place }); };
+      }(i)));
+      cell = el("span", "app-cell app-cell-answer");
+      add(cell, el("span", "app-hidden", "Can an app detect that it is on? "), answer(group.settings[i]));
+      add(row, add(el("span", "app-row-main"),
+        add(el("span", "app-row-name", group.settings[i].name), el("span", "app-hidden", ".")),
+        add(el("span", "app-row-line", group.settings[i].says || "The description shown on the TV has not been recorded."), el("span", "app-hidden", " "))),
+        cell, arrow());
+      item.appendChild(row);
+      rows.appendChild(item);
+    }
+    box.appendChild(rows);
+  }
+
+  // The settings, on every platform, that name a test in "tests".
+  function settingsFor(slug) {
+    var found = [], d, g, s, all;
+    for (d = 0; d < data.devices.length; d += 1) {
+      all = (data.settings || {})[data.devices[d].id];
+      if (!all) { continue; }
+      for (g = 0; g < all.groups.length; g += 1) {
+        for (s = 0; s < all.groups[g].settings.length; s += 1) {
+          if ((all.groups[g].settings[s].tests || []).indexOf(slug) !== -1) {
+            found.push({ tv: data.devices[d], group: g, place: s, groupName: all.groups[g].name, setting: all.groups[g].settings[s] });
+          }
+        }
+      }
+    }
+    return found;
+  }
+
+  // The line on a test that names the TV setting it depends on.
+  function settingLine(test) {
+    var found = settingsFor(test.slug), line = el("p", "app-small app-method"), words = [], i;
+    if (!found.length) { return document.createTextNode(""); }
+    for (i = 0; i < found.length; i += 1) {
+      words.push(found[i].tv.name + ": \u201c" + found[i].setting.name + "\u201d, under \u201c" + found[i].groupName + "\u201d in the Accessibility menu.");
+    }
+    line.appendChild(el("strong", "", found.length === 1 ? "TV setting for this test: " : "TV settings for this test: "));
+    line.appendChild(document.createTextNode(words.join(" ")));
+    return line;
+  }
+
   function drawSettings(id) {
     var tv = deviceById(id), all = (data.settings || {})[id], list = [], g;
     function groupPart(group, index) {
-      return { label: group.name, build: function (box) {
-        var rows = el("ul", "app-list"), head = el("div", "app-cols app-cols-go"), i, item, row, cell;
-        head.setAttribute("aria-hidden", "true");
-        add(head, el("span", "", group.settings.length + (group.settings.length === 1 ? " setting" : " settings")),
-          el("span", "app-cell app-cell-answer", "Can an app detect that it is on?"));
-        box.appendChild(head);
-        for (i = 0; i < group.settings.length; i += 1) {
-          item = el("li");
-          row = button("app-row", null, "setting-" + index + "-" + i, (function (place) {
-            return function () { go("setting", { device: id, group: index, place: place }); };
-          }(i)));
-          cell = el("span", "app-cell app-cell-answer");
-          add(cell, el("span", "app-hidden", "Can an app detect that it is on? "), answer(group.settings[i]));
-          add(row, add(el("span", "app-row-main"),
-            add(el("span", "app-row-name", group.settings[i].name), el("span", "app-hidden", ".")),
-            add(el("span", "app-row-line", group.settings[i].says || "The description shown on the TV has not been recorded."), el("span", "app-hidden", " "))),
-            cell, arrow());
-          item.appendChild(row);
-          rows.appendChild(item);
-        }
-        box.appendChild(rows);
-      } };
+      return { label: group.name, build: function (box) { settingRows(box, id, group, index); } };
     }
     add(main, pageTop("Results, " + tv.name, true), el("h1", "app-h1", "Accessibility settings: " + tv.name));
     if (!all) {

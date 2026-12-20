@@ -1624,3 +1624,8 @@ button.app-tile {
 	background-color: #f2f2f2;
 	color: #0f0f14;
 }
+
+/* A group of settings that follows another group on a platform's page. */
+.app-list + .app-h3 {
+	margin-top: 1.6rem;
+}
