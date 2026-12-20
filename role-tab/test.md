@@ -1,7 +1,7 @@
 ---
-name: `role="tablist"` and `role="tab"`
-line: The screen reader announces which tab is selected.
-tested: The `role="tab"`, `aria-selected` and `role="tabpanel"` attributes
+name: `role="tablist"`, `role="tab"` and `role="tabpanel"`
+line: The screen reader announces which tab is selected, and the name of its panel.
+tested: The `role="tablist"`, `role="tab"`, `aria-selected` and `role="tabpanel"` attributes
 needs: [2, 6]
 technique: Semantics
 kind: listen
