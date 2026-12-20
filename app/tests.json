@@ -108,11 +108,6 @@
         }
        ],
        "used": "All tests used the default for each: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium."
-      },
-      {
-       "name": "Audio Screen",
-       "says": "Hear on-screen information read aloud through voice guidance.",
-       "answer": "none"
       }
      ]
     },
