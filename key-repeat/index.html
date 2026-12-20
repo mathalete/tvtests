@@ -9,49 +9,61 @@
 </head>
 <body>
   <h1>Held button: repeated <code>keydown</code> events</h1>
-  <p class="about">While a viewer holds a button on the remote, a television can send the <code>keydown</code> event again and again. This page counts those repeated events for the Select button and shows how fast they come. Some televisions have a setting that makes the repeats slower.</p>
+  <p class="about">While a viewer holds a button on the remote, a television can send the <code>keydown</code> event again and again. This page counts those repeated events for the Select button and for the Right arrow button, and shows how fast they come. A press of the Right arrow button on "Hold Right" stays on that button, as it would on the scrubber of a player. Some televisions have a setting that makes the repeats slower.</p>
 
   <div class="test-case">
     <button id="kr-btn">Hold Select</button>
     <p id="kr-output">Hold the Select button on "Hold Select" for 3 seconds, then release it.</p>
+    <button id="kr-right">Hold Right</button>
+    <p id="kr-right-output">Hold the Right arrow button on "Hold Right" for 3 seconds, then release it.</p>
     <script>
       (function () {
-        var btn = document.getElementById('kr-btn');
-        var out = document.getElementById('kr-output');
-        var start = 0, first = 0, last = 0, repeats = 0;
-
         function isSelect(e) { return e.keyCode === 13 || e.keyCode === 32 || e.key === 'Enter' || e.key === ' '; }
+        function isRight(e) { return e.keyCode === 39 || e.key === 'ArrowRight' || e.key === 'Right'; }
 
-        btn.addEventListener('keydown', function (e) {
-          var now = new Date().getTime();
-          if (!isSelect(e)) return;
-          // A second keydown before keyup is a repeat, also where the
-          // browser does not set "repeat" on the event.
-          if (!start) {
-            start = now; first = 0; last = 0; repeats = 0;
-            out.textContent = 'Held. Repeated keydown events: 0';
-            return;
-          }
-          repeats += 1;
-          if (!first) { first = now; }
-          last = now;
-          out.textContent = 'Held. Repeated keydown events: ' + repeats;
-        });
+        // Counts the keydown events that come again while one button of
+        // the remote is held on a control. "keep" is true for an arrow
+        // button: the press stays on the control and does not move focus,
+        // as on the scrubber of a player.
+        function count(btn, out, isKey, keep) {
+          var start = 0, first = 0, last = 0, repeats = 0;
 
-        btn.addEventListener('keyup', function (e) {
-          var held, rate;
-          if (!isSelect(e) || !start) return;
-          held = new Date().getTime() - start;
-          if (!repeats) {
-            out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: 0. Repeats in each second: 0.';
-          } else {
-            rate = repeats > 1 ? Math.round(10 * (repeats - 1) * 1000 / (last - first)) / 10 : 0;
-            out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: ' + repeats +
-              '. Time before the first repeat: ' + (first - start) + ' milliseconds.' +
-              ' Repeats in each second: ' + rate + '.';
-          }
-          start = 0;
-        });
+          btn.addEventListener('keydown', function (e) {
+            var now = new Date().getTime();
+            if (!isKey(e)) return;
+            if (keep) { e.preventDefault(); e.stopPropagation(); }
+            // A second keydown before keyup is a repeat, also where the
+            // browser does not set "repeat" on the event.
+            if (!start) {
+              start = now; first = 0; last = 0; repeats = 0;
+              out.textContent = 'Held. Repeated keydown events: 0';
+              return;
+            }
+            repeats += 1;
+            if (!first) { first = now; }
+            last = now;
+            out.textContent = 'Held. Repeated keydown events: ' + repeats;
+          });
+
+          btn.addEventListener('keyup', function (e) {
+            var held, rate;
+            if (!isKey(e) || !start) return;
+            if (keep) { e.preventDefault(); e.stopPropagation(); }
+            held = new Date().getTime() - start;
+            if (!repeats) {
+              out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: 0. Repeats in each second: 0.';
+            } else {
+              rate = repeats > 1 ? Math.round(10 * (repeats - 1) * 1000 / (last - first)) / 10 : 0;
+              out.textContent = 'Released after ' + held + ' milliseconds. Repeated keydown events: ' + repeats +
+                '. Time before the first repeat: ' + (first - start) + ' milliseconds.' +
+                ' Repeats in each second: ' + rate + '.';
+            }
+            start = 0;
+          });
+        }
+
+        count(document.getElementById('kr-btn'), document.getElementById('kr-output'), isSelect, false);
+        count(document.getElementById('kr-right'), document.getElementById('kr-right-output'), isRight, true);
       })();
     </script>
   </div>
@@ -61,6 +73,9 @@
   <ul id="criteria-list">
     <li>Screen reader off: while the Select button is held, the count of repeated <code>keydown</code> events goes up</li>
     <li>Screen reader off: with the television's setting for slower repeats on, the repeats in each second are lower</li>
+    <li>Screen reader off: while the Right arrow button is held on "Hold Right", the count of repeated <code>keydown</code> events goes up, and focus stays on the button</li>
+    <li>Screen reader off: with the television's setting for slower repeats on, the repeats in each second for the Right arrow button are lower</li>
+    <li>Screen reader on: while the Right arrow button is held on "Hold Right", the count of repeated <code>keydown</code> events goes up</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>
