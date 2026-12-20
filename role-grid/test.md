@@ -23,7 +23,7 @@ Code: `role="grid" aria-label="Most Popular"`
 - And the screen reader should announce the name of the grid, "Most Popular"
 - And the screen reader should announce that it is a grid or a table
 
-## Test case 2: no script for the arrow buttons
+## Test case 2: the TV moves focus, with no script
 
 Code: `role="grid" aria-label="More sport"`
 

@@ -19,7 +19,7 @@ Code: `<progress`
 - And the screen reader announces a value for the position, for example "20 percent"
 - And the screen reader should announce that it is a progress bar
 
-## Test case 2: the `<progress>` element changes
+## Test case 2: the value of the `<progress>` element changes
 
 Code: `pg.value = v;`
 
@@ -39,7 +39,7 @@ Code: `role="progressbar"`
 - And the screen reader does not announce only "12 / 58", "12" or a percentage
 - And the screen reader should announce that it is a progress bar
 
-## Test case 4: the `progressbar` role changes
+## Test case 4: the value of the `progressbar` role changes
 
 Code: `pb.setAttribute("aria-valuetext"`
 

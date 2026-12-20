@@ -1955,3 +1955,97 @@ button.app-row.app-row-plain:focus {
 .app-pair + .app-note {
 	max-width: none;
 }
+
+/* ---------- The test page (20 Dec 2026) ---------- */
+
+/* The description of the test, and how it works. */
+.app-lede {
+	margin: 0 0 0.4rem;
+	max-width: 46rem;
+	font-size: 1.15rem;
+	line-height: 1.45;
+}
+.app-lede + .app-method {
+	max-width: 46rem;
+	margin-bottom: 1.4rem;
+}
+
+/* A test case: one container for its name, its example and its Given,
+   When and Then. The app adds nothing inside the example itself. */
+.app-case {
+	padding: 1rem 1rem 0.6rem;
+	border: 0.06rem solid #3a3a48;
+	border-radius: 0.4rem;
+	background-color: #17171f;
+	box-sizing: border-box;
+}
+.app-case .app-case-label {
+	margin: 0 0 0.15rem;
+	font-size: 0.8rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #c8c8d2;
+}
+.app-case .app-case-title {
+	margin: 0 0 0.8rem;
+	font-size: 1.15rem;
+	font-weight: bold;
+	line-height: 1.3;
+}
+.app-case .app-criteria + .app-case-label {
+	margin-top: 1.2rem;
+}
+.app-case .app-criteria {
+	margin-top: 0.8rem;
+	background-color: transparent;
+}
+
+/* Results stand apart from the test cases. */
+.app-outcome + .app-h2,
+.app-cases + div > .app-h2:first-child {
+	margin-top: 3rem;
+}
+.app-detail {
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.5;
+}
+.app-list + .app-detail {
+	margin-top: 0.8rem;
+}
+
+/* The evidence behind the results: two large buttons, side by side. */
+.app-evidence {
+	margin-top: 1.6rem;
+}
+.app-evidence li {
+	flex: 1 1 18rem;
+	margin: 0 0.8rem 0.6rem 0;
+	max-width: 30rem;
+}
+button.app-tile.app-tile-strong {
+	min-height: 4.2rem;
+	padding: 0.7rem 1rem;
+	border: 0.1rem solid #9db8ff;
+	background-color: #1a2038;
+}
+.app-tile-strong .app-tile-name {
+	font-size: 1.1rem;
+}
+
+/* Previous test and Next test, under a rule. */
+.app-test-nav {
+	margin-top: 1.4rem;
+	padding-top: 1.2rem;
+	border-top: 0.06rem solid #3a3a48;
+}
+.app-test-nav .app-btn {
+	min-width: 11rem;
+}
+
+/* Reference material, last on the page. */
+.app-background .app-method,
+.app-background .app-browser {
+	max-width: 52rem;
+	font-size: 0.9rem;
+}

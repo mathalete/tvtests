@@ -9,7 +9,7 @@ browser_check: [inputType checkbox]
 related: [radio, select, fieldset-legend]
 ---
 
-## Test case 1: a ticked checkbox
+## Test case 1: a checked checkbox
 
 - Given the screen reader is on
 - When I move focus to the checkbox
@@ -17,7 +17,7 @@ related: [radio, select, fieldset-legend]
 - And the screen reader announces that it is ticked, checked or on
 - And the screen reader should announce that it is a checkbox
 
-## Test case 2: the checkbox is unchecked
+## Test case 2: the viewer unchecks the checkbox
 
 - Given the screen reader is on
 - When I select the checkbox

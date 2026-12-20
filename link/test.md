@@ -11,7 +11,7 @@ hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a link. This applies to an `<a>` element with `href`. HbbTV does not cover an `<a>` element without `href`.
 ---
 
-## Test case 1: a link
+## Test case 1: a link with text
 
 Code: `<a href="#" onclick="return false">All drama programmes</a>`
 

@@ -9,20 +9,20 @@ browser_check: [element video, canPlay mp4]
 related: [autoplay, captions, audio-description, progressbar]
 ---
 
-## Test case 1: focus on the video
+## Test case 1: focus moves to the video
 
 - Given the screen reader is on
 - When I move focus to the video
 - Then the screen reader announces that it is a video, or how to play it
 
-## Test case 2: play
+## Test case 2: the Select button plays the video
 
 - Given the screen reader is on
 - And focus is on the video
 - When I press the Select button
 - Then the video plays
 
-## Test case 3: stop
+## Test case 3: the Select button stops the video
 
 - Given the screen reader is on
 - And the video plays

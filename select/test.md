@@ -17,7 +17,7 @@ related: [checkbox, radio, fieldset-legend]
 - And the screen reader announces "HD"
 - And the screen reader announces that it is a list of options, a combo box or a pop-up button, or how to open it
 
-## Test case 2: a different option
+## Test case 2: the viewer chooses a different option
 
 - Given the screen reader is on
 - When I select the select element and then select "SD"

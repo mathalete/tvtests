@@ -9,14 +9,14 @@ browser_check: [idl inert on div]
 related: [aria-hidden, hidden-attribute, disabled-state, dialog, display-none, visibility-hidden]
 ---
 
-## Test case 1: keyboard focus
+## Test case 1: focus skips the inert content
 
 - Given the screen reader is on
 - And focus is on "Dialog button (should be reachable)"
 - When I press the Up arrow button
 - Then focus does not move to "Background button (should be unreachable)"
 
-## Test case 2: screen reader focus
+## Test case 2: the screen reader skips the inert content
 
 - Given the screen reader can move to items that cannot take keyboard focus
 - When I move through the test case

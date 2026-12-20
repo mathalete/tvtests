@@ -9,7 +9,7 @@ browser_check: [idl hidden on div]
 related: [aria-hidden, display-none, visibility-hidden, inert]
 ---
 
-## Test case 1: keyboard focus
+## Test case 1: focus skips the hidden button
 
 Code: `<button hidden>`
 
@@ -19,7 +19,7 @@ Code: `<button hidden>`
 - Then focus moves to "Another visible button"
 - And the screen reader does not announce "Hidden button"
 
-## Test case 2: screen reader focus
+## Test case 2: the screen reader skips the hidden content
 
 Code: `<p hidden>`
 

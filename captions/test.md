@@ -9,7 +9,7 @@ browser_check: [element track, canPlay mp4]
 related: [video, hbbtv-subtitles, autoplay, audio-description]
 ---
 
-## Test case 1
+## Test case 1: captions on a video
 
 Code: `<track` `.play();`
 

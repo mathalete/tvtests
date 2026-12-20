@@ -1127,11 +1127,37 @@
     var heading = elRich("h1", "app-h1", test.name);
     var holder = el("div", "app-cases");
     var after = el("div");
-    var actions = el("div", "app-actions");
-
+    var foot = el("div");
+    var evidence = el("ul", "app-tiles app-evidence");
+    var actions = el("div", "app-actions app-test-nav");
     var related = el("div", "app-related");
+    var background = el("div", "app-background");
+    var lines = [hbbtvLine(test), settingLine(test), browserLine(test)], item;
 
-    add(main, pageTop(where, true), heading, testedLine(test), methodLine(test), hbbtvLine(test), settingLine(test), browserLine(test), holder, after, actions, related);
+    // The page, from the top: what the test is, the test cases, the
+    // results, the evidence behind them, the way to the next test, and
+    // last the reference material.
+    add(main, pageTop(where, true), heading, elRich("p", "app-lede", test.line), methodLine(test), holder, after, add(foot, evidence, actions, related, background));
+    for (i = 0; i < lines.length; i += 1) {
+      if (lines[i].nodeType === 1) {
+        if (!background.firstChild) { background.appendChild(el("h2", "app-h2", "Background")); }
+        background.appendChild(lines[i]);
+      }
+    }
+
+    // The evidence: what was recorded, and the code of the test.
+    if ((records[test.slug] || []).length) {
+      item = el("li");
+      item.appendChild(add(button("app-tile app-tile-strong", null, "heard", function () { go("heard", param.slug); }),
+        add(el("span", "app-row-main"), add(el("span", "app-tile-name", "Recorded observations"), el("span", "app-hidden", ".")),
+          el("span", "app-tile-line", "What each screen reader announced and what the test displayed")), arrow()));
+      evidence.appendChild(item);
+    }
+    item = el("li");
+    item.appendChild(add(button("app-tile app-tile-strong", null, "code", function () { go("code", param.slug); }),
+      add(el("span", "app-row-main"), add(el("span", "app-tile-name", "Test code"), el("span", "app-hidden", ".")),
+        el("span", "app-tile-line", "The markup and script of each test case")), arrow()));
+    evidence.appendChild(item);
 
     if (place > 0) {
       actions.appendChild(button("app-btn", "Previous test", "previous", function () {
@@ -1143,11 +1169,6 @@
         swap("test", { kind: param.kind, id: param.id, slug: list[place + 1].slug });
       }));
     }
-    if ((records[test.slug] || []).length) {
-      actions.appendChild(button("app-btn", "Recorded observations", "heard", function () { go("heard", param.slug); }));
-    }
-    actions.appendChild(button("app-btn", "Show test code", "code", function () { go("code", param.slug); }));
-    actions.appendChild(button("app-btn", "Load latest version", "latest", loadLatest));
 
     // Tests about a like technique, from "related" in test.md. Each opens
     // in the group for its own user need, and Back returns to this test.
@@ -1177,7 +1198,7 @@
       if (top().view !== "test" || top().param.slug !== param.slug) { return; }
       if (!text) {
         after.appendChild(el("p", "app-p", "This test could not be loaded."));
-        focusTest(holder, actions);
+        focusTest(holder, foot);
         return;
       }
       page = new DOMParser().parseFromString(text, "text/html");
@@ -1190,8 +1211,9 @@
         wrap = el("div", test.plainFocus ? "app-case app-case-plainfocus" : "app-case");
         if (test.arrows === false) { wrap.setAttribute("data-arrows", "off"); }
         label = cases[i].previousElementSibling;
-        if (cases.length > 1) {
-          wrap.appendChild(elRich("p", "app-small", test.cases[i] ? test.cases[i].title : (label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1))));
+        // The name of the test case, as a label and a heading.
+        if (cases.length > 1 || test.cases.length === 1) {
+          caseName(wrap, test.cases[i] ? test.cases[i].title : (label && /^Test case/.test(label.textContent) ? label.textContent : "Test case " + (i + 1)));
         }
         copy = document.importNode(cases[i], true);
         // A script that comes with the markup does not run when it is put
@@ -1211,7 +1233,7 @@
           // One piece of markup with more than one test case: each set of
           // criteria has its own label.
           for (j = 0; j < test.cases.length; j += 1) {
-            wrap.appendChild(elRich("p", "app-small app-case-name", test.cases[j].title));
+            caseName(wrap, test.cases[j].title);
             wrap.appendChild(criteria(test.cases[j].steps));
           }
         } else if (test.cases[i]) {
@@ -1235,7 +1257,7 @@
         after.appendChild(el("p", "app-small app-outcome", "Screen readers may use different words or announce information in a different order. Check that the expected information is conveyed."));
       }
       describe(after, test, page, count);
-      focusTest(holder, actions);
+      focusTest(holder, foot);
     });
   }
 
@@ -1406,6 +1428,14 @@
     return false;
   }
 
+  // The name of a test case: "Test case 1" as a small label, and the rest
+  // of the name as a heading.
+  function caseName(wrap, title) {
+    var at = title.indexOf(": "), name = at === -1 ? "" : title.slice(at + 2);
+    wrap.appendChild(el("p", "app-case-label", at === -1 ? title : title.slice(0, at)));
+    if (name) { wrap.appendChild(elRich("h2", "app-case-title", name.charAt(0) === "`" ? name : name.charAt(0).toUpperCase() + name.slice(1))); }
+  }
+
   function focusTest(holder, actions) {
     var wanted = top().focus, target = null, all, i;
     if (wanted) {
@@ -1474,7 +1504,7 @@
     // The software that each result is for.
     for (j = 0; j < devices.length; j += 1) {
       text = softwareOf(test.slug, devices[j].id);
-      if (text) { after.appendChild(el("p", "app-small", devices[j].name + ": " + text)); }
+      if (text) { after.appendChild(el("p", "app-small app-detail", devices[j].name + ": " + text)); }
       // A short note on the result for this platform, where the results
       // file has one.
       text = (summaries[test.slug] || {})[devices[j].id];
@@ -2543,9 +2573,30 @@
     return KEY_NAMES[event.key] || 0;
   }
 
+  // The first item in the test cases that can take focus.
+  function firstInCases() {
+    var all = main.querySelectorAll(".app-cases button, .app-cases a[href], .app-cases [tabindex=\"0\"], .app-cases input, .app-cases select, .app-cases textarea, .app-cases video[controls]"), n;
+    for (n = 0; n < all.length; n += 1) {
+      if (!all[n].disabled && all[n].offsetParent !== null && !isInert(all[n]) && window.getComputedStyle(all[n]).visibility !== "hidden") { return all[n]; }
+    }
+    return null;
+  }
+
   function onKey(event) {
     var code = keyNumber(event), active = document.activeElement, buttons, i, at = -1, open, box;
     lastKey = String(code);
+
+    // On a test, Down from Back goes to the first item in the test cases.
+    // The arrow script moves only to an item that is straight below, and
+    // an item that is set in from the left edge would be passed over.
+    if (code === 40 && active && active.getAttribute("data-key") === "back" && top() && top().view === "test") {
+      box = firstInCases();
+      if (box) {
+        event.preventDefault(); event.stopPropagation();
+        box.focus();
+        return;
+      }
+    }
 
     // In the menu: Up and Down stay inside it and stop at the ends, Right
     // and Back return to the page, and Left does nothing.

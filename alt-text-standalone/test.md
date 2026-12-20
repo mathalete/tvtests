@@ -9,7 +9,7 @@ browser_check: [element img, idl alt on img]
 related: [alt-text-focusable, decorative-images, svg, role-img]
 ---
 
-## Test case 1
+## Test case 1: an image that does not take focus
 
 - Given the screen reader can move to items that cannot take keyboard focus
 - When I move to the image

@@ -9,7 +9,7 @@ browser_check: none
 related: [row-name-on-focus, menu-name-on-focus, aria-label, aria-labelledby, aria-describedby, visually-hidden]
 ---
 
-## Test case 1
+## Test case 1: a name set when the button takes focus
 
 - Given the screen reader is on
 - When I move focus to "Trailer" and then to "Watch now"

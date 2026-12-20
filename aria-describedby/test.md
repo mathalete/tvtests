@@ -11,7 +11,7 @@ hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must give the description that `aria-describedby` references.
 ---
 
-## Test case 1
+## Test case 1: a button with a description
 
 - Given the screen reader is on
 - When I move focus to the "Doctor Who" button and keep focus there

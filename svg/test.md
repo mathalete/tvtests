@@ -9,7 +9,7 @@ browser_check: [api SVGSVGElement]
 related: [alt-text-standalone, alt-text-focusable, decorative-images, role-img]
 ---
 
-## Test case 1
+## Test case 1: an SVG image with a title
 
 - Given the screen reader can move to items that cannot take keyboard focus
 - When I move to the star

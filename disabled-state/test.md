@@ -16,7 +16,7 @@ related: [aria-expanded, aria-pressed, aria-current, button, aria-disabled, iner
 - Then the screen reader announces "Play episode"
 - And the screen reader announces that it is disabled, dimmed or not available
 
-## Test case 2: keyboard focus
+## Test case 2: focus does not move to the button
 
 - Given the screen reader is on
 - When I move through the test case with the arrow buttons

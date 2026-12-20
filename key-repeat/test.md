@@ -16,7 +16,7 @@ related: [keydown, keyup, long-press]
 - When I hold the Select button on "Hold Select" for 3 seconds, then release it
 - Then the test displays the number of repeated `keydown` events for the Select button
 
-## Test case 2: the TV's setting for slower repeats is on
+## Test case 2: the Select button, with slower repeats on
 
 - Given the screen reader is off
 - And the TV's setting for slower button repeats is on

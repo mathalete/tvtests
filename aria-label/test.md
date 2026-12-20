@@ -11,7 +11,7 @@ hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must use `aria-label` as the accessible name of the element.
 ---
 
-## Test case 1
+## Test case 1: a button with no text
 
 - Given the screen reader is on
 - When I move focus to the button
