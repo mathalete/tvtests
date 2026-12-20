@@ -59,9 +59,9 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "p",
-   "heard": "Comedy, table cell. History, table cell. Science, table cell. Travel, table cell. Nature, table cell.",
-   "note": "Voice Guide announced the name of the active cell and \"table cell\" each time the active cell changed. It did not announce the row or the column.",
-   "showed": "Active cell: History, row 1, column 2. The line changed with each press of an arrow button. The grid had a focus outline, and so did the active cell."
+   "heard": "Comedy, table cell. History, table cell. Food, table cell. Nature, table cell. Food, table cell.",
+   "note": "Voice Guide announced the name of the active cell and \"table cell\" each time the active cell changed. It did not announce the row or the column. Nothing was announced when the Select button was pressed on \"Food\", and Voice Guide did not announce that \"Food\" was selected when the active cell moved back to it.",
+   "showed": "Active cell: History, row 1, column 2. The line changed with each press of an arrow button. Selected: Food. The second line changed when the Select button was pressed on \"Food\". The grid had a focus outline, and so did the active cell."
   },
   {
    "device": "samsung",
