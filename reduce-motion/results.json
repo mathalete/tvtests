@@ -18,9 +18,9 @@
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 2,
-   "result": "x",
+   "result": "o",
    "showed": "Current preference: Reduce motion off.",
-   "note": "Moving Text and Image was off in the Accessibility menu of the television, which is the setting for less motion. The page showed no change."
+   "note": "No setting on the TV. The Accessibility menu has no setting that is clearly a setting for less motion. The nearest is \"Moving Text and Image\", and the TV shows no description for it. With \"Moving Text and Image\" off, the test displayed \"Current preference: Reduce motion off\", the same as with it on."
   }
  ]
 }

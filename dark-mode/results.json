@@ -35,10 +35,10 @@
   {
    "device": "googletv",
    "case": 2,
-   "result": "s",
+   "result": "o",
    "date": "2026-12-16",
    "showed": "Current preference: Dark.",
-   "note": "No setting was changed. No setting for a light or dark appearance was found in the Accessibility menu of Google TV, and the page showed Dark.",
+   "note": "No setting on the TV. The Accessibility menu of Google TV has no setting for a light or a dark appearance. With no setting changed, the test displayed \"Current preference: Dark\".",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)"

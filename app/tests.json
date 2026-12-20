@@ -1981,16 +1981,17 @@
      "steps": [
       "Given high contrast is off on the TV, or the TV has no setting for it",
       "When I open the test",
-      "Then the page shows \"Current preference: Not active\"",
+      "Then the test displays \"Current preference: Not active\"",
       "And the panel is blue on white"
-     ]
+     ],
+     "control": true
     },
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given high contrast is on",
+      "Given the TV has a setting that replaces the colours of an app, and it is on",
       "When I open the test",
-      "Then the page shows \"Current preference: Forced colours active\"",
+      "Then the test displays \"Current preference: Forced colours active\"",
       "And the panel and the button have the TV's colours, not blue on white"
      ]
     }
@@ -2954,16 +2955,17 @@
      "steps": [
       "Given the setting for colour inversion is off, or the TV has no setting for it",
       "When I open the test",
-      "Then the page shows \"Current preference: Not inverted\"",
+      "Then the test displays \"Current preference: Not inverted\"",
       "And the panel has a thin border"
-     ]
+     ],
+     "control": true
     },
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given the setting for colour inversion is on",
+      "Given the TV has a setting for colour inversion, and it is on",
       "When I open the test",
-      "Then the page shows \"Current preference: Inverted\"",
+      "Then the test displays \"Current preference: Inverted\"",
       "And the panel has a thick dashed border"
      ]
     }
@@ -3255,16 +3257,17 @@
      "steps": [
       "Given the TV is set to a light appearance, or has no setting for it",
       "When I open the test",
-      "Then the page shows \"Current preference: Light\"",
+      "Then the test displays \"Current preference: Light\"",
       "And the panel is white with dark text"
-     ]
+     ],
+     "control": true
     },
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given the TV is set to a dark appearance",
+      "Given the TV has a setting for a dark appearance, and it is on",
       "When I open the test",
-      "Then the page shows \"Current preference: Dark\"",
+      "Then the test displays \"Current preference: Dark\"",
       "And the panel is dark with light text"
      ]
     }
@@ -3295,16 +3298,17 @@
      "steps": [
       "Given the setting for more contrast is off, or the TV has no setting for it",
       "When I open the test",
-      "Then the page shows \"Current preference: Default\"",
+      "Then the test displays \"Current preference: Default\"",
       "And the panel has a thin grey border"
-     ]
+     ],
+     "control": true
     },
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given the setting for more contrast is on",
+      "Given the TV has a setting for more contrast in apps, and it is on",
       "When I open the test",
-      "Then the page shows \"Current preference: More contrast\"",
+      "Then the test displays \"Current preference: More contrast\"",
       "And the panel has a thick black border"
      ]
     }
@@ -3337,16 +3341,17 @@
      "steps": [
       "Given the setting for less motion is off, or the TV has no setting for it",
       "When I open the test",
-      "Then the page shows \"Current preference: Reduce motion off\"",
+      "Then the test displays \"Current preference: Reduce motion off\"",
       "And the box moves from side to side"
-     ]
+     ],
+     "control": true
     },
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given the setting for less motion is on",
+      "Given the TV has a setting for less motion, and it is on",
       "When I open the test",
-      "Then the page shows \"Current preference: Reduce motion on\"",
+      "Then the test displays \"Current preference: Reduce motion on\"",
       "And the box does not move"
      ]
     }
@@ -3378,16 +3383,17 @@
      "steps": [
       "Given the setting for less transparency is off, or the TV has no setting for it",
       "When I open the test",
-      "Then the page shows \"Current preference: No preference\"",
+      "Then the test displays \"Current preference: No preference\"",
       "And the panel has a thin border"
-     ]
+     ],
+     "control": true
     },
     {
      "title": "Test case 2: the setting is on",
      "steps": [
-      "Given the setting for less transparency is on",
+      "Given the TV has a setting for less transparency, and it is on",
       "When I open the test",
-      "Then the page shows \"Current preference: Reduce transparency\"",
+      "Then the test displays \"Current preference: Reduce transparency\"",
       "And the panel has a thick border and a solid background"
      ]
     }

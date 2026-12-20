@@ -17,9 +17,9 @@
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "case": 2,
-   "result": "x",
+   "result": "o",
    "showed": "Current preference: Not active.",
-   "note": "High Contrast was on in the Accessibility menu of the television. The page showed no change."
+   "note": "No setting on the TV. The Accessibility menu has no setting that is clearly a setting to replace the colours of an app. The nearest is \"High Contrast\", which the TV describes as a setting for Smart Hub and the Settings menu. With \"High Contrast\" on, the test displayed \"Current preference: Not active\", the same as with it off."
   },
   {
    "device": "googletv",
@@ -35,9 +35,9 @@
   {
    "device": "googletv",
    "case": 2,
-   "result": "x",
+   "result": "o",
    "date": "2026-12-16",
-   "note": "\"High-contrast text (Experimental)\" was on in the Accessibility menu of Google TV. The page showed no change.",
+   "note": "No setting on the TV. The Accessibility menu of Google TV has no setting that is clearly a setting to replace the colours of an app. The nearest is \"High-contrast text (Experimental)\". With it on, the test displayed no change.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)"

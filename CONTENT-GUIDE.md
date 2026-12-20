@@ -75,6 +75,8 @@ Every link goes both ways. Do not link two tests only because they are in the sa
 - Report what was observed. Do not give a cause unless it was checked.
 - Do not generalise from one device to a manufacturer or a platform.
 - Write a record so that a reader with no history of the test can follow it.
+- A test case that passes on a TV that ignores the feature is a control case, such as a media query test with the TV's setting off. It is shown and does not count.
+- A test case that depends on a setting of the TV can be "Not supported" only where the TV has a setting whose own description says that it does the same thing. Where the TV has no such setting, record "No setting on the TV", and name the nearest setting and what was observed.
 
 ## Before publishing
 
