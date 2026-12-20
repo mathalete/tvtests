@@ -1684,3 +1684,13 @@ button.app-tile {
 .app-btn.app-pick:focus .app-pick-name {
 	color: #0f0f14;
 }
+
+/* A link to the page of the specification that a test's HbbTV line
+   names. Shown on a computer only. */
+.app-source {
+	color: #9db8ff;
+}
+.app-source:focus {
+	outline: 0.15rem solid #f2f2f2;
+	outline-offset: 0.1rem;
+}

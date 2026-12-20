@@ -8,8 +8,7 @@ kind: listen
 browser_check: none
 method: Each cell in the grid takes focus. A script changes `aria-selected` on a cell when the Select button is pressed. More than one cell can be selected. The tester listens to the screen reader.
 related: [role-tab, aria-pressed, aria-current, roving-tabindex, aria-activedescendant, role-grid]
-hbbtv: feature
-hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must convey the state of `aria-selected`.
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. Not specified for a grid cell. A TV with HbbTV that provides a screen reader must convey the state of `aria-selected` on at least an element with `role="tab"`. The clause does not name `role="gridcell"`.
 ---
 
 ## Test case 1: a selected cell, with `aria-selected`

@@ -484,6 +484,19 @@
   "Page structure": "The screen reader announces headings, lists and navigation regions, which show how a screen is organised and how many items a list holds.",
   "Semantics": "HTML elements and ARIA attributes that give a control its name, role and state, such as which tab is selected."
  },
+ "hbbtvSource": {
+  "name": "HbbTV 2.0.4 with errata 1 integrated (TS 102 796 V1.7.1), March 2026",
+  "url": "https://www.hbbtv.org/wp-content/uploads/2026/03/HbbTV-SPEC-00579-033-ts_102796v010701p-with-errata-integrated-2026-03-27.pdf",
+  "pages": {
+   "15.2": 231,
+   "15.3.6.4": 245,
+   "15.3.6.5": 245,
+   "15.3.6.6": 246,
+   "15.3.6.7": 246,
+   "A.2.20.1": 335,
+   "A.2.20.3": 335
+  }
+ },
  "needs": [
   {
    "id": 1,
@@ -579,7 +592,7 @@
    ],
    "tested": "The `<a>` element, with `href` and without it",
    "hbbtv": "feature",
-   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a link.",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a link. This applies to an `<a>` element with `href`. HbbTV does not cover an `<a>` element without `href`.",
    "related": [
     "button",
     "alt-text-focusable",
@@ -1294,8 +1307,7 @@
    ],
    "tested": "The `aria-selected` attribute on a `role=\"gridcell\"` element that takes focus",
    "method": "Each cell in the grid takes focus. A script changes `aria-selected` on a cell when the Select button is pressed. More than one cell can be selected. The tester listens to the screen reader.",
-   "hbbtv": "feature",
-   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must convey the state of `aria-selected`.",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. Not specified for a grid cell. A TV with HbbTV that provides a screen reader must convey the state of `aria-selected` on at least an element with `role=\"tab\"`. The clause does not name `role=\"gridcell\"`.",
    "related": [
     "role-tab",
     "aria-pressed",
@@ -3627,7 +3639,7 @@
    "tested": "The `role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"` attributes",
    "method": "The page has two grids that contain only markup, with a button in each cell. In the second, the app's arrow-button script is switched off, so the TV's own arrow movement is used. The tester listens to the screen reader.",
    "hbbtv": "feature",
-   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell.",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell. HbbTV does not say what the description must contain, so it does not require a position in the grid.",
    "related": [
     "aria-activedescendant",
     "aria-selected",
@@ -3764,7 +3776,7 @@
    ],
    "tested": "The `role=\"tablist\"`, `role=\"tab\"`, `aria-selected` and `role=\"tabpanel\"` attributes",
    "hbbtv": "feature",
-   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a tab, a tab list and a tab panel, and convey the state of `aria-selected`.",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a tab, a tab list and a tab panel, and convey the state of `aria-selected`. HbbTV does not require a position in the tab list.",
    "related": [
     "aria-selected",
     "role-grid"
@@ -4189,7 +4201,7 @@
    ],
    "tested": "The `<ul>` and `<li>` elements",
    "hbbtv": "feature",
-   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a list and a list item.",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a list and a list item. HbbTV does not say what the description must contain, so it does not require the number of items.",
    "related": [
     "headings",
     "landmarks",

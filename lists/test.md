@@ -8,7 +8,7 @@ kind: listen
 browser_check: [element ul, element li]
 related: [headings, landmarks, aria-owns, role-grid, row-name-on-focus]
 hbbtv: feature
-hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a list and a list item.
+hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a list and a list item. HbbTV does not say what the description must contain, so it does not require the number of items.
 ---
 
 ## Test case 1: a plain list

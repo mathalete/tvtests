@@ -161,5 +161,18 @@
    "name": "Semantics",
    "summary": "HTML elements and ARIA attributes that give a control its name, role and state, such as which tab is selected."
   }
- ]
+ ],
+ "hbbtvSource": {
+  "name": "HbbTV 2.0.4 with errata 1 integrated (TS 102 796 V1.7.1), March 2026",
+  "url": "https://www.hbbtv.org/wp-content/uploads/2026/03/HbbTV-SPEC-00579-033-ts_102796v010701p-with-errata-integrated-2026-03-27.pdf",
+  "pages": {
+   "15.2": 231,
+   "15.3.6.4": 245,
+   "15.3.6.5": 245,
+   "15.3.6.6": 246,
+   "15.3.6.7": 246,
+   "A.2.20.1": 335,
+   "A.2.20.3": 335
+  }
+ }
 }

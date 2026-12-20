@@ -1289,11 +1289,37 @@
 
   // What HbbTV says about the feature in the test, where it says something.
   function hbbtvLine(test) {
-    var line = el("p", "app-small app-method"), none;
-    if (!test.hbbtv) { return document.createTextNode(""); }
+    var line = el("p", "app-small app-method"), none, source = data.hbbtvSource, found, seen = {}, n, page, link, any = false;
+    if (!test.hbbtvText) { return document.createTextNode(""); }
     none = withoutHbbtv();
-    line.appendChild(el("strong", "", "HbbTV requirements: "));
-    return rich(line, test.hbbtvText + (none ? " This does not apply to " + none + ", which do not use HbbTV." : ""));
+    line.appendChild(el("strong", "", test.hbbtv ? "HbbTV requirements: " : "HbbTV: "));
+    rich(line, test.hbbtvText + (none ? " This does not apply to " + none + ", which do not use HbbTV." : ""));
+    // Where the specification states it: the page of each clause that
+    // the text names. On a computer the page number is a link that opens
+    // in a new tab. On a TV it is text only, because the app must not
+    // load a new address there.
+    if (source && source.pages) {
+      found = test.hbbtvText.match(/(?:[A-Z]\.)?\d+(?:\.\d+)+/g) || [];
+      for (n = 0; n < found.length; n += 1) {
+        page = source.pages[found[n]];
+        if (!page || seen[found[n]]) { continue; }
+        seen[found[n]] = true;
+        line.appendChild(document.createTextNode(any ? "; " : " Source: " + source.name + ", "));
+        any = true;
+        if (device) {
+          line.appendChild(document.createTextNode("clause " + found[n] + ", page " + page));
+        } else {
+          link = el("a", "app-source", "clause " + found[n] + ", page " + page);
+          link.href = source.url + "#page=" + page;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.appendChild(el("span", "app-hidden", " (opens the specification in a new tab)"));
+          line.appendChild(link);
+        }
+      }
+      if (any) { line.appendChild(document.createTextNode(".")); }
+    }
+    return line;
   }
 
   // How the test works, for a technical reader. From "method" in test.md,

@@ -118,6 +118,10 @@ function build() {
       if (!front.hbbtv_text) { problems.push(folder + "/test.md: a test with hbbtv needs hbbtv_text."); }
       test.hbbtv = front.hbbtv;
       test.hbbtvText = front.hbbtv_text;
+    } else if (front.hbbtv_text) {
+      // A test that HbbTV does not specify can still say what HbbTV says
+      // near it. It stays in the group "Not specified by HbbTV".
+      test.hbbtvText = front.hbbtv_text;
     }
     if (front.depends_on && front.depends_on !== "none") { test.depends = [].concat(front.depends_on); }
     // Tests about a like technique. The app shows a button for each.
@@ -182,6 +186,7 @@ function build() {
     settings: settings,
     cats: Object.keys(techniques).sort(),
     catSummaries: catSummaries,
+    hbbtvSource: config.hbbtvSource || null,
     needs: config.needs,
     tests: tests
   }, null, 1) + "\n");
