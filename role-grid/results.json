@@ -1,4 +1,7 @@
 {
+ "summary": {
+  "samsung": "In test case 2, focus stayed on the grid and Voice Guide announced each cell that `aria-activedescendant` named. In the other tests on this TV, Voice Guide announced only the element with keyboard focus."
+ },
  "records": [
   {
    "device": "googletv",
@@ -82,6 +85,18 @@
    "heard": "Crime, table cell. Quiz, table cell. Soaps, table cell.",
    "showed": "Selected: Quiz, Soaps. The line changed when the Select button was pressed on a cell.",
    "note": "Voice Guide announced the name of each cell and \"table cell\". It did not announce that a cell was selected, when the Select button was pressed or when focus moved back to a selected cell."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 5,
+   "result": "p",
+   "heard": "Opera, table cell. Jazz, table cell. Folk, table cell. Jazz, table cell. Folk, table cell.",
+   "note": "The Left and Right arrow buttons moved focus between the cells, and Voice Guide announced the name of each cell and \"table cell\". Nothing was announced when the Select button was pressed on \"Folk\". When focus left the grid and came back, Voice Guide did not announce that a cell was selected. It did not announce a position in the grid or the name of the grid.",
+   "showed": "Selected: Folk. The line changed when the Select button was pressed on \"Folk\"."
   }
  ]
 }
