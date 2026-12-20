@@ -616,7 +616,7 @@
 
   // The parts that Home opens. The numbers are the places of the parts on
   // Tests, Results and About.
-  var PART = { hbbtv: 2, allTests: 3, byNeed: 0, compare: 1, firstPlatform: 2, howToRun: 3, interpreting: 6 };
+  var PART = { hbbtv: 2, allTests: 3, byNeed: 0, byCategory: 1, compare: 2, firstPlatform: 3, howToRun: 3, interpreting: 6 };
 
   function listWords(names) {
     return names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names.join("");
@@ -815,11 +815,30 @@
     if (kind === "need" && tests.length) {
       main.appendChild(el("p", "app-p", "These tests cover common techniques that may help meet this user need. The list is not exhaustive."));
     }
+    if (kind === "cat") { catTop(main, id, tests); }
     if (!tests.length) {
       main.appendChild(el("p", "app-p", "No tests are available for this user need. The example app announces each search again and repeats each code."));
       return;
     }
     testRows(main, kind, id, tests);
+  }
+
+  // The top of a category's list: its summary, and the user needs that
+  // its tests mainly support. A need is listed when it is the main need of
+  // at least half as many tests as the most common need in the category.
+  function catTop(box, name, tests) {
+    var counts = {}, most = 0, row = el("div", "app-actions"), i, id;
+    if (data.catSummaries && data.catSummaries[name]) { box.appendChild(el("p", "app-p", data.catSummaries[name])); }
+    for (i = 0; i < tests.length; i += 1) {
+      counts[tests[i].need] = (counts[tests[i].need] || 0) + 1;
+      if (counts[tests[i].need] > most) { most = counts[tests[i].need]; }
+    }
+    row.appendChild(el("span", "app-small app-sorts-label", "Mainly supports:"));
+    for (i = 0; i < data.needs.length; i += 1) {
+      id = data.needs[i].id;
+      if (counts[id] && counts[id] * 2 >= most) { row.appendChild(button("app-btn", data.needs[i].title, "catneed-" + id, needOpener(id))); }
+    }
+    box.appendChild(row);
   }
 
   // Rows of tests with the result on each platform.
@@ -862,13 +881,18 @@
   function drawResults() {
     var legend = el("p", "app-small"), order = ["s", "p", "x", "a", "u"], list = [], i;
 
-    function needRows(box, devices, wide) {
+    function groupRows(box, devices, wide, kind) {
       var rows = el("ul", "app-list"), n, j, item, row, cell, tests, counts, done;
-      for (n = 0; n < data.needs.length; n += 1) {
-        tests = testsIn("need", data.needs[n].id);
+      var groups = [];
+      // The rows are the user needs, or the categories.
+      for (n = 0; n < (kind === "cat" ? data.cats.length : data.needs.length); n += 1) {
+        groups.push(kind === "cat" ? { id: data.cats[n], title: data.cats[n] } : data.needs[n]);
+      }
+      for (n = 0; n < groups.length; n += 1) {
+        tests = testsIn(kind, groups[n].id);
         item = el("li");
-        row = button("app-row", null, "need-" + data.needs[n].id, needOpener(data.needs[n].id));
-        row.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", data.needs[n].title), el("span", "app-hidden", "."))));
+        row = button("app-row", null, kind + "-" + groups[n].id, groupOpener(kind, groups[n].id));
+        row.appendChild(add(el("span", "app-row-main"), add(el("span", "app-row-name", groups[n].title), el("span", "app-hidden", "."))));
         for (j = 0; j < devices.length; j += 1) {
           cell = el("span", wide ? "app-cell app-cell-wide" : "app-cell");
           if (tests.length && wide) {
@@ -1021,7 +1045,7 @@
         }), button("app-btn", "Accessibility settings", "settings-" + tv.id, function () { go("settings", tv.id); })));
         if (!counts.run) { return; }
         box.appendChild(el("h2", "app-h2", "Results by user need"));
-        needRows(box, [tv], true);
+        groupRows(box, [tv], true, "need");
         testsWith(box, tv, "x", "Not supported");
         testsWith(box, tv, "p", "Partly supported");
         testsWith(box, tv, "o", "Not available on this platform");
@@ -1033,10 +1057,15 @@
     for (i = 0; i < order.length; i += 1) { legend.appendChild(chip(order[i], null, null, true)); }
     main.appendChild(legend);
 
-    list.push({ label: "All platforms", build: function (box) {
+    list.push({ label: "By user need", build: function (box) {
       box.appendChild(el("p", "app-p", "Each row shows how many of the tests run on each platform were fully supported. Select a user need to see the individual results."));
       box.appendChild(columns("User need", true));
-      needRows(box, data.devices, false);
+      groupRows(box, data.devices, false, "need");
+    } });
+    list.push({ label: "By category", build: function (box) {
+      box.appendChild(el("p", "app-p", "Each row shows how many of the tests run on each platform were fully supported. Select a category to see the individual results."));
+      box.appendChild(columns("Category", true));
+      groupRows(box, data.devices, false, "cat");
     } });
     list.push({ label: "Compare platforms", build: comparePart });
     for (i = 0; i < data.devices.length; i += 1) { list.push(platformPart(data.devices[i], i)); }
@@ -1061,6 +1090,9 @@
 
   function needOpener(id) {
     return function () { go("need", id); };
+  }
+  function groupOpener(kind, id) {
+    return function () { go(kind, id); };
   }
 
   /* ---------- One test ---------- */

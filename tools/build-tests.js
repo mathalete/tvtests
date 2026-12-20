@@ -171,10 +171,17 @@ function build() {
       });
     });
   });
+  // One summary for each category, from "categories" in app/config.json.
+  var catSummaries = {};
+  (config.categories || []).forEach(function (cat) { catSummaries[cat.name] = cat.summary; });
+  Object.keys(techniques).forEach(function (name) {
+    if (!catSummaries[name]) { throw new Error("app/config.json has no summary for the category " + name + "."); }
+  });
   fs.writeFileSync(path.join(root, "app", "tests.json"), JSON.stringify({
     devices: config.devices,
     settings: settings,
     cats: Object.keys(techniques).sort(),
+    catSummaries: catSummaries,
     needs: config.needs,
     tests: tests
   }, null, 1) + "\n");

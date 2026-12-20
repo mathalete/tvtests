@@ -470,6 +470,20 @@
   "Page structure",
   "Semantics"
  ],
+ "catSummaries": {
+  "Announcements and notifications": "The screen reader announces a change the viewer did not move focus to, such as an error or content that has finished loading.",
+  "Audio and video": "How a video plays and starts, and whether the screen reader announces the player's controls, captions and progress.",
+  "Custom techniques": "Behaviour an app builds with its own script, such as adding a row's name to an item's name when it takes focus.",
+  "Device accessibility settings": "The app can read whether the viewer has turned on a setting on the TV, such as subtitles, audio description or high contrast.",
+  "Display preferences": "The app can read the viewer's display settings through CSS media queries, such as high contrast or reduced motion, and change how it looks.",
+  "Focus and interaction": "The buttons on the remote reach the app, focus moves between controls, and the screen reader announces the element that has focus.",
+  "Forms": "The screen reader announces the name, type and state of a control, such as a button, checkbox or text field.",
+  "Hidden content": "The screen reader announces content that is on screen and leaves out content the app has hidden.",
+  "Images": "The screen reader announces a text alternative for an image that carries information, and skips a decorative image.",
+  "Navigation": "The TV moves focus between controls with the arrow buttons when the app has no script to do it.",
+  "Page structure": "The screen reader announces headings, lists and navigation regions, which show how a screen is organised and how many items a list holds.",
+  "Semantics": "HTML elements and ARIA attributes that give a control its name, role and state, such as which tab is selected."
+ },
  "needs": [
   {
    "id": 1,

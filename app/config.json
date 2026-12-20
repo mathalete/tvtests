@@ -2,8 +2,12 @@
  "devices": [
   {
    "id": "samsung",
-   "setupItems": ["Voice Guide on", "Speed recorded as 100", "Other settings not recorded"],
-   "hbbtv": true,
+   "setupItems": [
+    "Voice Guide on",
+    "Speed recorded as 100",
+    "Other settings not recorded"
+   ],
+   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
    "name": "Samsung",
    "reader": "Voice Guide",
    "setup": "Voice Guide is on. The speed is 100. The other settings were not recorded.",
@@ -12,13 +16,14 @@
    "osName": "Tizen 10.0",
    "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130, from the user agent string. The browser does not report its version any other way.",
-   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
    "readerVersion": "Voice Guide. It is part of the TV's software.",
    "where": "In BBC iPlayer."
   },
   {
    "id": "lg",
-   "setupItems": ["No tests run yet"],
+   "setupItems": [
+    "No tests run yet"
+   ],
    "name": "LG",
    "reader": "Audio Guidance",
    "setup": "No tests run yet.",
@@ -27,7 +32,11 @@
   },
   {
    "id": "firetv",
-   "setupItems": ["Default settings", "Standard mode for most tests", "Review Mode for a few repeated tests, recorded separately"],
+   "setupItems": [
+    "Default settings",
+    "Standard mode for most tests",
+    "Review Mode for a few repeated tests, recorded separately"
+   ],
    "hbbtv": false,
    "name": "Fire TV",
    "reader": "VoiceView",
@@ -42,7 +51,11 @@
   },
   {
    "id": "googletv",
-   "setupItems": ["TalkBack on", "Verbosity set to High", "Where a test used a different setting, the result says so"],
+   "setupItems": [
+    "TalkBack on",
+    "Verbosity set to High",
+    "Where a test used a different setting, the result says so"
+   ],
    "hbbtv": false,
    "name": "Google TV",
    "reader": "TalkBack",
@@ -97,6 +110,56 @@
   {
    "id": 10,
    "title": "10. I can watch television the way I want to, alone or with others"
+  }
+ ],
+ "categories": [
+  {
+   "name": "Announcements and notifications",
+   "summary": "The screen reader announces a change the viewer did not move focus to, such as an error or content that has finished loading."
+  },
+  {
+   "name": "Audio and video",
+   "summary": "How a video plays and starts, and whether the screen reader announces the player's controls, captions and progress."
+  },
+  {
+   "name": "Custom techniques",
+   "summary": "Behaviour an app builds with its own script, such as adding a row's name to an item's name when it takes focus."
+  },
+  {
+   "name": "Device accessibility settings",
+   "summary": "The app can read whether the viewer has turned on a setting on the TV, such as subtitles, audio description or high contrast."
+  },
+  {
+   "name": "Display preferences",
+   "summary": "The app can read the viewer's display settings through CSS media queries, such as high contrast or reduced motion, and change how it looks."
+  },
+  {
+   "name": "Focus and interaction",
+   "summary": "The buttons on the remote reach the app, focus moves between controls, and the screen reader announces the element that has focus."
+  },
+  {
+   "name": "Forms",
+   "summary": "The screen reader announces the name, type and state of a control, such as a button, checkbox or text field."
+  },
+  {
+   "name": "Hidden content",
+   "summary": "The screen reader announces content that is on screen and leaves out content the app has hidden."
+  },
+  {
+   "name": "Images",
+   "summary": "The screen reader announces a text alternative for an image that carries information, and skips a decorative image."
+  },
+  {
+   "name": "Navigation",
+   "summary": "The TV moves focus between controls with the arrow buttons when the app has no script to do it."
+  },
+  {
+   "name": "Page structure",
+   "summary": "The screen reader announces headings, lists and navigation regions, which show how a screen is organised and how many items a list holds."
+  },
+  {
+   "name": "Semantics",
+   "summary": "HTML elements and ARIA attributes that give a control its name, role and state, such as which tab is selected."
   }
  ]
 }
