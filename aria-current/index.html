@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-current</code> attribute</h1>
-  <p class="about">The <code>aria-current</code> attribute indicates the current item within a set of related elements, such as the current page in navigation, the current step in a process, or the current date in a calendar. Screen readers announce this state to help users understand their current location or selection within a context.</p>
+  <p class="about">The <code>aria-current</code> attribute marks the current item in a set, such as the current page in a menu. A screen reader announces it, which tells the viewer where they are. This test has a menu with one link marked as the current page.</p>
 
   <div class="test-case">
     <nav aria-label="Main navigation">
@@ -24,9 +24,11 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader should announce the element's content</li>
-    <li>Screen reader: The screen reader should indicate that this is the current item</li>
-    <li>Screen reader: The value should provide context (<code>page</code>, <code>step</code>, <code>location</code>, <code>date</code>, <code>time</code>, <code>true</code>)</li>
+    <li>Test case 1: the screen reader announces "Home"</li>
+    <li>Test case 1: the screen reader announces that it is the current page</li>
+    <li>Test case 1: the screen reader should announce that it is a link, or how to select it</li>
+    <li>Test case 2: the screen reader announces "About"</li>
+    <li>Test case 2: the screen reader does not announce that it is the current page</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

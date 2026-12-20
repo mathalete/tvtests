@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>inert</code> attribute</h1>
-  <p class="about">The <code>inert</code> attribute makes an element and all its descendants non-interactive. Inert elements are removed from the accessibility tree, cannot receive focus, and do not respond to user input. This is particularly useful for content behind modal dialogs, off-screen panels, or any content that should be temporarily unreachable.</p>
+  <p class="about">The <code>inert</code> attribute stops an element and everything inside it from taking focus or responding to the viewer, and hides it from a screen reader. An app can use it on the content behind a dialog. This test has content inside an element with the attribute, and a button outside it.</p>
 
   <div class="test-case">
     <div id="background" inert style="opacity: 0.3;">
@@ -26,9 +26,10 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li id="auto-0">Browser implements the <code>inert</code> property</li>
-    <li>Screen reader: The element and its descendants should be skipped by the screen reader</li>
-    <li>Screen reader: Focus should not be able to reach any element within the inert subtree</li>
-    <li>Screen reader: The content should remain visually present but non-interactive</li>
+    <li>Test case 1: focus does not move to "Background button (should be unreachable)"</li>
+    <li>Test case 2: the screen reader does not announce "Background button (should be unreachable)"</li>
+    <li>Test case 2: the screen reader does not announce "Background content that should not be announced."</li>
+    <li>Test case 2: the screen reader announces "Dialog button (should be reachable)"</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>alt</code> attribute on an <code>&lt;img&gt;</code> in a button or link</h1>
-  <p class="about">The <code>alt</code> attribute provides a text alternative for images, allowing screen reader users to understand image content. This test evaluates whether alt text is announced for images placed inside focusable elements like buttons or links - the standard pattern for TV interfaces.</p>
+  <p class="about">The <code>alt</code> attribute gives an image a text alternative, which a screen reader announces in place of the image. This test has an image inside a button and an image inside a link, the usual pattern in a TV app.</p>
 
   <p>Test case 1: a picture in a button.</p>
   <div class="test-case">
@@ -30,9 +30,10 @@
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;img&gt;</code> element</li>
     <li id="auto-1">Browser implements the <code>alt</code> property on images</li>
-    <li>Screen reader: The screen reader should announce the alt text value</li>
-    <li>Screen reader: The screen reader should identify it as an image or graphic</li>
-    <li>Screen reader: Users should understand the image's purpose or content from the alt text alone</li>
+    <li>Test case 1: the screen reader announces "Doctor Who: Season 1"</li>
+    <li>Test case 1: the screen reader should announce that it is a button, or how to select it</li>
+    <li>Test case 2: the screen reader announces "Doctor Who"</li>
+    <li>Test case 2: the screen reader should announce that it is a link, or how to select it</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

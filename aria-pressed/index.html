@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-pressed</code> attribute</h1>
-  <p class="about">The <code>aria-pressed</code> attribute indicates the current state of a toggle button. Unlike a checkbox, which represents a form input, toggle buttons trigger immediate actions and maintain a pressed or unpressed state. Common examples include mute buttons, favorite toggles, and formatting controls.</p>
+  <p class="about">The <code>aria-pressed</code> attribute gives the state of a toggle button, such as a mute button. A screen reader announces whether the button is pressed. This test has a "Mute" button that changes state when it is selected.</p>
 
   <div class="test-case">
     <button aria-pressed="false" onclick="
@@ -25,10 +25,11 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader should announce the button's label</li>
-    <li>Screen reader: The screen reader should indicate that it's a toggle button</li>
-    <li>Screen reader: The screen reader should announce whether it's pressed or not pressed</li>
-    <li>Screen reader: When activated, the screen reader should announce the new state</li>
+    <li>Test case 1: the screen reader announces "Mute"</li>
+    <li>Test case 1: the screen reader announces that it is not pressed, or off</li>
+    <li>Test case 1: the screen reader should announce that it is a button or a switch, or how to select it</li>
+    <li>Test case 2: the test displays "aria-pressed is now true"</li>
+    <li>Test case 2: the screen reader announces that it is pressed, or on</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

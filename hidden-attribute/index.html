@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>hidden</code> attribute</h1>
-  <p class="about">The HTML <code>hidden</code> attribute is a boolean attribute that hides an element from both visual display and the accessibility tree. Unlike <code>aria-hidden</code>, which only removes an element from assistive technologies, the <code>hidden</code> attribute also removes it visually. This is the native HTML mechanism for content that should not be presented to any user.</p>
+  <p class="about">The <code>hidden</code> attribute hides an element from the screen and from a screen reader. The <code>aria-hidden</code> attribute is different: it hides content from a screen reader only. This test has a hidden button and a hidden paragraph.</p>
 
   <div class="test-case">
     <button>Visible button</button>
@@ -27,10 +27,10 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li id="auto-0">Browser implements the <code>hidden</code> property</li>
-    <li>Screen reader: The element should not be visible on screen</li>
-    <li>Screen reader: The screen reader should skip the element entirely</li>
-    <li>Screen reader: The element and all its descendants should be removed from the accessibility tree</li>
-    <li>Screen reader: Focus should not be able to reach the hidden element</li>
+    <li>Test case 1: focus moves to "Another visible button"</li>
+    <li>Test case 1: the screen reader does not announce "Hidden button"</li>
+    <li>Test case 2: the screen reader does not announce "Hidden button"</li>
+    <li>Test case 2: the screen reader does not announce "This paragraph should not be announced."</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

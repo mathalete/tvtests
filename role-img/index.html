@@ -28,9 +28,12 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader should identify it as an image</li>
-    <li>Screen reader: The <code>aria-label</code> value should be announced as the image's alternative text</li>
-    <li>Screen reader: The element should be treated like any other image</li>
+    <li>Test case 1: the screen reader announces "Play"</li>
+    <li>Test case 1: the screen reader does not announce a different name for the button</li>
+    <li>Test case 1: the screen reader should announce that it is a button, or how to select it</li>
+    <li>Test case 2: the screen reader announces "Rating: 4.5 stars"</li>
+    <li>Test case 2: the screen reader does not announce a different name for the link</li>
+    <li>Test case 2: the screen reader should announce that it is a link, or how to select it</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

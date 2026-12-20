@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-owns</code> attribute</h1>
-  <p class="about">The <code>aria-owns</code> attribute establishes a parent-child relationship between elements in the accessibility tree when their DOM structure doesn't reflect that relationship. This is useful for visual layouts where related content is separated in the HTML but should be presented as a logical grouping to screen reader users.</p>
+  <p class="about">The <code>aria-owns</code> attribute tells a screen reader to treat an element as a child of another, where the markup does not place it there. This test has a list that owns a second item from elsewhere in the markup.</p>
 
   <div class="test-case">
     <ul aria-label="Actions" aria-owns="owned-item">
@@ -24,9 +24,10 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader should treat the referenced element(s) as children of the current element</li>
-    <li>Screen reader: The owned elements should be announced as part of the parent's context</li>
-    <li>Screen reader: This affects navigation structure and how content is presented</li>
+    <li>Test case 1: the screen reader announces "Sort"</li>
+    <li>Test case 1: the screen reader announces that the list has 2 items</li>
+    <li>Test case 2: the screen reader announces "Filter"</li>
+    <li>Test case 2: the screen reader announces that it is in the list, or that it is item 2 of 2</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

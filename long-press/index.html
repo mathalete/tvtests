@@ -51,10 +51,12 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: A <code>keydown</code> event should fire immediately when the key is pressed</li>
-    <li>Screen reader: After a defined hold duration, the long press action should trigger</li>
-    <li>Screen reader: A <code>keyup</code> event should fire when the key is released</li>
-    <li>Screen reader: A short press (press and release quickly) should not trigger the long press action</li>
+    <li>Test case 1: the test displays "Short press (click)"</li>
+    <li>Test case 1: the count in the test increases by 1</li>
+    <li>Test case 2: the test displays "Long press detected (500ms hold)"</li>
+    <li>Test case 2: the count in the test increases by 1</li>
+    <li>Test case 3: the test displays "Long press detected (500ms hold)"</li>
+    <li>Test case 3: the count in the test increases by 1</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

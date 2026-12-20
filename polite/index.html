@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-live="polite"</code></h1>
-  <p class="about">The <code>aria-live="polite"</code> attribute creates a live region that announces content changes to screen reader users after completing the current announcement. This is the standard live region for non-urgent updates like status messages, loading confirmations, or form validation feedback that shouldn't interrupt the user's current task.</p>
+  <p class="about">The <code>aria-live="polite"</code> attribute makes a live region. A screen reader announces new text in the region without the viewer moving focus to it, after it finishes its current announcement. This test adds a message to the region.</p>
 
   <div class="test-case">
     <button onclick="var el = document.getElementById('status-msg'); el.textContent = 'Loading complete. 12 items loaded.'; setTimeout(function(){ el.textContent = ''; }, 5000);">
@@ -23,9 +23,7 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: Screen readers should queue the announcement to speak after finishing the current message</li>
-    <li>Screen reader: Users should hear the update without needing to navigate to the element</li>
-    <li>Screen reader: The announcement should not interrupt ongoing screen reader output</li>
+    <li>Test case 1: the screen reader announces "Loading complete. 12 items loaded."</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

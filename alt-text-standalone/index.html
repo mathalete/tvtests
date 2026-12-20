@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>alt</code> attribute on an <code>&lt;img&gt;</code></h1>
-  <p class="about">The <code>alt</code> attribute provides a text alternative for images, allowing screen reader users to understand image content. This test evaluates whether alt text is announced for standalone images that are not inside focusable elements.</p>
+  <p class="about">The <code>alt</code> attribute gives an image a text alternative, which a screen reader announces in place of the image. This test has an image that is not inside a button or a link, so it does not take focus.</p>
 
   <div class="test-case">
     <img src="../images/logo.svg" alt="BBC iPlayer">
@@ -20,9 +20,8 @@
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;img&gt;</code> element</li>
     <li id="auto-1">Browser implements the <code>alt</code> property on images</li>
-    <li>Screen reader: The screen reader should announce the alt text value</li>
-    <li>Screen reader: The screen reader should identify it as an image or graphic</li>
-    <li>Screen reader: Users should understand the image's purpose or content from the alt text alone</li>
+    <li>Test case 1: the screen reader announces "BBC iPlayer"</li>
+    <li>Test case 1: the screen reader should announce that it is an image</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

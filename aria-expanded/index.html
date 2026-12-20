@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-expanded</code> attribute</h1>
-  <p class="about">The <code>aria-expanded</code> attribute indicates whether a collapsible element (like an accordion, menu, or disclosure widget) is currently expanded or collapsed. This state helps screen reader users understand whether content is visible and whether activating the control will show or hide additional content.</p>
+  <p class="about">The <code>aria-expanded</code> attribute says whether a control has opened the content that it controls. A screen reader announces the control as expanded or collapsed. This test has a button that opens and closes a panel of text.</p>
 
   <div class="test-case">
     <button aria-expanded="false" aria-controls="details-panel" onclick="
@@ -27,9 +27,11 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader should announce the element's role and label</li>
-    <li>Screen reader: The screen reader should announce whether the element is expanded or collapsed</li>
-    <li>Screen reader: When the state changes, the screen reader should announce the new state</li>
+    <li>Test case 1: the screen reader announces "Details"</li>
+    <li>Test case 1: the screen reader announces that it is collapsed, or closed</li>
+    <li>Test case 1: the screen reader should announce that it is a button, or how to select it</li>
+    <li>Test case 2: the test displays the text under the button</li>
+    <li>Test case 2: the screen reader announces that it is expanded, or open</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

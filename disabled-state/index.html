@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>disabled</code> attribute</h1>
-  <p class="about">The <code>disabled</code> attribute marks form controls and buttons as inactive, preventing user interaction. Screen readers must announce this state so users understand why an element cannot be activated.</p>
+  <p class="about">The <code>disabled</code> attribute makes a control unavailable, and the control does not take focus. This test has a button with the attribute, and checks whether the screen reader announces that it is unavailable.</p>
 
   <div class="test-case">
     <button disabled>Play episode</button>
@@ -20,9 +20,9 @@
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;button&gt;</code> element</li>
     <li id="auto-1">Browser implements the <code>disabled</code> property</li>
-    <li>Screen reader: The screen reader should announce the element's label and role</li>
-    <li>Screen reader: The screen reader should indicate the element is "disabled" or "dimmed"</li>
-    <li>Screen reader: Users should understand the element cannot be activated</li>
+    <li>Test case 1: the screen reader announces "Play episode"</li>
+    <li>Test case 1: the screen reader announces that it is disabled, dimmed or not available</li>
+    <li>Test case 2: focus does not move to the "Play episode" button</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

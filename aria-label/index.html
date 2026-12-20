@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-label</code> attribute on a button</h1>
-  <p class="about">The <code>aria-label</code> attribute provides an accessible name for an element, overriding any text content or other labeling mechanisms. It's commonly used to label elements that have no visible text (like icon buttons) or to provide more descriptive labels than what's visually displayed. This test checks it on a button, which takes keyboard focus. The <code>&lt;nav&gt;</code> element test has <code>aria-label</code> on an area that does not take focus.</p>
+  <p class="about">The <code>aria-label</code> attribute gives an element an accessible name, which replaces any name from its text. It is often used on a button that shows only a symbol. This test checks it on a button, which takes keyboard focus. The <code>&lt;nav&gt;</code> element test has <code>aria-label</code> on an area that does not take focus.</p>
 
   <div class="test-case">
     <button aria-label="Close dialog">
@@ -21,9 +21,9 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;button&gt;</code> element</li>
-    <li>Screen reader: The screen reader should announce the <code>aria-label</code> value as the element's name</li>
-    <li>Screen reader: The <code>aria-label</code> should override any text content within the element</li>
-    <li>Screen reader: The label should be clear and descriptive</li>
+    <li>Test case 1: the screen reader announces "Close dialog"</li>
+    <li>Test case 1: the screen reader does not announce a different name for the button</li>
+    <li>Test case 1: the screen reader should announce that it is a button, or how to select it</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

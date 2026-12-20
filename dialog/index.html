@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>&lt;dialog&gt;</code> element</h1>
-  <p class="about">The <code>&lt;dialog&gt;</code> element, opened with <code>showModal()</code>, creates a modal dialog that requires user interaction before returning to the main content. Dialogs are pervasive in TV interfaces for settings, confirmations, and errors.</p>
+  <p class="about">The <code>&lt;dialog&gt;</code> element, opened with <code>showModal()</code>, shows a modal dialog that the viewer answers before they return to the content behind it. This test has a button that opens a dialog with two buttons.</p>
 
   <div class="test-case">
     <button onclick="var d = document.getElementById('test-dialog'); if (d.showModal) { d.showModal(); }">Open dialog</button>
@@ -29,10 +29,15 @@
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;dialog&gt;</code> element</li>
     <li id="auto-1">Browser implements <code>dialog.showModal()</code></li>
-    <li>Screen reader: The screen reader should announce "dialog" or "modal"</li>
-    <li>Screen reader: The screen reader should announce the dialog's accessible name</li>
-    <li>Screen reader: Focus should move to the dialog</li>
-    <li>Screen reader: Focus should be trapped within the dialog until it closes</li>
+    <li>Test case 1: focus moves to the "Cancel" button</li>
+    <li>Test case 1: the screen reader announces "Confirm deletion"</li>
+    <li>Test case 1: the screen reader announces "Cancel"</li>
+    <li>Test case 1: the screen reader announces that it is a dialog</li>
+    <li>Test case 2: focus stays on the "Cancel" and "Delete" buttons</li>
+    <li>Test case 2: the screen reader does not announce "Open dialog"</li>
+    <li>Test case 3: the dialog closes</li>
+    <li>Test case 3: focus moves to the "Open dialog" button</li>
+    <li>Test case 3: the screen reader announces "Open dialog"</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

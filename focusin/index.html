@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>focusin</code> event</h1>
-  <p class="about">The <code>focusin</code> event fires when an element is about to receive focus. Unlike the <code>focus</code> event, <code>focusin</code> <strong>bubbles up the DOM</strong>, making it useful for event delegation patterns where a parent container listens for focus events on any descendant element. This is particularly valuable in interfaces with complex interactive widgets.</p>
+  <p class="about">The browser fires the <code>focusin</code> event when an element takes focus. Unlike <code>focus</code>, it bubbles, so a script on a container can listen for focus on any element inside it. This test displays the event each time the browser fires it, with the screen reader off and on.</p>
 
   <div class="test-case">
     <div id="menu" onfocusin="var out = document.getElementById('focusin-output'); out.count = (out.count || 0) + 1; out.textContent = 'focusin event fired on: ' + event.target.textContent + '. Count: ' + out.count">
@@ -23,9 +23,10 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The <code>focusin</code> event should fire on the focused element</li>
-    <li>Screen reader: The event should bubble up to ancestor elements</li>
-    <li>Screen reader: Event listeners on parent containers can intercept focus changes across multiple child elements</li>
+    <li>Test case 1: the test displays "focusin event fired on: Settings"</li>
+    <li>Test case 1: the count in the test increases by 1</li>
+    <li>Test case 2: the test displays "focusin event fired on: Settings"</li>
+    <li>Test case 2: the count in the test increases by 1</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

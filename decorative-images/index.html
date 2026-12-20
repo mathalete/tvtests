@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>alt=""</code> attribute</h1>
-  <p class="about">Images that serve only decorative purposes should have empty <code>alt=""</code> attributes, signaling to screen readers that they can be safely ignored. This prevents screen readers from announcing irrelevant information like filenames or generic "image" labels for purely visual elements.</p>
+  <p class="about">An image that is only decoration has an empty <code>alt=""</code> attribute, which tells a screen reader to leave it out. This test has a decorative image between two pieces of text, and one inside a button.</p>
 
   <div class="test-case">
     <!-- test case 1 -->
@@ -29,9 +29,9 @@
   <ul id="criteria-list">
     <li id="auto-0">Browser recognises the <code>&lt;img&gt;</code> element</li>
     <li id="auto-1">Browser implements the <code>alt</code> property on images</li>
-    <li>Screen reader: The screen reader should skip the image entirely</li>
-    <li>Screen reader: No announcement should be made (no "image", no filename)</li>
-    <li>Screen reader: Users should not be interrupted by decorative content</li>
+    <li>Test case 1: the screen reader does not announce an image, a graphic or a file name</li>
+    <li>Test case 2: the screen reader announces "Favourite"</li>
+    <li>Test case 2: the screen reader does not announce an image, a graphic or a file name</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

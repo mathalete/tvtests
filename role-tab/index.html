@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code> and <code>aria-selected</code></h1>
-  <p class="about">The <code>role="tab"</code> attribute, along with <code>role="tablist"</code> and <code>role="tabpanel"</code>, implements the tabs pattern where users can switch between different views of content. Each tab controls its associated panel, and only one panel is visible at a time. This pattern is common in settings interfaces, content organization, and navigation menus.</p>
+  <p class="about">The <code>role="tablist"</code>, <code>role="tab"</code> and <code>role="tabpanel"</code> attributes make a set of tabs, where one panel is on show at a time. The <code>aria-selected</code> attribute marks the tab whose panel is on show. This test has three tabs and a panel.</p>
 
   <div class="test-case">
     <div role="tablist" aria-label="Settings">
@@ -45,11 +45,16 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader should announce the tablist and total number of tabs</li>
-    <li>Screen reader: Each tab should be announced with its label and position ("1 of 3")</li>
-    <li>Screen reader: The selected tab should be announced as "selected"</li>
-    <li>Screen reader: When activating a tab, focus should move to the tab (not the panel)</li>
-    <li>Screen reader: When focus moves to the panel, the screen reader announces its name, "General", and that it is a tab panel</li>
+    <li>Test case 1: the screen reader announces "General"</li>
+    <li>Test case 1: the screen reader announces that it is selected</li>
+    <li>Test case 1: the screen reader announces that it is a tab</li>
+    <li>Test case 1: the screen reader should announce that it is 1 of 3</li>
+    <li>Test case 1: the screen reader announces the name of the tab list, "Settings"</li>
+    <li>Test case 2: the screen reader announces "Privacy"</li>
+    <li>Test case 2: the screen reader does not announce that it is selected</li>
+    <li>Test case 3: focus moves to the panel</li>
+    <li>Test case 3: the screen reader announces "General" as the name of the panel</li>
+    <li>Test case 3: the screen reader announces that it is a tab panel or a panel</li>
   </ul>
 
   <p><strong>Example announcement:</strong></p>

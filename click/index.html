@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>click</code> event</h1>
-  <p class="about">The <code>click</code> event fires when a user activates an interactive element. On keyboard-driven interfaces, the enter or space key should trigger click events on focused elements, making click the primary activation mechanism. Screen readers also trigger click events when users activate elements via screen reader commands.</p>
+  <p class="about">The browser fires the <code>click</code> event when a viewer selects a control. On a TV, the Select button on the remote produces it. This test displays the event each time the browser fires it, with the screen reader off and on.</p>
 
   <div class="test-case">
     <button onclick="var out = document.getElementById('click-output'); out.count = (out.count || 0) + 1; out.textContent = 'click event fired. Count: ' + out.count">
@@ -21,9 +21,10 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The <code>click</code> event should fire on the element</li>
-    <li>Screen reader: Event listeners attached to the element should execute</li>
-    <li>Screen reader: The behaviour should be equivalent to mouse click or touch activation</li>
+    <li>Test case 1: the test displays "click event fired"</li>
+    <li>Test case 1: the count in the test increases by 1</li>
+    <li>Test case 2: the test displays "click event fired"</li>
+    <li>Test case 2: the count in the test increases by 1</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>
