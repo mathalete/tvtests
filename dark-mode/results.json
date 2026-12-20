@@ -43,5 +43,11 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)"
   }
- ]
+ ],
+ "summary": {
+  "samsung": "The browser recognises the `prefers-color-scheme` media query. The TV has no setting for a light or a dark appearance, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for a dark appearance."
+ },
+ "brief": {
+  "samsung": "Browser recognises the query"
+ }
 }

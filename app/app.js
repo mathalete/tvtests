@@ -48,6 +48,7 @@
 
   var compareGroup = "differ"; // the group on show in "Compare platforms"
   var allSort = "az";     // the sequence of the "All tests" list: az, za or todo
+  var briefs = {};        // slug -> { platform id: a few words shown under the result in a list }
   var summaries = {};     // slug -> { platform id: a short note on the result }
   var codeOf = {};        // slug -> the code of the test, as it is in its file
   var stack = [];         // where the viewer has been: {view, param, focus}
@@ -841,6 +842,13 @@
     box.appendChild(row);
   }
 
+  // A few words under a result in a list, from "brief" in the results
+  // file, for a result that would mislead without them.
+  function briefLine(cell, slug, deviceId) {
+    var text = (briefs[slug] || {})[deviceId];
+    if (text) { add(cell, el("span", "app-cell-line app-cell-brief", text), el("span", "app-hidden", ". ")); }
+  }
+
   // Rows of tests with the result on each platform.
   function testRows(box, kind, id, tests) {
     var list = el("ul", "app-list"), i, j, item, row, cell;
@@ -855,6 +863,7 @@
       for (j = 0; j < data.devices.length; j += 1) {
         cell = el("span", "app-cell");
         cell.appendChild(chip(testResult(tests[i].slug, data.devices[j].id), data.devices[j].name, partRun(tests[i].slug, data.devices[j].id), true));
+        briefLine(cell, tests[i].slug, data.devices[j].id);
         row.appendChild(cell);
       }
       row.appendChild(arrow());
@@ -1003,6 +1012,7 @@
           for (n = 0; n < tvs.length; n += 1) {
             cell = el("span", "app-cell");
             cell.appendChild(chip(testResult(list[i].slug, tvs[n].id), tvs[n].name, null, true));
+            briefLine(cell, list[i].slug, tvs[n].id);
             row.appendChild(cell);
           }
           row.appendChild(arrow());
@@ -1468,7 +1478,7 @@
       // A short note on the result for this platform, where the results
       // file has one.
       text = (summaries[test.slug] || {})[devices[j].id];
-      if (text) { after.appendChild(el("p", "app-p", devices[j].name + ": " + text)); }
+      if (text) { after.appendChild(elRich("p", "app-p", devices[j].name + ": " + text)); }
     }
     waiting(after, test);
   }
@@ -2254,7 +2264,7 @@
           n: ". The required behaviour was heard or seen, with something to note, such as a long pause or an unmet “should” line. A “should” line describes helpful behaviour that is not essential.",
           p: ". Only part of the required behaviour was heard or seen.",
           x: ". The required behaviour was not heard or seen.",
-          o: ". The TV has no such setting, so the case cannot be run.",
+          o: ". The TV has no setting that is clearly this feature, so the test case cannot show whether an app can detect it.",
           h: ". The case needs HbbTV, which the platform does not use.",
           u: ". No result has been recorded."
         };
@@ -2561,7 +2571,7 @@
     function one(slug) {
       waiting += 1;
       get("../" + slug + "/results.json" + stamp, function (body) {
-        if (body) { body = JSON.parse(body); records[slug] = body.records; summaries[slug] = body.summary || {}; }
+        if (body) { body = JSON.parse(body); records[slug] = body.records; summaries[slug] = body.summary || {}; briefs[slug] = body.brief || {}; }
         waiting -= 1;
         if (!waiting) { start(); }
       });

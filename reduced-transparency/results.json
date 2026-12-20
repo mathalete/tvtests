@@ -21,5 +21,11 @@
    "result": "o",
    "note": "No setting on the television. The Accessibility menu has no setting for less transparency."
   }
- ]
+ ],
+ "summary": {
+  "samsung": "The browser recognises the `prefers-reduced-transparency` media query. The TV has no setting for less transparency, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for less transparency."
+ },
+ "brief": {
+  "samsung": "Browser recognises the query"
+ }
 }

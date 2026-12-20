@@ -22,5 +22,11 @@
    "showed": "Current preference: Reduce motion off.",
    "note": "No setting on the TV. The Accessibility menu has no setting that is clearly a setting for less motion. The nearest is \"Moving Text and Image\", and its description on the TV has not been recorded. With \"Moving Text and Image\" off, the test displayed \"Current preference: Reduce motion off\", the same as with it on."
   }
- ]
+ ],
+ "summary": {
+  "samsung": "The browser recognises the `prefers-reduced-motion` media query. The TV has no setting that is clearly a setting for less motion, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for less motion."
+ },
+ "brief": {
+  "samsung": "Browser recognises the query"
+ }
 }

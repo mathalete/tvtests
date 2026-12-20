@@ -23,5 +23,11 @@
    "seen": "The colours on the screen were inverted.",
    "note": "Colour Inversion was turned on in the Accessibility menu of the television before the test was opened."
   }
- ]
+ ],
+ "summary": {
+  "samsung": "The TV has a \"Colour Inversion\" setting. The browser reported that it does not recognise the `inverted-colors` media query, so an app cannot detect the setting with it."
+ },
+ "brief": {
+  "samsung": "Browser does not recognise the query"
+ }
 }

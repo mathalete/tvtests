@@ -1694,3 +1694,14 @@ button.app-tile {
 	outline: 0.15rem solid #f2f2f2;
 	outline-offset: 0.1rem;
 }
+
+/* A few words under a result in a list. */
+.app-cell-brief {
+	margin-top: 0.15rem;
+	font-size: 0.75rem;
+	line-height: 1.3;
+	color: #c8c8d2;
+}
+.app-row:focus .app-cell-brief {
+	color: #0f0f14;
+}

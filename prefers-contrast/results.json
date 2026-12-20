@@ -44,5 +44,11 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)"
   }
- ]
+ ],
+ "summary": {
+  "samsung": "The browser recognises the `prefers-contrast` media query. The TV has no setting that is clearly a setting for more contrast in apps, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for more contrast."
+ },
+ "brief": {
+  "samsung": "Browser recognises the query"
+ }
 }
