@@ -78,6 +78,19 @@ Every link goes both ways. Do not link two tests only because they are in the sa
 - A test case that passes on a TV that ignores the feature is a control case, such as a media query test with the TV's setting off. It is shown and does not count.
 - A test case that depends on a setting of the TV can be "Not supported" only where the TV has a setting whose own description says that it does the same thing. Where the TV has no such setting, record "No setting on the TV", and name the nearest setting and what was observed.
 
+## Check what a change affects
+
+Before changing content, list what else depends on it, and make those changes in the same piece of work. Say in the report what was checked and what was left.
+
+| When this changes | Check these |
+|---|---|
+| A test's title, description or test cases | The test's own page, the old index, the tests that link to it, the TV settings mapped to it, its HbbTV line |
+| A result, or a rule for results | The other tests the rule applies to, the notes and summaries that describe the result, the observations on TV settings, the counts on Home, Results and Compare platforms |
+| A TV setting or its mapping | The tests it maps to, their test case conditions and notes, the answer to "Can an app detect that it is on?" |
+| A category or a user need | The category summary, the "Mainly supports" line, the tests listed under it |
+| An HbbTV group or clause | The test's HbbTV line, the page numbers, the tests in the same group |
+| A term or a rule in this guide | Every place that uses the old term or the old rule |
+
 ## Before publishing
 
 Draft new or changed content for review before it is built or published.
