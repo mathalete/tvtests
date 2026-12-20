@@ -6,7 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [element button]
-related: [click, disabled-state, aria-pressed, aria-expanded]
+related: [click, disabled-state, aria-pressed, aria-expanded, aria-current, aria-disabled, dialog, link, role-toolbar, tabindex]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a button.
 ---

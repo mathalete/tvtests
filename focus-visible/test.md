@@ -6,7 +6,7 @@ needs: [9, 2]
 technique: Focus and interaction
 kind: look
 browser_check: [selector :focus-visible]
-related: [focus, blur, focusin, focusout]
+related: [focus, blur, focusin, focusout, spatial-nav]
 app_focus_style: off
 ---
 

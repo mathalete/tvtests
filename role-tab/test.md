@@ -6,7 +6,7 @@ needs: [2, 6]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [headings, landmarks, lists, aria-owns, aria-selected, role-grid]
+related: [aria-selected, role-grid]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a tab, a tab list and a tab panel, and convey the state of `aria-selected`.
 ---

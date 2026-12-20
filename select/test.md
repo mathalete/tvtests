@@ -6,7 +6,7 @@ needs: [3, 6]
 technique: Forms
 kind: listen
 browser_check: [element select, element option]
-related: [checkbox, radio, range, fieldset-legend]
+related: [checkbox, radio, fieldset-legend]
 ---
 
 ## Test case 1: the name and the selected option

@@ -6,7 +6,7 @@ needs: [5, 3]
 technique: Hidden content
 kind: listen
 browser_check: [selector .visually-hidden:where(:not(:active))]
-related: [aria-label, aria-labelledby, aria-describedby, aria-hidden]
+related: [aria-label, aria-labelledby, aria-describedby, aria-hidden, aria-label-on-focus]
 ---
 
 ## Test case 1: the text is not visible

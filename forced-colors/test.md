@@ -6,7 +6,7 @@ needs: [9]
 technique: Display preferences
 kind: setting
 browser_check: [mediaQuery forced-colors]
-related: [prefers-contrast, dark-mode, reduce-motion, inverted-colors]
+related: [prefers-contrast, dark-mode, reduce-motion, inverted-colors, hbbtv-high-contrast, reduced-transparency]
 ---
 
 ## Test case 1: the setting is off

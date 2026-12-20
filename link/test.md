@@ -6,7 +6,7 @@ needs: [3, 5]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [button, alt-text-focusable, aria-current]
+related: [button, alt-text-focusable, aria-current, menu-name-on-focus]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a link.
 ---

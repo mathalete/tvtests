@@ -60,6 +60,16 @@ Apply these with judgement. Do not make a blanket find and replace.
 
 Name every element and attribute that a test checks in its title, for example `role="tablist"`, `role="tab"`, `role="tabpanel"` and `aria-selected`.
 
+## Related tests
+
+Link two tests when one of these is true:
+
+- They are the HTML and ARIA ways of doing the same thing, such as `disabled` and `aria-disabled`.
+- They are parts of the same pattern, such as a roving `tabindex` and `role="toolbar"`.
+- One test uses the feature that the other tests, such as `<label>` and `<input type="search">`.
+
+Every link goes both ways. Do not link two tests only because they are in the same category.
+
 ## Results
 
 - Report what was observed. Do not give a cause unless it was checked.

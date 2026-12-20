@@ -6,7 +6,7 @@ needs: [5, 2]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [aria-label, aria-describedby, aria-label-on-focus, visually-hidden]
+related: [aria-label, aria-describedby, aria-label-on-focus, visually-hidden, label]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must take the accessible name from the elements that `aria-labelledby` references.
 ---

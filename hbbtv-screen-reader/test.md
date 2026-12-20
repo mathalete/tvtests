@@ -6,7 +6,7 @@ needs: [10, 7]
 technique: Device accessibility settings
 kind: setting
 browser_check: [api WebSocket]
-related: [hbbtv-subtitles, hbbtv-high-contrast, hbbtv-magnification, hbbtv-audio-description]
+related: [hbbtv-subtitles, hbbtv-high-contrast, hbbtv-magnification, hbbtv-audio-description, hbbtv-button-response]
 hbbtv: every
 hbbtv_text: HbbTV 2.0.4, clause 15.2. Mandatory requirement: every TV with HbbTV 2.0.4 must respond to the messages of the accessibility framework. A TV that does not have the feature responds "notSupported".
 ---

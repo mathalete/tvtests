@@ -6,7 +6,7 @@ needs: [1]
 technique: Focus and interaction
 kind: report
 browser_check: none
-related: [keydown, keyup, remote-keys, long-press]
+related: [keydown, keyup, remote-keys, long-press, button]
 ---
 
 ## Test case 1: the screen reader is off

@@ -6,7 +6,7 @@ needs: [2]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [headings, landmarks, lists, role-tab]
+related: [landmarks, lists]
 ---
 
 ## Test case 1: an item in the list

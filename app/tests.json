@@ -569,7 +569,8 @@
    "related": [
     "button",
     "alt-text-focusable",
-    "aria-current"
+    "aria-current",
+    "menu-name-on-focus"
    ],
    "results": true
   },
@@ -688,7 +689,8 @@
     "alt-text-standalone",
     "decorative-images",
     "svg",
-    "role-img"
+    "role-img",
+    "link"
    ],
    "results": true
   },
@@ -728,7 +730,8 @@
     "roving-tabindex",
     "aria-selected",
     "role-grid",
-    "tabindex"
+    "tabindex",
+    "role-application"
    ],
    "results": true
   },
@@ -775,7 +778,9 @@
     "aria-pressed",
     "disabled-state",
     "button",
-    "aria-selected"
+    "aria-selected",
+    "link",
+    "menu-name-on-focus"
    ],
    "results": true
   },
@@ -903,7 +908,8 @@
     "aria-pressed",
     "aria-current",
     "disabled-state",
-    "button"
+    "button",
+    "aria-disabled"
    ],
    "results": true
   },
@@ -934,7 +940,8 @@
     "hidden-attribute",
     "display-none",
     "visibility-hidden",
-    "inert"
+    "inert",
+    "visually-hidden"
    ],
    "results": true
   },
@@ -1000,7 +1007,10 @@
     "landmarks",
     "aria-labelledby",
     "aria-describedby",
-    "aria-label-on-focus"
+    "aria-label-on-focus",
+    "label",
+    "role-img",
+    "visually-hidden"
    ],
    "results": true
   },
@@ -1077,7 +1087,8 @@
     "aria-label",
     "aria-describedby",
     "aria-label-on-focus",
-    "visually-hidden"
+    "visually-hidden",
+    "label"
    ],
    "results": true
   },
@@ -1183,10 +1194,8 @@
    ],
    "tested": "The `aria-owns` attribute on a `<ul>`",
    "related": [
-    "headings",
     "landmarks",
-    "lists",
-    "role-tab"
+    "lists"
    ],
    "results": true
   },
@@ -1236,7 +1245,8 @@
     "aria-current",
     "disabled-state",
     "button",
-    "aria-selected"
+    "aria-selected",
+    "aria-disabled"
    ],
    "results": true
   },
@@ -1316,7 +1326,8 @@
     "focus-visible",
     "keydown",
     "role-grid",
-    "roving-tabindex"
+    "roving-tabindex",
+    "role-application"
    ],
    "arrows": false,
    "results": true
@@ -1371,7 +1382,8 @@
     "hbbtv-audio-description",
     "hbbtv-subtitles",
     "video",
-    "captions"
+    "captions",
+    "autoplay"
    ],
    "results": true
   },
@@ -1403,8 +1415,7 @@
    "related": [
     "video",
     "captions",
-    "audio-description",
-    "progressbar"
+    "audio-description"
    ],
    "results": true
   },
@@ -1475,7 +1486,13 @@
     "click",
     "disabled-state",
     "aria-pressed",
-    "aria-expanded"
+    "aria-expanded",
+    "aria-current",
+    "aria-disabled",
+    "dialog",
+    "link",
+    "role-toolbar",
+    "tabindex"
    ],
    "results": true
   },
@@ -1513,7 +1530,8 @@
     "keydown",
     "keyup",
     "remote-keys",
-    "long-press"
+    "long-press",
+    "button"
    ],
    "results": true
   },
@@ -1669,7 +1687,9 @@
     "aria-expanded",
     "aria-pressed",
     "aria-current",
-    "button"
+    "button",
+    "aria-disabled",
+    "inert"
    ],
    "results": true
   },
@@ -1748,7 +1768,8 @@
    "related": [
     "radio",
     "checkbox",
-    "label"
+    "label",
+    "select"
    ],
    "results": true
   },
@@ -1794,7 +1815,8 @@
     "focus",
     "blur",
     "focusin",
-    "focusout"
+    "focusout",
+    "spatial-nav"
    ],
    "plainFocus": true,
    "results": true
@@ -1833,7 +1855,10 @@
     "blur",
     "focusin",
     "focusout",
-    "focus-visible"
+    "focus-visible",
+    "role-application",
+    "row-name-on-focus",
+    "tabindex"
    ],
    "results": true
   },
@@ -1949,7 +1974,9 @@
     "prefers-contrast",
     "dark-mode",
     "reduce-motion",
-    "inverted-colors"
+    "inverted-colors",
+    "hbbtv-high-contrast",
+    "reduced-transparency"
    ],
    "results": true
   },
@@ -1982,8 +2009,9 @@
    "related": [
     "landmarks",
     "lists",
-    "aria-owns",
-    "role-tab"
+    "dialog",
+    "row-name-on-focus",
+    "tabindex"
    ],
    "results": true
   },
@@ -2036,7 +2064,8 @@
     "audio-description",
     "hbbtv-subtitles",
     "hbbtv-screen-reader",
-    "hbbtv-dialogue-enhancement"
+    "hbbtv-dialogue-enhancement",
+    "hbbtv-signing"
    ],
    "results": true
   },
@@ -2153,7 +2182,8 @@
     "prefers-contrast",
     "forced-colors",
     "inverted-colors",
-    "hbbtv-magnification"
+    "hbbtv-magnification",
+    "hbbtv-screen-reader"
    ],
    "results": true
   },
@@ -2211,7 +2241,6 @@
    "hbbtvText": "HbbTV 2.0.4, clause 15.2. Mandatory requirement: every TV with HbbTV 2.0.4 must respond to the messages of the accessibility framework. A TV that does not have the feature responds \"notSupported\".",
    "related": [
     "hbbtv-high-contrast",
-    "prefers-contrast",
     "hbbtv-screen-reader"
    ],
    "results": true
@@ -2330,7 +2359,8 @@
     "hbbtv-subtitles",
     "hbbtv-high-contrast",
     "hbbtv-magnification",
-    "hbbtv-audio-description"
+    "hbbtv-audio-description",
+    "hbbtv-button-response"
    ],
    "results": true
   },
@@ -2448,7 +2478,9 @@
     "captions",
     "hbbtv-screen-reader",
     "hbbtv-audio-description",
-    "hbbtv-signing"
+    "hbbtv-signing",
+    "audio-description",
+    "hbbtv-dialogue-enhancement"
    ],
    "results": true
   },
@@ -2605,7 +2637,9 @@
     "aria-hidden",
     "hidden-attribute",
     "disabled-state",
-    "dialog"
+    "dialog",
+    "display-none",
+    "visibility-hidden"
    ],
    "results": true
   },
@@ -2647,7 +2681,6 @@
    "related": [
     "radio",
     "select",
-    "range",
     "fieldset-legend"
    ],
    "results": true
@@ -2738,7 +2771,6 @@
    "related": [
     "checkbox",
     "select",
-    "range",
     "fieldset-legend"
    ],
    "results": true
@@ -2783,9 +2815,7 @@
    ],
    "tested": "The `<input type=\"range\">` element",
    "related": [
-    "progressbar",
-    "select",
-    "checkbox"
+    "progressbar"
    ],
    "results": true
   },
@@ -2876,7 +2906,8 @@
     "input-type-search",
     "input-type-password",
     "textarea",
-    "label"
+    "label",
+    "aria-invalid"
    ],
    "results": true
   },
@@ -2916,7 +2947,8 @@
     "forced-colors",
     "prefers-contrast",
     "dark-mode",
-    "hbbtv-high-contrast"
+    "hbbtv-high-contrast",
+    "reduce-motion"
    ],
    "results": true
   },
@@ -2957,7 +2989,9 @@
     "key-repeat",
     "click",
     "remote-keys",
-    "long-press"
+    "long-press",
+    "role-application",
+    "spatial-nav"
    ],
    "arrows": false,
    "results": true
@@ -2998,7 +3032,8 @@
     "keydown",
     "click",
     "remote-keys",
-    "long-press"
+    "long-press",
+    "key-repeat"
    ],
    "arrows": false,
    "results": true
@@ -3033,7 +3068,11 @@
     "input-type-text",
     "aria-label",
     "aria-labelledby",
-    "fieldset-legend"
+    "fieldset-legend",
+    "aria-invalid",
+    "input-type-password",
+    "input-type-search",
+    "textarea"
    ],
    "results": true
   },
@@ -3136,7 +3175,8 @@
     "aria-label",
     "headings",
     "lists",
-    "aria-owns"
+    "aria-owns",
+    "menu-name-on-focus"
    ],
    "results": true
   },
@@ -3248,7 +3288,9 @@
     "forced-colors",
     "dark-mode",
     "reduce-motion",
-    "inverted-colors"
+    "inverted-colors",
+    "hbbtv-high-contrast",
+    "reduced-transparency"
    ],
    "results": true
   },
@@ -3288,7 +3330,8 @@
     "forced-colors",
     "prefers-contrast",
     "dark-mode",
-    "inverted-colors"
+    "inverted-colors",
+    "reduced-transparency"
    ],
    "results": true
   },
@@ -3429,7 +3472,10 @@
     "keydown",
     "keyup",
     "click",
-    "long-press"
+    "long-press",
+    "hbbtv-button-response",
+    "role-application",
+    "spatial-nav"
    ],
    "results": true
   },
@@ -3457,7 +3503,8 @@
     "assertive",
     "polite",
     "role-status",
-    "output"
+    "output",
+    "aria-invalid"
    ],
    "results": true
   },
@@ -3571,7 +3618,8 @@
     "roving-tabindex",
     "role-tab",
     "lists",
-    "spatial-nav"
+    "spatial-nav",
+    "row-name-on-focus"
    ],
    "results": true
   },
@@ -3611,7 +3659,8 @@
     "alt-text-standalone",
     "alt-text-focusable",
     "decorative-images",
-    "svg"
+    "svg",
+    "aria-label"
    ],
    "results": true
   },
@@ -3701,10 +3750,6 @@
    "hbbtv": "feature",
    "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6 and 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a tab, a tab list and a tab panel, and convey the state of `aria-selected`.",
    "related": [
-    "headings",
-    "landmarks",
-    "lists",
-    "aria-owns",
     "aria-selected",
     "role-grid"
    ],
@@ -3815,7 +3860,9 @@
     "aria-selected",
     "tabindex",
     "role-grid",
-    "role-toolbar"
+    "role-toolbar",
+    "role-application",
+    "spatial-nav"
    ],
    "results": true
   },
@@ -3926,7 +3973,6 @@
    "related": [
     "checkbox",
     "radio",
-    "range",
     "fieldset-legend"
    ],
    "results": true
@@ -4086,7 +4132,8 @@
    "related": [
     "video",
     "hbbtv-subtitles",
-    "autoplay"
+    "autoplay",
+    "audio-description"
    ],
    "results": true
   },
@@ -4131,8 +4178,8 @@
     "headings",
     "landmarks",
     "aria-owns",
-    "role-tab",
-    "role-grid"
+    "role-grid",
+    "row-name-on-focus"
    ],
    "results": true
   },
@@ -4276,7 +4323,8 @@
     "aria-label",
     "aria-labelledby",
     "aria-describedby",
-    "aria-hidden"
+    "aria-hidden",
+    "aria-label-on-focus"
    ],
    "results": true
   }

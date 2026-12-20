@@ -6,7 +6,7 @@ needs: [2]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [aria-expanded, aria-pressed, disabled-state, button, aria-selected]
+related: [aria-expanded, aria-pressed, disabled-state, button, aria-selected, link, menu-name-on-focus]
 ---
 
 ## Test case 1: the link for the current page

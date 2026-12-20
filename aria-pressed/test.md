@@ -6,7 +6,7 @@ needs: [4, 7]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [aria-expanded, aria-current, disabled-state, button, aria-selected]
+related: [aria-expanded, aria-current, disabled-state, button, aria-selected, aria-disabled]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must convey the state of `aria-pressed` on a button.
 ---

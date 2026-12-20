@@ -7,7 +7,7 @@ technique: Focus and interaction
 kind: listen
 browser_check: none
 method: Focus stays on the grid. A script updates `aria-activedescendant` when an arrow button is pressed, and sets `aria-selected` on the active cell when the Select button is pressed. One cell is selected at a time. The tester listens to the screen reader.
-related: [roving-tabindex, aria-selected, role-grid, tabindex]
+related: [roving-tabindex, aria-selected, role-grid, tabindex, role-application]
 ---
 
 ## Test case 1: focus stays on the grid, with `aria-activedescendant`

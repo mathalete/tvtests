@@ -6,7 +6,7 @@ needs: [2]
 technique: Forms
 kind: listen
 browser_check: [element fieldset, element legend]
-related: [radio, checkbox, label]
+related: [radio, checkbox, label, select]
 ---
 
 ## Test case 1: the first field in the group

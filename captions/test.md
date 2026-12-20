@@ -6,7 +6,7 @@ needs: [10]
 technique: Audio and video
 kind: look
 browser_check: [element track, canPlay mp4]
-related: [video, hbbtv-subtitles, autoplay]
+related: [video, hbbtv-subtitles, autoplay, audio-description]
 ---
 
 ## Test case 1

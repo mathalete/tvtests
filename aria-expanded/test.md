@@ -6,7 +6,7 @@ needs: [3]
 technique: Semantics
 kind: listen
 browser_check: none
-related: [aria-pressed, aria-current, disabled-state, button]
+related: [aria-pressed, aria-current, disabled-state, button, aria-disabled]
 ---
 
 ## Test case 1: the panel is closed

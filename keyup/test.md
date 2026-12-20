@@ -6,7 +6,7 @@ needs: [1]
 technique: Focus and interaction
 kind: report
 browser_check: none
-related: [keydown, click, remote-keys, long-press]
+related: [keydown, click, remote-keys, long-press, key-repeat]
 arrow_script: off
 ---
 

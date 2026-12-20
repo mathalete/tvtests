@@ -6,7 +6,7 @@ needs: [2]
 technique: Page structure
 kind: listen
 browser_check: [element h3]
-related: [landmarks, lists, aria-owns, role-tab]
+related: [landmarks, lists, dialog, row-name-on-focus, tabindex]
 hbbtv: recommended
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.5. Recommendation: a TV with HbbTV that provides a screen reader should let the viewer navigate by the structure of the page. A TV that offers this must include headings.
 ---

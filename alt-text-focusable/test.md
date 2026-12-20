@@ -6,7 +6,7 @@ needs: [5]
 technique: Images
 kind: listen
 browser_check: [element img, idl alt on img]
-related: [alt-text-standalone, decorative-images, svg, role-img]
+related: [alt-text-standalone, decorative-images, svg, role-img, link]
 ---
 
 ## Test case 1: an image in a button

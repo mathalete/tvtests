@@ -6,7 +6,7 @@ needs: [1]
 technique: Focus and interaction
 kind: report
 browser_check: none
-related: [keydown, keyup, click, long-press]
+related: [keydown, keyup, click, long-press, hbbtv-button-response, role-application, spatial-nav]
 ---
 
 ## Test case 1: a button on the remote

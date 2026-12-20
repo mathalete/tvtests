@@ -6,7 +6,7 @@ needs: [6]
 technique: Page structure
 kind: listen
 browser_check: [element ul, element li]
-related: [headings, landmarks, aria-owns, role-tab, role-grid]
+related: [headings, landmarks, aria-owns, role-grid, row-name-on-focus]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a list and a list item.
 ---

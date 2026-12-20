@@ -6,7 +6,7 @@ needs: [1]
 technique: Navigation
 kind: look
 browser_check: none
-related: [remote-keys, focus-visible, keydown, role-grid, roving-tabindex]
+related: [remote-keys, focus-visible, keydown, role-grid, roving-tabindex, role-application]
 arrow_script: off
 ---
 

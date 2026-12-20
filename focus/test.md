@@ -6,7 +6,7 @@ needs: [2]
 technique: Focus and interaction
 kind: report
 browser_check: none
-related: [blur, focusin, focusout, focus-visible]
+related: [blur, focusin, focusout, focus-visible, role-application, row-name-on-focus, tabindex]
 ---
 
 ## Test case 1: the screen reader is off

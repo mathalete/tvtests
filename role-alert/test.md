@@ -6,7 +6,7 @@ needs: [7]
 technique: Announcements and notifications
 kind: listen
 browser_check: none
-related: [assertive, polite, role-status, output]
+related: [assertive, polite, role-status, output, aria-invalid]
 ---
 
 ## Test case 1: a new message

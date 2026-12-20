@@ -6,7 +6,7 @@ needs: [3]
 technique: Forms
 kind: listen
 browser_check: [inputType text]
-related: [input-type-search, input-type-password, textarea, label]
+related: [input-type-search, input-type-password, textarea, label, aria-invalid]
 ---
 
 ## Test case 1: the name of the field

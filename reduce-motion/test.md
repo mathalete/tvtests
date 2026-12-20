@@ -6,7 +6,7 @@ needs: [9]
 technique: Display preferences
 kind: setting
 browser_check: [mediaQuery prefers-reduced-motion]
-related: [forced-colors, prefers-contrast, dark-mode, inverted-colors]
+related: [forced-colors, prefers-contrast, dark-mode, inverted-colors, reduced-transparency]
 ---
 
 ## Test case 1: the setting is off
