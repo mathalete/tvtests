@@ -2079,3 +2079,12 @@ button.app-tile.app-tile-strong {
 .app-picks .is-selected:focus::after {
 	border-bottom-color: #2f55c4;
 }
+
+/* Focus on an evidence button: the white fill of every other tile. The
+   rule that gives the button its navy fill is more specific than the
+   shared focus rule, so the fill is set here too. */
+button.app-tile.app-tile-strong:focus {
+	background-color: #f2f2f2;
+	border-color: #f2f2f2;
+	color: #0f0f14;
+}
