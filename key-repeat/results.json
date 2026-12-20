@@ -21,6 +21,27 @@
    "result": "x",
    "seen": "Released after 3230 milliseconds. Repeated keydown events: 0.",
    "note": "The count was 0 with the setting on and with it off, so the setting made no difference that the page could show."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 3,
+   "result": "s",
+   "seen": "Released after 2870 milliseconds. Repeated keydown events: 24. Time before the first repeat: 350 milliseconds. Repeats in each second: 9.3."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 4,
+   "result": "s",
+   "seen": "Released after 3058 milliseconds. Repeated keydown events: 1. Time before the first repeat: 2000 milliseconds. Repeats in each second: 0.",
+   "note": "With the setting on, the first repeat came after 2000 milliseconds and there was 1 repeat in 3 seconds. The page shows 0 for the repeats in each second because it needs two repeats to work out a rate."
   }
  ]
 }
