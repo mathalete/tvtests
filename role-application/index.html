@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>role="application"</code></h1>
-  <p class="about">The <code>role="application"</code> attribute tells a screen reader that the page deals with the buttons of the remote itself. Some screen readers use the arrow buttons to move by themselves, and the page then gets no <code>keydown</code> event and no <code>focus</code> event. This page has two rows of three buttons outside an element with the role, and two rows of three buttons inside one. It shows the events that it gets from each. Where the page gets the events, its script moves focus left, right, up and down.</p>
+  <p class="about">The <code>role="application"</code> attribute asks a screen reader that keeps the arrow buttons for its own navigation to pass them to the app. WAI-ARIA guidance advises against the role for standard controls such as buttons, so this test records what each platform does with it. The test has two groups of buttons, one outside an element with the role and one inside. It displays each <code>keydown</code> event and each <code>focusin</code> event that the browser fires.</p>
 
   <p>Test case 1: buttons outside <code>role="application"</code>.</p>
   <div class="test-case">
@@ -90,8 +90,8 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader on: outside the element, the page shows the events that it gets when an arrow button is pressed</li>
-    <li>Screen reader on: inside the element, the page shows a <code>keydown</code> event and a <code>focus</code> event when an arrow button is pressed, and the screen reader says the name of the button</li>
+    <li>Screen reader on: outside the element, the test displays the events that the browser fires when an arrow button is pressed</li>
+    <li>Screen reader on: inside the element, the test displays a <code>keydown</code> event and a <code>focusin</code> event when an arrow button is pressed, and the screen reader announces the name of the button</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>role="toolbar" with a roving tabindex</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>role="toolbar"</code> with a roving <code>tabindex</code></h1>
+  <p class="about">The <code>role="toolbar"</code> attribute groups a set of controls, such as the buttons of a player. In the toolbar pattern of the ARIA Authoring Practices Guide, one control at a time has <code>tabindex="0"</code>, so focus enters the toolbar at one control, and a script moves focus between the controls when the Left or Right arrow button is pressed. This test has a toolbar with three buttons. It displays the last <code>keydown</code> event that the browser fired, to show that a press reached the app.</p>
+
+  <div class="test-case">
+    <div role="toolbar" id="tb-bar" aria-label="Player controls" style="white-space: nowrap;">
+      <button tabindex="0">Rewind</button>
+      <button tabindex="-1">Pause</button>
+      <button tabindex="-1">Forward</button>
+    </div>
+    <p id="tb-output">Last keydown: none.</p>
+    <script>
+      (function () {
+        var bar = document.getElementById('tb-bar');
+        var out = document.getElementById('tb-output');
+        var buttons = bar.getElementsByTagName('button');
+
+        function placeOf(button) {
+          var i;
+          for (i = 0; i < buttons.length; i += 1) { if (buttons[i] === button) { return i; } }
+          return -1;
+        }
+
+        // A roving tabindex, as in the toolbar pattern of the ARIA
+        // Authoring Practices Guide: one button has tabindex="0" and can
+        // take focus from outside the toolbar. The others have
+        // tabindex="-1". The Left and Right arrow buttons move focus with
+        // this script, which also moves the tabindex="0" to the button
+        // that has focus.
+        bar.addEventListener('keydown', function (e) {
+          var at = placeOf(e.target), to = at;
+          if (at < 0) { return; }
+          out.textContent = 'Last keydown: ' + (e.key || e.keyCode) + '.';
+          if (e.keyCode === 39 || e.key === 'ArrowRight' || e.key === 'Right') { to = at + 1; }
+          if (e.keyCode === 37 || e.key === 'ArrowLeft' || e.key === 'Left') { to = at - 1; }
+          // At an end of the toolbar the press is left alone, so focus
+          // can leave the toolbar.
+          if (to === at || to < 0 || to >= buttons.length) { return; }
+          e.preventDefault();
+          e.stopPropagation();
+          buttons[at].setAttribute('tabindex', '-1');
+          buttons[to].setAttribute('tabindex', '0');
+          buttons[to].focus();
+        });
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader on: the screen reader announces the name of the toolbar when focus enters it</li>
+    <li>Screen reader on: the Left and Right arrow buttons move focus between the buttons</li>
+    <li>Screen reader on: focus returns to the button that was used last</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

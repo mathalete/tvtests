@@ -3464,7 +3464,7 @@
   {
    "slug": "role-application",
    "name": "`role=\"application\"`",
-   "line": "With the screen reader on, the app still receives the remote's arrow buttons, so its own script can move focus in any direction.",
+   "line": "Inside the role, the arrow buttons on the remote still reach the app.",
    "need": 1,
    "also": [],
    "cat": "Focus and interaction",
@@ -3476,11 +3476,11 @@
      "steps": [
       "Given the screen reader is on",
       "And focus is on the \"Rewind\" button",
-      "When I press and release the Right arrow button",
+      "When I press the Right arrow button",
       "Then the screen reader announces \"Pause\"",
-      "And the page shows the events that it received",
-      "When I press and release the Down arrow button",
-      "Then the page shows the events that it received",
+      "And the test displays the events that the browser fired",
+      "When I press the Down arrow button",
+      "Then the test displays the events that the browser fired",
       "And I record which button the screen reader moved to"
      ],
      "control": true,
@@ -3492,15 +3492,14 @@
      "title": "Test case 2: buttons inside `role=\"application\"`",
      "steps": [
       "Given the screen reader is on",
-      "And focus is on the \"Slower\" button",
-      "When I press and release the Right arrow button",
-      "Then the page shows \"Last keydown: ArrowRight\"",
-      "And the page shows \"Last focus: Play\"",
+      "When I move focus to the \"Slower\" button",
+      "Then the screen reader should announce \"Player controls\" or that it is an application",
+      "When I press the Right arrow button",
+      "Then the test displays \"Last keydown: ArrowRight\" and \"Last focus: Play\"",
       "And the screen reader announces \"Play\"",
-      "When I press and release the Down arrow button",
-      "Then focus moves to the button below, \"Stop\"",
-      "And the page shows \"Last keydown: ArrowDown\"",
-      "And the page shows \"Last focus: Stop\"",
+      "When I press the Down arrow button",
+      "Then focus moves to \"Stop\", the button below",
+      "And the test displays \"Last keydown: ArrowDown\" and \"Last focus: Stop\"",
       "And the screen reader announces \"Stop\""
      ],
      "marks": [
@@ -3508,15 +3507,16 @@
      ]
     }
    ],
-   "tested": "The `role=\"application\"` attribute, with the `keydown` and `focusin` events",
-   "method": "The page listens for `keydown` and `focusin` events on two rows of buttons outside an element with `role=\"application\"` and on two rows inside one, and shows the events it receives. The app's own arrow-button script moves focus when it receives a `keydown` event.",
+   "tested": "The `role=\"application\"` attribute",
+   "method": "The test has two groups of buttons: one outside an element with `role=\"application\"`, and one inside. To show what the role changes, it displays each `keydown` event the browser fires, which shows that a press reached the app, and each `focusin` event, which shows that keyboard focus moved. The app's script moves focus when the browser fires a `keydown` event. WAI-ARIA guidance advises against this role for standard controls such as buttons, so this test records what each platform does with it. For a group of controls, see the toolbar test.",
    "related": [
+    "role-toolbar",
+    "roving-tabindex",
+    "aria-activedescendant",
     "keydown",
     "focus",
     "spatial-nav",
-    "remote-keys",
-    "roving-tabindex",
-    "aria-activedescendant"
+    "remote-keys"
    ],
    "results": true
   },
@@ -3711,9 +3711,75 @@
    "results": true
   },
   {
+   "slug": "role-toolbar",
+   "name": "`role=\"toolbar\"` with a roving `tabindex`",
+   "line": "The screen reader announces the name of the toolbar, and the arrow buttons move focus between its controls.",
+   "need": 2,
+   "also": [
+    1
+   ],
+   "cat": "Focus and interaction",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: focus enters the toolbar",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus into the \"Player controls\" toolbar",
+      "Then focus is on the \"Rewind\" button",
+      "And the screen reader announces \"Rewind\" and that it is a button",
+      "And the screen reader announces the name of the toolbar, \"Player controls\"",
+      "And the screen reader should announce that it is a toolbar"
+     ],
+     "marks": [
+      "role=\"toolbar\""
+     ]
+    },
+    {
+     "title": "Test case 2: the arrow buttons move focus between the controls",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Rewind\" button",
+      "When I press the Right arrow button",
+      "Then focus moves to the \"Pause\" button",
+      "And the test displays \"Last keydown: ArrowRight\"",
+      "And the screen reader announces \"Pause\"",
+      "When I press the Left arrow button",
+      "Then focus moves back to the \"Rewind\" button"
+     ],
+     "marks": [
+      "tabindex=\"-1\""
+     ]
+    },
+    {
+     "title": "Test case 3: focus returns to the last control used",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"Forward\" button",
+      "When I move focus out of the toolbar and back into it",
+      "Then focus is on the \"Forward\" button",
+      "And the screen reader announces \"Forward\""
+     ],
+     "marks": [
+      "tabindex=\"0\""
+     ]
+    }
+   ],
+   "tested": "The `role=\"toolbar\"` attribute with `aria-label`, and a roving `tabindex` on the `<button>` elements inside it",
+   "method": "The toolbar is called \"Player controls\" and holds three buttons, Rewind, Pause and Forward. One button at a time has `tabindex=\"0\"` and the others have `tabindex=\"-1\"`, so focus enters the toolbar at one button. A script moves focus and the `tabindex=\"0\"` when the Left or Right arrow button is pressed, as in the toolbar pattern of the ARIA Authoring Practices Guide. To show that a press reached the app, the test displays the last `keydown` event the browser fired. The tester listens to the screen reader.",
+   "related": [
+    "roving-tabindex",
+    "role-application",
+    "tabindex",
+    "button"
+   ],
+   "results": true
+  },
+  {
    "slug": "roving-tabindex",
    "name": "Roving `tabindex` and `aria-selected` on a `role=\"gridcell\"`",
-   "line": "The page's script moves focus between grid cells, and the screen reader announces each cell and whether it is selected.",
+   "line": "A script moves focus between grid cells, and the screen reader announces each cell and whether it is selected.",
    "need": 2,
    "also": [
     3
@@ -3748,7 +3814,8 @@
     "aria-activedescendant",
     "aria-selected",
     "tabindex",
-    "role-grid"
+    "role-grid",
+    "role-toolbar"
    ],
    "results": true
   },
@@ -3898,7 +3965,7 @@
   {
    "slug": "tabindex",
    "name": "`tabindex=\"0\"` and `tabindex=\"-1\"`",
-   "line": "An element that is not a control can take focus, from the remote or when the page moves focus to it.",
+   "line": "An element that is not a control can take focus, from the remote or when a script moves focus to it.",
    "need": 1,
    "also": [
     2
@@ -3943,7 +4010,8 @@
     "headings",
     "button",
     "roving-tabindex",
-    "aria-activedescendant"
+    "aria-activedescendant",
+    "role-toolbar"
    ],
    "results": true
   },

@@ -44,7 +44,7 @@
    "case": 4,
    "result": "s",
    "seen": "Released after 3058 milliseconds. Repeated keydown events: 1. Time before the first repeat: 2000 milliseconds. Repeats in each second: 0.",
-   "note": "With the setting on, the first repeat came after 2000 milliseconds and there was 1 repeat in 3 seconds. The page shows 0 for the repeats in each second because it needs two repeats to work out a rate."
+   "note": "With the setting on, the first repeat came after 2000 milliseconds and there was 1 repeat in 3 seconds. The test displays 0 for the repeats in each second because the script needs two repeats to work out a rate."
   },
   {
    "device": "samsung",
@@ -55,7 +55,7 @@
    "case": 5,
    "result": "s",
    "seen": "Released after 2690 milliseconds. Repeated keydown events: 22. Time before the first repeat: 350 milliseconds. Repeats in each second: 9.3.",
-   "note": "With Voice Guide on and the setting for slower repeats also on, the page showed: Released after 3591 milliseconds. Repeated keydown events: 1. Time before the first repeat: 2000 milliseconds."
+   "note": "With Voice Guide on and the setting for slower repeats also on, the test displayed: Released after 3591 milliseconds. Repeated keydown events: 1. Time before the first repeat: 2000 milliseconds."
   }
  ]
 }

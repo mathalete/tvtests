@@ -1266,7 +1266,7 @@
     words = words || {
       listen: "The page contains only the markup under test. No script speaks or moves focus. The tester listens to the screen reader.",
       look: "The page contains only the markup and styles under test. The tester looks at the screen.",
-      report: "The page listens for the event with JavaScript and shows the events it receives.",
+      report: "The test listens for the event with JavaScript and displays each event the browser fires.",
       setting: "The page shows what the browser or the TV reports for the setting."
     }[test.kind] || "";
     if (!words) { return document.createTextNode(""); }
@@ -1278,7 +1278,7 @@
     var line = el("p", "app-small app-browser"), i, found, anyNo = false;
     line.appendChild(el("strong", "", "Browser support check: "));
     if (!test.checks || !test.checks.length) {
-      line.appendChild(document.createTextNode("none. A page cannot detect whether the browser supports this feature."));
+      line.appendChild(document.createTextNode("none. JavaScript cannot detect whether the browser supports this feature."));
       return line;
     }
     for (i = 0; i < test.checks.length; i += 1) {

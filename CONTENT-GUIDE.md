@@ -1,0 +1,71 @@
+# Content guide
+
+This guide is a rule for all content in this repository: test names, descriptions, test cases, result notes, summaries, the text of the app and the tests' own pages.
+
+## Who the content is for
+
+Write for someone who understands digital products but may be unfamiliar with TV accessibility: designers, engineers, accessibility specialists, testers and product managers.
+
+## Principles
+
+- Use natural, professional, conversational British English.
+- Use plain English without sacrificing technical accuracy.
+- Retain established accessibility and engineering terminology.
+- Explain unfamiliar concepts when they first appear.
+- Use active verbs and identify what performs each action.
+- Describe observable behaviour precisely.
+- Keep sentences concise and comfortable to read on a TV.
+- Remove unnecessary repetition.
+- Use sentence case for headings and labels.
+- Do not use em dashes.
+- Keep terminology consistent across the whole application.
+
+## Name what performs each action
+
+Distinguish the browser, the operating system, the screen reader, the device, the app, a script, the test and the viewer. Use the technically correct subject and verb for each interaction.
+
+| Write | Not |
+|---|---|
+| The browser fires a `keydown` event | The page gets a signal |
+| The app can read the setting | The page gets the setting |
+| The TV makes the setting available to the app | The television gives the setting to an app |
+| A script moves focus | The page moves focus |
+| The test displays each event the browser fires | The page shows what it gets |
+| The screen reader announces | The screen reader says |
+| The screen reader ignores, or does not announce | The screen reader does not say |
+
+## Terms
+
+| Use | Not |
+|---|---|
+| TV | Television |
+| image | picture |
+| position | place |
+| screen reader announcements | the words that a screen reader says |
+| the order of announcements | the sequence of the words |
+| a test was run | a test was done |
+| the software version tested | the software it had on the day |
+
+Apply these with judgement. Do not make a blanket find and replace.
+
+## What stays as it is
+
+- The exact wording of the user needs, which comes from research.
+- Recorded results, observations, device details and software versions.
+- Screen reader announcements, quoted as heard.
+- Text inside a test case where that text is what the test checks.
+- Text that a TV shows for one of its own settings.
+
+## Titles of tests
+
+Name every element and attribute that a test checks in its title, for example `role="tablist"`, `role="tab"`, `role="tabpanel"` and `aria-selected`.
+
+## Results
+
+- Report what was observed. Do not give a cause unless it was checked.
+- Do not generalise from one device to a manufacturer or a platform.
+- Write a record so that a reader with no history of the test can follow it.
+
+## Before publishing
+
+Draft new or changed content for review before it is built or published.

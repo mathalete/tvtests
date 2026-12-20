@@ -12,7 +12,7 @@
    "case": 1,
    "result": "n",
    "heard": "Most popular. News, 1 of 3.",
-   "note": "No role, such as button, was announced. The page showed the name that was announced."
+   "note": "No role, such as button, was announced. The name that the script set, shown under the test case, matched the announcement."
   },
   {
    "device": "samsung",
@@ -23,7 +23,7 @@
    "case": 2,
    "result": "n",
    "heard": "Sport, 2 of 3. Arts, 3 of 3. Drama, 3 of 3.",
-   "note": "No role, such as button, was announced. The page showed the name that was announced."
+   "note": "No role, such as button, was announced. The name that the script set, shown under the test case, matched the announcement."
   },
   {
    "device": "samsung",
@@ -34,7 +34,7 @@
    "case": 3,
    "result": "n",
    "heard": "Continue watching. Films, 1 of 3. Continue watching. Music, 2 of 3. Most popular. Sport, 2 of 3. Continue watching. Arts, 3 of 3.",
-   "note": "No role, such as button, was announced. The page showed the name that was announced."
+   "note": "No role, such as button, was announced. The name that the script set, shown under the test case, matched the announcement."
   }
  ]
 }

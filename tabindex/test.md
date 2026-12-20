@@ -1,13 +1,13 @@
 ---
 name: `tabindex="0"` and `tabindex="-1"`
-line: An element that is not a control can take focus, from the remote or when the page moves focus to it.
+line: An element that is not a control can take focus, from the remote or when a script moves focus to it.
 tested: The `tabindex` attribute with the values `0` and `-1`, and `focus()`
 needs: [1, 2]
 technique: Focus and interaction
 kind: listen
 browser_check: none
 method: The page contains only the markup under test. In test case 2, the button calls `focus()` on the heading. The tester listens to the screen reader.
-related: [focus, headings, button, roving-tabindex, aria-activedescendant]
+related: [focus, headings, button, roving-tabindex, aria-activedescendant, role-toolbar]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.4. Conditional requirement: a TV with HbbTV that provides a screen reader must support `tabindex`, so that any element can take focus, and describe the element that takes focus.
 ---

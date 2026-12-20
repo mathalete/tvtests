@@ -2,6 +2,8 @@
 
 A collection of simple HTML pages for testing accessibility support in TV browsers, HbbTV applications and assistive technologies.
 
+All content in this repository follows [CONTENT-GUIDE.md](CONTENT-GUIDE.md).
+
 Each test has its own folder and is available at a short URL, for example:
 
     https://bbc.github.io/tvtests/headings/
