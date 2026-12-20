@@ -1,0 +1,32 @@
+{
+ "summary": {
+  "samsung": "Focus stayed on the grid, and Voice Guide announced each cell that `aria-activedescendant` named. In the other tests on this TV, Voice Guide announced only the element with keyboard focus."
+ },
+ "records": [
+  {
+   "device": "googletv",
+   "date": "2026-12-18",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
+   "browser": "Android WebView 159 (platform string: Chrome 83)",
+   "verbosity": "High",
+   "case": 1,
+   "result": "x",
+   "heard": "In New and Trending, grid. In grid New and Trending, 2 rows, 3 columns. Row 1, column 1, Comedy. Column 2, History. Column 3, Science. Column 2, Food. Column 3, Travel.",
+   "showed": "Active cell: Comedy, row 1, column 1.",
+   "note": "TalkBack moved through the cells and said the row and column of each. The active cell on the page did not change: the line stayed on \"Comedy, row 1, column 1\". So the page did not get the arrow buttons, and `aria-activedescendant` did not change."
+  },
+  {
+   "device": "samsung",
+   "date": "2026-12-20",
+   "source": "From this test page, in BBC iPlayer.",
+   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130",
+   "case": 1,
+   "result": "p",
+   "heard": "Comedy, table cell. History, table cell. Food, table cell. Nature, table cell. Food, table cell.",
+   "note": "Voice Guide announced the name of the active cell and \"table cell\" each time the active cell changed. It did not announce the row or the column. Nothing was announced when the Select button was pressed on \"Food\", and Voice Guide did not announce that \"Food\" was selected when the active cell moved back to it.",
+   "showed": "Active cell: History, row 1, column 2. The line changed with each press of an arrow button. Selected: Food. The second line changed when the Select button was pressed on \"Food\". The grid had a focus outline, and so did the active cell."
+  }
+ ]
+}

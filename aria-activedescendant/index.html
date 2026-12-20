@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>aria-activedescendant attribute</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>aria-activedescendant</code> attribute</h1>
+  <p class="about">The <code>aria-activedescendant</code> attribute lets keyboard focus stay on a container while the attribute names the item that is active. This page has a grid that keeps focus. A script changes the active cell when an arrow button is pressed, and selects the active cell when the Select button is pressed.</p>
+
+  <p>Test case 1: focus stays on the grid, with <code>aria-activedescendant</code>.</p>
+  <div class="test-case">
+    <div role="grid" id="rg-active" tabindex="0" aria-label="New and Trending" aria-activedescendant="rg-active-1-1">
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell" id="rg-active-1-1" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid transparent;">Comedy</span>
+        <span role="gridcell" id="rg-active-1-2" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid transparent;">History</span>
+        <span role="gridcell" id="rg-active-1-3" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid transparent;">Science</span>
+      </div>
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell" id="rg-active-2-1" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid transparent;">Nature</span>
+        <span role="gridcell" id="rg-active-2-2" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid transparent;">Food</span>
+        <span role="gridcell" id="rg-active-2-3" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid transparent;">Travel</span>
+      </div>
+    </div>
+    <p id="rg-active-out">Active cell: Comedy, row 1, column 1.</p>
+    <p id="rg-active-selected">Selected: none.</p>
+    <script>
+      (function () {
+        var grid = document.getElementById('rg-active');
+        var out = document.getElementById('rg-active-out');
+        var picked = document.getElementById('rg-active-selected');
+        var row = 1, col = 1, ROWS = 2, COLS = 3;
+        var NAMES = { 'ArrowLeft': 37, 'Left': 37, 'ArrowUp': 38, 'Up': 38, 'ArrowRight': 39, 'Right': 39, 'ArrowDown': 40, 'Down': 40 };
+        function cell(r, c) { return document.getElementById('rg-active-' + r + '-' + c); }
+        function show() {
+          var r, c;
+          for (r = 1; r <= ROWS; r += 1) {
+            for (c = 1; c <= COLS; c += 1) { cell(r, c).style.outline = (r === row && c === col) ? '4px solid' : 'none'; }
+          }
+          grid.setAttribute('aria-activedescendant', 'rg-active-' + row + '-' + col);
+          out.textContent = 'Active cell: ' + cell(row, col).textContent + ', row ' + row + ', column ' + col + '.';
+        }
+        // The Select button selects the active cell. One cell is selected
+        // at a time: it gets aria-selected="true" and a dashed border,
+        // and the others get aria-selected="false".
+        function select() {
+          var r, c, on;
+          for (r = 1; r <= ROWS; r += 1) {
+            for (c = 1; c <= COLS; c += 1) {
+              on = r === row && c === col;
+              cell(r, c).setAttribute('aria-selected', on ? 'true' : 'false');
+              cell(r, c).style.border = on ? '2px dashed currentColor' : '2px solid transparent';
+            }
+          }
+          picked.textContent = 'Selected: ' + cell(row, col).textContent + '.';
+        }
+        grid.addEventListener('keydown', function (e) {
+          var code = e.keyCode || NAMES[e.key] || 0, r = row, c = col;
+          if (code === 13 || code === 32 || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select();
+            return;
+          }
+          if (code === 37) { c -= 1; }
+          if (code === 39) { c += 1; }
+          if (code === 38) { r -= 1; }
+          if (code === 40) { r += 1; }
+          // At an edge of the grid the event goes on, so focus can leave.
+          if ((r === row && c === col) || r < 1 || r > ROWS || c < 1 || c > COLS) { return; }
+          row = r; col = c;
+          e.preventDefault();
+          e.stopPropagation();
+          show();
+        });
+        show();
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: With focus on the grid, the screen reader says the active cell when an arrow button is pressed, and says that a cell is selected</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>

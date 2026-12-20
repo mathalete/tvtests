@@ -693,6 +693,46 @@
    "results": true
   },
   {
+   "slug": "aria-activedescendant",
+   "name": "`aria-activedescendant` attribute",
+   "line": "The screen reader announces the active cell while focus stays on the grid, and whether that cell is selected.",
+   "need": 2,
+   "also": [
+    3
+   ],
+   "cat": "Focus and interaction",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: focus stays on the grid, with `aria-activedescendant`",
+     "steps": [
+      "Given the screen reader is on",
+      "And focus is on the \"New and Trending\" grid",
+      "When I press the Right arrow button",
+      "Then the page shows \"Active cell: History, row 1, column 2.\"",
+      "And the screen reader announces \"History\"",
+      "And the screen reader announces its position in the grid, such as \"column 2\" or \"2 of 3\"",
+      "When I press the Select button",
+      "Then the page shows \"Selected: History.\"",
+      "And the screen reader announces that \"History\" is selected"
+     ],
+     "marks": [
+      "aria-activedescendant"
+     ]
+    }
+   ],
+   "tested": "The `aria-activedescendant` attribute on a `role=\"grid\"` element, with `aria-selected` on the active cell",
+   "method": "Focus stays on the grid. A script updates `aria-activedescendant` when an arrow button is pressed, and sets `aria-selected` on the active cell when the Select button is pressed. One cell is selected at a time. The tester listens to the screen reader.",
+   "related": [
+    "roving-tabindex",
+    "aria-selected",
+    "role-grid",
+    "tabindex"
+   ],
+   "results": true
+  },
+  {
    "slug": "aria-current",
    "name": "`aria-current` attribute",
    "line": "The screen reader identifies the current page in a navigation menu.",
@@ -1195,6 +1235,48 @@
     "aria-current",
     "disabled-state",
     "button"
+   ],
+   "results": true
+  },
+  {
+   "slug": "aria-selected",
+   "name": "`aria-selected` on a grid cell",
+   "line": "The screen reader announces that a grid cell is selected.",
+   "need": 3,
+   "also": [
+    7
+   ],
+   "cat": "Semantics",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a selected cell, with `aria-selected`",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus to the \"Crime\" cell",
+      "Then the screen reader announces \"Crime\"",
+      "And the screen reader announces that it is selected",
+      "When I move focus to the \"Quiz\" cell and press the Select button",
+      "Then the page shows \"Selected: Crime, Quiz.\"",
+      "And the screen reader announces that \"Quiz\" is selected"
+     ],
+     "marks": [
+      "aria-selected=\"true\""
+     ]
+    }
+   ],
+   "tested": "The `aria-selected` attribute on a `role=\"gridcell\"` element that takes focus",
+   "method": "Each cell in the grid takes focus. A script changes `aria-selected` on a cell when the Select button is pressed. More than one cell can be selected. The tester listens to the screen reader.",
+   "hbbtv": "feature",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.7. Conditional requirement: a TV with HbbTV that provides a screen reader must convey the state of `aria-selected`.",
+   "related": [
+    "role-tab",
+    "aria-pressed",
+    "aria-current",
+    "roving-tabindex",
+    "aria-activedescendant",
+    "role-grid"
    ],
    "results": true
   },
@@ -3435,7 +3517,7 @@
   {
    "slug": "role-grid",
    "name": "`role=\"grid\"`",
-   "line": "The screen reader announces a cell's position in rows and columns, and whether a cell is selected.",
+   "line": "The screen reader announces a cell's position in rows and columns.",
    "need": 6,
    "also": [
     2
@@ -3459,24 +3541,7 @@
      ]
     },
     {
-     "title": "Test case 2: focus stays on the grid, with `aria-activedescendant`",
-     "steps": [
-      "Given the screen reader is on",
-      "And focus is on the \"New and Trending\" grid",
-      "When I press the Right arrow button",
-      "Then the page shows \"Active cell: History, row 1, column 2.\"",
-      "And the screen reader announces \"History\"",
-      "And the screen reader announces its position in the grid, such as \"column 2\" or \"2 of 3\"",
-      "When I press the Select button",
-      "Then the page shows \"Selected: History.\"",
-      "And the screen reader announces that \"History\" is selected"
-     ],
-     "marks": [
-      "aria-activedescendant"
-     ]
-    },
-    {
-     "title": "Test case 3: no script for the arrow buttons",
+     "title": "Test case 2: no script for the arrow buttons",
      "steps": [
       "Given the screen reader is on",
       "And focus is on the \"Darts\" button",
@@ -3488,50 +3553,18 @@
      "marks": [
       "role=\"grid\" aria-label=\"More sport\""
      ]
-    },
-    {
-     "title": "Test case 4: a selected cell, with `aria-selected`",
-     "steps": [
-      "Given the screen reader is on",
-      "When I move focus to the \"Crime\" cell",
-      "Then the screen reader announces \"Crime\"",
-      "And the screen reader announces that it is selected",
-      "When I move focus to the \"Quiz\" cell and press the Select button",
-      "Then the page shows \"Selected: Crime, Quiz.\"",
-      "And the screen reader announces that \"Quiz\" is selected"
-     ],
-     "marks": [
-      "aria-selected=\"true\""
-     ]
-    },
-    {
-     "title": "Test case 5: a roving `tabindex`, with `aria-selected` on the cell",
-     "steps": [
-      "Given the screen reader is on",
-      "When I move focus into the \"Choose genre\" grid",
-      "Then focus is on the \"Opera\" cell",
-      "And the screen reader announces \"Opera\"",
-      "And the screen reader announces that it is selected",
-      "When I press the Right arrow button",
-      "Then focus moves to the \"Jazz\" cell",
-      "And the screen reader announces \"Jazz\"",
-      "When I press the Select button",
-      "Then the page shows \"Selected: Jazz.\"",
-      "And the screen reader announces that \"Jazz\" is selected"
-     ],
-     "marks": [
-      "tabindex=\"-1\""
-     ]
     }
    ],
-   "tested": "The `role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"` attributes, `aria-activedescendant`, `aria-selected` and a roving `tabindex`",
-   "method": "The page has five grids. The first and third contain only markup. In the second, a script updates `aria-activedescendant` when an arrow button is pressed and `aria-selected` when the Select button is pressed, and focus stays on the grid. In the fourth, each cell takes focus, and a script changes `aria-selected` on a cell when the Select button is pressed. In the fifth, one cell at a time has `tabindex=\"0\"`, and a script moves focus and the `tabindex=\"0\"` when the Left or Right arrow button is pressed, as in the grid pattern of the ARIA Authoring Practices Guide. The tester listens to the screen reader.",
+   "tested": "The `role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"` attributes",
+   "method": "The page has two grids that contain only markup, with a button in each cell. In the second, the app's arrow-button script is switched off, so the TV's own arrow movement is used. The tester listens to the screen reader.",
    "hbbtv": "feature",
-   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell. Clause 15.3.6.7 requires it to convey the state of `aria-selected`, which test cases 4 and 5 use. The specification does not mention `aria-activedescendant`, which test case 2 uses.",
+   "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell.",
    "related": [
+    "aria-activedescendant",
+    "aria-selected",
+    "roving-tabindex",
     "role-tab",
     "lists",
-    "aria-owns",
     "spatial-nav"
    ],
    "results": true
@@ -3666,6 +3699,48 @@
     "landmarks",
     "lists",
     "aria-owns"
+   ],
+   "results": true
+  },
+  {
+   "slug": "roving-tabindex",
+   "name": "Roving `tabindex`",
+   "line": "The page's script moves focus between grid cells, and the screen reader announces each cell and whether it is selected.",
+   "need": 2,
+   "also": [
+    3
+   ],
+   "cat": "Focus and interaction",
+   "kind": "listen",
+   "checks": [],
+   "cases": [
+    {
+     "title": "Test case 1: a roving `tabindex`, with `aria-selected` on the cell",
+     "steps": [
+      "Given the screen reader is on",
+      "When I move focus into the \"Choose genre\" grid",
+      "Then focus is on the \"Opera\" cell",
+      "And the screen reader announces \"Opera\"",
+      "And the screen reader announces that it is selected",
+      "When I press the Right arrow button",
+      "Then focus moves to the \"Jazz\" cell",
+      "And the screen reader announces \"Jazz\"",
+      "When I press the Select button",
+      "Then the page shows \"Selected: Jazz.\"",
+      "And the screen reader announces that \"Jazz\" is selected"
+     ],
+     "marks": [
+      "tabindex=\"-1\""
+     ]
+    }
+   ],
+   "tested": "A roving `tabindex` on `role=\"gridcell\"` elements, with `aria-selected` on the cell",
+   "method": "One cell at a time has `tabindex=\"0\"`. A script moves focus and the `tabindex=\"0\"` when the Left or Right arrow button is pressed, as in the grid pattern of the ARIA Authoring Practices Guide. The Select button selects one cell at a time. The tester listens to the screen reader.",
+   "related": [
+    "aria-activedescendant",
+    "aria-selected",
+    "tabindex",
+    "role-grid"
    ],
    "results": true
   },

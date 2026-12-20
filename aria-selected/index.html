@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="author" content="Peter Heery, peter.heery@bbc.co.uk">
+  <title>aria-selected on a grid cell</title>
+  <link rel="stylesheet" href="../tests.css">
+</head>
+<body>
+  <h1><code>aria-selected</code> on a grid cell</h1>
+  <p class="about">The <code>aria-selected</code> attribute says that an item is selected. This page has a grid where each cell takes focus. The Select button on a cell changes its <code>aria-selected</code> between "true" and "false".</p>
+
+  <p>Test case 1: a selected cell, with <code>aria-selected</code>.</p>
+  <div class="test-case">
+    <div role="grid" id="rg-pick" aria-label="Choose categories">
+      <div role="row" style="white-space: nowrap;">
+        <span role="gridcell" tabindex="0" aria-selected="true" style="display: inline-block; padding: 0.5rem 1rem; border: 2px solid currentColor;">Crime</span>
+        <span role="gridcell" tabindex="0" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px dashed currentColor;">Quiz</span>
+        <span role="gridcell" tabindex="0" aria-selected="false" style="display: inline-block; padding: 0.5rem 1rem; border: 2px dashed currentColor;">Soaps</span>
+      </div>
+    </div>
+    <p id="rg-pick-output">Selected: Crime.</p>
+    <script>
+      (function () {
+        var grid = document.getElementById('rg-pick');
+        var out = document.getElementById('rg-pick-output');
+        var cells = grid.querySelectorAll('[role="gridcell"]');
+
+        // The Select button on a cell changes its aria-selected between
+        // "true" and "false". A selected cell has a solid border.
+        function toggle(cell) {
+          var on = cell.getAttribute('aria-selected') !== 'true', i, names = [];
+          cell.setAttribute('aria-selected', on ? 'true' : 'false');
+          cell.style.borderStyle = on ? 'solid' : 'dashed';
+          for (i = 0; i < cells.length; i += 1) {
+            if (cells[i].getAttribute('aria-selected') === 'true') { names.push(cells[i].textContent); }
+          }
+          out.textContent = 'Selected: ' + (names.length ? names.join(', ') : 'none') + '.';
+        }
+
+        grid.addEventListener('keydown', function (e) {
+          if (e.keyCode === 13 || e.keyCode === 32 || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle(e.target);
+          }
+        });
+        grid.addEventListener('click', function (e) {
+          if (e.target.getAttribute('role') === 'gridcell') { toggle(e.target); }
+        });
+      })();
+    </script>
+  </div>
+
+  <h2>Checks</h2>
+  <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
+  <ul id="criteria-list">
+    <li>Screen reader: The screen reader says that a cell is selected</li>
+  </ul>
+
+  <a class="back" href="../">Back to test index</a>
+  <script src="../js/support-check.js"></script>
+  <script>
+    SupportCheck.printCode();
+    SupportCheck.run([]);
+  </script>
+  <script src="../js/spatial-nav.js"></script>
+</body>
+</html>
