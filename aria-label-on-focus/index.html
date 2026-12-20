@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-label</code> set on focus</h1>
-  <p class="about">A page can set a button's <code>aria-label</code> at the moment the button takes focus, to add where the viewer is and how many items there are. This test checks whether the screen reader reads the name that was set on arrival, or the name the button had before.</p>
+  <p class="about">A page can set a button's <code>aria-label</code> at the moment the button takes focus, to add where the viewer is and how many items there are. This test checks whether the screen reader announces the name that was set on arrival, or the name the button had before.</p>
 
   <div class="test-case">
     <button onfocus="this.setAttribute('aria-label', 'On Featured programme, Watch now, The Listeners, 1 of 2')" onblur="this.removeAttribute('aria-label')">
@@ -27,7 +27,7 @@
     <li>Screen reader: you do not hear "Watch now" by itself in place of the longer name</li>
   </ul>
 
-  <p><strong>Example announcement:</strong> where "button" is said varies between screen readers.</p>
+  <p><strong>Example announcement:</strong> where the screen reader announces "button" varies between screen readers.</p>
   <blockquote>On Featured programme, Watch now, The Listeners, 1 of 2, button</blockquote>
 
   <a class="back" href="../">Back to test index</a>

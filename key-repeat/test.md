@@ -14,21 +14,21 @@ related: [keydown, keyup, long-press]
 - Given the screen reader is off
 - And the TV's setting for slower button repeats is off
 - When I hold the Select button on "Hold Select" for 3 seconds, then release it
-- Then the page shows the number of repeated `keydown` events for the Select button
+- Then the test displays the number of repeated `keydown` events for the Select button
 
 ## Test case 2: the TV's setting for slower repeats is on
 
 - Given the screen reader is off
 - And the TV's setting for slower button repeats is on
 - When I hold the Select button on "Hold Select" for 3 seconds, then release it
-- Then the page shows the number of repeated `keydown` events for the Select button with the setting on
+- Then the test displays the number of repeated `keydown` events for the Select button with the setting on
 
 ## Test case 3: the Right arrow button is held
 
 - Given the screen reader is off
 - And the TV's setting for slower button repeats is off
 - When I hold the Right arrow button on "Hold Right" for 3 seconds, then release it
-- Then the second line on the page shows "Repeated keydown events" with a number above 0
+- Then the second line of the test shows "Repeated keydown events" with a number above 0
 - And the second line shows "Repeats in each second" with a number
 - And focus stays on "Hold Right"
 
@@ -44,5 +44,5 @@ related: [keydown, keyup, long-press]
 - Given the screen reader is on
 - And the TV's setting for slower button repeats is off
 - When I hold the Right arrow button on "Hold Right" for 3 seconds, then release it
-- Then the second line on the page shows "Repeated keydown events" with a number above 0
+- Then the second line of the test shows "Repeated keydown events" with a number above 0
 - And focus stays on "Hold Right"

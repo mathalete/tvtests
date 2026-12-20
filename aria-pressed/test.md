@@ -27,5 +27,5 @@ Code: `this.setAttribute('aria-pressed', !pressed);`
 
 - Given the screen reader is on
 - When I select the "Mute" button
-- Then the page shows "aria-pressed is now true"
+- Then the test displays "aria-pressed is now true"
 - And the screen reader announces that it is pressed, or on

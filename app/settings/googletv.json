@@ -157,7 +157,7 @@
       "audio-description",
       "hbbtv-audio-description"
      ],
-     "observed": "With Audio description on, the test page got no setting from the television, and the setting in the app started with Off. The test page asks through HbbTV only."
+     "observed": "With Audio description on, the app received no setting through HbbTV, and the setting in the app started at Off. The test reads the setting through HbbTV only."
     },
     {
      "name": "Captions",

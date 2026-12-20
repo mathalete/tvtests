@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1>Menu name and link position on focus</h1>
-  <p class="about">Many television screen readers say the name of the link that has focus and nothing about the menu it is in. This page has a menu of five links and, beside it, a part of a page with two buttons. The menu is a <code>&lt;nav&gt;</code> element with a name and a list. When a link or a button takes focus, a script reads the name of the menu or the part of the page that holds it, its place in that part, and whether it is the current page, and puts them in its <code>aria-label</code>. The name of the menu is put first only when focus has just come into the menu. The label is removed when focus leaves. The line under the menu shows the name that the script set. This is different from the test "<code>aria-label</code> set on focus", where the words of the name are written in the page. Here no words are written for the script: it reads them from the page. The links on this page do not load a new address.</p>
+  <p class="about">Many TV screen readers announce the name of the link that has focus and nothing about the menu it is in. This test has a menu of five links and, beside it, a part of a page with two buttons. The menu is a <code>&lt;nav&gt;</code> element with a name and a list. When a link or a button takes focus, a script reads the name of the menu or the part of the page that holds it, its place in that part, and whether it is the current page, and puts them in its <code>aria-label</code>. The name of the menu is put first only when focus has just come into the menu. The label is removed when focus leaves. The line under the menu shows the name that the script set. This is different from the test "<code>aria-label</code> set on focus", where the words of the name are written in the page. Here no words are written for the script: it reads them from the page. The links on this page do not load a new address.</p>
 
   <div class="test-case">
     <div id="mn-area">
@@ -92,9 +92,9 @@
   <h2>Checks</h2>
   <p>Items marked Manually test are checked by listening to the screen reader.</p>
   <ul id="criteria-list">
-    <li>Screen reader: When focus comes into the menu, the screen reader says the name of the menu, then the name of the link, that it is the current page, and its place</li>
-    <li>Screen reader: When focus moves down the menu, the screen reader says the name of the link and its place, and does not say the name of the menu</li>
-    <li>Screen reader: When focus moves to the page, the screen reader says the name of that part first</li>
+    <li>Screen reader: When focus comes into the menu, the screen reader announces the name of the menu, then the name of the link, that it is the current page, and its place</li>
+    <li>Screen reader: When focus moves down the menu, the screen reader announces the name of the link and its place, and does not announce the name of the menu</li>
+    <li>Screen reader: When focus moves to the page, the screen reader announces the name of that part first</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

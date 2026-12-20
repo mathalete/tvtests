@@ -24,5 +24,5 @@ Code: `oninput`
 - Given the screen reader is on
 - And focus is on the slider
 - When I press the Right arrow button
-- Then the page shows "Value: 51"
+- Then the test displays "Value: 51"
 - And the screen reader announces "51"

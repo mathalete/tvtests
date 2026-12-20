@@ -1,8 +1,8 @@
 ---
 name: Audio description setting in the app
 line: The app's own audio description setting starts in the same state as the TV's setting, and switches the audio that plays.
-tested: A setting in the page that switches the `src` of a `<video>` between the main audio and an audio described version, and starts in the same state as the TV's setting
-method: The page reads the TV's audio description setting in two ways, with the HbbTV 2.0.4 accessibility framework and with the older `audioDescriptionEnabled` property, and uses the answer to set its own button. The button switches the video between a file with audio description and a file without.
+tested: A setting in the app that switches the `src` of a `<video>` between the main audio and an audio described version, and starts in the same state as the TV's setting
+method: The test reads the TV's audio description setting in two ways, with the HbbTV 2.0.4 accessibility framework and with the older `audioDescriptionEnabled` property, and uses the answer to set its own button. The button switches the video between a file with audio description and a file without.
 needs: [4, 10]
 technique: Device accessibility settings
 kind: setting

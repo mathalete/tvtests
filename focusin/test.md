@@ -13,12 +13,12 @@ related: [focus, blur, focusout, focus-visible]
 
 - Given the screen reader is off
 - When I move focus to the "Settings" button
-- Then the page shows "focusin event fired on: Settings"
-- And the count on the page increases by 1
+- Then the test displays "focusin event fired on: Settings"
+- And the count in the test increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I move focus to the "Settings" button
-- Then the page shows "focusin event fired on: Settings"
-- And the count on the page increases by 1
+- Then the test displays "focusin event fired on: Settings"
+- And the count in the test increases by 1

@@ -17,9 +17,9 @@ Code: `aria-activedescendant`
 - Given the screen reader is on
 - And focus is on the "New and Trending" grid
 - When I press the Right arrow button
-- Then the page shows "Active cell: History, row 1, column 2."
+- Then the test displays "Active cell: History, row 1, column 2."
 - And the screen reader announces "History"
 - And the screen reader announces its position in the grid, such as "column 2" or "2 of 3"
 - When I press the Select button
-- Then the page shows "Selected: History."
+- Then the test displays "Selected: History."
 - And the screen reader announces that "History" is selected

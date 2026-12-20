@@ -8,7 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "note": "Audio description was on in the menu of the television. When the test opened, the setting in the app was On, and the video played with the described sound.",
+   "note": "Audio description was on in the TV's menu. When the test opened, the setting in the app was On, and the video played with the described sound.",
    "sound": "Sound with audio description."
   },
   {
@@ -19,7 +19,7 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "s",
-   "note": "Voice Guide was off. Each press of the setting in the app changed the sound of the video between the described version and the main version. The setting of the television did not change. With the setting of the television off, the setting in the app started at Off, and changed the sound in the same way.",
+   "note": "Voice Guide was off. Each press of the setting in the app changed the sound of the video between the described version and the main version. The TV's setting did not change. With the TV's setting off, the setting in the app started at Off, and changed the sound in the same way.",
    "sound": "Sound with audio description. Main sound. There is no audio description. Sound with audio description."
   },
   {
@@ -45,7 +45,7 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
-   "note": "Audio description was on in the Accessibility menu of Google TV. The test asks the television through HbbTV only."
+   "note": "Audio description was on in the Accessibility menu of Google TV. The test reads the setting through HbbTV only."
   }
  ]
 }

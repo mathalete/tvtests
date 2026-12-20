@@ -1,6 +1,6 @@
 ---
 name: `<dialog>` element
-line: A modal dialog opens over the page and takes focus.
+line: A modal dialog opens over the rest of the app and takes focus.
 tested: The `<dialog>` element, opened with `showModal()`
 needs: [2, 3]
 technique: Semantics

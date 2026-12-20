@@ -1,6 +1,6 @@
 ---
 name: `aria-labelledby` attribute
-line: The screen reader takes the accessible name from other text on the page.
+line: The screen reader takes the accessible name from the text of another element.
 tested: The `aria-labelledby` attribute
 needs: [5, 2]
 technique: Semantics

@@ -19,7 +19,7 @@
    "case": 2,
    "result": "s",
    "showed": "Is it on? On.",
-   "note": "High Contrast was turned on in the Accessibility menu of the television."
+   "note": "High Contrast was turned on in the TV's Accessibility menu."
   },
   {
    "device": "samsung",
@@ -30,7 +30,7 @@
    "case": 3,
    "result": "s",
    "showed": "Is it on? Off.",
-   "note": "High Contrast was turned off in the Accessibility menu of the television."
+   "note": "High Contrast was turned off in the TV's Accessibility menu."
   }
  ]
 }

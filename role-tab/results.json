@@ -9,7 +9,7 @@
    "case": 1,
    "result": "x",
    "heard": "Selected, General, tab, 1 of 3. Privacy, tab, 2 of 3. Account, tab, 3 of 3.",
-   "note": "The name of the tab list, \"Settings\", was not said, so the viewer is not told which set of tabs they are in. The name of each tab, its position and \"selected\" were said."
+   "note": "Voice Guide did not announce the name of the tab list, \"Settings\". It announced the name of each tab, its position and \"selected\"."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "Privacy, tab, 2 of 3.",
-   "note": "\"Selected\" was not said."
+   "note": "Voice Guide did not announce \"Selected\"."
   },
   {
    "device": "firetv",
@@ -28,7 +28,7 @@
    "result": "p",
    "date": "2026-12-18",
    "heard": "General, tab.",
-   "note": "VoiceView said the name and that it is a tab. It did not say that the tab is selected, its position, or the name of the tab list, \"Settings\".",
+   "note": "VoiceView announced the name and that it is a tab. It did not announce that the tab is selected, its position, or the name of the tab list, \"Settings\".",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
@@ -54,7 +54,7 @@
    "case": 3,
    "result": "n",
    "heard": "Selected, General, tab, 1 of 3. General, scroll pane.",
-   "note": "The Down arrow button moved focus from the \"General\" tab to its panel. Voice Guide announced the name of the panel, \"General\", and called it a \"scroll pane\". It did not say \"tab panel\" or \"panel\"."
+   "note": "The Down arrow button moved focus from the \"General\" tab to its panel. Voice Guide announced the name of the panel, \"General\", and called it a \"scroll pane\". It did not announce \"tab panel\" or \"panel\"."
   }
  ]
 }

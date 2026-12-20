@@ -23,5 +23,5 @@ Code: `tabindex="-1"`
 - Then focus moves to the "Jazz" cell
 - And the screen reader announces "Jazz"
 - When I press the Select button
-- Then the page shows "Selected: Jazz."
+- Then the test displays "Selected: Jazz."
 - And the screen reader announces that "Jazz" is selected

@@ -9,7 +9,7 @@
    "case": 1,
    "result": "x",
    "heard": "Selected, On, radio button. Not selected, Off, radio button.",
-   "note": "The name and the state of each radio button were said. The group name \"Subtitles\" from the legend was not said, and nothing was said about a group."
+   "note": "Voice Guide announced the name and the state of each radio button. It did not announce the group name \"Subtitles\" from the legend, or that the radio buttons are in a group."
   },
   {
    "device": "googletv",
@@ -17,7 +17,7 @@
    "result": "p",
    "date": "2026-12-16",
    "heard": "In Subtitles. Ticked. In group, option 1 of 2. Radio button. Press select to toggle. Not ticked. In group, option 2 of 2. Radio button. Press select to toggle.",
-   "note": "TalkBack said the group name \"Subtitles\", that it is a group, the position, \"radio button\" and whether each was ticked. It did not say the names \"On\" and \"Off\" of the radio buttons.",
+   "note": "TalkBack announced the group name \"Subtitles\", that it is a group, the position, \"radio button\" and whether each was ticked. It did not announce the names \"On\" and \"Off\" of the radio buttons.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",

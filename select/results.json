@@ -9,7 +9,7 @@
    "case": 1,
    "result": "p",
    "heard": "Video quality, drop down list.",
-   "note": "The name and the role were said. The selected option, \"HD\", was not said until the list was opened: \"Selected, HD\"."
+   "note": "Voice Guide announced the name and the role. It did not announce the selected option, \"HD\", until the list was opened, when it announced \"Selected, HD\"."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "Selected, HD. Selected, SD. Selected, Auto.",
-   "note": "The list opened with the Select button, each option was said with its state, and the chosen option showed in the select element."
+   "note": "The list opened with the Select button, Voice Guide announced each option with its state, and the select element showed the chosen option."
   }
  ]
 }

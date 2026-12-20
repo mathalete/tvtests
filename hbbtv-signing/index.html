@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1>HbbTV setting: signing</h1>
-  <p class="about">From HbbTV 2.0.4, an application can ask the television about its accessibility settings. This page asks about one setting: signing. It asks two questions: does the television have the setting, and is it on. It sends <code>org.hbbtv.af.featureSupportInfo</code> and <code>org.hbbtv.af.featureSettingsQuery</code> for <code>"inVisionSigning"</code>. Outside an HbbTV application, for example in the ordinary browser of a television, the page shows that the television has no HbbTV 2.0.4 accessibility settings.</p>
+  <p class="about">From HbbTV 2.0.4, an application can ask the TV about its accessibility settings. This test asks about one setting: signing. It asks two questions: does the TV have the setting, and is it on. It sends <code>org.hbbtv.af.featureSupportInfo</code> and <code>org.hbbtv.af.featureSettingsQuery</code> for <code>"inVisionSigning"</code>. Outside an HbbTV application, for example in the ordinary browser of a TV, the test displays that the TV has no HbbTV 2.0.4 accessibility settings.</p>
 
   <div class="test-case">
     <p>The page asks the television about this setting when it opens. It only reads the setting. It does not change it.</p>
@@ -147,9 +147,9 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are verified against the TV's own settings menu.</p>
   <ul id="criteria-list">
-    <li id="auto-0">Browser supports <code>WebSocket</code>, which the page uses to ask the television</li>
-    <li>The page shows that the television has the setting</li>
-    <li>The line "Is it on?" matches the setting in the menu of the television, after "Ask the television again"</li>
+    <li id="auto-0">Browser supports <code>WebSocket</code>, which the test uses to query the TV</li>
+    <li>The test displays that the TV has the setting</li>
+    <li>The line "Is it on?" matches the setting in the TV's menu, after "Ask the television again"</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

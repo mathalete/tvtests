@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Editing, Programme name, edit box.",
-   "note": "When focus arrived, the television opened its own on-screen keyboard and said \"Check the notification or open the SmartThings app for text input\"."
+   "note": "When focus arrived, the TV opened its own on-screen keyboard and Voice Guide announced \"Check the notification or open the SmartThings app for text input\"."
   },
   {
    "device": "samsung",
@@ -31,7 +31,7 @@
    "case": 3,
    "result": "s",
    "heard": "A, B, B, I, P, R, T, U. Recommended text, list, 64 items. About, button, 2 of 64.",
-   "note": "The letters were said and shown. Suggestions were above the keyboard, with their number and position, and one could be chosen."
+   "note": "Voice Guide announced the letters, and the field showed them. Suggestions were above the keyboard, with their number and position, and one could be chosen."
   }
  ]
 }

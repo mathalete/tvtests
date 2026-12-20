@@ -8,7 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "x",
-   "note": "The disabled button could not be reached with Voice Guide on or off. So the viewer is not told that the button is there, or that it is disabled."
+   "note": "Focus did not move to the disabled button with Voice Guide on or off, and Voice Guide did not announce the button or that it is disabled."
   },
   {
    "device": "samsung",
@@ -18,7 +18,7 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "s",
-   "note": "Focus did not go to the disabled button, with Voice Guide on or off.",
+   "note": "Focus did not move to the disabled button, with Voice Guide on or off.",
    "seen": "The button did not get focus."
   },
   {
@@ -37,7 +37,7 @@
    "case": 2,
    "result": "s",
    "date": "2026-12-16",
-   "note": "With TalkBack off, focus did not go to the \"Play episode\" button. With TalkBack on, TalkBack moved to the button and said that it is disabled.",
+   "note": "With TalkBack off, focus did not move to the \"Play episode\" button. With TalkBack on, TalkBack moved to the button and announced that it is disabled.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",

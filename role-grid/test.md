@@ -6,7 +6,7 @@ needs: [6, 2]
 technique: Semantics
 kind: listen
 browser_check: none
-method: The page has two grids that contain only markup, with a button in each cell. In the second, the app's arrow-button script is switched off, so the TV's own arrow movement is used. The tester listens to the screen reader.
+method: The test has two grids that contain only markup, with a button in each cell. In the second, the app's arrow-button script is switched off, so the TV moves focus. The tester listens to the screen reader.
 related: [aria-activedescendant, aria-selected, roving-tabindex, role-tab, lists, spatial-nav, row-name-on-focus]
 hbbtv: feature
 hbbtv_text: HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell. HbbTV does not say what the description must contain, so it does not require a position in the grid.

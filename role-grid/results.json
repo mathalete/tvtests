@@ -10,7 +10,7 @@
    "case": 1,
    "result": "s",
    "heard": "In grid Most Popular, 2 rows, 3 columns. Row 1, column 1, News. Column 2, Sport, button. Column 3, Drama, button. Row 2, column 1, Films. Column 2, Music. Column 3, Arts, button. Press Select to activate.",
-   "note": "TalkBack said the name of the grid, that it is a grid, the number of rows and columns, and the row and column of each button."
+   "note": "TalkBack announced the name of the grid, that it is a grid, the number of rows and columns, and the row and column of each button."
   },
   {
    "device": "googletv",
@@ -22,7 +22,7 @@
    "case": 2,
    "result": "x",
    "heard": "Golf, button. Press Select to activate. Column 2. Darts, button. Press Select to activate. Column 3. Rugby, button. Press Select to activate. Column 3. Bowls, button. Press Select to activate.",
-   "note": "The Down arrow button did not move TalkBack to the button below. The Right arrow button moved TalkBack through the buttons in the sequence of the page, and TalkBack said the column of each. \"Judo\" and \"Polo\" were passed and their words were not recorded."
+   "note": "The Down arrow button did not move TalkBack to the button below. The Right arrow button moved TalkBack through the buttons in the order of the markup, and TalkBack announced the column of each. \"Judo\" and \"Polo\" were passed and the announcements for them were not recorded."
   },
   {
    "device": "samsung",

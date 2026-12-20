@@ -20,5 +20,5 @@ Code: `aria-selected="true"`
 - Then the screen reader announces "Crime"
 - And the screen reader announces that it is selected
 - When I move focus to the "Quiz" cell and press the Select button
-- Then the page shows "Selected: Crime, Quiz."
+- Then the test displays "Selected: Crime, Quiz."
 - And the screen reader announces that "Quiz" is selected

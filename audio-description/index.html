@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1>Audio description setting in the app</h1>
-  <p class="about">An app can have its own setting for audio description, and play a described version of a programme when that setting is on. This page starts its setting in the same state as the setting of the television, which it reads in two ways: the HbbTV 2.0.4 setting, and the older HbbTV setting that was in HbbTV before 2.0.4. The setting in the app then changes the sound of a short video between the main sound and a described version. Nothing in HbbTV 2.0.4 lets an app change the setting of the television, so the setting in the app changes this page only. Outside an HbbTV application, the page gets no setting from the television, and its own setting still works.</p>
+  <p class="about">An app can have its own setting for audio description, and play a described version of a programme when that setting is on. This test starts its setting in the same state as the TV's setting, which it reads in two ways: the HbbTV 2.0.4 setting, and the older HbbTV setting that was in HbbTV before 2.0.4. The setting in the app then changes the sound of a short video between the main sound and a described version. Nothing in HbbTV 2.0.4 lets an app change the TV's setting, so the setting in the app changes this test only. Outside an HbbTV application, the test gets no setting from the TV, and its own setting still works.</p>
 
   <div class="test-case">
     <video id="ad-video" loop preload="metadata" src="../media/ad-main.mp4"></video>
@@ -168,11 +168,11 @@
   </div>
 
   <h2>Checks</h2>
-  <p>These are checked against the television's own settings menu, and by listening to the video.</p>
+  <p>These are checked against the TV's own settings menu, and by listening to the video.</p>
   <ul id="criteria-list">
     <li id="auto-mp4">Browser says it can play MP4 video (H.264 and AAC)</li>
-    <li>The "Television setting" line matches the audio description setting in the television's menu</li>
-    <li>The setting in the app starts in the same state as the television's setting</li>
+    <li>The "Television setting" line matches the audio description setting in the TV's menu</li>
+    <li>The setting in the app starts in the same state as the TV's setting</li>
     <li>The setting in the app changes the sound of the video, and the "Television setting" line stays the same</li>
   </ul>
 

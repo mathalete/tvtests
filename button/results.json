@@ -15,7 +15,7 @@
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
-   "note": "The words of TalkBack on this test were not written down. In every other test in this run, TalkBack said the name of a button, then \"button\" and \"Press select to activate.\"",
+   "note": "TalkBack's announcement on this test was not recorded. In every other test in this run, TalkBack announced the name of a button, then \"button\" and \"Press select to activate.\"",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",

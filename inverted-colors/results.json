@@ -21,7 +21,7 @@
    "browser": "Chrome 130",
    "showed": "Browser check: the inverted-colors media query: Not supported. Current preference: Not inverted.",
    "seen": "The colours on the screen were inverted.",
-   "note": "Colour Inversion was turned on in the Accessibility menu of the television before the test was opened."
+   "note": "Colour Inversion was turned on in the TV's Accessibility menu before the test was opened."
   }
  ],
  "summary": {

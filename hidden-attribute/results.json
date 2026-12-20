@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Visible button, button. Another visible button, button.",
-   "note": "\"Hidden button\" was not said."
+   "note": "Voice Guide did not announce \"Hidden button\"."
   },
   {
    "device": "samsung",
@@ -19,7 +19,7 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "s",
-   "note": "The hidden button and the hidden paragraph were not said. Voice Guide reads only the item with keyboard focus."
+   "note": "Voice Guide did not announce the hidden button or the hidden paragraph."
   }
  ]
 }

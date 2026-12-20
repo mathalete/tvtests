@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>aria-activedescendant</code> and <code>aria-selected</code> in a <code>role="grid"</code></h1>
-  <p class="about">The <code>aria-activedescendant</code> attribute lets keyboard focus stay on a container while the attribute names the item that is active. This page has a grid that keeps focus. A script changes the active cell when an arrow button is pressed, and selects the active cell when the Select button is pressed.</p>
+  <p class="about">The <code>aria-activedescendant</code> attribute lets keyboard focus stay on a container while the attribute names the item that is active. This test has a grid that keeps focus. A script changes the active cell when an arrow button is pressed, and selects the active cell when the Select button is pressed.</p>
 
   <p>Test case 1: focus stays on the grid, with <code>aria-activedescendant</code>.</p>
   <div class="test-case">
@@ -83,7 +83,7 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: With focus on the grid, the screen reader says the active cell when an arrow button is pressed, and says that a cell is selected</li>
+    <li>Screen reader: With focus on the grid, the screen reader announces the active cell when an arrow button is pressed, and announces that a cell is selected</li>
   </ul>
 
   <a class="back" href="../">Back to test index</a>

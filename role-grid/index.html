@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1><code>role="grid"</code>, <code>role="row"</code> and <code>role="gridcell"</code></h1>
-  <p class="about">The <code>role="grid"</code> attribute, with <code>role="row"</code> and <code>role="gridcell"</code>, describes items in rows and columns, such as rows of programmes. A screen reader can announce the position of an item in the grid. This page has two grids with a button in each cell. In the second, no script handles the arrow buttons, so the TV moves focus.</p>
+  <p class="about">The <code>role="grid"</code> attribute, with <code>role="row"</code> and <code>role="gridcell"</code>, describes items in rows and columns, such as rows of programmes. A screen reader can announce the position of an item in the grid. This test has two grids with a button in each cell. In the second, no script handles the arrow buttons, so the TV moves focus.</p>
 
   <p>Test case 1: focus moves to a button in each cell.</p>
   <div class="test-case">
@@ -46,7 +46,7 @@
   <h2>Checks</h2>
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
-    <li>Screen reader: The screen reader says the name of the button and its place in the grid</li>
+    <li>Screen reader: The screen reader announces the name of the button and its place in the grid</li>
     <li>Screen reader: In the second grid, the Down arrow button moves focus to the button below</li>
   </ul>
 

@@ -20,7 +20,7 @@
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
-   "note": "TalkBack said \"Watch now\" without the other words. The name that the page sets when focus arrives, \"On Featured programme, Watch now, The Listeners, 1 of 2\", was not said."
+   "note": "TalkBack announced \"Watch now\" without the other words. It did not announce the name that the script sets when focus arrives, \"On Featured programme, Watch now, The Listeners, 1 of 2\"."
   },
   {
    "device": "firetv",

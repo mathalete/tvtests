@@ -1,5 +1,5 @@
 {
- "from": "The Accessibility menu of the Samsung S90F (2025), Tizen 10.0, on 16 Dec 2026.",
+ "from": "The Accessibility menu of the Samsung S90F (2025), Tizen 10.0, on 16 and 20 Dec 2026.",
  "groups": [
   {
    "name": "Screen reader",
@@ -8,28 +8,33 @@
      "name": "Voice Guide Settings",
      "says": "Set up Voice Guide. This feature will read and describe menus and options to help with basic TV functions.",
      "answer": "hbbtv",
-     "observed": "The television reported On with Voice Guide on, and Off with Voice Guide off.",
+     "observed": "The HbbTV 2.0.4 setting reported On with Voice Guide on, and Off with Voice Guide off.",
      "tests": [
       "hbbtv-screen-reader"
      ],
      "parts": [
       {
        "name": "Volume",
-       "says": "Adjust the Voice Guide volume."
+       "says": "Adjust the Voice Guide volume.",
+       "options": "Soft, Medium, Loud"
       },
       {
        "name": "Speed",
-       "says": "Adjust the Voice Guide speed."
+       "says": "Adjust the Voice Guide speed.",
+       "options": "Very slow, Slow, Normal, Fast, Very fast"
       },
       {
        "name": "Pitch",
-       "says": "Adjust the Voice Guide pitch."
+       "says": "Adjust the Voice Guide pitch.",
+       "options": "Low, Medium, High"
       },
       {
        "name": "TV Background Volume",
-       "says": "Choose the TV volume level when Voice Guide is speaking."
+       "says": "Choose the TV volume level when Voice Guide is speaking.",
+       "options": "Very soft, Soft, Medium, Loud, Very loud"
       }
-     ]
+     ],
+     "used": "All tests used the default for each: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium."
     },
     {
      "name": "Audio Screen",
@@ -92,16 +97,20 @@
     {
      "name": "SeeColors Mode",
      "says": null,
-     "answer": "none"
+     "answer": "none",
+     "options": "Off, and a list of types of colour blindness",
+     "used": "Off in all tests."
     },
     {
      "name": "Moving Text and Image",
-     "says": null,
+     "says": "Some screen effects may be limited, but this can be helpful for those sensitive to screen motion.",
      "answer": "no",
-     "observed": "With Moving Text and Image off, the `prefers-reduced-motion` media query still reported \"Reduce motion off\", the same as with it on.",
+     "observed": "With Moving Text and Image on, the `prefers-reduced-motion` media query still reported \"Reduce motion off\", the same as with it off.",
      "tests": [
       "reduce-motion"
-     ]
+     ],
+     "options": "On, Off",
+     "used": "Off in all tests, except the second test case of the `prefers-reduced-motion` test, where it was on."
     }
    ]
   },
@@ -112,7 +121,7 @@
      "name": "Audio Description Settings",
      "says": "Set up Audio Description to hear a voice describe the on-screen action. Available for supported content.",
      "answer": "older",
-     "observed": "The television says that it does not have the HbbTV 2.0.4 setting. The older HbbTV setting gives On and Off.",
+     "observed": "The TV responded that it does not have the HbbTV 2.0.4 audio description setting. The older HbbTV property, `audioDescriptionEnabled`, reported On and Off.",
      "tests": [
       "hbbtv-audio-description"
      ]
@@ -131,7 +140,7 @@
      "name": "Subtitle Settings",
      "says": null,
      "answer": "hbbtv",
-     "observed": "The television reported On, with the language, and Off.",
+     "observed": "The HbbTV 2.0.4 setting reported On, with the subtitle language, and Off.",
      "tests": [
       "hbbtv-subtitles",
       "captions"
@@ -141,7 +150,7 @@
      "name": "Sign Language Zoom Settings",
      "says": "Set up the sign language window zoom level.",
      "answer": "no",
-     "observed": "The television says that it does not have the HbbTV 2.0.4 signing setting.",
+     "observed": "The TV responded that it does not have the HbbTV 2.0.4 signing setting.",
      "tests": [
       "hbbtv-signing"
      ]
@@ -152,27 +161,20 @@
    "name": "Remote and menus",
    "settings": [
     {
-     "name": "Learn TV Remote",
-     "says": null,
-     "answer": "apart"
-    },
-    {
-     "name": "Menu Learning Screen",
-     "says": null,
-     "answer": "apart"
-    },
-    {
      "name": "Remote Button Repeat Settings",
      "says": "Configure the button repeat settings. When on, the button repeat rate slows down while you press and hold a button on the remote.",
-     "answer": "untested",
+     "answer": "no",
      "tests": [
       "key-repeat"
-     ]
+     ],
+     "observed": "An app cannot read this setting, but the setting changes the events that reach the app. With slower repeats on, the browser fired 1 repeated `keydown` event for the Right arrow button, after 2000 milliseconds. With slower repeats off, the browser fired 24, at 9.3 a second after 350 milliseconds. The browser fired no repeated `keydown` event for the Select button with either setting."
     },
     {
-     "name": "Accessibility Shortcut Settings",
-     "says": null,
-     "answer": "apart"
+     "name": "Time to Take Action",
+     "says": "Choose how long messages like pop-ups stay on screen before you take action.",
+     "options": "Default, 1 minute, 2 minutes, 5 minutes, 10 minutes",
+     "used": "Default in all tests.",
+     "answer": "none"
     }
    ]
   }

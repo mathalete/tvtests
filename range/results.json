@@ -19,7 +19,7 @@
    "case": 2,
    "result": "s",
    "heard": "46%. 42%. 51%. 56%.",
-   "note": "The arrow buttons changed the value, and the new value was said after each press, as a percentage."
+   "note": "The arrow buttons changed the value, and Voice Guide announced the new value after each press, as a percentage."
   }
  ]
 }

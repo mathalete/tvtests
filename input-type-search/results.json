@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Editing. Search, edit box. On-screen keyboard, lowercase a. Check the notification or open the SmartThings app for text input.",
-   "note": "The name \"Search\", from the label, and the role \"edit box\" were said. The placeholder \"Find a show\" was not said. When focus arrived on the field, the television opened its own on-screen keyboard and said to use the SmartThings app to type. The field also works with Voice Guide off."
+   "note": "Voice Guide announced the name \"Search\", from the label, and the role \"edit box\". It did not announce the placeholder \"Find a show\". When focus arrived on the field, the TV opened its own on-screen keyboard and Voice Guide announced a prompt to use the SmartThings app to type. The field also works with Voice Guide off."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "On screen, A, B, B, C, C. Recommended text. List 1 item, AB.",
-   "note": "Typed with the on-screen keyboard of the television: the letters were said and shown in the field. The television offered recommended text, and delete removed the text. The field shows its own clear button, but the button cannot get focus. Typing also works with Voice Guide off."
+   "note": "Text was typed with the TV's on-screen keyboard. Voice Guide announced the letters, and the field showed them. The TV offered recommended text, and delete removed the text. The field shows its own clear button, and focus did not move to it. Typing also works with Voice Guide off."
   },
   {
    "device": "firetv",
@@ -28,7 +28,7 @@
    "result": "s",
    "date": "2026-12-18",
    "heard": "Search, text field. Search, Find a show. Alphanumeric layout, A.",
-   "note": "VoiceView said the name \"Search\", that it is a text field, and the placeholder \"Find a show\". After Select was pressed on the field, Fire TV opened its own on-screen keyboard, which showed \"Find a show\", a QR code to type with a phone, and a prompt to speak the text. VoiceView then said how the keyboard is set out.",
+   "note": "VoiceView announced the name \"Search\", that it is a text field, and the placeholder \"Find a show\". After the Select button was pressed on the field, Fire TV opened its own on-screen keyboard, which showed \"Find a show\", a QR code to type with a phone, and a prompt to speak the text. VoiceView then announced how the keyboard is set out.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
@@ -40,7 +40,7 @@
    "result": "s",
    "date": "2026-12-18",
    "heard": "News. Search, text field.",
-   "note": "VoiceView said each key of the on-screen keyboard as focus moved to it, with a word for some letters, such as \"M, Mike\". It did not say the text in the field after each letter. VoiceView was at its default settings. A setting that makes VoiceView say the text as it is typed was not looked for. The \"Next\" key of the keyboard did nothing. The \"Previous\" key closed the keyboard, and focus went back to the field, which showed \"news\". VoiceView then said \"news\" with the name of the field.",
+   "note": "VoiceView announced each key of the on-screen keyboard as focus moved to it, with a word for some letters, such as \"M, Mike\". It did not announce the text in the field after each letter. VoiceView was at its default settings. A setting that makes VoiceView announce the text as it is typed was not looked for. The \"Next\" key of the keyboard did nothing. The \"Previous\" key closed the keyboard, and focus moved back to the field, which showed \"news\". VoiceView then announced \"news\" with the name of the field.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",

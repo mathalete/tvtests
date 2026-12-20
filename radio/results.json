@@ -9,7 +9,7 @@
    "case": 1,
    "result": "n",
    "heard": "Not selected, SD, radio button. Selected, HD, radio button.",
-   "note": "The name, the state and the role were said. The number of radio buttons, \"2 of 3\", was not said."
+   "note": "Voice Guide announced the name, the state and the role. It did not announce the number of radio buttons, \"2 of 3\"."
   },
   {
    "device": "samsung",

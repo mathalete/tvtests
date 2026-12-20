@@ -1,6 +1,6 @@
 ---
 name: Remote buttons
-line: The page lists the remote control buttons that reach it.
+line: The test lists the remote control buttons that reach the app.
 tested: The `keydown` and `keyup` events on `document`
 needs: [1]
 technique: Focus and interaction
@@ -13,5 +13,5 @@ related: [keydown, keyup, click, long-press, hbbtv-button-response, role-applica
 
 - Given the screen reader is off
 - When I press and release a button on the remote
-- Then the list on the page shows a "keydown" line and a "keyup" line for the button
+- Then the list in the test shows a "keydown" line and a "keyup" line for the button
 - And each line shows the key and the keyCode of the button

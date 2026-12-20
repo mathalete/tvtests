@@ -1339,15 +1339,15 @@
     if (!words) {
       for (i = 0; i < (test.checks || []).length; i += 1) {
         parts = test.checks[i].split(" ");
-        if (parts[0] === "mediaQuery") { words = "The page queries the browser with the `" + parts[1] + "` media query and shows the result."; }
-        if (parts[0] === "api" && parts[1] === "WebSocket") { words = "The page queries the TV with the HbbTV 2.0.4 accessibility framework, whose messages travel over a WebSocket, and shows the responses. Older versions of HbbTV have no property for this setting."; }
+        if (parts[0] === "mediaQuery") { words = "The test queries the browser with the `" + parts[1] + "` media query and displays the result."; }
+        if (parts[0] === "api" && parts[1] === "WebSocket") { words = "The test queries the TV with the HbbTV 2.0.4 accessibility framework, whose messages travel over a WebSocket, and displays the responses. Older versions of HbbTV have no property for this setting."; }
       }
     }
     words = words || {
-      listen: "The page contains only the markup under test. No script speaks or moves focus. The tester listens to the screen reader.",
-      look: "The page contains only the markup and styles under test. The tester looks at the screen.",
+      listen: "The test contains only the markup under test. No script speaks or moves focus. The tester listens to the screen reader.",
+      look: "The test contains only the markup and styles under test. The tester looks at the screen.",
       report: "The test listens for the event with JavaScript and displays each event the browser fires.",
-      setting: "The page shows what the browser or the TV reports for the setting."
+      setting: "The test displays what the browser or the TV reports for the setting."
     }[test.kind] || "";
     if (!words) { return document.createTextNode(""); }
     line.appendChild(el("strong", "", "How it works: "));
@@ -1478,7 +1478,7 @@
       // A short note on the result for this platform, where the results
       // file has one.
       text = (summaries[test.slug] || {})[devices[j].id];
-      if (text) { after.appendChild(elRich("p", "app-p", devices[j].name + ": " + text)); }
+      if (text) { after.appendChild(noteBox("Note on " + devices[j].name, text)); }
     }
     waiting(after, test);
   }
@@ -1860,12 +1860,20 @@
   function drawHeard(slug) {
     var test = testBySlug(slug), list = records[slug] || [], shown = [], i;
     add(main, pageTop(test.name, true), el("h1", "app-h1", "Recorded observations"),
-      el("p", "app-p", "The record for each test case: what the screen reader announced and what the page showed."));
+      el("p", "app-p", "The record for each test case: what the screen reader announced and what the test displayed."));
     for (i = 0; i < list.length; i += 1) { shown.push(heardPart(list[i], i, list)); }
     parts(shown);
   }
 
   // One part of a record, with a label that says what kind of thing it is.
+  // A note: a panel with an icon and a label, so that a note stands apart
+  // from what was recorded and from the rest of the page.
+  function noteBox(label, text) {
+    var box = el("div", "app-note"), icon = el("span", "app-note-icon", "i");
+    icon.setAttribute("aria-hidden", "true");
+    return add(box, icon, el("p", "app-note-label", label), elRich("p", "app-note-text", text));
+  }
+
   function said(text, label) {
     if (!text) { return null; }
     return add(el("div", "app-said"), el("p", "app-small", label), el("blockquote", "app-quote", text));
@@ -1904,9 +1912,9 @@
           add(el("p", "app-small"), chip(record.result), document.createTextNode(facts.join(", ") + ".")),
           said(record.heard, "The screen reader announced:"),
           said(record.sound, "Audio from the video:"),
-          said(record.showed, "The page showed:"),
+          said(record.showed, "The test displayed:"),
           said(record.seen, "Seen on screen:"),
-          record.note ? el("p", "app-p", "Note: " + record.note) : null,
+          record.note ? noteBox("Note", record.note) : null,
           el("p", "app-small", record.source));
       }
     };
@@ -2109,10 +2117,13 @@
     if (setting.parts) {
       facts = el("dl", "app-facts app-facts-two");
       for (i = 0; i < setting.parts.length; i += 1) {
-        facts.appendChild(add(el("div"), el("dt", "", setting.parts[i].name), el("dd", "", setting.parts[i].says)));
+        facts.appendChild(add(el("div"), el("dt", "", setting.parts[i].name), el("dd", "", setting.parts[i].says + (setting.parts[i].options ? " Options: " + setting.parts[i].options + "." : ""))));
       }
       main.appendChild(facts);
     }
+    // The values the setting can have, and the value used in the tests.
+    if (setting.options) { main.appendChild(el("p", "app-p", "Options: " + setting.options + ".")); }
+    if (setting.used) { main.appendChild(add(el("h2", "app-h2", "Setting used in the tests"), document.createTextNode(""))); main.appendChild(elRich("p", "app-p", setting.used)); }
     main.appendChild(el("h2", "app-h2", "Can an app detect that it is on?"));
     main.appendChild(add(el("p", "app-p"), answer(setting)));
     if (setting.observed) { main.appendChild(elRich("p", "app-p", setting.observed)); }
@@ -2200,9 +2211,9 @@
           ["h", "Before you start"],
           ["p", "Open this app on the device, turn on the screen reader and select a test. Focus starts on Back, so move down into the test case."],
           ["h", "Step 1. Check browser support"],
-          ["p", "Where possible, the test uses JavaScript to check whether the browser recognises a feature. This gives an initial indication of support. It cannot establish whether a screen reader announces the information or whether a viewer can use the feature. Most WAI-ARIA attributes cannot be detected from a page, so those tests have no check."],
+          ["p", "Where possible, the test uses JavaScript to check whether the browser recognises a feature. This gives an initial indication of support. It cannot establish whether a screen reader announces the information or whether a viewer can use the feature. JavaScript cannot detect support for most WAI-ARIA attributes, so those tests have no check."],
           ["h", "Step 2. Run the test cases"],
-          ["p", "Each test case gives a starting condition (Given), an action (When) and the expected result (Then, And). Depending on the test, you listen to the screen reader, use the remote, change a device setting or read what the page reports."],
+          ["p", "Each test case gives a starting condition (Given), an action (When) and the expected result (Then, And). Depending on the test, you listen to the screen reader, use the remote, change a device setting or read what the test displays."],
           ["strong", "Always run the test cases, even when the browser check reports no support or is unavailable."],
           ["h", "Recording a result"],
           ["p", "Record the result with the exact words announced, the screen reader settings and the Device details."]
@@ -2265,7 +2276,7 @@
           p: ". Only part of the required behaviour was heard or seen.",
           x: ". The required behaviour was not heard or seen.",
           o: ". The TV has no setting that is clearly this feature, so the test case cannot show whether an app can detect it.",
-          h: ". The case needs HbbTV, which the platform does not use.",
+          h: ". The test case needs HbbTV, which the platform does not use.",
           u: ". No result has been recorded."
         };
         box.appendChild(el("h2", "app-h2", "Result definitions"));
@@ -2276,7 +2287,7 @@
         }
         wrap.appendChild(list);
         wrap.appendChild(el("h3", "app-h3", "Labels on summary pages"));
-        wrap.appendChild(el("p", "app-p", "A tester records one of the first six results for each test case. On summary pages, “Not available” covers both “No setting” and “No HbbTV”, and “Supported” includes “Supported, with a note”. “Supported so far” is shown, not recorded, when the cases run are supported and others remain."));
+        wrap.appendChild(el("p", "app-p", "A tester records one of the first six results for each test case. On summary pages, “Not available” covers both “No setting” and “No HbbTV”, and “Supported” includes “Supported, with a note”. “Supported so far” is shown, not recorded, when the test cases run are supported and others remain."));
         box.appendChild(wrap);
       } },
       { label: "Scoring", build: function (box) {
@@ -2285,9 +2296,9 @@
           ["p", "Each test case has its own result. The overall result for a test is the lowest result among its cases, in this order: Not supported, Partly supported, Supported with a note, Supported. If two cases are supported and a third is partly supported, the overall result is Partly supported."],
           ["p", "Cases not yet run are left out. So are cases recorded as “No setting” or “No HbbTV”, unless no other case has a result."],
           ["h", "Control cases"],
-          ["p", "A control case checks that something is not announced when it should not be, such as a link that is not the current page in the `aria-current` test. A platform that ignored the attribute would pass it, so it is shown but does not count."],
+          ["p", "A control case checks that something is not announced when it should not be, such as a link that is not the current page in the `aria-current` test. A platform that ignored the attribute would pass a control case, so the app shows its result but leaves it out of the overall result."],
           ["h", "Incomplete testing"],
-          ["p", "“Supported so far (1 of 2 run)” gives the support observed and the number of counting cases run. The result can change as testing continues. Summaries and comparisons count a test under its current result."]
+          ["p", "“Supported so far (1 of 2 run)” gives the support observed and the number of test cases run, leaving out control cases. The result can change as testing continues. Summaries and comparisons count a test under its current result."]
         ]);
       } },
       { label: "Device details", build: deviceFacts }

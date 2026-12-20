@@ -9,7 +9,7 @@
 </head>
 <body>
   <h1>Held button: repeated <code>keydown</code> events</h1>
-  <p class="about">While a viewer holds a button on the remote, a television can send the <code>keydown</code> event again and again. This test counts the repeated events that the browser fires for the Select button and for the Right arrow button, and displays their rate. A press of the Right arrow button on "Hold Right" stays on that button, as it would on the scrubber of a player. Some televisions have a setting that makes the repeats slower.</p>
+  <p class="about">While a viewer holds a button on the remote, a TV can send the <code>keydown</code> event again and again. This test counts the repeated events that the browser fires for the Select button and for the Right arrow button, and displays their rate. A press of the Right arrow button on "Hold Right" stays on that button, as it would on the scrubber of a player. Some TVs have a setting that makes the repeats slower.</p>
 
   <div class="test-case">
     <button id="kr-btn">Hold Select</button>
@@ -72,9 +72,9 @@
   <p>Items marked Supported or Not supported are detected automatically and show whether this browser recognises the feature, such as an HTML element, attribute or API. They do not verify that the feature is correctly exposed to the platform accessibility layer. Items marked Manually test are checked by listening to the screen reader. If the browser recognises a feature but the screen reader does not announce it, the gap is likely on the screen reader side.</p>
   <ul id="criteria-list">
     <li>Screen reader off: while the Select button is held, the page shows the count of repeated <code>keydown</code> events, which can be 0</li>
-    <li>Screen reader off: with the television's setting for slower repeats on, the repeats in each second are lower</li>
+    <li>Screen reader off: with the TV's setting for slower repeats on, the repeats in each second are lower</li>
     <li>Screen reader off: while the Right arrow button is held on "Hold Right", the count of repeated <code>keydown</code> events goes up, and focus stays on the button</li>
-    <li>Screen reader off: with the television's setting for slower repeats on, the repeats in each second for the Right arrow button are lower</li>
+    <li>Screen reader off: with the TV's setting for slower repeats on, the repeats in each second for the Right arrow button are lower</li>
     <li>Screen reader on: while the Right arrow button is held on "Hold Right", the count of repeated <code>keydown</code> events goes up</li>
   </ul>
 

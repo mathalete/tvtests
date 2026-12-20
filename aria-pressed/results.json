@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Off, Mute, switch.",
-   "note": "The state was said as \"off\" and the role as \"switch\"."
+   "note": "Voice Guide announced the state as \"off\" and the role as \"switch\"."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "x",
    "heard": "Off, Mute, switch.",
-   "note": "Voice Guide still said \"off\" after the Select button was pressed, and after focus moved off the button and back."
+   "note": "Voice Guide still announced \"off\" after the Select button was pressed, and after focus moved off the button and back."
   },
   {
    "device": "googletv",
@@ -28,7 +28,7 @@
    "result": "s",
    "date": "2026-12-16",
    "heard": "On.",
-   "note": "Selected again, TalkBack said \"Off\", then \"On\" on the next press.",
+   "note": "When the button was selected again, TalkBack announced \"Off\", then \"On\" on the next press.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
@@ -62,7 +62,7 @@
    "result": "s",
    "date": "2026-12-18",
    "heard": "Ticked.",
-   "note": "Selected again, VoiceView said \"Not ticked\", then \"Ticked\" and \"Not ticked\" on the next presses.",
+   "note": "When the button was selected again, VoiceView announced \"Not ticked\", then \"Ticked\" and \"Not ticked\" on the next presses.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",

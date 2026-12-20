@@ -18,7 +18,7 @@
    "source": "From this test page, in BBC iPlayer.",
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
-   "note": "No setting on the television. The Accessibility menu has no setting for dialogue enhancement."
+   "note": "No setting on the TV. The Accessibility menu has no setting for dialogue enhancement."
   },
   {
    "device": "samsung",
@@ -28,7 +28,7 @@
    "source": "From this test page, in BBC iPlayer.",
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
-   "note": "No setting on the television. The Accessibility menu has no setting for dialogue enhancement."
+   "note": "No setting on the TV. The Accessibility menu has no setting for dialogue enhancement."
   }
  ]
 }

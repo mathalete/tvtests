@@ -8,7 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "x",
-   "note": "The progress element cannot get keyboard focus, and Voice Guide reads only the item with keyboard focus. So \"Programme position\" and its value were not said."
+   "note": "Focus did not move to the progress element, and Voice Guide did not announce \"Programme position\" or its value."
   },
   {
    "device": "samsung",
@@ -18,7 +18,7 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "x",
-   "note": "The progress element cannot get keyboard focus, and Voice Guide reads only the item with keyboard focus. So \"Programme position\" and its value were not said."
+   "note": "Focus did not move to the progress element, and Voice Guide did not announce \"Programme position\" or its value."
   },
   {
    "device": "samsung",
@@ -29,7 +29,7 @@
    "case": 3,
    "result": "x",
    "heard": "Skip forward 5 minutes, button.",
-   "note": "The progress bar cannot get keyboard focus, and Voice Guide reads only the item with keyboard focus. So \"Playback position\" and its value were not said."
+   "note": "Focus did not move to the progress bar, and Voice Guide did not announce \"Playback position\" or its value."
   },
   {
    "device": "samsung",
@@ -40,7 +40,7 @@
    "case": 4,
    "result": "x",
    "heard": "Skip forward 5 minutes, button.",
-   "note": "Nothing was said about the new position. The progress bar cannot get keyboard focus.",
+   "note": "Voice Guide announced nothing about the new position. Focus did not move to the progress bar.",
    "seen": "The bar moved when the button was selected."
   }
  ]

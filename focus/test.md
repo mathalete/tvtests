@@ -13,12 +13,12 @@ related: [blur, focusin, focusout, focus-visible, role-application, row-name-on-
 
 - Given the screen reader is off
 - When I move focus off the "Play" button and then back to it
-- Then the page shows "focus event fired"
-- And the count on the page increases by 1
+- Then the test displays "focus event fired"
+- And the count in the test increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I move focus off the "Play" button and then back to it
-- Then the page shows "focus event fired"
-- And the count on the page increases by 1
+- Then the test displays "focus event fired"
+- And the count in the test increases by 1

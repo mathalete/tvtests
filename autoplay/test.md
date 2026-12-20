@@ -1,6 +1,6 @@
 ---
 name: `autoplay` and `muted` attributes on a `<video>`
-line: A muted video starts playing when the page loads.
+line: A muted video starts playing when the test opens.
 tested: The `autoplay` attribute on a `<video>` that has `muted`
 needs: [7, 10]
 technique: Audio and video

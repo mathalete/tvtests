@@ -8,7 +8,7 @@
    "browser": "Chrome 130",
    "case": 1,
    "result": "s",
-   "note": "Voice Guide reads only the item with keyboard focus, and the picture cannot get keyboard focus. So nothing was said for the picture."
+   "note": "Focus did not move to the picture, and Voice Guide announced nothing for it."
   },
   {
    "device": "samsung",
@@ -36,7 +36,7 @@
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
-   "note": "TalkBack said nothing between \"Settings\" and \"Account preferences\".",
+   "note": "TalkBack announced nothing between \"Settings\" and \"Account preferences\".",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",

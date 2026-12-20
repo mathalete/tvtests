@@ -9,7 +9,7 @@
    "case": 1,
    "result": "x",
    "heard": "Home, link.",
-   "note": "The name and the role were said. Nothing was said about the current page."
+   "note": "Voice Guide announced the name and the role. It did not announce that the link is the current page."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "About, link.",
-   "note": "Nothing was said about the current page."
+   "note": "Voice Guide did not announce a current page."
   },
   {
    "device": "googletv",
@@ -50,7 +50,7 @@
    "result": "x",
    "date": "2026-12-18",
    "heard": "Home, link.",
-   "note": "VoiceView did not say that it is the current page.",
+   "note": "VoiceView did not announce that the link is the current page.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",

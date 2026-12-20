@@ -9,7 +9,7 @@
    "case": 1,
    "result": "n",
    "heard": "Doctor Who. Heading. New and Trending.",
-   "note": "The name and the description were said. The word \"button\" was not heard. The word \"heading\" was heard between them."
+   "note": "Voice Guide announced the name and the description, with the word \"heading\" between them. It did not announce \"button\"."
   },
   {
    "device": "googletv",

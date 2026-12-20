@@ -13,12 +13,12 @@ related: [keydown, keyup, remote-keys, long-press, button]
 
 - Given the screen reader is off
 - When I select the "Play" button
-- Then the page shows "click event fired"
-- And the count on the page increases by 1
+- Then the test displays "click event fired"
+- And the count in the test increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I select the "Play" button
-- Then the page shows "click event fired"
-- And the count on the page increases by 1
+- Then the test displays "click event fired"
+- And the count in the test increases by 1

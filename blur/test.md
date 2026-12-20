@@ -13,12 +13,12 @@ related: [focus, focusin, focusout, focus-visible]
 
 - Given the screen reader is off
 - When I move focus to "Focus me first" and then to "Then focus me"
-- Then the page shows "blur event fired"
-- And the count on the page increases by 1
+- Then the test displays "blur event fired"
+- And the count in the test increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - When I move focus to "Focus me first" and then to "Then focus me"
-- Then the page shows "blur event fired"
-- And the count on the page increases by 1
+- Then the test displays "blur event fired"
+- And the count in the test increases by 1

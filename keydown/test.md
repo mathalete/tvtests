@@ -15,13 +15,13 @@ arrow_script: off
 - Given the screen reader is off
 - And focus is on the "Press any key" button
 - When I press and release the Down arrow button
-- Then the page shows "keydown fired: ArrowDown (40)"
-- And the count on the page increases by 1
+- Then the test displays "keydown fired: ArrowDown (40)"
+- And the count in the test increases by 1
 
 ## Test case 2: the screen reader is on
 
 - Given the screen reader is on
 - And focus is on the "Press any key" button
 - When I press and release the Down arrow button
-- Then the page shows "keydown fired: ArrowDown (40)"
-- And the count on the page increases by 1
+- Then the test displays "keydown fired: ArrowDown (40)"
+- And the count in the test increases by 1

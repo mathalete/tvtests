@@ -9,7 +9,7 @@
    "case": 1,
    "result": "x",
    "heard": "Sort, button.",
-   "note": "Nothing was said about a list or the number of items."
+   "note": "Voice Guide did not announce a list or the number of items."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "x",
    "heard": "Filter, button.",
-   "note": "Nothing was said about a list or a position in it."
+   "note": "Voice Guide did not announce a list or a position in it."
   },
   {
    "device": "googletv",
@@ -50,7 +50,7 @@
    "result": "x",
    "date": "2026-12-18",
    "heard": "Actions. Sort, button. Filter, button.",
-   "note": "VoiceView said the name \"Actions\". It did not say that it is a list or that it has 2 items.",
+   "note": "VoiceView announced the name \"Actions\". It did not announce that it is a list or that it has 2 items.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
@@ -62,7 +62,7 @@
    "result": "x",
    "date": "2026-12-18",
    "heard": "Filter, button.",
-   "note": "VoiceView did not say the position of \"Filter\" in the list.",
+   "note": "VoiceView did not announce the position of \"Filter\" in the list.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",

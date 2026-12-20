@@ -19,7 +19,7 @@
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "showed": "Does the television have this setting? Yes. Is it on? On. Other details: language en. The older HbbTV setting: On. The answers as the television sent them: tvosAndHbbTV {\"enabled\":true,\"language\":\"en\"}",
-   "note": "Subtitles were turned on in the menu of the television while a live channel was on the screen."
+   "note": "Subtitles were turned on in the TV's menu while a live channel was on the screen."
   },
   {
    "device": "samsung",
@@ -30,7 +30,7 @@
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "showed": "Is it on? Off.",
-   "note": "Subtitles were turned off in the menu of the television."
+   "note": "Subtitles were turned off in the TV's menu."
   }
  ]
 }

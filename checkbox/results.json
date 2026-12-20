@@ -19,7 +19,7 @@
    "case": 2,
    "result": "s",
    "heard": "Not checked.",
-   "note": "The Select button removed the tick, and the new state was said at once. Select ticked it again: \"Checked\"."
+   "note": "The Select button removed the tick, and Voice Guide announced the new state at once. The Select button ticked it again, and Voice Guide announced \"Checked\"."
   }
  ]
 }

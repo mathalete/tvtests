@@ -1,6 +1,6 @@
 {
  "summary": {
-  "samsung": "There was a short delay before the announcement when focus moved to the other row. When focus entered a row and moved to the second item before the first was announced, the row name was not heard."
+  "samsung": "There was a short delay before the announcement when focus moved to the other row. When focus entered a row and moved to the second item before Voice Guide announced the first, Voice Guide did not announce the row name."
  },
  "records": [
   {
@@ -12,7 +12,7 @@
    "case": 1,
    "result": "n",
    "heard": "Most popular. News, 1 of 3.",
-   "note": "No role, such as button, was announced. The name that the script set, shown under the test case, matched the announcement."
+   "note": "Voice Guide did not announce a role, such as button. The name that the script set, shown under the test case, matched the announcement."
   },
   {
    "device": "samsung",
@@ -23,7 +23,7 @@
    "case": 2,
    "result": "n",
    "heard": "Sport, 2 of 3. Arts, 3 of 3. Drama, 3 of 3.",
-   "note": "No role, such as button, was announced. The name that the script set, shown under the test case, matched the announcement."
+   "note": "Voice Guide did not announce a role, such as button. The name that the script set, shown under the test case, matched the announcement."
   },
   {
    "device": "samsung",
@@ -34,7 +34,7 @@
    "case": 3,
    "result": "n",
    "heard": "Continue watching. Films, 1 of 3. Continue watching. Music, 2 of 3. Most popular. Sport, 2 of 3. Continue watching. Arts, 3 of 3.",
-   "note": "No role, such as button, was announced. The name that the script set, shown under the test case, matched the announcement."
+   "note": "Voice Guide did not announce a role, such as button. The name that the script set, shown under the test case, matched the announcement."
   }
  ]
 }

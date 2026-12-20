@@ -1,7 +1,7 @@
 ---
 name: `<track>` element with `kind="captions"`
 line: The video displays captions from a `<track>` element.
-tested: The `<track>` element with `kind="captions"`, on a video started by a button in the page
+tested: The `<track>` element with `kind="captions"`, on a video started by a button in the test
 needs: [10]
 technique: Audio and video
 kind: look

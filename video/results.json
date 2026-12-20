@@ -18,7 +18,7 @@
    "browser": "Chrome 130",
    "case": 2,
    "result": "x",
-   "note": "Focus went to the video, and the Select button did nothing: the video did not play.",
+   "note": "Focus moved to the video, and the Select button did nothing: the video did not play.",
    "seen": "The video did not play when Select was pressed.",
    "heard": "Video."
   },
@@ -30,7 +30,7 @@
    "source": "From this test page, in BBC iPlayer.",
    "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
-   "note": "The video did not play, so Select could not stop it. Select did nothing on the video.",
+   "note": "The video did not play, so the Select button could not stop it. The Select button did nothing on the video.",
    "heard": "Video."
   }
  ]

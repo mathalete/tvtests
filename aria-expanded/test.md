@@ -25,5 +25,5 @@ Code: `this.setAttribute('aria-expanded', !expanded);`
 
 - Given the screen reader is on
 - When I select the "Details" button
-- Then the page shows the text under the button
+- Then the test displays the text under the button
 - And the screen reader announces that it is expanded, or open

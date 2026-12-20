@@ -9,7 +9,7 @@
    "case": 1,
    "result": "x",
    "heard": "News, button. Sport, button. Weather, button.",
-   "note": "The name and \"button\" were said for each item. Nothing was said about a list, the number of items, or the position in the list."
+   "note": "Voice Guide announced the name and \"button\" for each item. It did not announce a list, the number of items, or the position in the list."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "x",
    "heard": "Drama and soaps, button. Films, button. Comedy, button.",
-   "note": "The name and \"button\" were said for each item. Nothing was said about a list, the number of items, or the position in the list."
+   "note": "Voice Guide announced the name and \"button\" for each item. It did not announce a list, the number of items, or the position in the list."
   },
   {
    "device": "googletv",
@@ -28,7 +28,7 @@
    "result": "s",
    "date": "2026-12-16",
    "heard": "In list, 3 items. 1 of 3. News, button. Press select to activate. 2 of 3. Sport, button. 3 of 3. Bullet. Weather, button.",
-   "note": "TalkBack said \"Bullet\" before \"Weather\" and not before the other two.",
+   "note": "TalkBack announced \"Bullet\" before \"Weather\" and not before the other two.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
@@ -51,7 +51,7 @@
    "result": "x",
    "date": "2026-12-18",
    "heard": "News, button. Sport, button. Weather, button.",
-   "note": "VoiceView did not say that it is a list, the number of items or the position of each item.",
+   "note": "VoiceView did not announce that it is a list, the number of items or the position of each item.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
@@ -63,7 +63,7 @@
    "result": "x",
    "date": "2026-12-18",
    "heard": "Drama and soaps, button. Films, button. Comedy, button.",
-   "note": "VoiceView did not say that it is a list, the number of items or the position of each item.",
+   "note": "VoiceView did not announce that it is a list, the number of items or the position of each item.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",
@@ -79,7 +79,7 @@
    "case": 1,
    "result": "p",
    "heard": "Dot. News, button. Dot. Sport, button. Dot. Weather, button.",
-   "note": "VoiceView was in Review Mode. It moved through the page by list item, and by list, where it said the three items of a list together. It said \"dot\" for each bullet. So a viewer can use the structure of the list. VoiceView did not say the number of items, the position of an item, or that it is a list."
+   "note": "VoiceView was in Review Mode. It moved through the test by list item, and by list, where it announced the three items of a list together. It announced \"dot\" for each bullet. So a viewer can use the structure of the list. VoiceView did not announce the number of items, the position of an item, or that it is a list."
   },
   {
    "device": "firetv",
@@ -91,7 +91,7 @@
    "case": 2,
    "result": "p",
    "heard": "Drama and soaps, button. Films, button. Comedy, button.",
-   "note": "VoiceView was in Review Mode. It moved through the page by list item, and by list. So a viewer can use the structure of the list. VoiceView did not say the number of items, the position of an item, or that it is a list."
+   "note": "VoiceView was in Review Mode. It moved through the test by list item, and by list. So a viewer can use the structure of the list. VoiceView did not announce the number of items, the position of an item, or that it is a list."
   }
  ]
 }

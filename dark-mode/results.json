@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "showed": "Browser check: Supported. Current preference: Light.",
-   "note": "The television has no setting for a dark or a light appearance."
+   "note": "The TV has no setting for a dark or a light appearance."
   },
   {
    "device": "samsung",
@@ -20,14 +20,14 @@
    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
    "browser": "Chrome 130",
    "showed": "Browser check: the prefers-color-scheme media query: Supported.",
-   "note": "No setting on the television. The Accessibility menu has no setting for a dark or a light appearance."
+   "note": "No setting on the TV. The Accessibility menu has no setting for a dark or a light appearance."
   },
   {
    "device": "googletv",
    "case": 1,
    "result": "o",
    "date": "2026-12-16",
-   "note": "No setting for a light or dark appearance was found in the Accessibility menu of Google TV.",
+   "note": "The Accessibility menu of Google TV has no setting for a light or a dark appearance.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)"

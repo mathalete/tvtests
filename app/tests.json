@@ -72,7 +72,7 @@
  ],
  "settings": {
   "samsung": {
-   "from": "The Accessibility menu of the Samsung S90F (2025), Tizen 10.0, on 16 Dec 2026.",
+   "from": "The Accessibility menu of the Samsung S90F (2025), Tizen 10.0, on 16 and 20 Dec 2026.",
    "groups": [
     {
      "name": "Screen reader",
@@ -81,28 +81,33 @@
        "name": "Voice Guide Settings",
        "says": "Set up Voice Guide. This feature will read and describe menus and options to help with basic TV functions.",
        "answer": "hbbtv",
-       "observed": "The television reported On with Voice Guide on, and Off with Voice Guide off.",
+       "observed": "The HbbTV 2.0.4 setting reported On with Voice Guide on, and Off with Voice Guide off.",
        "tests": [
         "hbbtv-screen-reader"
        ],
        "parts": [
         {
          "name": "Volume",
-         "says": "Adjust the Voice Guide volume."
+         "says": "Adjust the Voice Guide volume.",
+         "options": "Soft, Medium, Loud"
         },
         {
          "name": "Speed",
-         "says": "Adjust the Voice Guide speed."
+         "says": "Adjust the Voice Guide speed.",
+         "options": "Very slow, Slow, Normal, Fast, Very fast"
         },
         {
          "name": "Pitch",
-         "says": "Adjust the Voice Guide pitch."
+         "says": "Adjust the Voice Guide pitch.",
+         "options": "Low, Medium, High"
         },
         {
          "name": "TV Background Volume",
-         "says": "Choose the TV volume level when Voice Guide is speaking."
+         "says": "Choose the TV volume level when Voice Guide is speaking.",
+         "options": "Very soft, Soft, Medium, Loud, Very loud"
         }
-       ]
+       ],
+       "used": "All tests used the default for each: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium."
       },
       {
        "name": "Audio Screen",
@@ -165,16 +170,20 @@
       {
        "name": "SeeColors Mode",
        "says": null,
-       "answer": "none"
+       "answer": "none",
+       "options": "Off, and a list of types of colour blindness",
+       "used": "Off in all tests."
       },
       {
        "name": "Moving Text and Image",
-       "says": null,
+       "says": "Some screen effects may be limited, but this can be helpful for those sensitive to screen motion.",
        "answer": "no",
-       "observed": "With Moving Text and Image off, the `prefers-reduced-motion` media query still reported \"Reduce motion off\", the same as with it on.",
+       "observed": "With Moving Text and Image on, the `prefers-reduced-motion` media query still reported \"Reduce motion off\", the same as with it off.",
        "tests": [
         "reduce-motion"
-       ]
+       ],
+       "options": "On, Off",
+       "used": "Off in all tests, except the second test case of the `prefers-reduced-motion` test, where it was on."
       }
      ]
     },
@@ -185,7 +194,7 @@
        "name": "Audio Description Settings",
        "says": "Set up Audio Description to hear a voice describe the on-screen action. Available for supported content.",
        "answer": "older",
-       "observed": "The television says that it does not have the HbbTV 2.0.4 setting. The older HbbTV setting gives On and Off.",
+       "observed": "The TV responded that it does not have the HbbTV 2.0.4 audio description setting. The older HbbTV property, `audioDescriptionEnabled`, reported On and Off.",
        "tests": [
         "hbbtv-audio-description"
        ]
@@ -204,7 +213,7 @@
        "name": "Subtitle Settings",
        "says": null,
        "answer": "hbbtv",
-       "observed": "The television reported On, with the language, and Off.",
+       "observed": "The HbbTV 2.0.4 setting reported On, with the subtitle language, and Off.",
        "tests": [
         "hbbtv-subtitles",
         "captions"
@@ -214,7 +223,7 @@
        "name": "Sign Language Zoom Settings",
        "says": "Set up the sign language window zoom level.",
        "answer": "no",
-       "observed": "The television says that it does not have the HbbTV 2.0.4 signing setting.",
+       "observed": "The TV responded that it does not have the HbbTV 2.0.4 signing setting.",
        "tests": [
         "hbbtv-signing"
        ]
@@ -225,27 +234,20 @@
      "name": "Remote and menus",
      "settings": [
       {
-       "name": "Learn TV Remote",
-       "says": null,
-       "answer": "apart"
-      },
-      {
-       "name": "Menu Learning Screen",
-       "says": null,
-       "answer": "apart"
-      },
-      {
        "name": "Remote Button Repeat Settings",
        "says": "Configure the button repeat settings. When on, the button repeat rate slows down while you press and hold a button on the remote.",
-       "answer": "untested",
+       "answer": "no",
        "tests": [
         "key-repeat"
-       ]
+       ],
+       "observed": "An app cannot read this setting, but the setting changes the events that reach the app. With slower repeats on, the browser fired 1 repeated `keydown` event for the Right arrow button, after 2000 milliseconds. With slower repeats off, the browser fired 24, at 9.3 a second after 350 milliseconds. The browser fired no repeated `keydown` event for the Select button with either setting."
       },
       {
-       "name": "Accessibility Shortcut Settings",
-       "says": null,
-       "answer": "apart"
+       "name": "Time to Take Action",
+       "says": "Choose how long messages like pop-ups stay on screen before you take action.",
+       "options": "Default, 1 minute, 2 minutes, 5 minutes, 10 minutes",
+       "used": "Default in all tests.",
+       "answer": "none"
       }
      ]
     }
@@ -410,7 +412,7 @@
         "audio-description",
         "hbbtv-audio-description"
        ],
-       "observed": "With Audio description on, the test page got no setting from the television, and the setting in the app started with Off. The test page asks through HbbTV only."
+       "observed": "With Audio description on, the app received no setting through HbbTV, and the setting in the app started at Off. The test reads the setting through HbbTV only."
       },
       {
        "name": "Captions",
@@ -739,11 +741,11 @@
       "Given the screen reader is on",
       "And focus is on the \"New and Trending\" grid",
       "When I press the Right arrow button",
-      "Then the page shows \"Active cell: History, row 1, column 2.\"",
+      "Then the test displays \"Active cell: History, row 1, column 2.\"",
       "And the screen reader announces \"History\"",
       "And the screen reader announces its position in the grid, such as \"column 2\" or \"2 of 3\"",
       "When I press the Select button",
-      "Then the page shows \"Selected: History.\"",
+      "Then the test displays \"Selected: History.\"",
       "And the screen reader announces that \"History\" is selected"
      ],
      "marks": [
@@ -922,7 +924,7 @@
      "steps": [
       "Given the screen reader is on",
       "When I select the \"Details\" button",
-      "Then the page shows the text under the button",
+      "Then the test displays the text under the button",
       "And the screen reader announces that it is expanded, or open"
      ],
      "marks": [
@@ -1044,7 +1046,7 @@
   {
    "slug": "aria-label-on-focus",
    "name": "`aria-label` set on focus",
-   "line": "The screen reader announces a name that the page changes when the element takes focus. The wording of the name is written into the page.",
+   "line": "The screen reader announces a name that a script changes when the element takes focus. The wording of the name is written into the markup.",
    "need": 5,
    "also": [
     2
@@ -1078,7 +1080,7 @@
   {
    "slug": "aria-labelledby",
    "name": "`aria-labelledby` attribute",
-   "line": "The screen reader takes the accessible name from other text on the page.",
+   "line": "The screen reader takes the accessible name from the text of another element.",
    "need": 5,
    "also": [
     2
@@ -1256,7 +1258,7 @@
      "steps": [
       "Given the screen reader is on",
       "When I select the \"Mute\" button",
-      "Then the page shows \"aria-pressed is now true\"",
+      "Then the test displays \"aria-pressed is now true\"",
       "And the screen reader announces that it is pressed, or on"
      ],
      "marks": [
@@ -1297,7 +1299,7 @@
       "Then the screen reader announces \"Crime\"",
       "And the screen reader announces that it is selected",
       "When I move focus to the \"Quiz\" cell and press the Select button",
-      "Then the page shows \"Selected: Crime, Quiz.\"",
+      "Then the test displays \"Selected: Crime, Quiz.\"",
       "And the screen reader announces that \"Quiz\" is selected"
      ],
      "marks": [
@@ -1400,8 +1402,8 @@
      ]
     }
    ],
-   "tested": "A setting in the page that switches the `src` of a `<video>` between the main audio and an audio described version, and starts in the same state as the TV's setting",
-   "method": "The page reads the TV's audio description setting in two ways, with the HbbTV 2.0.4 accessibility framework and with the older `audioDescriptionEnabled` property, and uses the answer to set its own button. The button switches the video between a file with audio description and a file without.",
+   "tested": "A setting in the app that switches the `src` of a `<video>` between the main audio and an audio described version, and starts in the same state as the TV's setting",
+   "method": "The test reads the TV's audio description setting in two ways, with the HbbTV 2.0.4 accessibility framework and with the older `audioDescriptionEnabled` property, and uses the answer to set its own button. The button switches the video between a file with audio description and a file without.",
    "hbbtv": "every",
    "hbbtvText": "HbbTV 2.0.4, clause 15.2. Mandatory requirement: every TV with HbbTV 2.0.4 must respond to the messages of the accessibility framework. A TV that does not have the feature responds \"notSupported\". The `audioDescriptionEnabled` property is older and comes from HbbTV 2.0.1, clause A.2.20.3.",
    "related": [
@@ -1416,7 +1418,7 @@
   {
    "slug": "autoplay",
    "name": "`autoplay` and `muted` attributes on a `<video>`",
-   "line": "A muted video starts playing when the page loads.",
+   "line": "A muted video starts playing when the test opens.",
    "need": 7,
    "also": [
     10
@@ -1460,8 +1462,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I move focus to \"Focus me first\" and then to \"Then focus me\"",
-      "Then the page shows \"blur event fired\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"blur event fired\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1469,8 +1471,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to \"Focus me first\" and then to \"Then focus me\"",
-      "Then the page shows \"blur event fired\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"blur event fired\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -1537,8 +1539,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I select the \"Play\" button",
-      "Then the page shows \"click event fired\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"click event fired\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1546,8 +1548,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I select the \"Play\" button",
-      "Then the page shows \"click event fired\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"click event fired\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -1576,8 +1578,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I press and quickly release the Select button on \"Press and hold\"",
-      "Then the page shows \"Short press (click)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"Short press (click)\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1585,8 +1587,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I hold the Select button on \"Press and hold\" for 1 second",
-      "Then the page shows \"Long press detected (500ms hold)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"Long press detected (500ms hold)\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1594,8 +1596,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I hold the Select button on \"Press and hold\" for 1 second",
-      "Then the page shows \"Long press detected (500ms hold)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"Long press detected (500ms hold)\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -1612,7 +1614,7 @@
   {
    "slug": "dialog",
    "name": "`<dialog>` element",
-   "line": "A modal dialog opens over the page and takes focus.",
+   "line": "A modal dialog opens over the rest of the app and takes focus.",
    "need": 2,
    "also": [
     3
@@ -1862,8 +1864,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I move focus off the \"Play\" button and then back to it",
-      "Then the page shows \"focus event fired\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"focus event fired\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1871,8 +1873,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus off the \"Play\" button and then back to it",
-      "Then the page shows \"focus event fired\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"focus event fired\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -1903,8 +1905,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I move focus to the \"Settings\" button",
-      "Then the page shows \"focusin event fired on: Settings\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"focusin event fired on: Settings\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1912,8 +1914,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus to the \"Settings\" button",
-      "Then the page shows \"focusin event fired on: Settings\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"focusin event fired on: Settings\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -1941,8 +1943,8 @@
      "steps": [
       "Given the screen reader is off",
       "When I move focus from the \"Home\" button to the \"Settings\" button",
-      "Then the page shows \"focusout event fired on: Home\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"focusout event fired on: Home\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -1950,8 +1952,8 @@
      "steps": [
       "Given the screen reader is on",
       "When I move focus from the \"Home\" button to the \"Settings\" button",
-      "Then the page shows \"focusout event fired on: Home\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"focusout event fired on: Home\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -2084,7 +2086,7 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"audioDescription\"`, and the older `configuration.audioDescriptionEnabled` property",
-   "method": "The page queries the TV in two ways: with the HbbTV 2.0.4 accessibility framework, whose messages travel over a WebSocket, and with the older `audioDescriptionEnabled` property of the Configuration object, introduced in HbbTV 2.0.1 (2016).",
+   "method": "The test queries the TV in two ways: with the HbbTV 2.0.4 accessibility framework, whose messages travel over a WebSocket, and with the older `audioDescriptionEnabled` property of the Configuration object, introduced in HbbTV 2.0.1 (2016).",
    "hbbtv": "every",
    "hbbtvText": "HbbTV 2.0.4, clause 15.2. Mandatory requirement: every TV with HbbTV 2.0.4 must respond to the messages of the accessibility framework. A TV that does not have the feature responds \"notSupported\". The `audioDescriptionEnabled` property is older and comes from HbbTV 2.0.1, clause A.2.20.3.",
    "related": [
@@ -2498,7 +2500,7 @@
     }
    ],
    "tested": "The HbbTV 2.0.4 messages `org.hbbtv.af.featureSupportInfo` and `org.hbbtv.af.featureSettingsQuery` for `\"subtitles\"`, and the older `configuration.subtitlesEnabled` property",
-   "method": "The page queries the TV in two ways: with the HbbTV 2.0.4 accessibility framework, whose messages travel over a WebSocket, and with the older `subtitlesEnabled` property of the Configuration object, introduced in HbbTV 2.0 (2015).",
+   "method": "The test queries the TV in two ways: with the HbbTV 2.0.4 accessibility framework, whose messages travel over a WebSocket, and with the older `subtitlesEnabled` property of the Configuration object, introduced in HbbTV 2.0 (2015).",
    "hbbtv": "every",
    "hbbtvText": "HbbTV 2.0.4, clause 15.2. Mandatory requirement: every TV with HbbTV 2.0.4 must respond to the messages of the accessibility framework. A TV that does not have the feature responds \"notSupported\". The `subtitlesEnabled` property is older and comes from HbbTV 2.0, clause A.2.20.1.",
    "related": [
@@ -2527,7 +2529,7 @@
       "Given the screen reader is off",
       "And the TV's setting for slower button repeats is off",
       "When I hold the Select button on \"Hold Select\" for 3 seconds, then release it",
-      "Then the page shows the number of repeated `keydown` events for the Select button"
+      "Then the test displays the number of repeated `keydown` events for the Select button"
      ]
     },
     {
@@ -2536,7 +2538,7 @@
       "Given the screen reader is off",
       "And the TV's setting for slower button repeats is on",
       "When I hold the Select button on \"Hold Select\" for 3 seconds, then release it",
-      "Then the page shows the number of repeated `keydown` events for the Select button with the setting on"
+      "Then the test displays the number of repeated `keydown` events for the Select button with the setting on"
      ]
     },
     {
@@ -2545,7 +2547,7 @@
       "Given the screen reader is off",
       "And the TV's setting for slower button repeats is off",
       "When I hold the Right arrow button on \"Hold Right\" for 3 seconds, then release it",
-      "Then the second line on the page shows \"Repeated keydown events\" with a number above 0",
+      "Then the second line of the test shows \"Repeated keydown events\" with a number above 0",
       "And the second line shows \"Repeats in each second\" with a number",
       "And focus stays on \"Hold Right\""
      ]
@@ -2565,7 +2567,7 @@
       "Given the screen reader is on",
       "And the TV's setting for slower button repeats is off",
       "When I hold the Right arrow button on \"Hold Right\" for 3 seconds, then release it",
-      "Then the second line on the page shows \"Repeated keydown events\" with a number above 0",
+      "Then the second line of the test shows \"Repeated keydown events\" with a number above 0",
       "And focus stays on \"Hold Right\""
      ]
     }
@@ -2832,7 +2834,7 @@
       "Given the screen reader is on",
       "And focus is on the slider",
       "When I press the Right arrow button",
-      "Then the page shows \"Value: 51\"",
+      "Then the test displays \"Value: 51\"",
       "And the screen reader announces \"51\""
      ],
      "marks": [
@@ -2996,8 +2998,8 @@
       "Given the screen reader is off",
       "And focus is on the \"Press any key\" button",
       "When I press and release the Down arrow button",
-      "Then the page shows \"keydown fired: ArrowDown (40)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"keydown fired: ArrowDown (40)\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -3006,8 +3008,8 @@
       "Given the screen reader is on",
       "And focus is on the \"Press any key\" button",
       "When I press and release the Down arrow button",
-      "Then the page shows \"keydown fired: ArrowDown (40)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"keydown fired: ArrowDown (40)\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -3040,8 +3042,8 @@
       "Given the screen reader is off",
       "And focus is on the \"Press and release any key\" button",
       "When I press and release the Down arrow button",
-      "Then the page shows \"keyup fired: ArrowDown (40)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"keyup fired: ArrowDown (40)\"",
+      "And the count in the test increases by 1"
      ]
     },
     {
@@ -3050,8 +3052,8 @@
       "Given the screen reader is on",
       "And focus is on the \"Press and release any key\" button",
       "When I press and release the Down arrow button",
-      "Then the page shows \"keyup fired: ArrowDown (40)\"",
-      "And the count on the page increases by 1"
+      "Then the test displays \"keyup fired: ArrowDown (40)\"",
+      "And the count in the test increases by 1"
      ]
     }
    ],
@@ -3107,7 +3109,7 @@
   {
    "slug": "menu-name-on-focus",
    "name": "Menu name and link position on focus",
-   "line": "The screen reader announces the menu's name when focus enters it, each link's position, and the current page. The page builds the name from its own `<nav>` element and list.",
+   "line": "The screen reader announces the menu's name when focus enters it, each link's position, and the current page. A script builds the name from the `<nav>` element and its list.",
    "need": 2,
    "also": [
     6
@@ -3125,7 +3127,7 @@
       "And the screen reader announces \"Home\"",
       "And the screen reader announces \"current page\"",
       "And the screen reader announces \"1 of 5\"",
-      "And the page shows \"Name set by the page: Main menu. Home, current page, 1 of 5\""
+      "And the test displays \"Name set by the page: Main menu. Home, current page, 1 of 5\""
      ],
      "marks": [
       "<nav aria-label=\"Main menu\""
@@ -3141,7 +3143,7 @@
       "And the screen reader announces \"2 of 5\"",
       "And the screen reader does not announce \"Main menu\"",
       "And the screen reader does not announce \"current page\"",
-      "And the page shows \"Name set by the page: Channels, 2 of 5\""
+      "And the test displays \"Name set by the page: Channels, 2 of 5\""
      ],
      "marks": [
       "<li><a href=\"#\" onclick=\"return false\">Channels</a></li>"
@@ -3155,7 +3157,7 @@
       "When I press the Right arrow button",
       "Then the screen reader announces \"Home page\" before the name of the button",
       "And the screen reader announces the position of the button, such as \"1 of 2\"",
-      "And the page shows \"Name set by the page: Home page.\" and the name of the button"
+      "And the test displays \"Name set by the page: Home page.\" and the name of the button"
      ],
      "marks": [
       "<h3 id=\"mn-page\">Home page</h3>"
@@ -3163,7 +3165,7 @@
     }
    ],
    "tested": "The `aria-label` attribute, set on `focusin` from the name of the `<nav>` element, its list of links and `aria-current`, and removed on `focusout`",
-   "method": "The page has a menu with part of a page beside it. The menu is a `<nav>` element with a name and a list of links. When a link or button takes focus, a script writes the name of its container, its position and, for the current page, the words \"current page\" into its `aria-label`. The container's name comes first only when focus has just entered it. The page shows the name that the script set. Unlike the test \"`aria-label` set on focus\", no wording is written into the page for the script to use. The tester listens to the screen reader.",
+   "method": "The test has a menu with part of a page beside it. The menu is a `<nav>` element with a name and a list of links. When a link or button takes focus, a script writes the name of its container, its position and, for the current page, the words \"current page\" into its `aria-label`. The container's name comes first only when focus has just entered it. The test displays the name that the script set. Unlike the test \"`aria-label` set on focus\", no wording is written into the markup for the script to use. The tester listens to the screen reader.",
    "related": [
     "row-name-on-focus",
     "aria-label-on-focus",
@@ -3482,7 +3484,7 @@
   {
    "slug": "remote-keys",
    "name": "Remote buttons",
-   "line": "The page lists the remote control buttons that reach it.",
+   "line": "The test lists the remote control buttons that reach the app.",
    "need": 1,
    "also": [],
    "cat": "Focus and interaction",
@@ -3494,7 +3496,7 @@
      "steps": [
       "Given the screen reader is off",
       "When I press and release a button on the remote",
-      "Then the list on the page shows a \"keydown\" line and a \"keyup\" line for the button",
+      "Then the list in the test shows a \"keydown\" line and a \"keyup\" line for the button",
       "And each line shows the key and the keyCode of the button"
      ]
     }
@@ -3643,7 +3645,7 @@
     }
    ],
    "tested": "The `role=\"grid\"`, `role=\"row\"` and `role=\"gridcell\"` attributes",
-   "method": "The page has two grids that contain only markup, with a button in each cell. In the second, the app's arrow-button script is switched off, so the TV's own arrow movement is used. The tester listens to the screen reader.",
+   "method": "The test has two grids that contain only markup, with a button in each cell. In the second, the app's arrow-button script is switched off, so the TV moves focus. The tester listens to the screen reader.",
    "hbbtv": "feature",
    "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.6. Conditional requirement: a TV with HbbTV that provides a screen reader must provide a spoken description for a grid, a row and a grid cell. HbbTV does not say what the description must contain, so it does not require a position in the grid.",
    "related": [
@@ -3879,7 +3881,7 @@
       "Then focus moves to the \"Jazz\" cell",
       "And the screen reader announces \"Jazz\"",
       "When I press the Select button",
-      "Then the page shows \"Selected: Jazz.\"",
+      "Then the test displays \"Selected: Jazz.\"",
       "And the screen reader announces that \"Jazz\" is selected"
      ],
      "marks": [
@@ -3903,7 +3905,7 @@
   {
    "slug": "row-name-on-focus",
    "name": "Row name and item position on focus",
-   "line": "The screen reader announces the row's name when focus enters it, and each item's position. The page builds the name from its own heading and list.",
+   "line": "The screen reader announces the row's name when focus enters it, and each item's position. A script builds the name from the row's heading and list.",
    "need": 2,
    "also": [
     6
@@ -3920,7 +3922,7 @@
       "Then the screen reader announces \"Most Popular\" before \"News\"",
       "And the screen reader announces \"News\"",
       "And the screen reader announces \"1 of 3\"",
-      "And the page shows \"Name set by the page: Most Popular. News, 1 of 3\""
+      "And the test displays \"Name set by the page: Most Popular. News, 1 of 3\""
      ],
      "marks": [
       "<h3 id=\"rn-popular\">Most Popular</h3>"
@@ -3935,7 +3937,7 @@
       "Then the screen reader announces \"Sport\"",
       "And the screen reader announces \"2 of 3\"",
       "And the screen reader does not announce \"Most Popular\"",
-      "And the page shows \"Name set by the page: Sport, 2 of 3\""
+      "And the test displays \"Name set by the page: Sport, 2 of 3\""
      ],
      "marks": [
       "<li style=\"display: inline-block;\"><button>Sport</button></li>"
@@ -3949,7 +3951,7 @@
       "When I press the Down arrow button",
       "Then the screen reader announces \"Continue watching\" before the name of the button",
       "And the screen reader announces the position of the button, such as \"2 of 3\"",
-      "And the page shows \"Name set by the page: Continue watching.\" and the name of the button"
+      "And the test displays \"Name set by the page: Continue watching.\" and the name of the button"
      ],
      "marks": [
       "<h3 id=\"rn-continue\">Continue watching</h3>"
@@ -3957,7 +3959,7 @@
     }
    ],
    "tested": "The `aria-label` attribute, set on `focusin` from the row's heading and its list of items, and removed on `focusout`",
-   "method": "The page has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script writes the row's name and the button's position into its `aria-label`. The row's name comes first only when focus has just entered the row. The page shows the name that the script set. Unlike the test \"`aria-label` set on focus\", no wording is written into the page for the script to use. The tester listens to the screen reader.",
+   "method": "The test has two rows. Each row is a `<section>` with a heading and a list of buttons. When a button takes focus, a script writes the row's name and the button's position into its `aria-label`. The row's name comes first only when focus has just entered the row. The test displays the name that the script set. Unlike the test \"`aria-label` set on focus\", no wording is written into the markup for the script to use. The tester listens to the screen reader.",
    "related": [
     "menu-name-on-focus",
     "aria-label-on-focus",
@@ -4082,7 +4084,7 @@
     }
    ],
    "tested": "The `tabindex` attribute with the values `0` and `-1`, and `focus()`",
-   "method": "The page contains only the markup under test. In test case 2, the button calls `focus()` on the heading. The tester listens to the screen reader.",
+   "method": "The test contains only the markup under test. In test case 2, the button calls `focus()` on the heading. The tester listens to the screen reader.",
    "hbbtv": "feature",
    "hbbtvText": "HbbTV 2.0.4, clause 15.3.6.4. Conditional requirement: a TV with HbbTV that provides a screen reader must support `tabindex`, so that any element can take focus, and describe the element that takes focus.",
    "related": [
@@ -4162,7 +4164,7 @@
      ]
     }
    ],
-   "tested": "The `<track>` element with `kind=\"captions\"`, on a video started by a button in the page",
+   "tested": "The `<track>` element with `kind=\"captions\"`, on a video started by a button in the test",
    "related": [
     "video",
     "hbbtv-subtitles",

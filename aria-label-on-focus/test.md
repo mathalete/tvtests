@@ -1,6 +1,6 @@
 ---
 name: `aria-label` set on focus
-line: The screen reader announces a name that the page changes when the element takes focus. The wording of the name is written into the page.
+line: The screen reader announces a name that a script changes when the element takes focus. The wording of the name is written into the markup.
 tested: The `aria-label` attribute, set by `onfocus` and removed by `onblur`
 needs: [5, 2]
 technique: Custom techniques

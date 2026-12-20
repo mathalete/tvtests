@@ -19,7 +19,7 @@
    "case": 2,
    "result": "p",
    "heard": "Expanded, Details, button.",
-   "note": "Nothing was said when the button was selected. \"Expanded\" was said only after focus moved off the button and back.",
+   "note": "Voice Guide announced nothing when the button was selected. It announced \"Expanded\" only after focus moved off the button and back.",
    "seen": "The panel opened when the button was selected."
   },
   {
@@ -39,7 +39,7 @@
    "result": "s",
    "date": "2026-12-16",
    "heard": "Expanded.",
-   "note": "Selected again, TalkBack said \"Collapsed\", then \"Expanded\" on the next press.",
+   "note": "When the button was selected again, TalkBack announced \"Collapsed\", then \"Expanded\" on the next press.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
@@ -62,7 +62,7 @@
    "result": "s",
    "date": "2026-12-18",
    "heard": "Details, button, expanded.",
-   "note": "Selected again, VoiceView said \"collapsed\", then \"expanded\" on the next press.",
+   "note": "When the button was selected again, VoiceView announced \"collapsed\", then \"expanded\" on the next press.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",

@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Most popular, button.",
-   "note": "\"Play\" was not said."
+   "note": "Voice Guide did not announce \"Play\"."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "p",
    "heard": "New and trending, button.",
-   "note": "Only the heading was said as the name. \"Play\", which the button names as part of its own name, was not said."
+   "note": "Voice Guide announced only the heading as the name. It did not announce \"Play\", which the button names as part of its own name."
   },
   {
    "device": "googletv",
@@ -28,7 +28,7 @@
    "result": "x",
    "date": "2026-12-16",
    "heard": "Play. Button. Press select to activate.",
-   "note": "TalkBack said \"Play\" and did not say \"Most Popular\".",
+   "note": "TalkBack announced \"Play\" and did not announce \"Most Popular\".",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
@@ -40,7 +40,7 @@
    "result": "x",
    "date": "2026-12-16",
    "heard": "Play. Button. Press select to activate.",
-   "note": "In this test case the button points at its own id and at the id of the heading. TalkBack said \"Play\" and did not say \"New and Trending\".",
+   "note": "In this test case the button points at its own id and at the id of the heading. TalkBack announced \"Play\" and did not announce \"New and Trending\".",
    "source": "From this test page, in BBC iPlayer.",
    "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
    "browser": "Android WebView 159 (platform string: Chrome 83)",
@@ -52,7 +52,7 @@
    "result": "s",
    "date": "2026-12-18",
    "heard": "Most Popular, button.",
-   "note": "VoiceView said \"Most Popular\" and not \"Play\". The first time focus went to the button, the speech was too quick to make out. The words were clear when focus went to the button a second time.",
+   "note": "VoiceView announced \"Most Popular\" and not \"Play\". The first time focus moved to the button, the speech was too quick to make out. The words were clear when focus moved to the button a second time.",
    "source": "From this test page, in BBC iPlayer.",
    "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
    "browser": "Android WebView 138",

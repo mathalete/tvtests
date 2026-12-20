@@ -9,7 +9,7 @@
    "case": 1,
    "result": "s",
    "heard": "Editing, Your feedback, edit box. On-screen keyboard, uppercase A.",
-   "note": "When focus arrived, the television opened its own on-screen keyboard and said \"Check the notification or open the SmartThings app for text input\"."
+   "note": "When focus arrived, the TV opened its own on-screen keyboard and Voice Guide announced \"Check the notification or open the SmartThings app for text input\"."
   },
   {
    "device": "samsung",
@@ -20,7 +20,7 @@
    "case": 2,
    "result": "s",
    "heard": "A.",
-   "note": "Typing worked with the on-screen keyboard of the television."
+   "note": "Typing worked with the TV's on-screen keyboard."
   }
  ]
 }

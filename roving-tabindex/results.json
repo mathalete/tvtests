@@ -9,7 +9,7 @@
    "case": 1,
    "result": "p",
    "heard": "Opera, table cell. Jazz, table cell. Folk, table cell. Jazz, table cell. Folk, table cell.",
-   "note": "The Left and Right arrow buttons moved focus between the cells, and Voice Guide announced the name of each cell and \"table cell\". Nothing was announced when the Select button was pressed on \"Folk\". When focus left the grid and came back, Voice Guide did not announce that a cell was selected. It did not announce a position in the grid or the name of the grid.",
+   "note": "The Left and Right arrow buttons moved focus between the cells, and Voice Guide announced the name of each cell and \"table cell\". Voice Guide announced nothing when the Select button was pressed on \"Folk\". When focus left the grid and came back, Voice Guide did not announce that a cell was selected. It did not announce a position in the grid or the name of the grid.",
    "showed": "Selected: Folk. The line changed when the Select button was pressed on \"Folk\"."
   }
  ]
