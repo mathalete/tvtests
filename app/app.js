@@ -832,7 +832,7 @@
       row = button("app-row", null, "test-" + tests[i].slug, opener(kind, id, tests[i].slug));
       add(row, add(el("span", "app-row-main"),
         add(elRich("span", "app-row-name", tests[i].name), el("span", "app-hidden", ".")),
-        add(el("span", "app-row-line", tests[i].line), el("span", "app-hidden", "."))));
+        add(elRich("span", "app-row-line", tests[i].line), el("span", "app-hidden", "."))));
       for (j = 0; j < data.devices.length; j += 1) {
         cell = el("span", "app-cell");
         cell.appendChild(chip(testResult(tests[i].slug, data.devices[j].id), data.devices[j].name, partRun(tests[i].slug, data.devices[j].id), true));
@@ -911,7 +911,7 @@
           row = button("app-row", null, "test-" + data.tests[t].slug, opener("need", data.tests[t].need, data.tests[t].slug));
           add(row, add(el("span", "app-row-main"),
             add(elRich("span", "app-row-name", data.tests[t].name), el("span", "app-hidden", ".")),
-            add(el("span", "app-row-line", data.tests[t].line), el("span", "app-hidden", "."))), arrow());
+            add(elRich("span", "app-row-line", data.tests[t].line), el("span", "app-hidden", "."))), arrow());
           item.appendChild(row);
           rows.appendChild(item);
         }
