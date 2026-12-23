@@ -1,0 +1,43 @@
+{
+ "id": "firetv",
+ "name": "Fire TV",
+ "reader": "VoiceView",
+ "kind": "Streaming device",
+ "where": "In BBC iPlayer.",
+ "setup": "VoiceView with its default settings, in standard mode. This mode moves only to focusable elements. A few tests were repeated in Review Mode, and those results are recorded separately.",
+ "setupItems": [
+  "Default settings",
+  "Standard mode for most tests",
+  "Review Mode for a few repeated tests, recorded separately"
+ ],
+ "hbbtv": false,
+ "inputs": [
+  {
+   "id": "remote",
+   "type": "remote",
+   "name": "Fire TV Alexa Voice Remote"
+  },
+  {
+   "id": "bluetooth-keyboard",
+   "type": "keyboard",
+   "name": "Bluetooth keyboard"
+  }
+ ],
+ "setups": [
+  {
+   "id": "cube-3-fire-os-7",
+   "version": "Fire OS 7.7.1.8",
+   "firstTested": "2026-12-18",
+   "model": "Fire TV Cube, 3rd generation",
+   "connected": "Samsung S90F TV",
+   "osName": "Fire OS 7.7.1.8",
+   "os": "Fire OS 7.7.1.8 (PS7718/5826), Fire TV Home version 7330553.1",
+   "browser": "Android WebView 138, on Chromium 138 (138.0.7204.244). The user agent string agrees.",
+   "record": {
+    "software": "Fire OS 7.7.1.8 (PS7718/5826)",
+    "browser": "Android WebView 138",
+    "reader": "VoiceView"
+   }
+  }
+ ]
+}

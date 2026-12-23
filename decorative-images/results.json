@@ -1,45 +1,45 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "note": "Focus did not move to the picture, and Voice Guide announced nothing for it."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "s",
    "heard": "Favourite, button."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 2,
    "result": "s",
    "date": "2026-12-16",
    "heard": "Favourite, button. Press select to activate.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "note": "TalkBack announced nothing between \"Settings\" and \"Account preferences\".",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   }
  ]

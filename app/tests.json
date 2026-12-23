@@ -2,6 +2,11 @@
  "devices": [
   {
    "id": "samsung",
+   "name": "Samsung",
+   "reader": "Voice Guide",
+   "kind": "TV",
+   "where": "In BBC iPlayer.",
+   "setup": "Voice Guide is on, with its default settings: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium.",
    "setupItems": [
     "Voice Guide on",
     "Volume: Medium",
@@ -9,67 +14,147 @@
     "Pitch: Medium",
     "TV Background Volume: Medium"
    ],
-   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
-   "name": "Samsung",
-   "reader": "Voice Guide",
-   "setup": "Voice Guide is on, with its default settings: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium.",
-   "kind": "TV",
-   "model": "Samsung S90F, a 2025 model",
-   "osName": "Tizen 10.0",
-   "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130, from the user agent string. The browser does not report its version any other way.",
-   "readerVersion": "Voice Guide. It is part of the TV's software.",
-   "where": "In BBC iPlayer."
+   "inputs": [
+    {
+     "id": "smart-remote",
+     "type": "remote",
+     "name": "Samsung Smart Remote"
+    },
+    {
+     "id": "standard-remote",
+     "type": "remote",
+     "name": "Samsung standard remote control"
+    },
+    {
+     "id": "bluetooth-keyboard",
+     "type": "keyboard",
+     "name": "Bluetooth keyboard"
+    }
+   ],
+   "setups": [
+    {
+     "id": "s90f-tizen-10",
+     "version": "Tizen 10.0",
+     "firstTested": "2026-12-15",
+     "model": "Samsung S90F, a 2025 model",
+     "osName": "Tizen 10.0",
+     "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+     "browser": "Chrome 130, from the user agent string. The browser does not report its version any other way.",
+     "readerVersion": "Voice Guide. It is part of the TV's software.",
+     "hbbtv": "1.7.1, which is HbbTV 2.0.4",
+     "record": {
+      "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+      "browser": "Chrome 130",
+      "reader": "Voice Guide"
+     }
+    }
+   ]
   },
   {
    "id": "lg",
+   "name": "LG",
+   "reader": "Audio Guidance",
+   "kind": "TV",
+   "where": "No tests run yet.",
+   "setup": "No tests run yet.",
    "setupItems": [
     "No tests run yet"
    ],
-   "name": "LG",
-   "reader": "Audio Guidance",
-   "setup": "No tests run yet.",
-   "kind": "TV",
-   "where": "No tests run yet."
+   "inputs": [
+    {
+     "id": "bluetooth-keyboard",
+     "type": "keyboard",
+     "name": "Bluetooth keyboard"
+    }
+   ],
+   "setups": []
   },
   {
    "id": "firetv",
+   "name": "Fire TV",
+   "reader": "VoiceView",
+   "kind": "Streaming device",
+   "where": "In BBC iPlayer.",
+   "setup": "VoiceView with its default settings, in standard mode. This mode moves only to focusable elements. A few tests were repeated in Review Mode, and those results are recorded separately.",
    "setupItems": [
     "Default settings",
     "Standard mode for most tests",
     "Review Mode for a few repeated tests, recorded separately"
    ],
    "hbbtv": false,
-   "name": "Fire TV",
-   "reader": "VoiceView",
-   "setup": "VoiceView with its default settings, in standard mode. This mode moves only to focusable elements. A few tests were repeated in Review Mode, and those results are recorded separately.",
-   "kind": "Streaming device",
-   "connected": "Samsung S90F TV",
-   "where": "In BBC iPlayer.",
-   "model": "Fire TV Cube, 3rd generation",
-   "osName": "Fire OS 7.7.1.8",
-   "os": "Fire OS 7.7.1.8 (PS7718/5826), Fire TV Home version 7330553.1",
-   "browser": "Android WebView 138, on Chromium 138 (138.0.7204.244). The user agent string agrees."
+   "inputs": [
+    {
+     "id": "remote",
+     "type": "remote",
+     "name": "Fire TV Alexa Voice Remote"
+    },
+    {
+     "id": "bluetooth-keyboard",
+     "type": "keyboard",
+     "name": "Bluetooth keyboard"
+    }
+   ],
+   "setups": [
+    {
+     "id": "cube-3-fire-os-7",
+     "version": "Fire OS 7.7.1.8",
+     "firstTested": "2026-12-18",
+     "model": "Fire TV Cube, 3rd generation",
+     "connected": "Samsung S90F TV",
+     "osName": "Fire OS 7.7.1.8",
+     "os": "Fire OS 7.7.1.8 (PS7718/5826), Fire TV Home version 7330553.1",
+     "browser": "Android WebView 138, on Chromium 138 (138.0.7204.244). The user agent string agrees.",
+     "record": {
+      "software": "Fire OS 7.7.1.8 (PS7718/5826)",
+      "browser": "Android WebView 138",
+      "reader": "VoiceView"
+     }
+    }
+   ]
   },
   {
    "id": "googletv",
+   "name": "Google TV",
+   "reader": "TalkBack",
+   "kind": "Streaming device",
+   "where": "In BBC iPlayer.",
+   "setup": "TalkBack is on. The verbosity setting is High. Where a test used Low, the result says so.",
    "setupItems": [
     "TalkBack on",
     "Verbosity set to High",
     "Where a test used a different setting, the result says so"
    ],
    "hbbtv": false,
-   "name": "Google TV",
-   "reader": "TalkBack",
-   "setup": "TalkBack is on. The verbosity setting is High. Where a test used Low, the result says so.",
-   "kind": "Streaming device",
-   "connected": "Samsung S90F TV",
-   "browser": "Android WebView 159, on Chromium 159. The user agent string says Chrome 83.",
-   "readerVersion": "TalkBack 14.2",
-   "where": "In BBC iPlayer.",
-   "model": "Chromecast HD, with Google TV",
-   "osName": "Android TV OS 14",
-   "os": "Android TV OS 14, build UTTA.260813.002, security patch of 1 August 2026"
+   "inputs": [
+    {
+     "id": "remote",
+     "type": "remote",
+     "name": "Chromecast Voice Remote"
+    },
+    {
+     "id": "bluetooth-keyboard",
+     "type": "keyboard",
+     "name": "Bluetooth keyboard"
+    }
+   ],
+   "setups": [
+    {
+     "id": "chromecast-hd-android-14",
+     "version": "Android WebView 159",
+     "firstTested": "2026-12-16",
+     "model": "Chromecast HD, with Google TV",
+     "connected": "Samsung S90F TV",
+     "osName": "Android TV OS 14",
+     "os": "Android TV OS 14, build UTTA.260813.002, security patch of 1 August 2026",
+     "browser": "Android WebView 159, on Chromium 159. The user agent string says Chrome 83.",
+     "readerVersion": "TalkBack 14.2",
+     "record": {
+      "software": "Android TV OS 14, build UTTA.260813.002",
+      "browser": "Android WebView 159 (platform string: Chrome 83)",
+      "reader": "TalkBack 14.2"
+     }
+    }
+   ]
   }
  ],
  "settings": {

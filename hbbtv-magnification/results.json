@@ -1,32 +1,29 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "showed": "Does the television have this setting? Yes. Is it on? Off. Where it has an effect: in the television's own screens only."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "p",
    "showed": "With Magnification on: Is it on? Off. With Zoom Menu and Text on: Is it on? On. Other details: magType largeLayout. Where it has an effect: in the television's own screens only.",
    "note": "The TV has two settings, Magnification and Zoom Menu and Text. The test displayed \"On\" for Zoom Menu and Text only. With Magnification on, and Zoom Menu and Text off, it displayed \"Off\"."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 3,
    "result": "s",
    "showed": "Is it on? Off.",

@@ -1,24 +1,24 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "heard": "Play episode, button."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "note": "TalkBack's announcement on this test was not recorded. In every other test in this run, TalkBack announced the name of a button, then \"button\" and \"Press select to activate.\"",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   }
  ]

@@ -1,34 +1,33 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "showed": "Does the television have this setting? Yes. Is it on? On. Other details: speed 100. Where it has an effect: in the television's own screens and in HbbTV apps."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "s",
    "showed": "Is it on? On. Other details: speed 100.",
    "note": "Voice Guide was on."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "case": 3,
    "result": "s",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "showed": "Is it on? Off.",
    "note": "Voice Guide was off."
   }

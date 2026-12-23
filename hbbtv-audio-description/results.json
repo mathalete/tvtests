@@ -1,47 +1,43 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "result": "p",
    "case": 1,
    "showed": "The older HbbTV setting: On. The HbbTV 2.0.4 setting: no answer. The television says that it does not have this setting.",
    "note": "Audio description was on in the TV's menu. An app can read the setting in two ways. The older HbbTV property reported On, which was correct. The HbbTV 2.0.4 setting gave no answer, because the TV responded that it has no audio description setting. An app can read the setting, but only through the older HbbTV property."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "result": "p",
    "case": 2,
    "showed": "The older HbbTV setting: Off. The HbbTV 2.0.4 setting: no answer. The television says that it does not have this setting.",
    "note": "Audio description was off in the TV's menu. The older HbbTV property reported Off, which was correct. The HbbTV 2.0.4 setting gave no answer. The TV allows this setting to be changed only while a live channel is on the screen. Inside BBC iPlayer the setting cannot be changed."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 1,
    "result": "h",
    "date": "2026-12-16",
    "note": "Audio description was on in the Accessibility menu of Google TV. The app received no setting.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 2,
    "result": "h",
    "date": "2026-12-16",
    "note": "Audio description was off in the Accessibility menu of Google TV. The app received no setting.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   }
  ]

@@ -1,21 +1,21 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "heard": "Video."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "x",
    "note": "Focus moved to the video, and the Select button did nothing: the video did not play.",
@@ -23,13 +23,13 @@
    "heard": "Video."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "case": 3,
    "result": "x",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "note": "The video did not play, so the Select button could not stop it. The Select button did nothing on the video.",
    "heard": "Video."
   }

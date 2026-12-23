@@ -1,11 +1,11 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "heard": "Video.",
@@ -13,14 +13,14 @@
    "seen": "The video played with no sound."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "note": "TalkBack was on. The video played when the test opened, with no button pressed. TalkBack moved to the controls inside the video, and the Select button worked on them, for example to turn the sound on and off.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   }
  ]

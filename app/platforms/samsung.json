@@ -1,0 +1,50 @@
+{
+ "id": "samsung",
+ "name": "Samsung",
+ "reader": "Voice Guide",
+ "kind": "TV",
+ "where": "In BBC iPlayer.",
+ "setup": "Voice Guide is on, with its default settings: Volume on Medium, Speed on Normal, Pitch on Medium and TV Background Volume on Medium.",
+ "setupItems": [
+  "Voice Guide on",
+  "Volume: Medium",
+  "Speed: Normal",
+  "Pitch: Medium",
+  "TV Background Volume: Medium"
+ ],
+ "inputs": [
+  {
+   "id": "smart-remote",
+   "type": "remote",
+   "name": "Samsung Smart Remote"
+  },
+  {
+   "id": "standard-remote",
+   "type": "remote",
+   "name": "Samsung standard remote control"
+  },
+  {
+   "id": "bluetooth-keyboard",
+   "type": "keyboard",
+   "name": "Bluetooth keyboard"
+  }
+ ],
+ "setups": [
+  {
+   "id": "s90f-tizen-10",
+   "version": "Tizen 10.0",
+   "firstTested": "2026-12-15",
+   "model": "Samsung S90F, a 2025 model",
+   "osName": "Tizen 10.0",
+   "os": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+   "browser": "Chrome 130, from the user agent string. The browser does not report its version any other way.",
+   "readerVersion": "Voice Guide. It is part of the TV's software.",
+   "hbbtv": "1.7.1, which is HbbTV 2.0.4",
+   "record": {
+    "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
+    "browser": "Chrome 130",
+    "reader": "Voice Guide"
+   }
+  }
+ ]
+}

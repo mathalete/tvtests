@@ -1,57 +1,57 @@
 {
  "summary": {
-  "samsung": "The browser fired repeated `keydown` events while the Right arrow button was held, and none while the Select button was held. With the TV's setting for slower repeats on, the first repeat of the Right arrow button came after 2000 milliseconds, not 350. Voice Guide made no difference to the repeats."
+  "s90f-tizen-10": "The browser fired repeated `keydown` events while the Right arrow button was held, and none while the Select button was held. With the TV's setting for slower repeats on, the first repeat of the Right arrow button came after 2000 milliseconds, not 350. Voice Guide made no difference to the repeats."
  },
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "n",
    "seen": "Released after 2871 milliseconds. Repeated keydown events: 0. Repeats in each second: 0.",
    "note": "The browser fired no repeated `keydown` event while the Select button was held."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "n",
    "seen": "Released after 3230 milliseconds. Repeated keydown events: 0.",
    "note": "The count was 0 with the setting on and with it off, so the setting made no difference for the Select button."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 3,
    "result": "s",
    "seen": "Released after 2870 milliseconds. Repeated keydown events: 24. Time before the first repeat: 350 milliseconds. Repeats in each second: 9.3."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 4,
    "result": "s",
    "seen": "Released after 3058 milliseconds. Repeated keydown events: 1. Time before the first repeat: 2000 milliseconds. Repeats in each second: 0.",
    "note": "With the setting on, the first repeat came after 2000 milliseconds and there was 1 repeat in 3 seconds. The test displays 0 for the repeats in each second because the script needs two repeats to work out a rate."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 5,
    "result": "s",
    "seen": "Released after 2690 milliseconds. Repeated keydown events: 22. Time before the first repeat: 350 milliseconds. Repeats in each second: 9.3.",

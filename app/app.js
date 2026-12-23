@@ -23,7 +23,9 @@
   var stamp = "?v=" + encodeURIComponent(buildLabel);
 
   var data = null;        // tests.json
-  var records = {};       // slug -> array of result records
+  var records = {};       // slug -> the records that decide the results shown
+  var allRecords = {};    // slug -> every record, with other software and other inputs
+  var notes = {};         // slug -> the results file, for its notes on each set-up
   // What HbbTV says about the feature in a test. A test has one of these
   // in "hbbtv" in its test.md, or none.
   var HBBTV = [
@@ -138,6 +140,121 @@
       if (data.devices[i].id === id) { return data.devices[i]; }
     }
     return null;
+  }
+
+  /* ---------- Set-ups and inputs ---------- */
+
+  // A set-up is a device with one version of its software. This puts the
+  // set-ups of each platform in the order they were first tested.
+  function sortSetups() {
+    var i;
+    function byDate(a, b) { return a.firstTested < b.firstTested ? -1 : (a.firstTested > b.firstTested ? 1 : 0); }
+    for (i = 0; i < data.devices.length; i += 1) { data.devices[i].setups.sort(byDate); }
+  }
+
+  // Where a set-up is: its platform, and its place in the list.
+  function findSetup(id) {
+    var i, j;
+    for (i = 0; i < data.devices.length; i += 1) {
+      for (j = 0; j < data.devices[i].setups.length; j += 1) {
+        if (data.devices[i].setups[j].id === id) { return { tv: data.devices[i], setup: data.devices[i].setups[j], place: j }; }
+      }
+    }
+    return null;
+  }
+
+  // Adds the details of its set-up and its input to each record.
+  function readRecords(slug, body) {
+    var list = body.records, i, j, k, found, ids, names;
+    allRecords[slug] = list;
+    notes[slug] = body;
+    for (i = 0; i < list.length; i += 1) {
+      found = findSetup(list[i].setup);
+      list[i].device = found.tv.id;
+      list[i].place = found.place;
+      list[i].software = found.setup.record.software;
+      list[i].browser = found.setup.record.browser;
+      list[i].readerName = found.setup.record.reader || found.tv.reader;
+      ids = [].concat(list[i].input);
+      names = [];
+      for (j = 0; j < ids.length; j += 1) {
+        for (k = 0; k < found.tv.inputs.length; k += 1) {
+          if (found.tv.inputs[k].id === ids[j]) {
+            names.push(found.tv.inputs[k].name);
+            list[i].inputType = found.tv.inputs[k].type;
+            found.tv.inputs[k].used = true;
+          }
+        }
+      }
+      list[i].inputName = names.join(", ");
+      // A result on a summary page comes from a remote, on a set-up that
+      // is not kept apart with "summary": false.
+      list[i].counts = list[i].inputType === "remote" && found.setup.summary !== false;
+      if (list[i].counts && !(found.tv.current >= found.place)) { found.tv.current = found.place; }
+    }
+  }
+
+  // The records of a test that can count, on one set-up of a platform.
+  function recordsOn(slug, deviceId, place) {
+    return (allRecords[slug] || []).filter(function (record) { return record.counts && record.device === deviceId && record.place === place; });
+  }
+
+  // True when every test case that counts has been run on a set-up.
+  function completeOn(slug, deviceId, place) {
+    var list = recordsOn(slug, deviceId, place);
+    return countingCases(testBySlug(slug)).every(function (number) {
+      return list.some(function (record) { return record.case === number && record.result !== "u"; });
+    });
+  }
+
+  // Chooses the records that decide the result of a test on a platform:
+  // those on the newest set-up where every test case has been run. If
+  // there is none, those on the newest set-up with a record. Two versions
+  // of the software, or two types of input, are never combined.
+  function chooseRecords(slug) {
+    var i, j, tv, chosen;
+    records[slug] = [];
+    summaries[slug] = {};
+    briefs[slug] = {};
+    for (i = 0; i < data.devices.length; i += 1) {
+      tv = data.devices[i];
+      chosen = -1;
+      for (j = tv.setups.length - 1; j >= 0 && chosen < 0; j -= 1) { if (completeOn(slug, tv.id, j)) { chosen = j; } }
+      for (j = tv.setups.length - 1; j >= 0 && chosen < 0; j -= 1) { if (recordsOn(slug, tv.id, j).length) { chosen = j; } }
+      if (chosen < 0) { continue; }
+      records[slug] = records[slug].concat(recordsOn(slug, tv.id, chosen));
+      summaries[slug][tv.id] = (notes[slug].summary || {})[tv.setups[chosen].id];
+      briefs[slug][tv.id] = (notes[slug].brief || {})[tv.setups[chosen].id];
+    }
+  }
+
+  // When every file has been read. Each platform takes the details of its
+  // newest set-up with a result, for the pages that describe a platform.
+  function readSetups() {
+    var i, key, tv, slug;
+    for (i = 0; i < data.devices.length; i += 1) {
+      tv = data.devices[i];
+      if (tv.current === undefined) { continue; }
+      for (key in tv.setups[tv.current]) {
+        if (Object.prototype.hasOwnProperty.call(tv.setups[tv.current], key) && !/^(id|firstTested|record|summary)$/.test(key)) { tv[key] = tv.setups[tv.current][key]; }
+      }
+    }
+    for (slug in allRecords) { if (Object.prototype.hasOwnProperty.call(allRecords, slug)) { chooseRecords(slug); } }
+  }
+
+  // The place of the set-up behind the result shown, or -1.
+  function shownPlace(slug, deviceId) {
+    var list = records[slug] || [], i;
+    for (i = 0; i < list.length; i += 1) { if (list[i].device === deviceId) { return list[i].place; } }
+    return -1;
+  }
+
+  // The software version under a result in a list, where the result is not
+  // from the newest version tested on the platform.
+  function versionLine(cell, slug, deviceId) {
+    var tv = deviceById(deviceId), place = shownPlace(slug, deviceId);
+    if (place < 0 || place === tv.current) { return; }
+    add(cell, el("span", "app-cell-line app-cell-brief", "On " + tv.setups[place].version), el("span", "app-hidden", ". "));
   }
 
   function testBySlug(slug) {
@@ -863,6 +980,7 @@
       for (j = 0; j < data.devices.length; j += 1) {
         cell = el("span", "app-cell");
         cell.appendChild(chip(testResult(tests[i].slug, data.devices[j].id), data.devices[j].name, partRun(tests[i].slug, data.devices[j].id), true));
+        versionLine(cell, tests[i].slug, data.devices[j].id);
         briefLine(cell, tests[i].slug, data.devices[j].id);
         row.appendChild(cell);
       }
@@ -1012,6 +1130,7 @@
           for (n = 0; n < tvs.length; n += 1) {
             cell = el("span", "app-cell");
             cell.appendChild(chip(testResult(list[i].slug, tvs[n].id), tvs[n].name, null, true));
+            versionLine(cell, list[i].slug, tvs[n].id);
             briefLine(cell, list[i].slug, tvs[n].id);
             row.appendChild(cell);
           }
@@ -1036,6 +1155,63 @@
       show();
     }
 
+    // How many results are from the newest software version, where some
+    // are from an earlier one.
+    function versionCount(box, tv) {
+      var now = 0, before = 0, t, place;
+      for (t = 0; t < data.tests.length; t += 1) {
+        place = shownPlace(data.tests[t].slug, tv.id);
+        if (place === tv.current) { now += 1; } else if (place >= 0) { before += 1; }
+      }
+      if (before) {
+        box.appendChild(el("p", "app-p", "Results from " + tv.version + ": " + now + (now === 1 ? " test" : " tests") + ". Results from earlier software versions: " + before + (before === 1 ? " test" : " tests") + "."));
+      }
+    }
+
+    // Changes in support between software versions. Only a test with every
+    // test case run on two versions is compared, so a change is never the
+    // effect of a test that was not repeated. A note counts as supported,
+    // as in "Compare platforms".
+    function changesPart(box, tv) {
+      var rows = el("ul", "app-list"), compared = 0, changed = 0, t, j, slug, was, now, item, row, head;
+      function resultOn(place) {
+        var kept = records[slug], value;
+        records[slug] = recordsOn(slug, tv.id, place);
+        value = testResult(slug, tv.id);
+        records[slug] = kept;
+        return value === "n" ? "s" : value;
+      }
+      function cellFor(place, value) {
+        return add(el("span", "app-cell"), chip(value, null, null, true), el("span", "app-cell-line app-cell-brief", tv.setups[place].version), el("span", "app-hidden", ". "));
+      }
+      for (t = 0; t < data.tests.length; t += 1) {
+        slug = data.tests[t].slug;
+        if (tv.current === undefined || !completeOn(slug, tv.id, tv.current)) { continue; }
+        for (j = tv.current - 1; j >= 0 && !completeOn(slug, tv.id, j); j -= 1) { /* The version before, if the test is complete there. */ }
+        if (j < 0) { continue; }
+        compared += 1;
+        was = resultOn(j);
+        now = resultOn(tv.current);
+        if (was === now) { continue; }
+        changed += 1;
+        item = el("li");
+        row = button("app-row", null, "change-" + slug, opener("need", data.tests[t].need, slug));
+        add(row, add(el("span", "app-row-main"), add(elRich("span", "app-row-name", data.tests[t].name), el("span", "app-hidden", "."))),
+          cellFor(j, was), cellFor(tv.current, now), arrow());
+        item.appendChild(row);
+        rows.appendChild(item);
+      }
+      if (!compared) { return; }
+      box.appendChild(el("h2", "app-h2", "Changes in support: " + changed + (changed === 1 ? " test" : " tests")));
+      box.appendChild(el("p", "app-p", "Tests completed on both " + tv.version + " and an earlier software version: " + compared + "." + (changed ? " Each row shows the earlier result, then the result on " + tv.version + "." : " None of their results changed.")));
+      if (changed) {
+        head = el("div", "app-cols app-cols-go");
+        head.setAttribute("aria-hidden", "true");
+        add(head, el("span", "", "Test"), el("span", "app-cell", "Earlier result"), el("span", "app-cell", "Newest result"));
+        add(box, head, rows);
+      }
+    }
+
     function platformPart(tv, index) {
       return { label: tv.name, build: function (box) {
         var counts = tally(data.tests, tv.id), date = lastTested(tv.id), boxes = el("ul", "app-counts");
@@ -1048,6 +1224,7 @@
           boxes.appendChild(item);
         }
         box.appendChild(boxes);
+        versionCount(box, tv);
         box.appendChild(add(el("div", "app-actions"), button("app-btn", "Platform details and accessibility settings", "details-" + tv.id, function () {
           remember();
           stack.push({ view: "platforms", param: null, focus: null, part: index });
@@ -1056,6 +1233,7 @@
         if (!counts.run) { return; }
         box.appendChild(el("h2", "app-h2", "Results by user need"));
         groupRows(box, [tv], true, "need");
+        changesPart(box, tv);
         testsWith(box, tv, "x", "Not supported");
         testsWith(box, tv, "p", "Partly supported");
         testsWith(box, tv, "o", "Not available on this platform");
@@ -1151,7 +1329,7 @@
     }
 
     // The evidence: what was recorded, and the code of the test.
-    if ((records[test.slug] || []).length) {
+    if ((allRecords[test.slug] || []).length) {
       item = el("li");
       item.appendChild(add(button("app-tile app-tile-strong", null, "heard", function () { go("heard", param.slug); }),
         add(el("span", "app-row-main"), add(el("span", "app-tile-name", "Recorded observations"), el("span", "app-hidden", ".")),
@@ -1562,8 +1740,8 @@
     }
     if (!newest) { return ""; }
     parts = [];
-    if (newest.software && newest.software !== "Not recorded") { parts.push(newest.software); }
-    if (newest.browser) { parts.push(newest.browser); }
+    if (newest.reader) { parts.push(newest.readerName + (newest.reader === "off" ? " off" : "")); }
+    parts.push(newest.software, newest.browser);
     // Results with more than one setting or mode of the screen reader, for
     // example the two modes of VoiceView: say the result with each.
     for (i = 0; i < list.length; i += 1) {
@@ -1931,9 +2109,10 @@
   // Recorded observations for one test. Two selectors, platform and test
   // case, choose the record on show. Platforms are in the same order as
   // everywhere else. A platform with two modes of its screen reader shows
-  // a record for each mode, one under the other.
+  // a record for each mode, one under the other. The records that do not
+  // decide the result come after them, in up to three groups.
   function drawHeard(slug) {
-    var test = testBySlug(slug), list = records[slug] || [], state = top(), box = el("div"), tvButtons = [], caseButtons = [], i;
+    var test = testBySlug(slug), list = allRecords[slug] || [], state = top(), box = el("div"), tvButtons = [], caseButtons = [], i;
     function has(deviceId, number) {
       var n;
       for (n = 0; n < list.length; n += 1) {
@@ -1949,17 +2128,29 @@
       }
     }
     function show() {
-      var tv = data.devices[state.heardTv], number = state.heardCase + 1, found = [], n;
+      var tv = data.devices[state.heardTv], number = state.heardCase + 1, found = [], others = [], current = records[slug] || [], n;
       mark(tvButtons, state.heardTv);
       mark(caseButtons, state.heardCase);
       while (box.firstChild) { box.removeChild(box.firstChild); }
       box.appendChild(elRich("h2", "app-h2", (test.cases[state.heardCase] ? test.cases[state.heardCase].title : "Test case " + number) + ", " + tv.name));
-      for (n = 0; n < list.length; n += 1) { if (list[n].device === tv.id && list[n].case === number) { found.push(list[n]); } }
-      if (!found.length) {
+      for (n = 0; n < list.length; n += 1) { if (list[n].device === tv.id && list[n].case === number) { (current.indexOf(list[n]) === -1 ? others : found).push(list[n]); } }
+      others.sort(function (a, b) { return b.place - a.place; });
+      if (!found.length && others.length) {
+        box.appendChild(el("p", "app-p", "No record of this test case counts towards the result on " + tv.name + "."));
+      } else if (!found.length) {
         box.appendChild(el("p", "app-p", has(tv.id) ? "This test case has no record on " + tv.name + "." : "This test has no record on " + tv.name + "."));
         return;
       }
-      for (n = 0; n < found.length; n += 1) { heardRecord(box, test, found[n], modeOf(found[n], list), state.heardCase); }
+      for (n = 0; n < found.length; n += 1) { heardRecord(box, test, found[n], modeOf(found[n], current), state.heardCase); }
+      otherRecords("Other software versions", function (one) { return one.counts; });
+      otherRecords("Other input methods", function (one) { return one.inputType !== "remote"; });
+      otherRecords("Other devices", function (one) { return one.inputType === "remote" && !one.counts; });
+      function otherRecords(heading, belongs) {
+        var group = others.filter(belongs), k;
+        if (!group.length) { return; }
+        add(box, el("h2", "app-h2", heading), el("p", "app-p", "These results do not affect the result shown for this test."));
+        for (k = 0; k < group.length; k += 1) { heardRecord(box, test, group[k], otherLabel(group[k], list), state.heardCase); }
+      }
     }
     function selector(name, labels, buttons, key, pick) {
       var row = el("div", "app-parts app-select"), n;
@@ -1994,7 +2185,7 @@
   // One record: the result, what the test case expects beside what was
   // observed, a note, and the details of the record.
   function heardRecord(box, test, record, mode, index) {
-    var tv = deviceById(record.device), steps = (test.cases[index] || {}).steps || [], want = el("ul", "app-plain"), pair = el("div", "app-pair"), left = el("div", "app-pair-side"), right = el("div", "app-pair-side"), facts = el("dl", "app-facts app-facts-row"), rows, started = false, n;
+    var steps = (test.cases[index] || {}).steps || [], want = el("ul", "app-plain"), pair = el("div", "app-pair"), left = el("div", "app-pair-side"), right = el("div", "app-pair-side"), facts = el("dl", "app-facts app-facts-row"), rows, started = false, n;
     if (mode) { box.appendChild(el("h3", "app-h3", mode)); }
     box.appendChild(add(el("p", "app-status"), chip(record.result)));
     for (n = 0; n < steps.length; n += 1) {
@@ -2011,8 +2202,8 @@
     if (!record.heard && !record.sound && !record.showed && !record.seen) { right.appendChild(el("p", "app-small", "Nothing was written down for this record. See the note.")); }
     box.appendChild(add(pair, left, right));
     if (record.note) { box.appendChild(noteBox("Note", record.note)); }
-    rows = [["Date", formatDate(record.date)], ["Screen reader", tv.reader + (record.verbosity ? ", " + record.verbosity : "")], ["Browser", record.browser || "Not recorded"],
-      ["Software", record.software && record.software !== "Not recorded" ? record.software : "Not recorded"], ["Where", record.source || "Not recorded"]];
+    rows = [["Date", formatDate(record.date)], ["Screen reader", record.readerName + (record.reader ? ", " + record.reader : "") + (record.verbosity ? ", " + record.verbosity : "")], ["Input method", record.inputName],
+      ["Browser", record.browser], ["Software", record.software], ["Where", record.source || "Not recorded"]];
     for (n = 0; n < rows.length; n += 1) { facts.appendChild(add(el("div"), el("dt", "", rows[n][0]), el("dd", "", rows[n][1]))); }
     box.appendChild(facts);
   }
@@ -2053,6 +2244,17 @@
   function said(text, label) {
     if (!text) { return null; }
     return add(el("div", "app-said"), el("p", "app-small", label), el("blockquote", "app-quote", text));
+  }
+
+  // The heading of a record that does not decide the result shown: the
+  // software version, with the input or the device where that differs.
+  function otherLabel(record, list) {
+    var setup = findSetup(record.setup).setup, words = [setup.version], mode;
+    mode = modeOf(record, list.filter(function (one) { return one.setup === record.setup && one.inputType === record.inputType; }));
+    if (setup.summary === false) { words.unshift(setup.model); }
+    if (record.inputType !== "remote") { words.unshift(record.inputName); }
+    if (mode) { words.push(mode); }
+    return words.join(", ");
   }
 
   // The mode of the screen reader for a record, in a few words, where the
@@ -2131,12 +2333,12 @@
   }
 
   // One part for each platform, with all the details that a result
-  // depends on. A detail that is not in config.json shows "Not recorded".
+  // depends on. A detail that is not in app/platforms shows "Not recorded".
   function drawPlatforms() {
     var list = [], i;
     function partFor(tv) {
       return { label: tv.name, build: function (box) {
-        var counts = tally(data.tests, tv.id), date = lastTested(tv.id), groups, wrap, block, facts, rows, n, j, all, g, head;
+        var counts = tally(data.tests, tv.id), date = lastTested(tv.id), groups, wrap, block, facts, rows, n, j, all, g, head, used;
         var none = "Not recorded";
         // The details of the platform, in three groups.
         groups = [
@@ -2145,6 +2347,8 @@
           ["Testing", [["Screen reader settings", tv.setup || none], ["Test environment", tv.where || none],
             ["Tests with results", counts.run + " of " + counts.all], ["Last tested", date ? formatDate(date) : "No tests run yet"]]]
         ];
+        used = tv.inputs.filter(function (input) { return input.used; });
+        if (used.length) { groups[0][1].push([used.length === 1 ? "Input method" : "Input methods", used.map(function (input) { return input.name + (input.model ? " (" + input.model + ")" : ""); }).join(", ")]); }
         if (tv.connected) { groups[0][1].push(["Connected to", tv.connected]); }
         if (tv.hbbtv) { groups[1][1].push(["HbbTV", tv.hbbtv]); }
         groups[1][1].push(["Screen reader", tv.readerVersion || tv.reader + ". The version is not recorded."]);
@@ -2509,6 +2713,7 @@
         wrap.appendChild(list);
         wrap.appendChild(el("h3", "app-h3", "Labels on summary pages"));
         wrap.appendChild(el("p", "app-p", "A tester records one of the first six results for each test case. On summary pages, “Not available” covers both “No setting” and “No HbbTV”, and “Supported” includes “Supported, with a note”. “Supported so far” is shown, not recorded, when the test cases run are supported and others remain."));
+        wrap.appendChild(el("p", "app-p", "The result shown for a test comes from the newest software version on which every test case has been run with a remote. Results from different software versions or input methods are never combined. The others are listed in “Recorded observations”."));
         box.appendChild(wrap);
       } },
       { label: "Scoring", build: function (box) {
@@ -2711,6 +2916,20 @@
       at = -1;
     }
 
+    // On "Recorded observations", nothing under the test case buttons takes
+    // focus. From them, Down scrolls the records, and Up scrolls back
+    // before it moves focus.
+    if (active && (code === 38 || code === 40) && String(active.getAttribute("data-key")).indexOf("heard-case-") === 0) {
+      i = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      at = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if ((code === 40 && at < i - 2) || (code === 38 && at > 0)) {
+        event.preventDefault(); event.stopPropagation();
+        window.scrollBy(0, (code === 40 ? 1 : -1) * Math.round(window.innerHeight / 2));
+        return;
+      }
+      at = -1;
+    }
+
     // On a test, Down from Back goes to the first item in the test cases.
     // The arrow script moves only to an item that is straight below, and
     // an item that is set in from the left edge would be passed over.
@@ -2807,6 +3026,8 @@
   function start() {
     var buttons = menuButtons(), i;
 
+    readSetups();
+
     for (i = 0; i < buttons.length; i += 1) {
       if (buttons[i].getAttribute("data-view")) {
         buttons[i].addEventListener("click", function () { goTop(this.getAttribute("data-view")); });
@@ -2865,10 +3086,11 @@
     var waiting = 0, i;
     if (!text) { main.appendChild(el("p", "app-p", "The tests could not be loaded.")); return; }
     data = JSON.parse(text);
+    sortSetups();
     function one(slug) {
       waiting += 1;
       get("../" + slug + "/results.json" + stamp, function (body) {
-        if (body) { body = JSON.parse(body); records[slug] = body.records; summaries[slug] = body.summary || {}; briefs[slug] = body.brief || {}; }
+        if (body) { readRecords(slug, JSON.parse(body)); }
         waiting -= 1;
         if (!waiting) { start(); }
       });

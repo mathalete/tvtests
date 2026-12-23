@@ -1,29 +1,29 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "result": "s",
    "case": 1
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "result": "s",
    "case": 2
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 3,
    "result": "s",
    "heard": "Press and hold, button.",
@@ -31,69 +31,69 @@
    "showed": "Long press detected (500ms hold), with the count going up."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "off",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "note": "TalkBack was off. The test displayed the short press.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "off",
    "case": 2,
    "result": "s",
    "date": "2026-12-16",
    "note": "TalkBack was off. The test displayed the long press.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 3,
    "result": "x",
    "date": "2026-12-16",
    "heard": "Press and hold, button. Press select to activate.",
    "note": "TalkBack was on. The test displayed nothing for a long press, and nothing for a short press.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "off",
    "case": 1,
    "result": "s",
    "date": "2026-12-18",
    "note": "VoiceView was off. The test displayed the short press.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138"
+   "source": "From this test page, in BBC iPlayer."
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "off",
    "case": 2,
    "result": "s",
    "date": "2026-12-18",
    "note": "VoiceView was off. The test displayed the long press.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138"
+   "source": "From this test page, in BBC iPlayer."
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "on",
    "case": 3,
    "result": "s",
    "date": "2026-12-18",
    "heard": "Press and hold, button.",
    "note": "VoiceView was on. The test displayed the long press. It also displayed a short press, and the count went up on each press.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138",
    "verbosity": "Default settings, standard mode (not Review Mode)"
   }
  ]

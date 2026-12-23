@@ -1,54 +1,50 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "showed": "Browser check: Supported. Current preference: Default.",
    "note": "High Contrast was off."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "o",
    "showed": "Current preference: Default.",
    "note": "No setting on the TV. The Accessibility menu has no setting that is clearly a setting for more contrast in apps. The nearest is \"High Contrast\", which the TV describes as a setting for Smart Hub and the Settings menu. With \"High Contrast\" on, the test displayed \"Current preference: Default\", the same as with it off."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 2,
    "result": "o",
    "date": "2026-12-16",
    "showed": "Current preference: Default.",
    "note": "No setting on the TV. The Accessibility menu of Google TV has no setting that is clearly a setting for more contrast in apps. The nearest is \"High-contrast text (Experimental)\". With it on, the test displayed \"Current preference: Default\", the same as with it off.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)"
+   "source": "From this test page, in BBC iPlayer."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "showed": "Current preference: Default.",
    "note": "\"High-contrast text (Experimental)\" was off in the Accessibility menu of Google TV.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)"
+   "source": "From this test page, in BBC iPlayer."
   }
  ],
  "summary": {
-  "samsung": "The browser recognises the `prefers-contrast` media query. The TV has no setting that is clearly a setting for more contrast in apps, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for more contrast."
+  "s90f-tizen-10": "The browser recognises the `prefers-contrast` media query. The TV has no setting that is clearly a setting for more contrast in apps, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for more contrast."
  },
  "brief": {
-  "samsung": "Browser recognises the query"
+  "s90f-tizen-10": "Browser recognises the query"
  }
 }

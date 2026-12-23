@@ -1,11 +1,11 @@
 {
  "records": [
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "date": "2026-12-18",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
    "case": 1,
    "result": "s",
@@ -13,11 +13,11 @@
    "note": "TalkBack announced the name of the grid, that it is a grid, the number of rows and columns, and the row and column of each button."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "date": "2026-12-18",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
    "case": 2,
    "result": "x",
@@ -25,22 +25,22 @@
    "note": "The Down arrow button did not move TalkBack to the button below. The Right arrow button moved TalkBack through the buttons in the order of the markup, and TalkBack announced the column of each. \"Judo\" and \"Polo\" were passed and the announcements for them were not recorded."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "p",
    "heard": "News, button. Films, button. Sport. Drama. Arts. Music. Sport. Drama, button.",
    "note": "Voice Guide announced the name of each button. It did not announce a position in the grid, the name of the grid, or that it is a grid or a table."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "p",
    "heard": "Golf, button. Darts, button. Polo, button. Judo, button. Rugby, button.",

@@ -1,26 +1,26 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "x",
    "heard": "Editing. Email address. Paragraph. On-screen keyboard. Not an email. Lowercase a. Check the notification or open the SmartThings app for text input. Press and hold microphone. Enter text with your voice.",
    "note": "Voice Guide announced the name of the field and its text, \"not an email\". It did not announce an error or that the field is invalid. It announced \"paragraph\" and did not announce the description, \"Enter a valid email address.\" The TV opened its own keyboard when focus moved to the field."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "x",
    "date": "2026-12-16",
    "heard": "Not an email. Edit field. Showing keyboard.",
    "note": "TalkBack did not announce that the field is invalid, and did not announce \"Enter a valid email address.\" TalkBack announced the label \"Email address\" as an item of its own before the field, and did not announce the label when focus was on the field. Google TV opened its on-screen keyboard when focus moved to the field.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   }
  ]

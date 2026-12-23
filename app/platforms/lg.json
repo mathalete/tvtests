@@ -1,0 +1,19 @@
+{
+ "id": "lg",
+ "name": "LG",
+ "reader": "Audio Guidance",
+ "kind": "TV",
+ "where": "No tests run yet.",
+ "setup": "No tests run yet.",
+ "setupItems": [
+  "No tests run yet"
+ ],
+ "inputs": [
+  {
+   "id": "bluetooth-keyboard",
+   "type": "keyboard",
+   "name": "Bluetooth keyboard"
+  }
+ ],
+ "setups": []
+}

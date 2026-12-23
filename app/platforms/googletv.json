@@ -1,0 +1,44 @@
+{
+ "id": "googletv",
+ "name": "Google TV",
+ "reader": "TalkBack",
+ "kind": "Streaming device",
+ "where": "In BBC iPlayer.",
+ "setup": "TalkBack is on. The verbosity setting is High. Where a test used Low, the result says so.",
+ "setupItems": [
+  "TalkBack on",
+  "Verbosity set to High",
+  "Where a test used a different setting, the result says so"
+ ],
+ "hbbtv": false,
+ "inputs": [
+  {
+   "id": "remote",
+   "type": "remote",
+   "name": "Chromecast Voice Remote"
+  },
+  {
+   "id": "bluetooth-keyboard",
+   "type": "keyboard",
+   "name": "Bluetooth keyboard"
+  }
+ ],
+ "setups": [
+  {
+   "id": "chromecast-hd-android-14",
+   "version": "Android WebView 159",
+   "firstTested": "2026-12-16",
+   "model": "Chromecast HD, with Google TV",
+   "connected": "Samsung S90F TV",
+   "osName": "Android TV OS 14",
+   "os": "Android TV OS 14, build UTTA.260813.002, security patch of 1 August 2026",
+   "browser": "Android WebView 159, on Chromium 159. The user agent string says Chrome 83.",
+   "readerVersion": "TalkBack 14.2",
+   "record": {
+    "software": "Android TV OS 14, build UTTA.260813.002",
+    "browser": "Android WebView 159 (platform string: Chrome 83)",
+    "reader": "TalkBack 14.2"
+   }
+  }
+ ]
+}

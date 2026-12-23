@@ -1,53 +1,49 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "showed": "Browser check: Supported. Current preference: Light.",
    "note": "The TV has no setting for a dark or a light appearance."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "case": 2,
    "result": "o",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "showed": "Browser check: the prefers-color-scheme media query: Supported.",
    "note": "No setting on the TV. The Accessibility menu has no setting for a dark or a light appearance."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 1,
    "result": "o",
    "date": "2026-12-16",
    "note": "The Accessibility menu of Google TV has no setting for a light or a dark appearance.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)"
+   "source": "From this test page, in BBC iPlayer."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 2,
    "result": "o",
    "date": "2026-12-16",
    "showed": "Current preference: Dark.",
    "note": "No setting on the TV. The Accessibility menu of Google TV has no setting for a light or a dark appearance. With no setting changed, the test displayed \"Current preference: Dark\".",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)"
+   "source": "From this test page, in BBC iPlayer."
   }
  ],
  "summary": {
-  "samsung": "The browser recognises the `prefers-color-scheme` media query. The TV has no setting for a light or a dark appearance, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for a dark appearance."
+  "s90f-tizen-10": "The browser recognises the `prefers-color-scheme` media query. The TV has no setting for a light or a dark appearance, so the query cannot tell an app what the viewer prefers. An app can offer its own setting for a dark appearance."
  },
  "brief": {
-  "samsung": "Browser recognises the query"
+  "s90f-tizen-10": "Browser recognises the query"
  }
 }

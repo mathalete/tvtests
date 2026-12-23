@@ -21,6 +21,10 @@ var path = require("path");
 var root = path.join(__dirname, "..");
 var problems = [];
 
+var INPUT_TYPES = ["remote", "keyboard", "switch"];
+var RESULTS = ["s", "n", "p", "x", "u", "o", "h"];
+var READER_STATES = ["on", "off", "on and off"];
+
 // The part of test.md between the two --- lines: "key: value" on each line.
 // A value in square brackets is a list.
 function readFront(text, folder) {
@@ -66,8 +70,75 @@ function readCases(body) {
   return cases;
 }
 
+// The platforms, from app/platforms/<id>.json, in the order that
+// "platforms" in app/config.json gives. Each has its remotes and other
+// inputs, and its set-ups: a device with one version of its software.
+function readPlatforms(config) {
+  return config.platforms.map(function (id) {
+    var name = "app/platforms/" + id + ".json", file = path.join(root, name), platform, seen = {};
+    if (!fs.existsSync(file)) { problems.push("app/config.json names the platform " + id + ", but there is no " + name + "."); return null; }
+    platform = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (platform.id !== id) { problems.push(name + ": id must be " + id + "."); }
+    ["name", "reader"].forEach(function (key) { if (!platform[key]) { problems.push(name + " has no \"" + key + "\"."); } });
+    platform.inputs = platform.inputs || [];
+    platform.setups = platform.setups || [];
+    platform.inputs.forEach(function (input) {
+      if (INPUT_TYPES.indexOf(input.type) === -1) { problems.push(name + ": the input " + input.id + " must have the type " + INPUT_TYPES.join(", ") + "."); }
+      if (seen["input " + input.id]) { problems.push(name + " has two inputs with the id " + input.id + "."); }
+      seen["input " + input.id] = true;
+    });
+    platform.setups.forEach(function (setup) {
+      if (!setup.id || !isDate(setup.firstTested)) { problems.push(name + ": each set-up needs an id, and a firstTested date such as 2026-12-23."); }
+      if (!setup.record || !setup.record.software || !setup.record.browser) { problems.push(name + ": the set-up " + setup.id + " needs a record with software and browser."); }
+      if (!setup.version) { problems.push(name + ": the set-up " + setup.id + " needs a version, such as Tizen 10.0."); }
+      if (setup.summary !== false) {
+        if (seen["version " + setup.version]) { problems.push(name + " has two set-ups with the version " + setup.version + "."); }
+        seen["version " + setup.version] = true;
+      }
+      if (seen["setup " + setup.id]) { problems.push(name + " has two set-ups with the id " + setup.id + "."); }
+      seen["setup " + setup.id] = true;
+    });
+    return platform;
+  }).filter(Boolean);
+}
+
+function isDate(text) { return /^\d{4}-\d{2}-\d{2}$/.test(text || "") && !isNaN(Date.parse(text)); }
+
+// Checks each record of a test: that its set-up and input exist, and that
+// its test case, result and date can be used.
+function checkResults(folder, caseCount, platforms) {
+  var name = folder + "/results.json", results = JSON.parse(fs.readFileSync(path.join(root, name), "utf8"));
+  function platformOf(id) {
+    return platforms.filter(function (platform) { return platform.setups.some(function (setup) { return setup.id === id; }); })[0];
+  }
+  results.records.forEach(function (record, index) {
+    var where = name + ", record " + (index + 1), platform = platformOf(record.setup), inputs = [].concat(record.input || []), types = [];
+    if (!platform) { problems.push(where + ": the set-up \"" + record.setup + "\" is not in app/platforms."); return; }
+    if (!inputs.length) { problems.push(where + " has no input."); }
+    inputs.forEach(function (id) {
+      var input = platform.inputs.filter(function (item) { return item.id === id; })[0];
+      if (!input) { problems.push(where + ": the input \"" + id + "\" is not in app/platforms/" + platform.id + ".json."); return; }
+      if (types.indexOf(input.type) === -1) { types.push(input.type); }
+    });
+    if (types.length > 1) { problems.push(where + ": use one record for each type of input."); }
+    if (!(record.case >= 1 && record.case <= caseCount)) { problems.push(where + ": test.md has no test case " + record.case + "."); }
+    if (RESULTS.indexOf(record.result) === -1) { problems.push(where + ": the result must be one of " + RESULTS.join(", ") + "."); }
+    if (!isDate(record.date)) { problems.push(where + ": the date must be like 2026-12-23."); }
+    if (record.reader && READER_STATES.indexOf(record.reader) === -1) { problems.push(where + ": reader must be one of " + READER_STATES.join(", ") + "."); }
+    ["device", "software", "browser"].forEach(function (key) {
+      if (record[key]) { problems.push(where + ": \"" + key + "\" now comes from the set-up. Remove it."); }
+    });
+  });
+  ["summary", "brief"].forEach(function (key) {
+    Object.keys(results[key] || {}).forEach(function (id) {
+      if (!platformOf(id)) { problems.push(name + ": " + key + " names the set-up \"" + id + "\", which is not in app/platforms."); }
+    });
+  });
+}
+
 function build() {
   var config = JSON.parse(fs.readFileSync(path.join(root, "app", "config.json"), "utf8"));
+  var platforms = readPlatforms(config);
   var needIds = config.needs.map(function (need) { return need.id; });
   var kinds = ["listen", "look", "setting", "report"];
   var tests = [], techniques = {};
@@ -131,7 +202,10 @@ function build() {
     if (front.arrow_script === "off") { test.arrows = false; }
     // The app adds no focus style of its own inside this test case.
     if (front.app_focus_style === "off") { test.plainFocus = true; }
-    if (fs.existsSync(path.join(root, folder, "results.json"))) { test.results = true; }
+    if (fs.existsSync(path.join(root, folder, "results.json"))) {
+      test.results = true;
+      checkResults(folder, test.cases.length, platforms);
+    }
     techniques[front.technique] = true;
     tests.push(test);
   });
@@ -160,10 +234,10 @@ function build() {
     return x < y ? -1 : (x > y ? 1 : 0);
   });
   // The accessibility settings of each platform, from app/settings/<id>.json,
-  // where <id> is the id of the platform in app/config.json.
+  // where <id> is the id of the platform.
   var settings = {}, settingsDir = path.join(root, "app", "settings");
   var slugs = tests.map(function (test) { return test.slug; });
-  config.devices.forEach(function (tv) {
+  platforms.forEach(function (tv) {
     var file = path.join(settingsDir, tv.id + ".json");
     if (!fs.existsSync(file)) { return; }
     settings[tv.id] = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -182,7 +256,7 @@ function build() {
     if (!catSummaries[name]) { throw new Error("app/config.json has no summary for the category " + name + "."); }
   });
   fs.writeFileSync(path.join(root, "app", "tests.json"), JSON.stringify({
-    devices: config.devices,
+    devices: platforms,
     settings: settings,
     cats: Object.keys(techniques).sort(),
     catSummaries: catSummaries,

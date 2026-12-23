@@ -1,24 +1,24 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "heard": "Added to your watchlist."
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "s",
    "date": "2026-12-18",
    "heard": "Added to your watchlist.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138",
    "verbosity": "Default settings, standard mode (not Review Mode)"
   }
  ]

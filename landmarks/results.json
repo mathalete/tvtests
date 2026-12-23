@@ -1,50 +1,50 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "x",
    "heard": "TV Guide, button. Watchlist, button. A to Z, button.",
    "note": "Voice Guide did not announce a navigation area or its name."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "p",
    "date": "2026-12-16",
    "heard": "In Primary. TV Guide, button. Press select to activate.",
    "note": "TalkBack announced the name of the navigation area, \"Primary\". It did not announce that it is navigation.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "x",
    "date": "2026-12-18",
    "heard": "TV Guide, button. Watchlist, button. A to Z, button.",
    "note": "VoiceView did not announce the name of the navigation area, \"Primary\", or that it is navigation.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138",
    "verbosity": "Default settings, standard mode (not Review Mode)"
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "on",
    "case": 1,
    "result": "x",
    "date": "2026-12-18",
    "heard": "TV Guide, button. Watchlist, button. A to Z, button.",
    "note": "VoiceView was in Review Mode, moving by element. It did not announce the name of the navigation area, \"Primary\", or that it is navigation. Review Mode can move by sentence, word, character, list item, list, form control, link, heading and element. It has no way to move by navigation area or landmark.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138",
    "verbosity": "Default settings, Review Mode"
   }
  ]

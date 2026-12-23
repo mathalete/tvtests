@@ -1,70 +1,70 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "showed": "The focusout event fired, and the count went up.",
    "note": "Voice Guide was off."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "s",
    "heard": "Home, button. Settings, button. Exit, button.",
    "showed": "focusout event fired on: Home. Count: 1. Then: focusout event fired on: Settings. Count: 2"
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "off",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "note": "TalkBack was off. The test displayed the event when focus moved between the buttons, and the count went up each time.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 2,
    "result": "x",
    "date": "2026-12-16",
    "note": "TalkBack moved between the buttons, and the count in the test did not go up.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High"
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "on",
    "case": 2,
    "result": "s",
    "date": "2026-12-18",
    "heard": "Home, button. Settings, button. Exit, button.",
    "note": "VoiceView was on. The test displayed the event as focus left each button, and the count went up each time.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "VoiceView, Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138",
    "verbosity": "Default settings, standard mode (not Review Mode)"
   },
   {
-   "device": "firetv",
+   "setup": "cube-3-fire-os-7",
+   "input": "remote",
+   "reader": "off",
    "case": 1,
    "result": "s",
    "date": "2026-12-18",
    "note": "VoiceView was off. The test displayed the event, and the count went up.",
-   "source": "From this test page, in BBC iPlayer.",
-   "software": "Fire OS 7.7.1.8 (PS7718/5826)",
-   "browser": "Android WebView 138"
+   "source": "From this test page, in BBC iPlayer."
   }
  ]
 }

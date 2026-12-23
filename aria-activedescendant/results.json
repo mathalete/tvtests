@@ -1,14 +1,14 @@
 {
  "summary": {
-  "samsung": "Focus stayed on the grid, and Voice Guide announced each cell that `aria-activedescendant` named. In the other tests on this TV, Voice Guide announced only the element with keyboard focus."
+  "s90f-tizen-10": "Focus stayed on the grid, and Voice Guide announced each cell that `aria-activedescendant` named. In the other tests on this TV, Voice Guide announced only the element with keyboard focus."
  },
  "records": [
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "date": "2026-12-18",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
    "case": 1,
    "result": "x",
@@ -17,11 +17,11 @@
    "note": "TalkBack moved through the cells and announced the row and column of each. The test still displayed \"Comedy, row 1, column 1\" as the active cell, so the arrow presses did not reach the script and `aria-activedescendant` did not change."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "p",
    "heard": "Comedy, table cell. History, table cell. Food, table cell. Nature, table cell. Food, table cell.",

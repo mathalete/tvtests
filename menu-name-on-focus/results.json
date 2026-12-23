@@ -1,33 +1,33 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "n",
    "heard": "Main menu. Home, current page, 1 of 5. Main menu. Categories, 3 of 5.",
    "note": "Voice Guide did not announce a role, such as link or button. The name that the script set, shown under the test case, matched the announcement. Voice Guide made the second announcement when focus returned to the menu from the page."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "n",
    "heard": "Channels, 2 of 5. Categories, 3 of 5. Settings, 5 of 5.",
    "note": "Voice Guide did not announce a role, such as link or button. The name that the script set, shown under the test case, matched the announcement."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "on",
    "date": "2026-12-20",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 3,
    "result": "n",
    "heard": "Home page. Watch now, 1 of 2. Trailer, 2 of 2.",

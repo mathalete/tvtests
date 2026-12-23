@@ -102,7 +102,7 @@ The **Code** section is generated directly from the live test markup, so it alwa
    - `browser_check` is what the page asks the browser, or `none`. It can ask about an element (`element dialog`), an input type (`inputType search`), a property (`idl showModal on dialog`), an object (`api matchMedia`), a media query (`mediaQuery forced-colors`), a selector (`selector :focus-visible`), or if it can play the video files of the tests (`canPlay mp4`). Ask about the thing the test is about: the element, input type, property or query that the test uses. The answer is shown as Supported or Not supported, so a result from an old television shows if its browser has the feature. There is no check for an event, because a browser can send an event and have no property named for it.
    - In `name` and in the heading of a test case, put a name from the code between backticks, as in `` `click` event ``. The app shows it in a code font. Spell it as it is in the code.
    - `method` says how the test works, in one or two sentences for a technical reader: what the page asks the browser or the television, and with which object, event, media query or message. The app shows it as "How the test works". It can be left out: the app then writes the line from `kind` and `browser_check`.
-   - `hbbtv` says what HbbTV says about the feature in the test: `every` (every television with HbbTV must do it), `feature` (a television that has the feature, such as a screen reader, must do it) or `recommended`. With it, `hbbtv_text` gives the version, the clause and the rule in one or two sentences. The app shows the text on the test and puts the test in a group on the HbbTV part of the Tests page. Leave both out for a test with no link to HbbTV. In `app/config.json`, `"hbbtv": false` on a platform says that the platform does not have HbbTV.
+   - `hbbtv` says what HbbTV says about the feature in the test: `every` (every television with HbbTV must do it), `feature` (a television that has the feature, such as a screen reader, must do it) or `recommended`. With it, `hbbtv_text` gives the version, the clause and the rule in one or two sentences. The app shows the text on the test and puts the test in a group on the HbbTV part of the Tests page. Leave both out for a test with no link to HbbTV. In `app/platforms/<id>.json`, `"hbbtv": false` says that the platform does not have HbbTV.
    - `related` lists the folders of tests about a like technique, as in `related: [aria-label, aria-labelledby]`. The app shows a button for each under the test. It can be left out. A value cannot contain a comma, because a comma separates the items of a list.
    - Name a test for the element, attribute, selector, class, event or media query that it is about, followed by that word, as in `` `<dialog>` element `` or `` `aria-current` attribute ``. A name that shows a value needs no word after it, as in `` `role="alert"` ``. Give a plain name to a test of a behaviour, such as "Custom long press".
    - `arrow_script: off` keeps the app's arrow-button script off while focus is in the test case. Use it where the test's own page does not load `js/spatial-nav.js`, so the test is the same in both places.
@@ -115,26 +115,83 @@ The **Code** section is generated directly from the live test markup, so it alwa
 
 4. Push. A GitHub Action runs `node tools/build-tests.js`, rebuilds `app/tests.json` and gives the app a new build label. To do the same by hand, run `node tools/build-tests.js --stamp`.
 
-The platforms and the user needs are listed in `app/config.json`. A platform is a television, or a streaming device that is connected to a television. Results go in a `results.json` in the test's folder.
+The user needs and the order of the platforms are in `app/config.json`. A platform is a TV, or a streaming device connected to a TV.
 
-Each platform in `devices` has an `id`, a `name` and a `reader` (the name of its screen reader). These fields are optional, and the page "Platforms tested" shows "Not recorded" for one that is missing:
+### Platforms, set-ups and inputs
 
-- `kind`: "Television" or "Streaming device".
-- `model`: the model of the television or the device.
-- `connected`: for a streaming device, the television it is connected to.
-- `osName`: the operating system and its version in a few words, shown on Home.
-- `os`: the operating system in full, with the firmware.
-- `browser`: the browser engine and its version.
-- `hbbtv`: the HbbTV version, where the platform has one.
-- `readerVersion`: the screen reader and its version.
-- `setup`: the settings of the screen reader, such as verbosity.
+`app/platforms/<id>.json` describes one platform:
+
+- `id`, `name` and `reader` (the name of its screen reader) are required.
+- `kind`: "TV" or "Streaming device".
+- `setup` and `setupItems`: the settings of the screen reader, as a sentence and as a list.
 - `where`: where the tests were run, such as in BBC iPlayer.
+- `hbbtv`: `false` if the platform does not have HbbTV.
+- `inputs`: the input methods used to operate the device. Each has an `id`, a `type` (`remote`, `keyboard` or `switch`) and a `name`. `model` is optional. Use the manufacturer's name for a remote, such as "Chromecast Voice Remote". For a keyboard or a switch, say how it connects, such as "Bluetooth keyboard". An input appears on "Platforms tested" once a result uses it.
+- `setups`: each device and software version tested.
+
+A set-up has:
+
+- `id`: a short name that does not change, such as `s90f-tizen-10`.
+- `version`: the software version in a few words, such as `Tizen 10.0`. Name the part that changed, such as `Android WebView 159`. The app shows it wherever it compares versions.
+- `firstTested`: the date of the first test on it, such as `2026-12-15`.
+- `model`, `connected`, `osName`, `os`, `browser`, `readerVersion` and `hbbtv`: the details shown on "Platforms tested". One that is missing shows "Not recorded".
+- `record`: the `software`, `browser` and `reader` shown with each result.
+- `summary`: use `false` to keep a set-up out of the summary pages, such as a second device of the same platform. Its results still appear in "Recorded observations".
+
+### Adding results
+
+Results go in `results.json` in the test's folder. Each item in `records` has:
+
+- `setup`: the `id` of a set-up.
+- `input`: the `id` of an input. Use a list if more than one input of the same type was used.
+- `reader`: whether the screen reader was `on`, `off` or `on and off`. Leave it out only if it was not recorded.
+- `verbosity`: the screen reader's mode or verbosity, where it matters.
+- `date`, `case` (the number of the test case) and `result`.
+- `source`, `note`, and what was observed: `heard`, `sound`, `showed` or `seen`.
+
+`result` is `s` (supported), `n` (supported, with a note), `p` (partly supported), `x` (not supported), `u` (not tested), `o` (no setting on the TV) or `h` (no HbbTV on this platform).
+
+`summary` and `brief` hold short notes about the result, each under the `id` of a set-up.
+
+### Which result is shown
+
+- The app shows the result from the newest set-up where every test case that counts has been run with a remote. If there is none, it uses the newest set-up with a record.
+- The app never combines results from two software versions or two types of input.
+- Where a result is not from the newest version, lists show its version under the result.
+- "Changes in support", on a platform's part of Results, compares only the tests completed on both versions.
+- All other results are in "Recorded observations", under "Other software versions", "Other input methods" or "Other devices".
+
+### Adding a new software version
+
+1. Add a set-up to the end of `setups` in the platform's file. Do not change the old one.
+2. Run the tests, and add records with the new set-up's `id`. Do not change or remove the old records.
+
+A test keeps its earlier result until every test case has been run on the new version.
+
+### Adding a new TV or streaming device
+
+1. If the platform has no file, add `app/platforms/<id>.json` and add its `id` to `platforms` in `app/config.json`. LG has a file with no remote or set-ups yet.
+2. Add its inputs and its first set-up.
+3. For a new platform, add its user agent string to `recognise` in `app/app.js`, so the app can detect it.
+
+For a second device of a platform that is already listed, add a set-up with `"summary": false`.
+
+### Adding a keyboard or a switch
+
+1. If the platform's file does not list it, add an input with the type `keyboard` or `switch`. A Bluetooth keyboard is already listed for each platform. Add its `model` when you know it.
+2. Add records that use its `id`, separate from the records made with a remote. If a test case names a button on the remote, say in `note` which key or switch was used.
+
+A Bluetooth keyboard and a USB keyboard are two inputs, because the device may handle them differently.
+
+The GitHub Action stops if a record names a set-up, input, test case or result that does not exist.
+
+### What a result means
 
 A result is one of: supported; supported, with a note; partly supported; not supported; not tested. A test judges the television, not the page.
 
 ### The accessibility settings of a platform
 
-`app/settings/<id>.json` lists the accessibility settings of one platform, where `<id>` is the id of the platform in `app/config.json`. The app shows them from "Accessibility settings" on the platform's part of Results. A platform with no file shows "not recorded".
+`app/settings/<id>.json` lists the accessibility settings of one platform, where `<id>` is the id of the platform. The app shows them from "Accessibility settings" on the platform's part of Results. A platform with no file shows "not recorded".
 
 - `from` says where the list comes from: the menu, the model, the software and the date.
 - `groups` is a list of groups. Each has a `name` and its `settings`.

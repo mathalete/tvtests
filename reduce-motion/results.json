@@ -1,22 +1,20 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "showed": "Browser check: Supported. Current preference: Reduce motion off.",
    "note": "Moving Text and Image was off."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "p",
    "showed": "Current preference: Reduce motion off.",
@@ -24,9 +22,9 @@
   }
  ],
  "summary": {
-  "samsung": "The browser recognises the `prefers-reduced-motion` media query, so an app can use it. The TV's setting for less motion, \"Moving Text and Image\", did not change it: with the setting on, the query still reported \"Reduce motion off\". An app can offer its own setting for less motion."
+  "s90f-tizen-10": "The browser recognises the `prefers-reduced-motion` media query, so an app can use it. The TV's setting for less motion, \"Moving Text and Image\", did not change it: with the setting on, the query still reported \"Reduce motion off\". An app can offer its own setting for less motion."
  },
  "brief": {
-  "samsung": "Browser recognises the query"
+  "s90f-tizen-10": "Browser recognises the query"
  }
 }

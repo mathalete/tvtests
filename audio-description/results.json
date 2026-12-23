@@ -1,49 +1,47 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 1,
    "result": "s",
    "note": "Audio description was on in the TV's menu. When the test opened, the setting in the app was On, and the video played with the described sound.",
    "sound": "Sound with audio description."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
+   "reader": "off",
    "date": "2026-12-15",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Voice Guide, Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "case": 2,
    "result": "s",
    "note": "Voice Guide was off. Each press of the setting in the app changed the sound of the video between the described version and the main version. The TV's setting did not change. With the TV's setting off, the setting in the app started at Off, and changed the sound in the same way.",
    "sound": "Sound with audio description. Main sound. There is no audio description. Sound with audio description."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
+   "reader": "on",
    "case": 2,
    "result": "s",
    "date": "2026-12-16",
    "heard": "Audio description in the app: On, button. Press select to activate.",
    "note": "TalkBack was on.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
    "sound": "The sound changed between \"Sound with audio description.\" and \"Main sound. There is no audio description.\" when the button was selected."
   },
   {
-   "device": "googletv",
+   "setup": "chromecast-hd-android-14",
+   "input": "remote",
    "case": 1,
    "result": "h",
    "date": "2026-12-16",
    "showed": "Audio description in the app: Off. The television gave no setting, so the page started with Off.",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "TalkBack 14.2, Android TV OS 14, build UTTA.260813.002",
-   "browser": "Android WebView 159 (platform string: Chrome 83)",
    "verbosity": "High",
    "note": "Audio description was on in the Accessibility menu of Google TV. The test reads the setting through HbbTV only."
   }

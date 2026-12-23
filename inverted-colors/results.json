@@ -1,33 +1,31 @@
 {
  "records": [
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "case": 1,
    "result": "s",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "showed": "Current preference: Not inverted.",
    "note": "Colour Inversion was off."
   },
   {
-   "device": "samsung",
+   "setup": "s90f-tizen-10",
+   "input": "smart-remote",
    "case": 2,
    "result": "x",
    "date": "2026-12-16",
    "source": "From this test page, in BBC iPlayer.",
-   "software": "Tizen 10.0, firmware T-RSMFDEUC-0100-2104.0",
-   "browser": "Chrome 130",
    "showed": "Browser check: the inverted-colors media query: Not supported. Current preference: Not inverted.",
    "seen": "The colours on the screen were inverted.",
    "note": "Colour Inversion was turned on in the TV's Accessibility menu before the test was opened."
   }
  ],
  "summary": {
-  "samsung": "The TV has a \"Colour Inversion\" setting. The browser reported that it does not recognise the `inverted-colors` media query, so an app cannot detect the setting with it."
+  "s90f-tizen-10": "The TV has a \"Colour Inversion\" setting. The browser reported that it does not recognise the `inverted-colors` media query, so an app cannot detect the setting with it."
  },
  "brief": {
-  "samsung": "Browser does not recognise the query"
+  "s90f-tizen-10": "Browser does not recognise the query"
  }
 }
